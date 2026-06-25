@@ -1,0 +1,203 @@
+- navigation "Sidebar":
+  - link "Home":
+    - /url: /new
+    - img "Claude"
+  - button "Open sidebar":
+    - generic: 
+    - generic: 
+  - link "New chat":
+    - /url: /new
+    - generic: 
+    - generic: New chat
+  - link "Chats":
+    - /url: /recents
+    - generic: 
+    - generic: Chats
+  - link "Projects":
+    - /url: /projects
+    - generic: 
+    - generic: Projects
+  - link "Artifacts":
+    - /url: /artifacts
+    - generic: 
+    - generic: Artifacts
+  - link "Customize":
+    - /url: /customize
+    - generic: 
+    - generic: Customize
+  - heading [level=2]:
+    - button:
+      - generic: 
+  - list:
+    - link "Code":
+      - /url: /code
+      - generic: 
+    - link "Design":
+      - /url: /design
+      - generic: 
+  - heading [level=2]:
+    - button [expanded]:
+      - generic: 
+  - list:
+    - link:
+      - /url: /chat/0241b77f-6382-499d-a6c5-fd99fb49164a
+      - generic: 金融风控中的数据漂移与概念漂移监控
+    - button:
+      - generic: 
+    - link:
+      - /url: /chat/6519a740-605e-442a-8c2f-e4e4c3975906
+      - generic: 大模型幻觉控制在金融应用中的研究
+    - link:
+      - /url: /chat/c9f580ac-36c3-46f8-8313-1c45e95e9055
+      - generic: 在线级联学习降低推理成本的原理
+    - link:
+      - /url: /chat/218112b6-4840-4f46-9154-84ec9c17252a
+      - generic: Protocol capture procedure
+    - link:
+      - /url: /chat/56b46645-6c6f-4d5d-af8d-4e5c06bbf76e
+      - generic: 在线集成学习与知识蒸馏的区别
+    - link:
+      - /url: /chat/21560ab7-4991-4342-9acf-26807a0d181e
+      - generic: Online cascade learning paper download
+    - link:
+      - /url: /chat/935eb0ad-6878-4171-ab72-1e49fbc6c3b7
+      - generic: Protocol verification
+    - link:
+      - /url: /chat/2b9c08d0-042d-4d68-ad98-b6596b17238e
+      - generic: Cloudflare tunnel速度优化方法
+    - link:
+      - /url: /chat/0d03ce20-d613-449a-a98d-88ddfa08bb47
+      - generic: 您好
+    - link:
+      - /url: /chat/a0efefd5-f7d2-42ee-a90e-d26e18c34e1a
+      - generic: AI在金融风控中的应用
+    - link:
+      - /url: /chat/c13b8bf8-dc3b-4c23-8904-f877a9cf69bd
+      - generic: Claude桌面端Customize功能说明
+    - link:
+      - /url: /chat/20ba6ef0-7de4-466a-b4ef-5cf124c14c07
+      - generic: 大模型驱动交易的风控机制
+    - link:
+      - /url: /chat/4f467ec5-b0d2-4736-a9e6-2317e0f50f1e
+      - generic: 向非专业老师讲解研究核心问题
+    - link:
+      - /url: /chat/fb7d48ea-2839-4a6d-917c-50d5300f5e91
+      - generic: 英文文献翻译成中文PDF的API
+    - link:
+      - /url: /chat/923d5208-edd2-442c-adbf-575b0f05ea05
+      - generic: 大模型幻觉控制与金融应用研究
+    - link:
+      - /url: /chat/58875f02-1786-41b0-b3b6-d881eb9ea26d
+      - generic: 世界神话中的幻境意象词汇
+    - link:
+      - /url: /chat/3c68e794-8504-4fa9-a951-485a180b5077
+      - generic: 远端操作ChatGPT网页的实时方案
+    - link:
+      - /url: /chat/6973953d-0d84-4a44-bf6f-26d6eb50ac50
+      - generic: Creating a personalized study plan
+    - link:
+      - /url: /chat/08cc55ae-83bb-4a67-81ff-b314cdb2d5e0
+      - generic: 论文审核与管理术语翻译
+    - link:
+      - /url: /chat/9e950004-b855-4185-bb16-dbe9e4d86427
+      - generic: 学术期刊水平评估
+    - link:
+      - /url: /chat/17661de0-10f5-496f-86ff-fb98180cf712
+      - generic: pty与虚拟沙箱的关系
+    - link:
+      - /url: /chat/e8edc39f-e94f-4db5-9fa2-f58a307d4bc4
+      - generic: MCP工具搜索文献
+    - link:
+      - /url: /chat/09add413-bee4-49a2-bbb0-2ff1c86c7fdc
+      - generic: 繁星的英文翻译
+    - link:
+      - /url: /chat/f714f97f-014e-4e06-a4c2-b2ec0d70b47b
+      - generic: oz-skills 仓库结构学习指南
+    - link:
+      - /url: /chat/eed0a08e-32bb-4a40-8976-b2d516cb7113
+      - generic: Omni流式模型的设计思路
+    - link:
+      - /url: /chat/8e766a44-3f66-41ef-b7af-757ba6464bf3
+      - generic: 应用管理研究论文方向
+    - link:
+      - /url: /chat/428a1938-9599-47e4-8126-66f1fd9b63fd
+      - generic: 词元标准需求发言稿
+    - link:
+      - /url: /chat/48ac4c30-6078-4ef8-9de5-a1790d627c77
+      - generic: cujson和simdjson对比调研
+    - link:
+      - /url: /chat/edb37edc-894d-461b-a44b-d36b57e4d0af
+      - generic: AI sensitivity analysis framework for corporate strategy
+    - link:
+      - /url: /chat/322409a3-fbb5-4f16-a6a4-82b9999b1c76
+      - generic: 转换为Word文档
+  - link:
+    - /url: /recents
+  - link "Get apps and extensions":
+    - /url: /downloads
+    - generic: 
+  - button "David Obi, Settings":
+    - generic: DO
+    - generic: David Obi
+    - generic: Max plan
+- banner:
+  - button "金融风控中的数据漂移与概念漂移监控, rename chat":
+    - generic: 金融风控中的数据漂移与概念漂移监控
+  - button "More options for 金融风控中的数据漂移与概念漂移监控":
+    - generic: 
+- status: Claude finished the response
+- 'heading "You said: 请解释为什么在金融风控中，在线学习模型需要同时监控数据漂移和概念漂移？" [level=2]'
+- paragraph: 请解释为什么在金融风控中，在线学习模型需要同时监控数据漂移和概念漂移？
+- group "Message actions":
+  - generic: 21:30
+  - button "Retry":
+    - generic: 
+  - button "Edit":
+    - generic: 
+  - button "Copy":
+    - generic: 
+    - generic: 
+- 'heading "Claude responded: 在金融风控中同时监控这两类漂移，本质上是因为它们对应不同的失效机制,触发不同的应对动作。" [level=2]'
+- paragraph: 在金融风控中同时监控这两类漂移，本质上是因为它们对应不同的失效机制,触发不同的应对动作。
+- paragraph: 数据漂移（covariate shift）指的是输入特征 P(X) 的分布发生变化,但特征与标签的映射关系 P(Y|X) 不变。比如某渠道的获客人群结构改变、季节性消费模式变化、营销活动引入了新的用户群体。这种情况下模型本身的判断逻辑仍然成立,只是模型在新的特征分布区域上可能落在了训练时样本稀疏的地带,导致预测不可靠或校准失准。
+- paragraph: 概念漂移指的是 P(Y|X) 本身改变,即同样的特征对应的风险含义变了。典型场景是欺诈团伙调整作案手法、套现模式翻新、宏观经济恶化使得原本低风险的人群违约率上升、政策变化改变了还款行为。此时模型学到的规律真正失效了,而不只是遇到了陌生输入。
+- paragraph: 需要同时监控的核心原因如下。
+- paragraph: 第一,两者的可观测性不同,所以不能只靠一个信号。数据漂移在特征侧立即可见,无需等待标签。概念漂移往往需要真实标签才能确认,而风控标签有严重滞后(信贷违约可能要几个月才暴露),还存在拒绝推断问题——被模型拒绝的样本拿不到真实表现。如果只监控特征分布,概念漂移会被长期漏报;如果只等性能下降,反应又太慢。两者结合才能既快速预警又准确归因。
+- paragraph: 第二,误判类型会用同一个表象掩盖不同病因。模型性能指标(AUC、KS、坏账率)下降时,单看结果无法区分是输入变了还是规律变了。数据漂移与概念漂移的同时监控提供了诊断维度:特征分布变了但 P(Y|X) 稳定,通常意味着覆盖问题或采样偏差;特征分布稳定但坏账率攀升,则指向真正的概念漂移。
+- paragraph: 第三,应对策略截然不同,误诊代价高。面对数据漂移,合理做法可能是补充新分布区域的样本、调整决策阈值、扩大特征覆盖,未必需要重训。面对概念漂移,则必须用反映新规律的近期数据重新训练或更新模型,旧的标签数据甚至要降权或弃用。如果把概念漂移误当数据漂移处理,模型会持续放过新型欺诈或低估真实风险;反之则可能因为不必要的频繁重训引入噪声、破坏稳定性。
+- paragraph: 第四,金融风控有对抗性和强监管的特殊性。欺诈方会主动探测并规避模型,这使概念漂移不是偶发而是持续存在的攻防过程。同时模型决策受合规约束,需要可解释和可审计的漂移归因来支撑模型变更的决策记录。仅靠笼统的"性能下降"无法满足这种治理要求。
+- paragraph: 简而言之,数据漂移回答的是"模型是否遇到了它没见过的输入",概念漂移回答的是"世界的规律是否已经改变"。前者关乎模型的适用范围,后者关乎模型的根本有效性。在线学习系统持续更新,任一维度失控都会让自动更新机制把错误固化甚至放大,因此必须双管齐下。
+- group "Message actions":
+  - button "Copy":
+    - generic: 
+    - generic: 
+  - button "Read aloud":
+    - generic: 
+  - button "Give positive feedback":
+    - generic: 
+  - button "Give negative feedback":
+    - generic: 
+  - button "Retry":
+    - generic: 
+- button:
+- status
+- status
+- textbox "Write your prompt to Claude" [active]:
+  - paragraph: Write a message…
+- button "Add files, connectors, and more":
+  - generic: 
+- 'button "Model: Opus 4.8 Max"':
+  - generic: Opus 4.8 Max
+  - generic: 
+- button "Settings":
+  - generic: 
+- button "Press and hold to record":
+  - generic: 
+- button "Use voice mode":
+- note:
+  - link "Claude is AI and can make mistakes. Please double-check responses.":
+    - /url: https://support.anthropic.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on
+- button "Share":
+  - generic: Share
+- region "Notifications (F8)":
+  - list

@@ -1,0 +1,14 @@
+{
+  "expectedComposerChip": {
+    "name": "controlled-attachment.txt",
+    "label": "59 B · text",
+    "removeAction": true
+  },
+  "expectedTranscriptFileCard": {
+    "name": "controlled-attachment.txt",
+    "downloadAction": true
+  },
+  "detailAttachmentIds": [
+    "file-mqqggn5z-qis1vt"
+  ]
+}

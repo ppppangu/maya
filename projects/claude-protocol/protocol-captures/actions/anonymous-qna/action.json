@@ -1,0 +1,33 @@
+{
+  "id": "anonymous-qna",
+  "surface": "chat",
+  "route": "/new?incognito=",
+  "action": "capture official incognito temporary chat boundary and /ask 404 route",
+  "createdAt": "2026-06-23T10:21:11.027Z",
+  "source": "local-controlled-incognito-chat",
+  "viewportMatrix": [
+    {
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "width": 900,
+      "height": 1100
+    },
+    {
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "safety": {
+    "credentialValuesPersisted": false,
+    "browserProfileDataPersisted": false,
+    "controlledPromptOrResponseMayBePersisted": true,
+    "omittedCredentialHeaderNames": []
+  },
+  "notes": "Controlled local official incognito boundary capture for /ask 404 and /new?incognito= temporary chat."
+}

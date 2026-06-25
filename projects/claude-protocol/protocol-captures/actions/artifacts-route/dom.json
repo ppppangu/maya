@@ -1,0 +1,44 @@
+{
+  "route": {
+    "title": "Artifacts",
+    "primaryAction": "Create artifact",
+    "searchPlaceholder": "Search artifacts",
+    "bulkActions": [
+      "Select all",
+      "Archive",
+      "Delete",
+      "Download",
+      "Clear"
+    ]
+  },
+  "expectedCard": {
+    "title": "Controlled route artifact v2",
+    "subtitle": "Updated controlled route artifact preview.",
+    "actions": [
+      "Open",
+      "Download",
+      "Archive",
+      "Delete"
+    ]
+  },
+  "expectedPreviewPanel": {
+    "ariaLabel": "Artifact workspace",
+    "heading": "Controlled route artifact v2",
+    "tabs": [
+      "Preview",
+      "Source"
+    ],
+    "versionLabel": "Version 2/2",
+    "footerActions": [
+      "Download",
+      "Save"
+    ],
+    "currentVersionContent": "# Controlled Artifact v2\n\nUpdated controlled route body.\n\n- Saved from the preview panel shape."
+  },
+  "lifecycleState": {
+    "activeListContainsBeforeArchive": true,
+    "activeListContainsAfterArchive": false,
+    "archivedListContains": true,
+    "deletedDetailStatus": 404
+  }
+}

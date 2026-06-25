@@ -1,0 +1,24 @@
+{
+  "source": "official-chrome-controlled-shape",
+  "locationPathBeforeChat": "/new",
+  "locationPathAfterChat": "/chat/:conversationId",
+  "controlledResponseFoundInDom": true,
+  "sidebar": {
+    "navigationAriaLabel": "Sidebar",
+    "expandedButtonLabels": ["Search", "Close sidebar", "Group by"],
+    "closedButtonLabels": ["Open sidebar"],
+    "primaryLinks": [
+      { "path": "/new", "ariaLabel": "Home", "iconCodepoint": null },
+      { "path": "/new", "ariaLabel": "New chat", "iconCodepoint": "U+E001" },
+      { "path": "/recents", "ariaLabel": "Chats", "iconCodepoint": "U+E039" },
+      { "path": "/projects", "ariaLabel": "Projects", "iconCodepoint": "U+E0C9" },
+      { "path": "/artifacts", "ariaLabel": "Artifacts", "iconCodepoint": "U+E017" },
+      { "path": "/customize", "ariaLabel": "Customize", "iconCodepoint": "U+E100" }
+    ],
+    "productLinksObservedWhenCollapsed": [
+      { "path": "/code", "ariaLabel": "Code", "iconCodepoint": "U+E048" },
+      { "path": "/design", "ariaLabel": "Design", "iconCodepoint": "U+E0B8" }
+    ],
+    "capabilityNote": "Code and Design were visible in this official account, so product links remain capability-gated rather than globally hidden."
+  }
+}

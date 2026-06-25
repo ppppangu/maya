@@ -1,0 +1,28 @@
+{
+  "rectangles": {
+    "body": {
+      "height": 876,
+      "width": 1707,
+      "x": 0,
+      "y": 0
+    },
+    "firstNav": {
+      "height": 876,
+      "width": 49,
+      "x": 0,
+      "y": 0
+    },
+    "firstTextarea": null,
+    "main": {
+      "height": 272,
+      "width": 896,
+      "x": 425,
+      "y": 188
+    }
+  },
+  "viewport": {
+    "devicePixelRatio": 1.5,
+    "height": 876,
+    "width": 1707
+  }
+}

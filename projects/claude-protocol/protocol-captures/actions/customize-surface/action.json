@@ -1,0 +1,35 @@
+{
+  "id": "customize-surface",
+  "surface": "customize",
+  "route": "/customize,/customize/connectors,/customize/skills",
+  "action": "extract standalone Customize overview, plugins, connectors, skills, and shared directory browser evidence",
+  "createdAt": "2026-06-25T12:34:07.279Z",
+  "source": "local-controlled-customize-surface",
+  "viewportMatrix": [
+    {
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "width": 900,
+      "height": 1100
+    },
+    {
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "safety": {
+    "credentialValuesPersisted": false,
+    "browserProfileDataPersisted": false,
+    "controlledPromptOrResponseMayBePersisted": true,
+    "omittedCredentialHeaderNames": []
+  },
+  "browserSmokeRunId": "customize-mqthg1v7-edb38aa0",
+  "derivedFromProjectsBrowserSmokeRunId": "mqthg1v7-edb38aa0",
+  "notes": "Standalone Customize surface evidence extracted from the single Projects browser smoke walker to avoid duplicate interaction truth sources."
+}

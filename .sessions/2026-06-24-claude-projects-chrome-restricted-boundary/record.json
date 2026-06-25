@@ -1,0 +1,48 @@
+{
+  "id": "2026-06-24-claude-projects-chrome-restricted-boundary",
+  "surface": "projects",
+  "origin": "official-claude-ai",
+  "officialClaudeAi": true,
+  "browser": "google-chrome-extension",
+  "capturedAt": "2026-06-24",
+  "routeAttempted": "/projects",
+  "observedPath": "/restricted",
+  "captureMode": "official-chrome-route-boundary-diagnostic",
+  "usableAsProjectsPageEvidence": false,
+  "reason": "Official Chrome session redirected from /projects to /restricted, so no Projects list or Project detail DOM was available for a More models panel capture.",
+  "sanitizedPageShape": {
+    "title": "Claude",
+    "anchorCount": 2,
+    "projectAnchorCount": 0,
+    "visibleProjectAnchorCount": 0,
+    "hasCloudflareText": false,
+    "hasLoginText": false,
+    "hasProjectsText": true,
+    "hasRestrictedPath": true,
+    "visibleButtonLabels": [
+      "Export your data",
+      "Delete your account",
+      "Why was my account put on hold?",
+      "What can I still do with my account?",
+      "How long will the review take?",
+      "Will my billing be affected?",
+      "What if I think this is a mistake?",
+      "Close"
+    ]
+  },
+  "safety": {
+    "credentialValuesPersisted": false,
+    "browserProfileDataPersisted": false,
+    "requestBodiesPersisted": false,
+    "responseBodiesPersisted": false,
+    "headerValuesPersisted": false,
+    "browserStorageRead": false,
+    "rawProjectTitlePersisted": false,
+    "rawProjectIdentifierPersisted": false,
+    "rawVisibleProjectTextPersisted": false,
+    "rawPromptOrResponsePersisted": false,
+    "screenshotPersisted": false,
+    "networkPersisted": false,
+    "userInitiatedMutatingOfficialRequestsSubmitted": false
+  }
+}

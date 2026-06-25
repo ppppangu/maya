@@ -1,0 +1,82 @@
+{
+  "id": "081-official-project-detail-subresource-schema",
+  "source": "official-web",
+  "route": "https://claude.ai/projects and https://claude.ai/project/:projectId",
+  "capturedAt": "2026-06-20T15:25:00.000Z",
+  "action": "projects-detail-subresource-schema",
+  "privacy": {
+    "credentialValuesPersisted": false,
+    "rawCookiesPersisted": false,
+    "rawAuthHeadersPersisted": false,
+    "browserStoragePersisted": false,
+    "projectIdentifiersPersisted": false,
+    "projectNamesOrDescriptionsPersisted": false,
+    "note": "Observed the logged-in Chrome Projects tab, then searched public Claude web JS assets already loaded by the page. This record stores endpoint and field-use evidence only."
+  },
+  "evidence": {
+    "assetInventory": {
+      "scriptsObserved": 56,
+      "projectAsset": "https://assets-proxy.anthropic.com/claude-ai/v2/assets/v1/ccc72bfa9-DlCv3JG0.js"
+    },
+    "accountsHook": {
+      "request": "GET /api/organizations/:organizationId/projects/:projectId/accounts",
+      "responseUse": "The official client treats the response as an array and reads entry.account.uuid plus entry.role.",
+      "fieldsConsumed": ["account.uuid", "role"]
+    },
+    "permissionsHook": {
+      "request": "GET /api/organizations/:organizationId/projects/:projectId/permissions",
+      "responseShape": {
+        "permissions": "string[]"
+      },
+      "fieldsConsumed": ["permissions.includes(chat_project:settings:edit)", "permissions.includes(chat_project:knowledge:edit)", "permissions.includes(chat_project:members:manage)"]
+    },
+    "rolesHook": {
+      "request": "GET /api/organizations/:organizationId/projects/:projectId/roles",
+      "responseShape": {
+        "group_assignments": "array"
+      },
+      "relatedRequest": "GET /api/organizations/:organizationId/grantable_share_groups -> { groups: [] } for empty local RBAC state"
+    },
+    "docsHooks": {
+      "list": "GET /api/organizations/:organizationId/projects/:projectId/docs",
+      "detail": "GET /api/organizations/:organizationId/projects/:projectId/docs/:docUuid",
+      "create": "POST /api/organizations/:organizationId/projects/:projectId/docs with { file_name, content }",
+      "delete": "DELETE /api/organizations/:organizationId/projects/:projectId/docs/:docUuid",
+      "fieldsConsumed": ["uuid", "project_uuid", "file_name", "content", "source_type", "file_size", "created_at", "updated_at"],
+      "filterBehavior": "The official client filters list items where file_name and content are non-empty and excludes [ANT ONLY] synced_resources.txt."
+    },
+    "knowledgeStatsHook": {
+      "request": "GET /api/organizations/:organizationId/projects/:projectId/kb/stats",
+      "responseShape": {
+        "knowledge_size": "number",
+        "max_knowledge_size": "number",
+        "project_knowledge_search_threshold": "number",
+        "use_project_knowledge_search": "boolean"
+      }
+    },
+    "syncsHook": {
+      "request": "GET /api/organizations/:organizationId/projects/:projectId/syncs?calculate_size=false",
+      "emptyResponse": "[]",
+      "mutationRoutesObservedInAsset": [
+        "POST /api/organizations/:organizationId/projects/:projectId/syncs",
+        "PUT /api/organizations/:organizationId/projects/:projectId/syncs",
+        "DELETE /api/organizations/:organizationId/projects/:projectId/syncs/:syncSourceUuid",
+        "POST /api/organizations/:organizationId/projects/:projectId/syncs/delete_many"
+      ]
+    },
+    "syncHook": {
+      "request": "POST /api/organizations/:organizationId/projects/:projectId/sync with { projectUuid }",
+      "responseShapeFromOfficialEvidence079": {
+        "kb_resync_status": "no_op",
+        "conversation_backfill_triggered": true,
+        "gdrive_resource_backfill_triggered": false
+      }
+    }
+  },
+  "localImplementation": {
+    "backend": ["projects/claude-webbackend/src/server.ts", "projects/claude-webbackend/src/store.ts"],
+    "frontendAdapter": ["projects/web/src/adapters/workspaceBackend.ts"],
+    "contract": ["tools/verify-api-contracts.mjs"],
+    "controlledEvidence": ["projects/claude-protocol/protocol-captures/actions/projects-list-detail/"]
+  }
+}

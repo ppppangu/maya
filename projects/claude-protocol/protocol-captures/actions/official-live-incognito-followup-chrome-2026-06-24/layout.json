@@ -1,0 +1,11 @@
+{
+  "source": "official-live-shape-only",
+  "browser": "google-chrome-extension",
+  "scenario": "incognito_followup",
+  "route": "/new?incognito=",
+  "shapeOnly": true,
+  "screenshotPersisted": false,
+  "rawPromptPersisted": false,
+  "rawAssistantTextPersisted": false,
+  "notes": "This official follow-up capture is protocol-shape evidence only; no screenshot, raw prompt, raw assistant text, browser storage, or credential values are persisted."
+}

@@ -1,0 +1,68 @@
+{
+  "id": "080-official-projects-v2-list-count-schema",
+  "source": "official-web",
+  "route": "https://claude.ai/projects",
+  "capturedAt": "2026-06-20T14:48:00.000Z",
+  "action": "projects-v2-list-count-schema",
+  "privacy": {
+    "credentialValuesPersisted": false,
+    "rawCookiesPersisted": false,
+    "rawAuthHeadersPersisted": false,
+    "browserStoragePersisted": false,
+    "projectIdentifiersPersisted": false,
+    "projectNamesOrDescriptionsPersisted": false,
+    "note": "Observed the already-open logged-in Chrome Projects tab. Raw response bodies could not be read through CDP because the browser extension held paused responses, so this record stores only field-use evidence from public JS assets already loaded by the page."
+  },
+  "evidence": {
+    "loadedAsset": "https://assets-proxy.anthropic.com/claude-ai/v2/assets/v1/ccc72bfa9-DlCv3JG0.js",
+    "projectsV2Hook": {
+      "request": "GET /api/organizations/:organizationId/projects_v2?limit&offset&starred&creator_filter&filter&order_by&searchQuery&is_archived",
+      "responseShape": {
+        "data": "array of official project objects",
+        "pagination": {
+          "total": "number",
+          "limit": "number (returned locally for parity and consumed as pagination metadata)",
+          "offset": "number (returned locally for parity and consumed as pagination metadata)",
+          "has_more": "boolean"
+        }
+      },
+      "projectFieldsConsumedByOfficialClient": [
+        "uuid",
+        "name",
+        "is_private",
+        "is_starred",
+        "type",
+        "creator.uuid",
+        "created_at",
+        "updated_at",
+        "archived_at"
+      ]
+    },
+    "legacyProjectsHook": {
+      "request": "GET /api/organizations/:organizationId/projects?include_harmony_projects=true&limit&offset&starred&creator_filter&filter&order_by&type",
+      "responseShape": "array of official project objects",
+      "notes": "The official client filters this array by archived_at and maps haystack project display names."
+    },
+    "projectCountHook": {
+      "request": "GET /api/organizations/:organizationId/projects/count",
+      "responseShape": {
+        "count": "number"
+      },
+      "notes": "The official client mutates the count cache by incrementing and decrementing count."
+    }
+  },
+  "localImplementation": {
+    "backend": [
+      "projects/claude-webbackend/src/server.ts"
+    ],
+    "frontendAdapter": [
+      "projects/web/src/adapters/workspaceBackend.ts"
+    ],
+    "contract": [
+      "tools/verify-api-contracts.mjs"
+    ],
+    "controlledEvidence": [
+      "projects/claude-protocol/protocol-captures/actions/projects-list-detail/"
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{"type":"conversation_ready"}
+{"type":"message_start","message":{"type":"message","id":"8aab66bf-6190-428f-8b0b-3816841beabd","uuid":"8aab66bf-6190-428f-8b0b-3816841beabd","role":"assistant","model":"claude-opus-4-8","content":[],"stop_reason":null,"stop_sequence":null,"stop_details":null,"parent_uuid":"61918077-cea8-41ed-a21b-0588f25cd60b","trace_id":"61918077-cea8-41ed-a21b-0588f25cd60b","request_id":"61918077-cea8-41ed-a21b-0588f25cd60b"}}
+{"type":"content_block_start","index":0,"content_block":{"start_timestamp":"2026-06-23T10:02:58.974Z","stop_timestamp":null,"flags":["retry"],"type":"text","text":"","citations":[]}}
+{"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"This retry-style response represents a second assistant version. "}}
+{"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"The stored transcript can still use the same official stream family."}}
+{"type":"content_block_stop","index":0,"stop_timestamp":"2026-06-23T10:02:58.974Z"}
+{"type":"message_delta","delta":{"stop_reason":"end_turn","stop_sequence":null,"stop_details":null}}
+{"type":"message_limit","message_limit":{"type":"within_limit","representativeClaim":"session","overageDisabledReason":"org_level_disabled","overageInUse":false,"windows":{"5h":{"status":"within_limit","resets_at":1782226978,"utilization":0.24},"7d":{"status":"within_limit","resets_at":1782813778,"utilization":0.08}},"resolved":{"status":"ok","limit":{"kind":"session","group":"session","percent":24,"severity":"normal","resets_at":"2026-06-23T15:02:58.974Z","scope":null,"is_active":true},"spend":null,"disabled_reason":"org_level_disabled","notice":null}}}
+{"type":"message_stop"}

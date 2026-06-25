@@ -1,0 +1,33 @@
+{
+  "id": "artifacts-route",
+  "surface": "artifacts",
+  "route": "/artifacts",
+  "action": "create edit download archive delete controlled artifact",
+  "createdAt": "2026-06-23T02:41:54.465Z",
+  "source": "local-controlled-artifact-route",
+  "viewportMatrix": [
+    {
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "width": 900,
+      "height": 1100
+    },
+    {
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "safety": {
+    "credentialValuesPersisted": false,
+    "browserProfileDataPersisted": false,
+    "controlledPromptOrResponseMayBePersisted": true,
+    "omittedCredentialHeaderNames": []
+  },
+  "notes": "Controlled local artifacts route lifecycle capture."
+}

@@ -1,0 +1,44 @@
+{
+  "id": "official-live-incognito-chat-chrome-2026-06-23",
+  "surface": "chat",
+  "route": "/new?incognito=",
+  "action": "Google Chrome logged-in official incognito temporary chat request, SSE, fan-out, DOM, layout, and /ask route-boundary shape capture",
+  "createdAt": "2026-06-23T08:37:30.000Z",
+  "source": "official-live-shape-only",
+  "browser": "google-chrome-extension",
+  "captureMode": "official-live-shape-only-safe-summary",
+  "scenario": "incognito_simple",
+  "requestedRoutes": [
+    "/new?incognito=",
+    "/ask"
+  ],
+  "observedBoundaries": {
+    "incognitoEntry": "/new?incognito=",
+    "askRoute": "official-404",
+    "completionEndpoint": "/api/organizations/:organizationId/chat_conversations/:conversationId/completion"
+  },
+  "viewportMatrix": [
+    {
+      "width": 1707,
+      "height": 876,
+      "devicePixelRatio": 1.5
+    }
+  ],
+  "safety": {
+    "credentialValuesPersisted": false,
+    "browserProfileDataPersisted": false,
+    "requestBodiesPersisted": false,
+    "responseBodiesPersisted": false,
+    "browserStorageRead": false,
+    "cloudflareDynamicValuesPersisted": false,
+    "rawPromptOrResponsePersisted": false,
+    "rawPromptPersisted": false,
+    "rawAssistantTextPersisted": false,
+    "rawTitlePersisted": false,
+    "controlledPromptOrResponsePersisted": false,
+    "rawToolInputOrResultPersisted": false,
+    "rawCitationPayloadPersisted": false,
+    "pathIdentifiersGeneralized": true,
+    "omittedCredentialHeaderNames": []
+  }
+}

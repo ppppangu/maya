@@ -1,0 +1,82 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# build outputs
+dist/
+build/
+coverage/
+.vite/
+.playwright-cli/
+*.tsbuildinfo
+
+# env
+.env
+.env.*
+!.env.example
+
+# logs
+.tmp/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# editor/system
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# local/private workspace
+CLAUDE.md
+**/CLAUDE.md
+.sessions/
+**/.sessions/
+.skills/
+.playbooks/
+.docs/
+.harness/
+.archive/
+notes/
+**/notes/
+*.local.md
+*.private.md
+*.session.md
+
+# Sanitized official evidence fixtures used by verification scripts.
+!.sessions/
+.sessions/*
+!.sessions/2026-06-18-assistant-web-replication/
+.sessions/2026-06-18-assistant-web-replication/*
+!.sessions/2026-06-18-assistant-web-replication/evidence/
+.sessions/2026-06-18-assistant-web-replication/evidence/*
+!.sessions/2026-06-18-assistant-web-replication/evidence/official-web/
+!.sessions/2026-06-18-assistant-web-replication/evidence/official-web/**
+!.sessions/2026-06-22-claude-projects-iab-login-drop/
+.sessions/2026-06-22-claude-projects-iab-login-drop/*
+!.sessions/2026-06-22-claude-projects-iab-login-drop/record.json
+!.sessions/2026-06-23-claude-projects-chrome-official/
+.sessions/2026-06-23-claude-projects-chrome-official/*
+!.sessions/2026-06-23-claude-projects-chrome-official/local-project-detail-first-viewport-after-search-input.png
+!.sessions/2026-06-23-claude-projects-chrome-official/local-project-detail-first-viewport-after-sidebar-policy.png
+!.sessions/2026-06-23-claude-projects-chrome-official/local-project-detail-first-viewport.png
+!.sessions/2026-06-23-claude-projects-chrome-official/official-projects-chrome-viewport.png
+!.sessions/2026-06-23-claude-projects-chrome-official/official-projects-dom-summary.json
+!.sessions/2026-06-23-claude-projects-chrome-official/official-projects-network-summary.json
+!.sessions/2026-06-23-claude-projects-chrome-official/screenshot-provenance.json
+!.sessions/2026-06-23-claude-projects-detail-chrome-official/
+.sessions/2026-06-23-claude-projects-detail-chrome-official/*
+!.sessions/2026-06-23-claude-projects-detail-chrome-official/official-project-detail-dom-summary.json
+!.sessions/2026-06-23-claude-projects-detail-chrome-official/official-project-detail-layout-summary.json
+!.sessions/2026-06-23-claude-projects-detail-chrome-official/official-project-detail-network-summary.json
+!.sessions/2026-06-23-claude-projects-detail-interactions-chrome-official/
+.sessions/2026-06-23-claude-projects-detail-interactions-chrome-official/*
+!.sessions/2026-06-23-claude-projects-detail-interactions-chrome-official/official-project-detail-interactions-dom-summary.json
+!.sessions/2026-06-23-claude-projects-detail-interactions-chrome-official/official-project-detail-interactions-layout-summary.json
+!.sessions/2026-06-23-claude-projects-detail-interactions-chrome-official/official-project-detail-interactions-network-summary.json
+!.sessions/2026-06-24-claude-projects-chrome-restricted-boundary/
+.sessions/2026-06-24-claude-projects-chrome-restricted-boundary/*
+!.sessions/2026-06-24-claude-projects-chrome-restricted-boundary/notes.md
+!.sessions/2026-06-24-claude-projects-chrome-restricted-boundary/record.json

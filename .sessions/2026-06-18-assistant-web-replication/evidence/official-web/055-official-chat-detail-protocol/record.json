@@ -1,0 +1,135 @@
+{
+  "id": "055-official-chat-detail-protocol",
+  "capturedAt": "2026-06-19T00:55:00+08:00",
+  "captureSource": "Logged-in official Claude chat detail page observed through Browser/CDP with redaction",
+  "redactionPolicy": [
+    "Do not persist cookies, Authorization, CSRF, or token headers.",
+    "Replace organization/account/conversation/project/session/artifact UUIDs with [uuid].",
+    "Do not persist private chat titles, private prompts, private responses, email addresses, account names, active-session device identifiers, billing identifiers, or payment details.",
+    "Record endpoint shape, request method, public labels, layout geometry, and response/header-name shape only."
+  ],
+  "officialChatDetailRoute": {
+    "routePattern": "https://claude.ai/chat/[uuid]",
+    "titlePattern": "[redacted-title] - Claude",
+    "viewport": {
+      "width": 1619,
+      "height": 1153,
+      "documentHeight": 1153
+    },
+    "metrics": {
+      "buttons": 52,
+      "textInputs": 1,
+      "expandedSidebarWidthPx": 288
+    }
+  },
+  "visibleStructure": {
+    "globalSidebar": [
+      "Expanded left sidebar width is approximately 288px.",
+      "Top brand area exposes Home and Claude.",
+      "Primary navigation exposes New chat, Chats, Projects, Artifacts, and Customize.",
+      "Products group exposes Code and Design.",
+      "Recents group exposes Group by and All chats.",
+      "Account entry uses data-testid=user-menu-button and is recorded locally as [account], Settings."
+    ],
+    "chatTopbar": [
+      "Chat title button doubles as rename entry; private title is redacted.",
+      "More-options button aria-label follows More options for [redacted-title].",
+      "Share button uses data-testid=wiggle-controls-actions-share."
+    ],
+    "messageAreas": [
+      "User message area includes hidden heading You said: [redacted-user-message].",
+      "User message action group label is Message actions.",
+      "User message actions include Retry, Edit, and Copy.",
+      "Assistant message action group includes Copy, Read aloud, Give positive feedback, Give negative feedback, and Retry.",
+      "A floating Scroll to bottom button appears when the transcript is scrollable or not pinned."
+    ],
+    "composer": [
+      "Composer input uses data-testid=chat-input, role=textbox, and placeholder Write your prompt to Claude.",
+      "Add button aria-label is Add files, connectors, and more.",
+      "Model selector uses data-testid=model-selector-dropdown and aria-label pattern Model: [model label].",
+      "Composer adjacent controls include Settings, Press and hold to record, and Use voice mode.",
+      "Footer disclaimer says Claude is AI and can make mistakes. Please double-check responses.",
+      "A dismissible promotional link may appear with Learn more(opens in new tab) and Dismiss."
+    ]
+  },
+  "observedDataTestIds": [
+    "user-menu-button",
+    "wiggle-controls-actions-share",
+    "action-bar-edit",
+    "action-bar-copy",
+    "action-bar-read-aloud",
+    "action-bar-retry",
+    "chat-input",
+    "model-selector-dropdown"
+  ],
+  "networkFanout": [
+    "GET /edge-api/bootstrap/[uuid]/app_start?statsig_hashing_algorithm=djb2&growthbook_format=sdk&include_system_prompts=false",
+    "GET /api/organizations/[uuid]/sync/settings",
+    "GET /api/organizations/[uuid]/experiences/claude_web?locale=en-US",
+    "GET /api/organizations/[uuid]/projects?include_harmony_projects=true&limit=30&starred=true",
+    "GET /api/accounts/[uuid]/invites",
+    "GET /api/organizations/discoverable",
+    "GET /api/billing/[uuid]/gift/purchase_eligibility",
+    "GET /api/organizations/[uuid]/overage_spend_limit",
+    "GET /api/organizations/[uuid]/pending_domain_claim",
+    "GET /api/organizations/[uuid]",
+    "GET /api/organizations/[uuid]/notification/preferences",
+    "GET /api/organizations/[uuid]/projects?include_harmony_projects=true&limit=200&creator_filter=is_creator",
+    "GET /api/organizations/[uuid]/projects?include_harmony_projects=true&limit=200&creator_filter=is_not_creator",
+    "GET /api/organizations/[uuid]/marketplaces/list-default-marketplaces",
+    "GET /api/organizations/[uuid]/cowork_settings",
+    "GET /api/organizations/[uuid]/memory/settings",
+    "GET /api/organizations/[uuid]/memory",
+    "GET /api/claude_code/organizations/[uuid]/user_settings",
+    "GET /api/organizations/[uuid]/skills/list-skills",
+    "GET /api/organizations/[uuid]/plugins/list-plugins?enabled_only=true",
+    "GET /api/organizations/[uuid]/artifacts/[uuid]/versions?source=w"
+  ],
+  "requestHeaderShape": {
+    "observedNonSecretHeaderNames": [
+      "accept",
+      "accept-language",
+      "anthropic-anonymous-id",
+      "anthropic-client-platform",
+      "anthropic-client-sha",
+      "anthropic-client-version",
+      "anthropic-device-id",
+      "content-type",
+      "referer",
+      "sec-ch-ua",
+      "sec-ch-ua-mobile",
+      "sec-ch-ua-platform",
+      "user-agent",
+      "x-datadog-origin",
+      "x-datadog-parent-id",
+      "x-datadog-sampling-priority",
+      "x-datadog-trace-id"
+    ],
+    "intentionallyExcludedHeaderNames": [
+      "cookie",
+      "authorization",
+      "x-csrf-token"
+    ]
+  },
+  "localAlignmentTargets": {
+    "backendAliasesToMirror": [
+      "GET /api/organizations/:id/pending_domain_claim",
+      "GET /api/organizations/:id/projects?include_harmony_projects=true&limit=200&creator_filter=is_creator",
+      "GET /api/organizations/:id/projects?include_harmony_projects=true&limit=200&creator_filter=is_not_creator",
+      "GET /api/organizations/:id/marketplaces/list-default-marketplaces",
+      "GET /api/organizations/:id/cowork_settings",
+      "GET /api/claude_code/organizations/:id/user_settings",
+      "GET /api/organizations/:id/plugins/list-plugins?enabled_only=true",
+      "GET /api/organizations/:id/artifacts/:artifactId/versions?source=w"
+    ],
+    "frontendFanoutToMirror": [
+      "When opening a local chat detail route, read the canonical conversation through the organization-scoped official detail path.",
+      "Prefetch organization settings, projects, plugins, memory, code user settings, and artifact versions through official-style paths without making UI state depend on placeholder payloads."
+    ],
+    "singleTruthRule": "Visible UI state is assembled through organization-scoped official-style session, settings, conversation detail, projects_v2, and LocalWorkspaceStore-backed responses. No retired root local chat/project/settings paths are current protocol surfaces."
+  },
+  "securityNotes": [
+    "No raw official response bodies were persisted where they could include private account, chat, project, artifact, or billing values.",
+    "No official cookie, auth token, CSRF token, account id, organization id, conversation id, project id, artifact id, or private prompt/response text is stored in this evidence."
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "official-live-settings-cloudflare-blocked",
+  "surface": "settings",
+  "route": "/settings",
+  "action": "open official Claude Settings in in-app browser and capture non-credential blocked shape",
+  "createdAt": "2026-06-22T15:12:46.071Z",
+  "source": "official-live-shape-only",
+  "viewportMatrix": [
+    {
+      "width": 1280,
+      "height": 720
+    }
+  ],
+  "safety": {
+    "credentialValuesPersisted": false,
+    "browserProfileDataPersisted": false,
+    "controlledPromptOrResponseMayBePersisted": false,
+    "omittedCredentialHeaderNames": [],
+    "requestBodiesPersisted": false,
+    "responseBodiesPersisted": false,
+    "browserStorageRead": false,
+    "cloudflareDynamicValuesPersisted": false
+  }
+}

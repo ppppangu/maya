@@ -1,0 +1,33 @@
+{
+  "id": "settings-billing-usage",
+  "surface": "settings",
+  "route": "/settings/billing,/settings/usage",
+  "action": "load billing subscription pricing and usage limits",
+  "createdAt": "2026-06-22T02:37:52.508Z",
+  "source": "local-controlled-settings-billing-usage",
+  "viewportMatrix": [
+    {
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "width": 900,
+      "height": 1100
+    },
+    {
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "safety": {
+    "credentialValuesPersisted": false,
+    "browserProfileDataPersisted": false,
+    "controlledPromptOrResponseMayBePersisted": true,
+    "omittedCredentialHeaderNames": []
+  },
+  "notes": "Controlled local Settings Billing and Usage lifecycle capture."
+}

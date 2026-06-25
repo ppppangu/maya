@@ -1,0 +1,23 @@
+{
+  "expectedTranscript": {
+    "scenario": "user_choice",
+    "messageStatus": "complete",
+    "contentText": "I need a controlled choice before continuing. The interaction metadata lists the available options.",
+    "toolCards": 0,
+    "artifactCards": 0,
+    "choiceCard": true,
+    "markdownBlocks": {
+      "mermaidFence": false,
+      "codeFence": false,
+      "table": false
+    },
+    "messageLimit": true,
+    "stopReason": "end_turn"
+  },
+  "officialBlocksObserved": [
+    "text",
+    "text",
+    "message_delta",
+    "message_limit"
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "id": "058-official-project-create-dialog-layout",
+  "route": "/projects",
+  "surface": "New project dialog",
+  "capturedAt": "2026-06-19",
+  "privacyBoundary": {
+    "officialCredentialsPersisted": false,
+    "officialCookieOrStorageCopied": false,
+    "officialHeaderValuesCopied": false,
+    "officialRequestBodiesPersisted": false,
+    "officialResponseBodiesPersisted": false,
+    "projectIdentifiersPersisted": false,
+    "projectNamesOrDescriptionsPersisted": false
+  },
+  "viewport": {
+    "width": 1707,
+    "height": 876
+  },
+  "interactionState": {
+    "trigger": "New project",
+    "dialogRole": "dialog",
+    "dialogAccessibleName": "Create a project",
+    "initialFocus": "Name your project input",
+    "submitInitiallyDisabled": false
+  },
+  "layout": {
+    "dialog": {
+      "x": 594,
+      "y": 266,
+      "width": 520,
+      "height": 344,
+      "background": "rgb(255, 255, 255)",
+      "borderRadius": 12,
+      "shadow": "1px border, 4px/8px and 12px/28px ambient shadows"
+    },
+    "heading": {
+      "text": "Create a project",
+      "x": 618,
+      "y": 294,
+      "width": 440,
+      "height": 26,
+      "fontSize": 22,
+      "fontWeight": 580,
+      "lineHeight": 26
+    },
+    "closeButton": {
+      "ariaLabel": "Close",
+      "x": 1066,
+      "y": 290,
+      "width": 32,
+      "height": 32,
+      "borderRadius": 8
+    },
+    "nameLabel": {
+      "text": "What are you working on?",
+      "x": 618,
+      "y": 346,
+      "width": 472,
+      "height": 14,
+      "fontSize": 14,
+      "fontWeight": 550,
+      "lineHeight": 14
+    },
+    "nameInput": {
+      "placeholder": "Name your project",
+      "x": 618,
+      "y": 368,
+      "width": 472,
+      "height": 32,
+      "fontSize": 14,
+      "fontWeight": 400,
+      "lineHeight": 20,
+      "padding": "0px 12px",
+      "borderRadius": 8,
+      "focusedShadow": "blue 1px ring plus pale blue glow"
+    },
+    "descriptionLabel": {
+      "text": "What are you trying to achieve?",
+      "x": 618,
+      "y": 428,
+      "width": 472,
+      "height": 14,
+      "fontSize": 14,
+      "fontWeight": 550,
+      "lineHeight": 14
+    },
+    "descriptionTextarea": {
+      "placeholder": "Describe your project, goals, subject, etc...",
+      "x": 618,
+      "y": 450,
+      "width": 472,
+      "height": 76,
+      "fontSize": 14,
+      "fontWeight": 400,
+      "lineHeight": 20,
+      "padding": "8px 12px",
+      "borderRadius": 8
+    },
+    "cancelButton": {
+      "text": "Cancel",
+      "x": 884,
+      "y": 554,
+      "width": 71,
+      "height": 32,
+      "fontSize": 14,
+      "fontWeight": 550,
+      "borderRadius": 8
+    },
+    "createButton": {
+      "text": "Create project",
+      "x": 967,
+      "y": 554,
+      "width": 122,
+      "height": 32,
+      "fontSize": 14,
+      "fontWeight": 550,
+      "borderRadius": 8,
+      "color": "rgb(255, 255, 255)"
+    }
+  },
+  "protocolNotes": {
+    "mutationShapeSource": "evidence/local-web/065-project-mutation-official-aliases/record.json",
+    "officialMutationPath": "POST /api/organizations/:organizationId/projects",
+    "safeBodyKeys": [
+      "project_name",
+      "description",
+      "custom_instructions"
+    ]
+  }
+}

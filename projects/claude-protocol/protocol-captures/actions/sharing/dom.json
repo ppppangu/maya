@@ -1,0 +1,30 @@
+{
+  "conversationMenu": {
+    "item": "Share",
+    "opensDialog": true,
+    "disabledWhenConversationMissing": true
+  },
+  "shareDialog": {
+    "title": "Share chat",
+    "states": [
+      "idle",
+      "creating link",
+      "link ready",
+      "revoked"
+    ],
+    "controls": [
+      "Copy link",
+      "Stop sharing",
+      "Close"
+    ],
+    "activeLinkVisibleBeforeRevoke": true,
+    "activeLinkVisibleAfterRevoke": false
+  },
+  "publicRoute": {
+    "routePattern": "/share/:sharedChatId",
+    "requestBoundary": "GET /api/organizations/:organizationId/shared_chats/:sharedChatId/conversation",
+    "doesNotRequestSummaryAfterRevokedDetail": true,
+    "loadsConversation": true,
+    "revokedStateStatus": 410
+  }
+}

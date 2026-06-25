@@ -1,0 +1,36 @@
+{
+  "settingsDialog": {
+    "ariaLabel": "Settings",
+    "searchPlaceholder": "Search settings",
+    "sections": [
+      "Billing",
+      "Usage"
+    ]
+  },
+  "billingSection": {
+    "dataSection": "billing",
+    "planCard": {
+      "heading": "Max plan",
+      "detail": "20x more usage than Pro",
+      "action": "Adjust plan"
+    },
+    "subscriptionSource": "app-store-managed",
+    "pricingCurrency": "USD",
+    "giftPurchaseEligible": false,
+    "projectsAccessEnabled": true,
+    "accountMarketplaceCount": 0,
+    "defaultMarketplaceCount": 1,
+    "malformedPricingStatus": 400,
+    "unknownPricingFieldStatus": 400
+  },
+  "usageSection": {
+    "dataSection": "usage",
+    "meterGroups": [
+      "five_hour",
+      "seven_day",
+      "seven_day_sonnet"
+    ],
+    "extraUsageEnabled": false,
+    "paymentMethodPresent": false
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "official-live-chat-sidebar-chrome-2026-06-23",
+  "surface": "chat-sidebar",
+  "route": "/new -> /chat/:conversationId",
+  "action": "Chrome logged-in official sidebar toggle and controlled chat completion protocol capture",
+  "createdAt": "2026-06-23T01:31:00.000Z",
+  "source": "official-chrome-controlled-shape",
+  "viewportMatrix": [
+    {
+      "width": 1707,
+      "height": 876,
+      "devicePixelRatio": 1.5
+    }
+  ],
+  "safety": {
+    "credentialValuesPersisted": false,
+    "browserProfileDataPersisted": false,
+    "requestBodiesPersisted": false,
+    "responseBodiesPersisted": false,
+    "browserStorageRead": false,
+    "controlledPromptOrResponsePersisted": false
+  }
+}

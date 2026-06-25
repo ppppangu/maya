@@ -1,0 +1,33 @@
+{
+  "id": "connectors-skills",
+  "surface": "customize",
+  "route": "/customize/connectors,/customize/skills",
+  "action": "create and update controlled connector, skill, and plugin",
+  "createdAt": "2026-06-23T05:03:01.861Z",
+  "source": "local-controlled-connectors-skills",
+  "viewportMatrix": [
+    {
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "width": 900,
+      "height": 1100
+    },
+    {
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "safety": {
+    "credentialValuesPersisted": false,
+    "browserProfileDataPersisted": false,
+    "controlledPromptOrResponseMayBePersisted": true,
+    "omittedCredentialHeaderNames": []
+  },
+  "notes": "Controlled local connectors and skills lifecycle capture."
+}

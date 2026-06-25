@@ -1,0 +1,52 @@
+{
+  "customizeShell": {
+    "route": "/customize/connectors and /customize/skills",
+    "navigationTabs": [
+      "Skills",
+      "Connectors"
+    ]
+  },
+  "connectorsPane": {
+    "ariaLabel": "Customize connectors",
+    "listLabel": "Connector list",
+    "searchPlaceholder": "Search connectors",
+    "addMenuItems": [
+      "Browse connectors",
+      "Add custom connector"
+    ],
+    "createdConnector": {
+      "name": "Controlled connector",
+      "provider": "Controlled Provider",
+      "category": "Research",
+      "status": "attention",
+      "actionLabel": "Reconnect"
+    }
+  },
+  "skillsPane": {
+    "ariaLabel": "Customize skills",
+    "searchPlaceholder": "Search skills",
+    "createDialog": "Create skill",
+    "createdSkill": {
+      "name": "Controlled skill",
+      "category": "Research",
+      "status": "enabled",
+      "actionLabel": "Disable"
+    }
+  },
+  "pluginsPane": {
+    "ariaLabel": "Directory",
+    "createdPlugin": {
+      "name": "Controlled plugin",
+      "provider": "Controlled Provider",
+      "category": "Research",
+      "status": "enabled",
+      "actionLabel": "Remove"
+    }
+  },
+  "lifecycleState": {
+    "bootstrapContainsConnector": true,
+    "bootstrapContainsSkill": true,
+    "pluginListContainsSkill": false,
+    "pluginListContainsPlugin": true
+  }
+}

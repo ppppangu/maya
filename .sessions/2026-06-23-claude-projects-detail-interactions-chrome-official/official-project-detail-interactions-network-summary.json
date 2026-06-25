@@ -1,0 +1,62 @@
+{
+  "total": 146,
+  "requests": 66,
+  "responses": 80,
+  "mutatingRequests": [
+    {
+      "method": "POST",
+      "path": "/api/organizations/:organization_uuid/notification/channels",
+      "bodyOmitted": true,
+      "hasPostData": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/organizations/:organization_uuid/projects/:project_uuid/sync",
+      "bodyOmitted": true,
+      "hasPostData": true
+    }
+  ],
+  "noUserInitiatedMutatingRequests": true,
+  "noArchiveOrDeleteConfirmationSubmitted": true,
+  "paths": [
+    "GET /api/accounts/:uuid/invites",
+    "GET /api/organizations/:organization_uuid/experiences/claude_web",
+    "GET /i18n/en-US.json",
+    "GET /api/bootstrap/:uuid/current_user_access",
+    "GET /edge-api/bootstrap/:uuid/app_start",
+    "GET /i18n/dynamic/en-US.json",
+    "GET /api/claude_code/organizations/:organization_uuid/user_settings",
+    "GET /api/organizations/:organization_uuid/sync/settings",
+    "GET /api/account_profile",
+    "GET /api/organizations/:organization_uuid/projects",
+    "GET /api/organizations/:organization_uuid/chat_conversations_v2",
+    "GET /api/organizations/discoverable",
+    "GET /api/organizations/:organization_uuid/overage_spend_limit",
+    "GET /api/organizations/:organization_uuid/cowork_settings",
+    "GET /api/organizations/:organization_uuid/projects_v2",
+    "GET /api/organizations/:organization_uuid/projects/count",
+    "GET /images/icon-512x512.png",
+    "GET /favicon.ico",
+    "GET /api/organizations/:organization_uuid/projects/:project_uuid",
+    "GET /api/organizations/:organization_uuid/projects/:project_uuid/accounts",
+    "GET /api/organizations/:organization_uuid/projects/:project_uuid/permissions",
+    "POST /api/organizations/:organization_uuid/notification/channels",
+    "GET /api/organizations/:organization_uuid/marketplaces/list-default-marketplaces",
+    "GET /api/organizations/:organization_uuid/notification/preferences",
+    "GET /api/organizations/:organization_uuid/mcp/remote_servers",
+    "GET /api/organizations/:organization_uuid/projects/:project_uuid/conversations_v2",
+    "GET /api/organizations/:organization_uuid/shares",
+    "GET /api/organizations/:organization_uuid/sync/github/auth",
+    "GET /api/oauth/organizations/:organization_uuid/oauth_tokens",
+    "GET /api/organizations/:organization_uuid/projects/:project_uuid/kb/stats",
+    "GET /api/organizations/:organization_uuid/projects/:project_uuid/docs",
+    "GET /api/organizations/:organization_uuid/projects/:project_uuid/syncs",
+    "GET /api/organizations/:organization_uuid/projects/:project_uuid/files",
+    "GET /api/organizations/:organization_uuid/memory/settings",
+    "GET /api/organizations/:organization_uuid/plugins/list-plugins",
+    "POST /api/organizations/:organization_uuid/projects/:project_uuid/sync",
+    "GET /api/:organization_uuid/files/:file_uuid/thumbnail",
+    "GET /api/organizations/:organization_uuid/skills/list-skills",
+    "GET /api/organizations/:organization_uuid/mcp/v2/bootstrap"
+  ]
+}

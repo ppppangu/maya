@@ -1,0 +1,14 @@
+{"type":"conversation_ready"}
+{"type":"message_start","message":{"type":"message","id":"85838941-8e11-417b-835c-f156ca6ede93","uuid":"85838941-8e11-417b-835c-f156ca6ede93","role":"assistant","model":"claude-opus-4-8","content":[],"stop_reason":null,"stop_sequence":null,"stop_details":null,"parent_uuid":"15dbf155-1dca-43cb-a3d6-6c8bf5117379","trace_id":"15dbf155-1dca-43cb-a3d6-6c8bf5117379","request_id":"15dbf155-1dca-43cb-a3d6-6c8bf5117379"}}
+{"type":"content_block_start","index":0,"content_block":{"start_timestamp":"2026-06-23T09:44:01.654Z","stop_timestamp":null,"type":"tool_use","id":"toolu_15dbf155-1dca-43cb-a3d6-6c8bf5117379","name":"project_knowledge_search","input":{}}}
+{"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"{\"query\":\"请用三点总结在线级联学习在流式推理里的核心优劣，并举一个适用场景。\"}"}}
+{"type":"content_block_stop","index":0,"stop_timestamp":"2026-06-23T09:44:01.654Z"}
+{"type":"content_block_start","index":1,"content_block":{"start_timestamp":"2026-06-23T09:44:01.654Z","stop_timestamp":null,"type":"tool_result","tool_use_id":"toolu_15dbf155-1dca-43cb-a3d6-6c8bf5117379","name":"project_knowledge_search","content":[{"file_name":"Controlled project chat knowledge","source_type":"text","preview":"Controlled local project context for project chat lifecycle evidence.","content_digest":"sha256:de33ec80fb7bf220f2323e18debe0ab32418cb28495d5a703231a66c582c2008"}]}}
+{"type":"content_block_stop","index":1,"stop_timestamp":"2026-06-23T09:44:01.654Z"}
+{"type":"content_block_start","index":2,"content_block":{"start_timestamp":"2026-06-23T09:44:01.654Z","stop_timestamp":null,"flags":[],"type":"text","text":"","citations":[]}}
+{"type":"content_block_delta","index":2,"delta":{"type":"text_delta","text":"I searched the project knowledge for Evidence review. "}}
+{"type":"content_block_delta","index":2,"delta":{"type":"text_delta","text":"The answer should use the project instructions and attached sources when they are relevant."}}
+{"type":"content_block_stop","index":2,"stop_timestamp":"2026-06-23T09:44:01.654Z"}
+{"type":"message_delta","delta":{"stop_reason":"end_turn","stop_sequence":null,"stop_details":null}}
+{"type":"message_limit","message_limit":{"type":"within_limit","representativeClaim":"session","overageDisabledReason":"org_level_disabled","overageInUse":false,"windows":{"5h":{"status":"within_limit","resets_at":1782225841,"utilization":0.24},"7d":{"status":"within_limit","resets_at":1782812641,"utilization":0.08}},"resolved":{"status":"ok","limit":{"kind":"session","group":"session","percent":24,"severity":"normal","resets_at":"2026-06-23T14:44:01.654Z","scope":null,"is_active":true},"spend":null,"disabled_reason":"org_level_disabled","notice":null}}}
+{"type":"message_stop"}

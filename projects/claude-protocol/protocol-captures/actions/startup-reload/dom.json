@@ -1,0 +1,48 @@
+{
+  "workspaceShell": {
+    "route": "/new",
+    "landmarks": [
+      "sidebar navigation",
+      "workspace main",
+      "composer"
+    ],
+    "sidebar": {
+      "ariaLabel": "Main navigation",
+      "primaryRoutes": [
+        "New chat",
+        "Chats",
+        "Projects",
+        "Artifacts",
+        "Customize"
+      ],
+      "visibleCounts": {
+        "conversations": 1,
+        "projects": 2,
+        "artifacts": 2,
+        "sharedChats": 0
+      }
+    },
+    "accountMenu": {
+      "organizationName": "Workspace",
+      "plan": "Max",
+      "role": "owner"
+    },
+    "composer": {
+      "placeholder": "How can I help you today?",
+      "modelSelectorOptions": 3,
+      "attachmentControl": true,
+      "searchControl": true
+    },
+    "startupCollections": {
+      "projectKnowledge": 0,
+      "connectors": 1,
+      "skills": 2
+    }
+  },
+  "visibleStateAfterReload": {
+    "settingsDialogOpen": false,
+    "artifactPanelOpen": false,
+    "activeConversationSelected": false,
+    "focusTarget": "composer textarea"
+  }
+}

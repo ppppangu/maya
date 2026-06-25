@@ -1,0 +1,174 @@
+{
+  "id": "chat-browser-smoke",
+  "surface": "chat",
+  "route": "/new,/chat/4578dd29-735c-4fec-8c2f-785a80c61ee2",
+  "action": "run browser Chat create and follow-up smoke with SSE, DOM, detail readback, privacy readback, and responsive layout evidence, plus Mermaid rendering",
+  "createdAt": "2026-06-25T10:15:05.320Z",
+  "source": "local-controlled-chat-browser-smoke",
+  "runId": "mqtcijlm",
+  "conversationId": "4578dd29-735c-4fec-8c2f-785a80c61ee2",
+  "mockStreamScenario": "mermaid_code_table",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "completionRequestCount": 2,
+  "sseEventCount": 21,
+  "domSummary": {
+    "route": "/chat/4578dd29-735c-4fec-8c2f-785a80c61ee2",
+    "conversationId": "4578dd29-735c-4fec-8c2f-785a80c61ee2",
+    "composerPresent": true,
+    "chatInputPresent": true,
+    "sendButtonPresent": true,
+    "userMessageCount": 2,
+    "assistantMessageCount": 2,
+    "completedAssistantMessageCount": 2,
+    "actionButtonCount": 16,
+    "actionButtonTestids": [
+      "action-bar-retry",
+      "action-bar-edit",
+      "action-bar-copy",
+      "action-bar-copy",
+      "action-bar-read-aloud",
+      "action-bar-retry",
+      "action-bar-retry",
+      "action-bar-edit",
+      "action-bar-copy",
+      "action-bar-copy",
+      "action-bar-read-aloud",
+      "action-bar-retry"
+    ],
+    "actionButtonLabels": [
+      "Retry",
+      "Edit",
+      "Copy",
+      "Copy",
+      "Read aloud",
+      "Give positive feedback",
+      "Give negative feedback",
+      "Retry",
+      "Retry",
+      "Edit",
+      "Copy",
+      "Copy",
+      "Read aloud",
+      "Give positive feedback",
+      "Give negative feedback",
+      "Retry"
+    ],
+    "userActionButtons": [
+      "action-bar-copy",
+      "action-bar-edit",
+      "action-bar-retry"
+    ],
+    "assistantActionButtons": [
+      "Give negative feedback",
+      "Give positive feedback",
+      "action-bar-copy",
+      "action-bar-read-aloud",
+      "action-bar-retry"
+    ],
+    "mermaidPreviewCount": 2,
+    "mermaidRenderedSvgCount": 2,
+    "mermaidFallbackSvgCount": 0,
+    "mermaidRenderStatuses": [
+      "ready",
+      "ready"
+    ],
+    "privacyDateCount": 2,
+    "lastAssistantStatus": "complete",
+    "horizontalOverflow": false
+  },
+  "detailReadback": {
+    "status": 200,
+    "requestPath": "/api/organizations/00000000-0000-4000-8000-000000000000/chat_conversations/4578dd29-735c-4fec-8c2f-785a80c61ee2?tree=True&rendering_mode=messages&render_all_tools=true&consistency=strong",
+    "conversationId": "4578dd29-735c-4fec-8c2f-785a80c61ee2",
+    "title": "Render a Mermaid code table for the chat browser smoke.",
+    "currentLeafMessageUuid": "d2dd0db7-c393-4dc1-8960-dc10fbbdc6fd",
+    "messageCount": 4,
+    "userMessageCount": 2,
+    "assistantMessageCount": 2,
+    "lastAssistantStatus": "complete",
+    "userMessageUuids": [
+      "a3d64a10-966e-4ed6-a7c1-39f6d5ea630d",
+      "01115b9c-13a4-4204-bcb0-f80bfdffe62c"
+    ],
+    "assistantMessageUuids": [
+      "5f2c9d2f-82de-498a-8933-ef02864be574",
+      "d2dd0db7-c393-4dc1-8960-dc10fbbdc6fd"
+    ],
+    "parentMessageUuids": [
+      "00000000-0000-4000-8000-000000000000",
+      "a3d64a10-966e-4ed6-a7c1-39f6d5ea630d",
+      "5f2c9d2f-82de-498a-8933-ef02864be574",
+      "01115b9c-13a4-4204-bcb0-f80bfdffe62c"
+    ],
+    "privacyMessageCount": 2,
+    "userMessageCountWithPrivacy": 2,
+    "privacyFields": [
+      "attachmentCount",
+      "dataTrainingEnabled",
+      "retentionDays",
+      "submittedAt"
+    ],
+    "rawBodyPersisted": true
+  },
+  "privacyReadback": {
+    "detailPrivacyPresent": true,
+    "detailUserMessageCountWithPrivacy": 2,
+    "detailPrivacyFields": [
+      "attachmentCount",
+      "dataTrainingEnabled",
+      "retentionDays",
+      "submittedAt"
+    ],
+    "domPrivacyDateCount": 2,
+    "domPrivacyDates": [
+      "Jun 25",
+      "Jun 25"
+    ],
+    "present": true
+  },
+  "viewportMatrix": [
+    {
+      "name": "desktop-1440x900",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "name": "compact-1280x720",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "portrait-900x1100",
+      "width": 900,
+      "height": 1100
+    },
+    {
+      "name": "mobile-390x844",
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "screenshot": {
+    "path": "projects/claude-protocol/protocol-captures/actions/chat-browser-smoke/screenshot.png",
+    "route": "/chat/4578dd29-735c-4fec-8c2f-785a80c61ee2",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "source": "local-controlled-chat-browser-smoke",
+    "origin": "local-localhost-controlled",
+    "officialClaudeAi": false
+  },
+  "safety": {
+    "credentialValuesPersisted": false,
+    "browserProfileDataPersisted": false,
+    "controlledPromptOrResponseMayBePersisted": true,
+    "requestCredentialHeaderValuesPersisted": false,
+    "responseCredentialHeaderValuesPersisted": false,
+    "officialClaudeAi": false
+  },
+  "notes": "Controlled local Chat browser smoke capture. Raw official credentials are not read or persisted."
+}

@@ -1,0 +1,33 @@
+{
+  "id": "chat-error-limit-rate-limit",
+  "surface": "chat",
+  "route": "/new",
+  "action": "chat-error-limit-rate-limit",
+  "createdAt": "2026-06-23T10:02:58.752Z",
+  "source": "local-controlled-mock",
+  "viewportMatrix": [
+    {
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "width": 900,
+      "height": 1100
+    },
+    {
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "safety": {
+    "credentialValuesPersisted": false,
+    "browserProfileDataPersisted": false,
+    "controlledPromptOrResponseMayBePersisted": true,
+    "omittedCredentialHeaderNames": []
+  },
+  "notes": "Controlled local mock capture for rate_limit."
+}

@@ -1,0 +1,9 @@
+{"type":"conversation_ready"}
+{"type":"message_start","message":{"type":"message","id":"a0ee719c-8f7c-407c-a5e7-c82cf8ee62ee","uuid":"a0ee719c-8f7c-407c-a5e7-c82cf8ee62ee","role":"assistant","model":"claude-opus-4-8","content":[],"stop_reason":null,"stop_sequence":null,"stop_details":null,"parent_uuid":"815e2742-a4a7-4e0e-8553-92f8e8aebfad","trace_id":"815e2742-a4a7-4e0e-8553-92f8e8aebfad","request_id":"815e2742-a4a7-4e0e-8553-92f8e8aebfad"}}
+{"type":"content_block_start","index":0,"content_block":{"start_timestamp":"2026-06-23T10:02:57.472Z","stop_timestamp":null,"flags":["artifact"],"type":"text","text":"","citations":[]}}
+{"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"I created a controlled artifact placeholder. "}}
+{"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"The stream carries artifact metadata while text still arrives through delta.text."}}
+{"type":"content_block_stop","index":0,"stop_timestamp":"2026-06-23T10:02:57.472Z"}
+{"type":"message_delta","delta":{"stop_reason":"end_turn","stop_sequence":null,"stop_details":null}}
+{"type":"message_limit","message_limit":{"type":"within_limit","representativeClaim":"session","overageDisabledReason":"org_level_disabled","overageInUse":false,"windows":{"5h":{"status":"within_limit","resets_at":1782226977,"utilization":0.24},"7d":{"status":"within_limit","resets_at":1782813777,"utilization":0.08}},"resolved":{"status":"ok","limit":{"kind":"session","group":"session","percent":24,"severity":"normal","resets_at":"2026-06-23T15:02:57.472Z","scope":null,"is_active":true},"spend":null,"disabled_reason":"org_level_disabled","notice":null}}}
+{"type":"message_stop"}

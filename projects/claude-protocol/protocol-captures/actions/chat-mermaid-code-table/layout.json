@@ -1,0 +1,40 @@
+{
+  "source": "local-controlled-contract",
+  "viewportMatrix": [
+    {
+      "width": 1440,
+      "height": 900,
+      "transcriptMaxWidth": 820,
+      "messageMaxWidth": 720
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "transcriptMaxWidth": 820,
+      "messageMaxWidth": 720
+    },
+    {
+      "width": 900,
+      "height": 1100,
+      "transcriptMaxWidth": 740,
+      "messageMaxWidth": 720
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "transcriptMaxWidth": 342,
+      "messageMaxWidth": 342
+    }
+  ],
+  "expectedCards": {
+    "tool": false,
+    "artifact": false,
+    "choice": false,
+    "mermaid": true,
+    "code": true,
+    "table": true,
+    "limit": true,
+    "stop": false,
+    "error": false
+  }
+}

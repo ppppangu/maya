@@ -1,0 +1,251 @@
+{
+  "id": "052-official-chat-completion-protocol",
+  "capturedAt": "2026-06-19T00:00:00+08:00",
+  "source": "logged-in official Claude web, in-app browser CDP Network events",
+  "privacy": {
+    "rawCookiesPersisted": false,
+    "authorizationValuesPersisted": false,
+    "accountIdentifiersPersisted": false,
+    "organizationIdentifiersPersisted": false,
+    "conversationIdentifiersPersisted": false,
+    "promptOrResponseTextPersisted": false,
+    "notes": "The live probe used a harmless protocol prompt. The prompt text, Claude answer text, account labels, organization ids, conversation ids, cookies, and device ids were excluded from evidence."
+  },
+  "officialCompletionRequest": {
+    "method": "POST",
+    "urlPattern": "https://claude.ai/api/organizations/[uuid]/chat_conversations/[uuid]/completion",
+    "requestContentType": "application/json",
+    "accept": "text/event-stream",
+    "responseStatus": 200,
+    "responseContentType": "text/event-stream; charset=utf-8",
+    "refererPattern": "https://claude.ai/new",
+    "importantHeaderNames": [
+      "Content-Type",
+      "Referer",
+      "User-Agent",
+      "accept",
+      "anthropic-client-platform",
+      "anthropic-device-id",
+      "traceparent",
+      "tracestate",
+      "x-datadog-origin",
+      "x-datadog-parent-id",
+      "x-datadog-sampling-priority",
+      "x-datadog-trace-id"
+    ],
+    "sensitiveHeadersRedacted": [
+      "Cookie",
+      "Authorization",
+      "anthropic-client-sha",
+      "anthropic-anonymous-id",
+      "anthropic-device-id",
+      "x-activity-session-id"
+    ],
+    "bodyShape": {
+      "prompt": "string",
+      "timezone": "IANA timezone string",
+      "locale": "BCP 47 locale string",
+      "model": "claude-opus-4-8",
+      "effort": "max",
+      "thinking_mode": "off",
+      "tools": {
+        "type": "array",
+        "observedLength": 13,
+        "sampleKeys": [
+          "name",
+          "description",
+          "input_schema",
+          "integration_name",
+          "is_mcp_app"
+        ]
+      },
+      "turn_message_uuids": {
+        "human_message_uuid": "uuid",
+        "assistant_message_uuid": "uuid"
+      },
+      "attachments": [],
+      "files": [],
+      "sync_sources": [],
+      "rendering_mode": "messages",
+      "create_conversation_params": {
+        "name": "string",
+        "model": "claude-opus-4-8",
+        "include_conversation_preferences": true,
+        "paprika_mode": null,
+        "compass_mode": null,
+        "tool_search_mode": "auto",
+        "is_temporary": false,
+        "enabled_imagine": true
+      }
+    }
+  },
+  "officialSseLifecycle": {
+    "rawBodyReadableViaCdp": true,
+    "eventCount": 8,
+    "eventNamesInOrder": [
+      "conversation_ready",
+      "message_start",
+      "content_block_start",
+      "content_block_delta",
+      "content_block_stop",
+      "message_delta",
+      "message_limit",
+      "message_stop"
+    ],
+    "eventDataShapes": {
+      "conversation_ready": {
+        "type": "string"
+      },
+      "message_start": {
+        "type": "string",
+        "message": {
+          "keys": [
+            "id",
+            "type",
+            "role",
+            "model",
+            "parent_uuid",
+            "uuid",
+            "content",
+            "stop_reason",
+            "stop_sequence",
+            "stop_details",
+            "trace_id",
+            "request_id"
+          ]
+        },
+        "discarded_parent_message_uuid": "null"
+      },
+      "content_block_start": {
+        "type": "string",
+        "index": "number",
+        "content_block": {
+          "keys": [
+            "start_timestamp",
+            "stop_timestamp",
+            "flags",
+            "type",
+            "text",
+            "citations"
+          ]
+        }
+      },
+      "content_block_delta": {
+        "type": "string",
+        "index": "number",
+        "delta": {
+          "keys": [
+            "type",
+            "text"
+          ]
+        }
+      },
+      "content_block_stop": {
+        "type": "string",
+        "index": "number",
+        "stop_timestamp": "string"
+      },
+      "message_delta": {
+        "type": "string",
+        "delta": {
+          "keys": [
+            "stop_reason",
+            "stop_sequence",
+            "stop_details"
+          ]
+        }
+      },
+      "message_limit": {
+        "type": "string",
+        "message_limit": {
+          "keys": [
+            "type",
+            "resetsAt",
+            "remaining",
+            "perModelLimit",
+            "representativeClaim",
+            "overageDisabledReason",
+            "overageInUse",
+            "windows",
+            "resolved"
+          ]
+        }
+      },
+      "message_stop": {
+        "type": "string"
+      }
+    }
+  },
+  "postCompletionFollowUpRequests": [
+    {
+      "method": "GET",
+      "urlPattern": "https://claude.ai/api/organizations/[uuid]",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "urlPattern": "https://claude.ai/api/organizations/[uuid]/subscription_details?cached=true",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "urlPattern": "https://claude.ai/api/organizations/[uuid]/memory/settings",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "urlPattern": "https://claude.ai/api/organizations/[uuid]/memory",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "method": "POST",
+      "urlPattern": "https://claude.ai/api/organizations/[uuid]/chat_conversations/[uuid]/title",
+      "bodyShape": {
+        "message_content": "string",
+        "recent_titles": "array"
+      }
+    },
+    {
+      "method": "GET",
+      "urlPattern": "https://claude.ai/api/organizations/[uuid]/chat_conversations/[uuid]?tree=True&rendering_mode=messages&render_all_tools=true&consistency=eventual"
+    }
+  ],
+  "localImplementationUpdate": {
+    "sharedProtocolSource": "projects/claude-protocol/src/index.ts",
+    "backendProviderSource": "projects/claude-webbackend/src/provider.ts",
+    "backendPersistenceSource": "projects/claude-webbackend/src/server.ts",
+    "webConsumerSource": "projects/web/src/pages/WorkspacePage.tsx",
+    "buildCommand": "pnpm build",
+    "buildResult": "passed",
+    "localStreamVerification": {
+      "command": "temporary backend on port 8795, POST /api/chat",
+      "statusCode": 200,
+      "events": [
+        "conversation_ready",
+        "message_start",
+        "content_block_start",
+        "content_block_delta",
+        "content_block_delta",
+        "content_block_delta",
+        "content_block_delta",
+        "content_block_delta",
+        "content_block_delta",
+        "content_block_stop",
+        "message_delta",
+        "message_limit",
+        "message_stop"
+      ],
+      "containsOfficialDelta": true,
+      "containsLegacyDelta": false
+    },
+    "notes": [
+      "Local ChatResponseChunk now includes official event names: conversation_ready, content_block_delta, message_delta, and message_limit.",
+      "Local backend now emits official-style SSE event names only for streamed text.",
+      "Local web app reads content_block_delta as the primary streamed text event."
+    ]
+  }
+}

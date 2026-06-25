@@ -1,0 +1,26 @@
+{
+  "id": "official-live-settings-customize-nav-chrome-2026-06-23",
+  "surface": "settings",
+  "route": "/new#settings/customize-skills,/new#settings/customize-connectors,/new#settings/customize-plugins",
+  "routeProbe": "/new#settings/general",
+  "finalRouteShape": "/new#settings/customize-[skills|connectors|plugins]",
+  "action": "click official Claude Settings Customize sidebar entries in Google Chrome authenticated session and capture non-credential hash/layout shape",
+  "createdAt": "2026-06-22T23:14:05.449Z",
+  "source": "official-live-shape-only",
+  "browser": "google-chrome-extension",
+  "captureMode": "authenticated-shape-only",
+  "networkRecordCount": 5,
+  "safety": {
+    "credentialValuesPersisted": false,
+    "browserProfileDataPersisted": false,
+    "controlledPromptOrResponseMayBePersisted": false,
+    "omittedCredentialHeaderNames": [],
+    "requestBodiesPersisted": false,
+    "responseBodiesPersisted": false,
+    "headerValuesPersisted": false,
+    "browserStorageRead": false,
+    "cloudflareDynamicValuesPersisted": false,
+    "pathIdentifiersGeneralized": true,
+    "profileOrSidebarPrivateTextPersisted": false
+  }
+}

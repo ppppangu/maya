@@ -1,0 +1,334 @@
+{
+  "source": "official-chrome-controlled-shape",
+  "scenario": "web_search_tool",
+  "viewport": {
+    "devicePixelRatio": 1.5,
+    "height": 876,
+    "width": 1707
+  },
+  "body": {
+    "height": 876,
+    "width": 1707
+  },
+  "mainRect": {
+    "height": 876,
+    "width": 1707,
+    "x": 0,
+    "y": 0
+  },
+  "composer": {
+    "input": {
+      "aria": "Write your prompt to Claude",
+      "disabled": false,
+      "rect": {
+        "height": 22,
+        "width": 717,
+        "x": 513,
+        "y": 763
+      },
+      "role": "textbox",
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+        "borderRadius": "0px",
+        "color": "rgb(11, 11, 11)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "430"
+      },
+      "tag": "div",
+      "testid": "chat-input",
+      "type": null
+    },
+    "model": {
+      "aria": "Model: Opus 4.8 Max",
+      "disabled": false,
+      "rect": {
+        "height": 32,
+        "width": 128,
+        "x": 1021,
+        "y": 797
+      },
+      "role": null,
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "rgba(0, 0, 0, 0)",
+        "borderRadius": "8px",
+        "color": "rgb(55, 55, 52)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "fontSize": "12px",
+        "fontWeight": "430"
+      },
+      "tag": "button",
+      "testid": "model-selector-dropdown",
+      "type": "button"
+    }
+  },
+  "messageNodeCount": 1,
+  "messageRects": [
+    {
+      "height": 49,
+      "width": 580,
+      "x": 632,
+      "y": 98
+    }
+  ],
+  "controlRects": [
+    {
+      "testid": "pin-sidebar-toggle",
+      "rect": {
+        "height": 24,
+        "width": 24,
+        "x": 14,
+        "y": 8
+      }
+    },
+    {
+      "testid": "chat-stale-nav-frame",
+      "rect": {
+        "height": 876,
+        "width": 1649,
+        "x": 49,
+        "y": 0
+      }
+    },
+    {
+      "testid": "chat-stale-nav-inert",
+      "rect": {
+        "height": 876,
+        "width": 1649,
+        "x": 49,
+        "y": 0
+      }
+    },
+    {
+      "testid": "page-header",
+      "rect": {
+        "height": 48,
+        "width": 1649,
+        "x": 49,
+        "y": 0
+      }
+    },
+    {
+      "testid": "chat-title-split",
+      "rect": {
+        "height": 28,
+        "width": 237,
+        "x": 61,
+        "y": 10
+      }
+    },
+    {
+      "testid": "user-message",
+      "rect": {
+        "height": 49,
+        "width": 580,
+        "x": 632,
+        "y": 98
+      }
+    },
+    {
+      "testid": "action-bar-edit",
+      "rect": {
+        "height": 32,
+        "width": 32,
+        "x": 1164,
+        "y": 161
+      }
+    },
+    {
+      "testid": "action-bar-copy",
+      "rect": {
+        "height": 32,
+        "width": 32,
+        "x": 1196,
+        "y": 161
+      }
+    },
+    {
+      "testid": "action-bar-copy",
+      "rect": {
+        "height": 32,
+        "width": 32,
+        "x": 508,
+        "y": 272
+      }
+    },
+    {
+      "testid": "action-bar-read-aloud",
+      "rect": {
+        "height": 32,
+        "width": 32,
+        "x": 540,
+        "y": 272
+      }
+    },
+    {
+      "testid": "action-bar-retry",
+      "rect": {
+        "height": 32,
+        "width": 32,
+        "x": 636,
+        "y": 272
+      }
+    },
+    {
+      "testid": "chat-input",
+      "rect": {
+        "height": 22,
+        "width": 717,
+        "x": 513,
+        "y": 763
+      }
+    },
+    {
+      "testid": "model-selector-dropdown",
+      "rect": {
+        "height": 32,
+        "width": 128,
+        "x": 1021,
+        "y": 797
+      }
+    },
+    {
+      "testid": "wiggle-controls-actions",
+      "rect": {
+        "height": 48,
+        "width": 71,
+        "x": 1626,
+        "y": 0
+      }
+    },
+    {
+      "testid": "wiggle-controls-actions-share",
+      "rect": {
+        "height": 28,
+        "width": 59,
+        "x": 1626,
+        "y": 10
+      }
+    }
+  ],
+  "sseBlockSequence": [
+    {
+      "step": 3,
+      "type": "content_block_start",
+      "blockType": "tool_use",
+      "toolName": "web_search",
+      "deltaType": null
+    },
+    {
+      "step": 4,
+      "type": "content_block_delta",
+      "blockType": null,
+      "toolName": null,
+      "deltaType": "input_json_delta"
+    },
+    {
+      "step": 5,
+      "type": "content_block_delta",
+      "blockType": null,
+      "toolName": null,
+      "deltaType": "input_json_delta"
+    },
+    {
+      "step": 6,
+      "type": "content_block_delta",
+      "blockType": null,
+      "toolName": null,
+      "deltaType": "input_json_delta"
+    },
+    {
+      "step": 8,
+      "type": "content_block_start",
+      "blockType": "tool_result",
+      "toolName": "web_search",
+      "deltaType": null
+    },
+    {
+      "step": 9,
+      "type": "content_block_delta",
+      "blockType": null,
+      "toolName": null,
+      "deltaType": "input_json_delta"
+    },
+    {
+      "step": 11,
+      "type": "content_block_start",
+      "blockType": "text",
+      "toolName": null,
+      "deltaType": null
+    },
+    {
+      "step": 12,
+      "type": "content_block_delta",
+      "blockType": null,
+      "toolName": null,
+      "deltaType": "text_delta"
+    },
+    {
+      "step": 13,
+      "type": "content_block_delta",
+      "blockType": null,
+      "toolName": null,
+      "deltaType": "text_delta"
+    },
+    {
+      "step": 14,
+      "type": "content_block_delta",
+      "blockType": null,
+      "toolName": null,
+      "deltaType": "citation_start_delta"
+    },
+    {
+      "step": 15,
+      "type": "content_block_delta",
+      "blockType": null,
+      "toolName": null,
+      "deltaType": "text_delta"
+    },
+    {
+      "step": 16,
+      "type": "content_block_delta",
+      "blockType": null,
+      "toolName": null,
+      "deltaType": "citation_end_delta"
+    },
+    {
+      "step": 17,
+      "type": "content_block_delta",
+      "blockType": null,
+      "toolName": null,
+      "deltaType": "text_delta"
+    },
+    {
+      "step": 19,
+      "type": "message_delta",
+      "blockType": null,
+      "toolName": null,
+      "deltaType": null
+    },
+    {
+      "step": 20,
+      "type": "message_limit",
+      "blockType": null,
+      "toolName": null,
+      "deltaType": null
+    },
+    {
+      "step": 21,
+      "type": "message_stop",
+      "blockType": null,
+      "toolName": null,
+      "deltaType": null
+    }
+  ],
+  "expectedCards": {
+    "tool": true,
+    "webSearchToolUse": true,
+    "webSearchToolResult": true,
+    "citations": true,
+    "limit": true
+  }
+}

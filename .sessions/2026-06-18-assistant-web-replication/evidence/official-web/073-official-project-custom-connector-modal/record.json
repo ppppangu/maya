@@ -1,0 +1,251 @@
+{
+  "id": "073-official-project-custom-connector-modal",
+  "capturedAt": "2026-06-20T07:18:43.467Z",
+  "source": "official-web",
+  "route": "project-detail",
+  "action": "Add files, connectors, and more -> Add connector -> Add custom connector",
+  "browser": "Chrome extension logged-in official claude.ai tab",
+  "privacy": {
+    "cookiesPersisted": false,
+    "credentialValuesPersisted": false,
+    "requestBodiesPersisted": false,
+    "responseBodiesPersisted": false,
+    "rawProjectIdPersisted": false,
+    "browserStoragePersisted": false
+  },
+  "officialUrl": "https://claude.ai/project/[projectId]",
+  "viewport": {
+    "width": 1707,
+    "height": 876
+  },
+  "steps": [
+    "Open official project detail route.",
+    "Click the Add files, connectors, and more button.",
+    "Hover Add connector to reveal the submenu.",
+    "Click Add custom connector."
+  ],
+  "menu": {
+    "addButtonRect": {
+      "x": 281.73,
+      "y": 271.86,
+      "width": 32,
+      "height": 32
+    },
+    "addButtonAriaExpanded": "true",
+    "menuRect": {
+      "x": 282,
+      "y": 308,
+      "width": 245.39,
+      "height": 282
+    },
+    "connectorRowRect": {
+      "x": 286,
+      "y": 449,
+      "width": 237.39,
+      "height": 32
+    },
+    "menuItems": [
+      "Add files or photos",
+      "Take a screenshot",
+      "Add from GitHub",
+      "Skills",
+      "Add connector",
+      "Add plugins...",
+      "Research",
+      "Web search"
+    ]
+  },
+  "submenu": {
+    "submenuRect": {
+      "x": 529,
+      "y": 409,
+      "width": 205.91,
+      "height": 72
+    },
+    "browseConnectorsRowRect": {
+      "x": 533,
+      "y": 413,
+      "width": 197.91,
+      "height": 32
+    },
+    "addCustomConnectorRowRect": {
+      "x": 533,
+      "y": 445,
+      "width": 197.91,
+      "height": 32
+    },
+    "menuItems": [
+      "Browse connectors",
+      "Add custom connector"
+    ]
+  },
+  "dialog": {
+    "addButton": {
+      "disabled": true,
+      "rect": {
+        "height": 32,
+        "width": 51.6,
+        "x": 1046.06,
+        "y": 638
+      },
+      "text": "Add"
+    },
+    "advancedButton": {
+      "rect": {
+        "height": 20,
+        "width": 142.7,
+        "x": 609.67,
+        "y": 398
+      },
+      "text": "Advanced settings"
+    },
+    "cancelButton": {
+      "rect": {
+        "height": 32,
+        "width": 70.95,
+        "x": 967.11,
+        "y": 638
+      },
+      "text": "Cancel"
+    },
+    "closeButton": {
+      "aria": "Close",
+      "rect": {
+        "height": 32,
+        "width": 32,
+        "x": 1073.67,
+        "y": 198
+      }
+    },
+    "href": "https://claude.ai/project/[projectId]",
+    "inputs": [
+      {
+        "placeholder": "Name",
+        "rect": {
+          "height": 32,
+          "width": 488,
+          "x": 609.67,
+          "y": 294
+        },
+        "type": "text"
+      },
+      {
+        "placeholder": "Remote MCP server URL",
+        "rect": {
+          "height": 32,
+          "width": 488,
+          "x": 609.67,
+          "y": 342
+        },
+        "type": "text"
+      },
+      {
+        "placeholder": "OAuth Client ID (optional)",
+        "rect": {
+          "height": 32,
+          "width": 488,
+          "x": 609.67,
+          "y": 426
+        },
+        "type": "text"
+      },
+      {
+        "placeholder": "OAuth Client Secret (optional)",
+        "rect": {
+          "height": 32,
+          "width": 488,
+          "x": 609.67,
+          "y": 474
+        },
+        "type": "password"
+      }
+    ],
+    "links": [
+      {
+        "href": "https://support.anthropic.com/en/articles/11175166-about-custom-integrations-using-remote-mcp",
+        "target": null,
+        "text": "Learn more about connectors"
+      },
+      {
+        "href": "https://support.anthropic.com/en/articles/11176164-pre-built-integrations-using-remote-mcp",
+        "target": null,
+        "text": "pre-built ones"
+      },
+      {
+        "href": "https://github.com/anthropics/claude-ai-mcp",
+        "target": "_blank",
+        "text": "Report issues and subscribe to updates here"
+      }
+    ],
+    "modalFound": true,
+    "modalRect": {
+      "height": 512,
+      "width": 536,
+      "x": 585.67,
+      "y": 182
+    },
+    "modalStyle": {
+      "backgroundColor": "rgb(255, 255, 255)",
+      "borderRadius": "12px",
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, color(srgb 0.0431373 0.0431373 0.0431373 / 0.1) 0px 0px 0px 0px inset, color(srgb 0.0431373 0.0431373 0.0431373 / 0.1) 0px 0px 0px 1px, color(srgb 0.0431373 0.0431373 0.0431373 / 0.08) 0px 4px 8px 0px, color(srgb 0.0431373 0.0431373 0.0431373 / 0.08) 0px 12px 28px -2px",
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "lineHeight": "20px"
+    },
+    "text": "Add custom connectorBETAConnect Claude to your data and tools. Learn more about connectors or get started with pre-built ones.Advanced settingsOnly use connectors from developers you trust. Anthropic does not control which tools developers make available and cannot verify that they will work as intended or that they won't change.Building an MCP server? Report issues and subscribe to updates hereCancelAdd",
+    "titleStyle": {
+      "color": "rgb(11, 11, 11)",
+      "fontSize": "22px",
+      "fontWeight": "580",
+      "lineHeight": "26px"
+    },
+    "titleText": "Add custom connectorBETA",
+    "viewport": {
+      "height": 876,
+      "width": 1707
+    }
+  },
+  "protocol": {
+    "requests": [
+      {
+        "step": 1,
+        "method": "GET",
+        "url": "https://api.anthropic.com/api/directory/servers?limit=500&visibility=commercial%2Chealth%2Cgsuite-google",
+        "path": "/api/directory/servers?limit=500&visibility=commercial%2Chealth%2Cgsuite-google",
+        "status": null,
+        "statusNote": "Request observed during official 073 action; 200 status/body shape corroborated by official evidence 069 directory capture.",
+        "requestHeaderNames": [
+          "Referer",
+          "User-Agent",
+          "sec-ch-ua",
+          "sec-ch-ua-mobile",
+          "sec-ch-ua-platform"
+        ],
+        "requestBodyPersisted": false,
+        "responseBodyPersisted": false,
+        "credentialValuesPersisted": false
+      },
+      {
+        "step": 2,
+        "method": "GET",
+        "url": "https://api.anthropic.com/api/directory/servers?limit=500&visibility=commercial%2Chealth%2Cgsuite-google",
+        "path": "/api/directory/servers?limit=500&visibility=commercial%2Chealth%2Cgsuite-google",
+        "status": null,
+        "statusNote": "Request observed during official 073 action; 200 status/body shape corroborated by official evidence 069 directory capture.",
+        "requestHeaderNames": [
+          "Referer",
+          "User-Agent",
+          "sec-ch-ua",
+          "sec-ch-ua-mobile",
+          "sec-ch-ua-platform"
+        ],
+        "requestBodyPersisted": false,
+        "responseBodyPersisted": false,
+        "credentialValuesPersisted": false
+      }
+    ],
+    "noSubmitCaptured": true,
+    "noOAuthHandshakeCaptured": true,
+    "noConnectorCreateCaptured": true
+  }
+}

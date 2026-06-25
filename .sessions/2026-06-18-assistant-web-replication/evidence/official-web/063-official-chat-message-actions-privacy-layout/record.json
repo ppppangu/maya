@@ -1,0 +1,73 @@
+{
+  "id": "063-official-chat-message-actions-privacy-layout",
+  "capturedAt": "2026-06-19T20:49:00+08:00",
+  "scope": "Official Claude existing-conversation transcript message actions, hidden headings, and submitted-message privacy placement.",
+  "privacy": {
+    "storedCredentialValues": false,
+    "storedCookieValues": false,
+    "storedFullPromptOrResponseText": false,
+    "redaction": "Only control names, layout characteristics, and redacted heading prefixes are retained."
+  },
+  "source": {
+    "basis": "Prior successful logged-in official browser observation of an existing chat transcript, plus current live retry attempt.",
+    "currentLiveRetry": {
+      "result": "blocked_by_security_challenge",
+      "urlShape": "https://claude.ai/api/challenge_redirect?to=/chat/:conversationId",
+      "note": "The challenge page was not bypassed. Existing official transcript observations remain the comparison baseline."
+    }
+  },
+  "observedOfficialTranscriptShape": {
+    "hiddenHeadings": [
+      {
+        "kind": "user",
+        "prefix": "You said:",
+        "level": 2,
+        "visualRect": {
+          "width": 1,
+          "height": 1
+        }
+      },
+      {
+        "kind": "assistant",
+        "prefix": "Claude responded:",
+        "level": 2,
+        "visualRect": {
+          "width": 1,
+          "height": 1
+        }
+      }
+    ],
+    "userMessageActions": {
+      "ariaLabel": "Message actions",
+      "containsSubmittedDateText": true,
+      "buttonAccessibleNames": [
+        "Retry",
+        "Edit",
+        "Copy"
+      ],
+      "visibleSubmissionPrivacyReceipt": false,
+      "visibleAvatarOrRoleLabel": false
+    },
+    "assistantMessageActions": {
+      "ariaLabel": "Message actions",
+      "buttonAccessibleNames": [
+        "Copy",
+        "Read aloud",
+        "Give positive feedback",
+        "Give negative feedback",
+        "Retry"
+      ],
+      "visibleAvatarOrRoleLabel": false
+    },
+    "attachmentPlacement": {
+      "userSubmittedFileAppearsBeforeUserParagraph": true,
+      "submittedFileControlShape": "button with file kind, source, and line count"
+    }
+  },
+  "localImplications": [
+    "Do not show a separate Submission privacy receipt inside the transcript.",
+    "Keep submitted-date text inside the user message action bar.",
+    "Keep user and assistant role summaries as visually hidden h2 headings, not visible labels.",
+    "Use icon-sized message action buttons with accessible names instead of visible text labels."
+  ]
+}

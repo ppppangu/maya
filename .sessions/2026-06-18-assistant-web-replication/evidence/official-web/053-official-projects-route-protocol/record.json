@@ -1,0 +1,222 @@
+{
+  "id": "053-official-projects-route-protocol",
+  "capturedAt": "2026-06-19T00:00:00+08:00",
+  "source": "logged-in official Claude web, in-app browser CDP Network events",
+  "route": "/projects",
+  "privacy": {
+    "rawCookiesPersisted": false,
+    "authorizationValuesPersisted": false,
+    "accountIdentifiersPersisted": false,
+    "organizationIdentifiersPersisted": false,
+    "projectIdentifiersPersisted": false,
+    "projectNamesOrDescriptionsPersisted": false,
+    "notes": "Only endpoint patterns, methods, status/content-type classes, common header names, and visible control labels were retained."
+  },
+  "visibleControlShape": [
+    {
+      "kind": "nav-link",
+      "label": "Projects"
+    },
+    {
+      "kind": "button",
+      "aria": "Sort projects",
+      "label": "Sort by Last updated"
+    },
+    {
+      "kind": "button",
+      "label": "New project"
+    },
+    {
+      "kind": "input",
+      "aria": "Search projects",
+      "placeholder": "Search projects..."
+    }
+  ],
+  "commonRequestHeaderNames": [
+    "Referer",
+    "User-Agent",
+    "anthropic-anonymous-id",
+    "anthropic-client-platform",
+    "anthropic-client-sha",
+    "anthropic-client-version",
+    "anthropic-device-id",
+    "content-type",
+    "sec-ch-ua",
+    "sec-ch-ua-arch",
+    "sec-ch-ua-bitness",
+    "sec-ch-ua-full-version",
+    "sec-ch-ua-full-version-list",
+    "sec-ch-ua-mobile",
+    "sec-ch-ua-model",
+    "sec-ch-ua-platform",
+    "sec-ch-ua-platform-version",
+    "traceparent",
+    "tracestate",
+    "x-activity-session-id",
+    "x-datadog-origin",
+    "x-datadog-parent-id",
+    "x-datadog-sampling-priority",
+    "x-datadog-trace-id"
+  ],
+  "sensitiveHeaderValuesRedacted": [
+    "Cookie",
+    "Authorization",
+    "anthropic-anonymous-id",
+    "anthropic-client-sha",
+    "anthropic-device-id",
+    "x-activity-session-id",
+    "traceparent",
+    "tracestate",
+    "x-datadog-parent-id",
+    "x-datadog-trace-id"
+  ],
+  "observedRequests": [
+    {
+      "method": "GET",
+      "urlPattern": "https://claude.ai/api/organizations/[uuid]/sync/settings",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "urlPattern": "https://claude.ai/api/organizations/[uuid]/experiences/claude_web?locale=en-US",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "urlPattern": "https://claude.ai/api/organizations/[uuid]/projects?include_harmony_projects=true&limit=30&starred=true",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "urlPattern": "https://claude.ai/api/organizations/[uuid]/chat_conversations_v2?limit=30&starred=true&consistency=eventual",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "urlPattern": "https://claude.ai/api/organizations/[uuid]/chat_conversations_v2?limit=30&starred=false&consistency=eventual",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "urlPattern": "https://claude.ai/api/account_profile",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "urlPattern": "https://claude.ai/api/accounts/[uuid]/invites",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "urlPattern": "https://claude.ai/api/organizations/[uuid]",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "urlPattern": "https://claude.ai/api/billing/[uuid]/gift/purchase_eligibility",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "urlPattern": "https://claude.ai/api/organizations/[uuid]/overage_spend_limit",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "urlPattern": "https://claude.ai/api/organizations/[uuid]/cowork_settings",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "urlPattern": "https://claude.ai/api/claude_code/organizations/[uuid]/user_settings",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "urlPattern": "https://claude.ai/api/bootstrap/[uuid]/current_user_access",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "urlPattern": "https://claude.ai/api/organizations/[uuid]/projects_v2?limit=30&offset=0&filter=is_creator&order_by=updated_at&is_archived=true",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "urlPattern": "https://claude.ai/api/organizations/[uuid]/projects_v2?limit=30&offset=0&filter=is_creator&order_by=updated_at&searchQuery=&is_archived=false",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "urlPattern": "https://claude.ai/api/organizations/[uuid]/projects/count",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "urlPattern": "https://claude.ai/api/organizations/[uuid]/projects/[uuid]",
+      "status": 200,
+      "contentType": "application/json",
+      "notes": "Observed as project detail prefetch; identifiers and response content redacted."
+    },
+    {
+      "method": "GET",
+      "urlPattern": "https://claude.ai/api/organizations/[uuid]/projects/[uuid]/accounts",
+      "status": 200,
+      "contentType": "application/json",
+      "notes": "Observed as project detail/account prefetch; identifiers and response content redacted."
+    },
+    {
+      "method": "GET",
+      "urlPattern": "https://claude.ai/api/organizations/[uuid]/projects/[uuid]/permissions",
+      "status": 200,
+      "contentType": "application/json",
+      "notes": "Observed as project permission prefetch; identifiers and response content redacted."
+    }
+  ],
+  "localImplementationGap": {
+    "currentLocalRoute": "GET /api/organizations/local/projects_v2 plus local client-side search/sort/batch controls",
+    "officialRoutePattern": "official Projects route fans out across settings, experiences, starred projects, starred/non-starred chats, project v2 active/archive lists, counts, and selected project prefetch",
+    "implementedLocalEquivalents": [
+      "GET /api/organizations/local/projects_v2?limit=30&offset=0&filter=is_creator&order_by=updated_at&searchQuery=&is_archived=false",
+      "GET /api/organizations/local/projects_v2?limit=30&offset=0&filter=is_creator&order_by=updated_at&is_archived=true",
+      "GET /api/organizations/local/projects/count"
+    ],
+    "localVerification": {
+      "command": "temporary backend on port 8796",
+      "activePayloadKeys": [
+        "hasMore",
+        "limit",
+        "offset",
+        "projects",
+        "total"
+      ],
+      "activeTotal": 2,
+      "archivedTotal": 0,
+      "count": {
+        "active": 2,
+        "archived": 0,
+        "total": 2
+      }
+    },
+    "remainingWork": [
+      "Keep account/profile/billing/current_user_access as local session/account equivalents and do not import official private values.",
+      "Capture and implement safe project creation/edit/archive request bodies from official UI interactions."
+    ]
+  }
+}

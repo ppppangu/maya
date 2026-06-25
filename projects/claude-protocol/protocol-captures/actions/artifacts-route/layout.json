@@ -1,0 +1,29 @@
+{
+  "source": "local-controlled-contract",
+  "viewportMatrix": [
+    {
+      "width": 1440,
+      "height": 900,
+      "gridColumns": 3,
+      "previewPanelWidth": 420
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "gridColumns": 3,
+      "previewPanelWidth": 400
+    },
+    {
+      "width": 900,
+      "height": 1100,
+      "gridColumns": 2,
+      "previewPanelWidth": 360
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "gridColumns": 1,
+      "previewPanelWidth": 390
+    }
+  ]
+}

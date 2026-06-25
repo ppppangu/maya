@@ -1,0 +1,37 @@
+{
+  "id": "official-live-projects-detail-interactions-chrome-2026-06-23",
+  "surface": "projects",
+  "route": "/project/:project_uuid",
+  "action": "open official Claude Project detail in Google Chrome and exercise non-mutating detail action menu, edit, archive/delete confirmation, add-files entrypoint, and instructions dialog shape",
+  "createdAt": "2026-06-23T07:45:00.000+08:00",
+  "source": "official-live-shape-only",
+  "browser": "google-chrome-extension",
+  "captureMode": "authenticated-project-detail-non-mutating-interactions-shape-only",
+  "viewportMatrix": [
+    {
+      "devicePixelRatio": 1.5,
+      "height": 932,
+      "width": 1707
+    }
+  ],
+  "safety": {
+    "credentialValuesPersisted": false,
+    "browserProfileDataPersisted": false,
+    "controlledPromptOrResponseMayBePersisted": false,
+    "omittedCredentialHeaderNames": [],
+    "requestBodiesPersisted": false,
+    "responseBodiesPersisted": false,
+    "headerValuesPersisted": false,
+    "browserStorageRead": false,
+    "cloudflareDynamicValuesPersisted": false,
+    "pathIdentifiersGeneralized": true,
+    "rawVisibleTextPersisted": false,
+    "screenshotPersisted": false,
+    "userInitiatedMutatingOfficialRequestsSubmitted": false,
+    "officialEditSaveSubmitted": false,
+    "officialInstructionsSaveSubmitted": false,
+    "officialArchiveConfirmed": false,
+    "officialDeleteConfirmed": false,
+    "automaticOfficialMutatingRequestsObserved": true
+  }
+}

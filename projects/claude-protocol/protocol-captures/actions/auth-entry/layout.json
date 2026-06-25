@@ -1,0 +1,51 @@
+{
+  "source": "local-controlled-auth-entry",
+  "viewportMatrix": [
+    {
+      "width": 1440,
+      "height": 900,
+      "cardWidth": 360,
+      "firstViewportRoute": "/login"
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "cardWidth": 360,
+      "firstViewportRoute": "/login"
+    },
+    {
+      "width": 900,
+      "height": 1100,
+      "cardWidth": 360,
+      "firstViewportRoute": "/login"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "cardWidth": 358,
+      "firstViewportRoute": "/login"
+    }
+  ],
+  "controlStates": {
+    "googleButton": [
+      "default",
+      "hover",
+      "focus-visible"
+    ],
+    "emailInput": [
+      "default",
+      "focus-visible",
+      "invalid"
+    ],
+    "emailButton": [
+      "default",
+      "hover",
+      "focus-visible"
+    ],
+    "ssoButton": [
+      "default",
+      "hover",
+      "focus-visible"
+    ]
+  }
+}

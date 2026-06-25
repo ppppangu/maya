@@ -1,0 +1,33 @@
+{
+  "id": "settings-general-account",
+  "surface": "settings",
+  "route": "/settings/general,/settings/account",
+  "action": "load General/Account settings, account sessions, and safe account actions",
+  "createdAt": "2026-06-23T07:12:31.383Z",
+  "source": "local-controlled-settings-general-account",
+  "viewportMatrix": [
+    {
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "width": 900,
+      "height": 1100
+    },
+    {
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "safety": {
+    "credentialValuesPersisted": false,
+    "browserProfileDataPersisted": false,
+    "controlledPromptOrResponseMayBePersisted": true,
+    "omittedCredentialHeaderNames": []
+  },
+  "notes": "Controlled local Settings General and Account lifecycle capture."
+}

@@ -1,0 +1,76 @@
+{
+  "settingsDialog": {
+    "ariaLabel": "Settings",
+    "searchPlaceholder": "Search settings",
+    "sections": [
+      "Capabilities",
+      "Connectors",
+      "Claude Code",
+      "Claude in Chrome"
+    ]
+  },
+  "capabilitiesSection": {
+    "dataSection": "capabilities",
+    "toggleGroups": [
+      "Memory",
+      "General",
+      "Visuals",
+      "Code execution",
+      "Skills"
+    ],
+    "memoryEnabled": true,
+    "memoryTextPresent": true,
+    "memoryUpdatedAt": "2026-06-23T03:40:07.670Z",
+    "appStartMemoryFeature": true,
+    "appStartAiPoweredArtifactsFeature": true,
+    "appStartArtifactsAccountSetting": true,
+    "actionReceipts": [
+      "memory-start-import"
+    ],
+    "skillsMovedLink": {
+      "text": "Skills have moved to Customize.",
+      "href": "/customize/skills"
+    }
+  },
+  "connectorsSection": {
+    "dataSection": "connectors",
+    "bootstrapConnectorCount": 1,
+    "bootstrapSkillCount": 2,
+    "bootstrapSearchQuery": "Code",
+    "bootstrapSearchSkillCount": 1,
+    "bootstrapSearchSkillNames": [
+      "Code review"
+    ]
+  },
+  "claudeCodeSection": {
+    "dataSection": "developer",
+    "oauthTokenCount": 0,
+    "referralEligible": false,
+    "userSettingsChecksum": "local-claude-opus-4-8-max",
+    "dispatchNotificationEntry": "false",
+    "actionReceipts": [
+      "claude-code-token-delete",
+      "claude-code-manage"
+    ]
+  },
+  "chromeSection": {
+    "dataSection": "experience",
+    "policy": "ask",
+    "experienceEnabled": true,
+    "experienceCount": 11,
+    "rulesPlacements": [
+      "admin-capability-tooltip",
+      "cowork",
+      "global-banner",
+      "home-nudge",
+      "sidebar-product-badge",
+      "spotlight"
+    ],
+    "ravenEligible": false
+  },
+  "validation": {
+    "malformedDomainsStatus": 400,
+    "malformedPolicyStatus": 400,
+    "malformedAppearanceStatus": 400
+  }
+}

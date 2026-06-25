@@ -1,0 +1,38 @@
+{
+  "id": "official-live-projects-detail-effort-menu-chrome-2026-06-24",
+  "surface": "projects",
+  "route": "/project/:project_uuid",
+  "action": "open official Claude Project detail in Google Chrome and hover the project composer Effort submenu without selecting an effort",
+  "createdAt": "2026-06-23T21:21:28.542Z",
+  "source": "official-live-shape-only",
+  "origin": "official-claude-ai",
+  "officialClaudeAi": true,
+  "browser": "google-chrome-extension",
+  "captureMode": "authenticated-project-detail-effort-submenu-shape-only",
+  "viewportMatrix": [
+    {
+      "devicePixelRatio": 1.5,
+      "height": 876,
+      "width": 1707
+    }
+  ],
+  "safety": {
+    "credentialValuesPersisted": false,
+    "browserProfileDataPersisted": false,
+    "controlledPromptOrResponseMayBePersisted": false,
+    "requestBodiesPersisted": false,
+    "responseBodiesPersisted": false,
+    "headerValuesPersisted": false,
+    "browserStorageRead": false,
+    "cloudflareDynamicValuesPersisted": false,
+    "pathIdentifiersGeneralized": true,
+    "rawProjectTitlePersisted": false,
+    "rawProjectIdentifierPersisted": false,
+    "rawVisibleProjectTextPersisted": false,
+    "rawPromptOrResponsePersisted": false,
+    "screenshotPersisted": false,
+    "userInitiatedMutatingOfficialRequestsSubmitted": false,
+    "officialModelSelectionSubmitted": false,
+    "officialEffortSelectionSubmitted": false
+  }
+}

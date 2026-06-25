@@ -1,0 +1,287 @@
+{
+  "source": "official-live-shape-only",
+  "state": "authenticated_projects_route",
+  "title": "Projects - Claude",
+  "urlPath": "/projects",
+  "viewport": {
+    "width": 1707,
+    "height": 876,
+    "devicePixelRatio": 1.5
+  },
+  "headings": [
+    {
+      "tag": "h1",
+      "text": "Projects",
+      "role": null,
+      "aria": null,
+      "rect": {
+        "x": 576.67,
+        "y": 64,
+        "w": 92.18,
+        "h": 32
+      },
+      "style": {
+        "color": "rgb(11, 11, 11)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+        "fontFamily": "\"Anthropic Serif\", Georgia, \"Arial Hebrew\", \"Noto Sans Hebrew\", \"Times New Roman\", Times, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", \"PingFang TC\", \"Microsoft JhengHei\", \"Noto Sans CJK TC\", \"Hiragino Sans\", \"Yu Gothic\", Meiryo, \"Noto Sans CJK JP\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", \"Noto Sans CJK KR\", serif",
+        "fontSize": "24px",
+        "fontWeight": "500",
+        "lineHeight": "32px",
+        "borderRadius": "0px"
+      }
+    }
+  ],
+  "controls": [
+    {
+      "tag": "a",
+      "role": null,
+      "aria": "Home",
+      "href": "/new",
+      "type": null,
+      "placeholder": null,
+      "text": "",
+      "rect": {
+        "x": 16,
+        "y": 14,
+        "w": 68.33,
+        "h": 20
+      },
+      "style": {
+        "color": "rgb(11, 11, 11)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "21px",
+        "borderRadius": "0px"
+      }
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "aria": "Search",
+      "href": null,
+      "type": "button",
+      "placeholder": null,
+      "text": "search-glyph",
+      "rect": {
+        "x": 223.33,
+        "y": 8,
+        "w": 24,
+        "h": 24
+      },
+      "style": {
+        "color": "rgb(82, 81, 78)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "fontSize": "13px",
+        "fontWeight": "550",
+        "lineHeight": "20px",
+        "borderRadius": "6px"
+      }
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "aria": "Close sidebar",
+      "href": null,
+      "type": "button",
+      "placeholder": null,
+      "text": "close-sidebar-glyph",
+      "rect": {
+        "x": 251.33,
+        "y": 8,
+        "w": 24,
+        "h": 24
+      },
+      "style": {
+        "color": "rgb(82, 81, 78)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "fontSize": "13px",
+        "fontWeight": "550",
+        "lineHeight": "20px",
+        "borderRadius": "6px"
+      }
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "aria": "New chat",
+      "href": "/new",
+      "type": null,
+      "placeholder": null,
+      "text": "New chat",
+      "rect": {
+        "x": 8,
+        "y": 56,
+        "w": 271.33,
+        "h": 32
+      },
+      "style": {
+        "color": "rgb(55, 55, 52)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "rgba(0, 0, 0, 0)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "fontSize": "12px",
+        "fontWeight": "430",
+        "lineHeight": "16px",
+        "borderRadius": "9px"
+      }
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "aria": "Chats",
+      "href": "/recents",
+      "type": null,
+      "placeholder": null,
+      "text": "Chats",
+      "rect": {
+        "x": 8,
+        "y": 89.67,
+        "w": 261.33,
+        "h": 32
+      },
+      "style": {
+        "color": "rgb(55, 55, 52)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "rgba(0, 0, 0, 0)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "fontSize": "12px",
+        "fontWeight": "430",
+        "lineHeight": "16px",
+        "borderRadius": "9px"
+      }
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "aria": "Projects",
+      "href": "/projects",
+      "type": null,
+      "placeholder": null,
+      "text": "Projects",
+      "rect": {
+        "x": 8,
+        "y": 122.67,
+        "w": 261.33,
+        "h": 32
+      },
+      "style": {
+        "color": "rgb(18, 18, 18)",
+        "backgroundColor": "rgb(239, 238, 235)",
+        "borderColor": "rgba(0, 0, 0, 0)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "fontSize": "12px",
+        "fontWeight": "430",
+        "lineHeight": "16px",
+        "borderRadius": "9px"
+      }
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "aria": "Artifacts",
+      "href": "/artifacts",
+      "type": null,
+      "placeholder": null,
+      "text": "Artifacts",
+      "rect": {
+        "x": 8,
+        "y": 155.67,
+        "w": 261.33,
+        "h": 32
+      },
+      "style": {
+        "color": "rgb(55, 55, 52)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "rgba(0, 0, 0, 0)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "fontSize": "12px",
+        "fontWeight": "430",
+        "lineHeight": "16px",
+        "borderRadius": "9px"
+      }
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "aria": "Customize",
+      "href": "/customize",
+      "type": null,
+      "placeholder": null,
+      "text": "Customize",
+      "rect": {
+        "x": 8,
+        "y": 188.67,
+        "w": 261.33,
+        "h": 32
+      },
+      "style": {
+        "color": "rgb(55, 55, 52)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "rgba(0, 0, 0, 0)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "fontSize": "12px",
+        "fontWeight": "430",
+        "lineHeight": "16px",
+        "borderRadius": "9px"
+      }
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "aria": null,
+      "href": null,
+      "type": "button",
+      "placeholder": null,
+      "text": "New project",
+      "rect": {
+        "x": 1302.15,
+        "y": 64,
+        "w": 106.52,
+        "h": 32
+      },
+      "style": {
+        "color": "rgb(255, 255, 255)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "550",
+        "lineHeight": "20px",
+        "borderRadius": "8px"
+      }
+    },
+    {
+      "tag": "input",
+      "role": "searchbox",
+      "aria": "Search projects",
+      "href": null,
+      "type": "text",
+      "placeholder": "Search projects...",
+      "text": "",
+      "rect": {
+        "x": 620.67,
+        "y": 120,
+        "w": 772,
+        "h": 40
+      },
+      "style": {
+        "color": "rgb(11, 11, 11)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "fontSize": "15px",
+        "fontWeight": "400",
+        "lineHeight": "20px",
+        "borderRadius": "0px"
+      }
+    }
+  ]
+}

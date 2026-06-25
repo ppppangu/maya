@@ -1,0 +1,45 @@
+{
+  "settingsDialog": {
+    "ariaLabel": "Settings",
+    "activeSection": "Privacy",
+    "searchPlaceholder": "Search settings"
+  },
+  "privacySection": {
+    "dataSection": "privacy",
+    "infoRows": [
+      "How we protect your data",
+      "How we use your data"
+    ],
+    "switches": [
+      {
+        "label": "Location metadata",
+        "checkedAfterAction": true
+      },
+      {
+        "label": "Help improve our AI models",
+        "checkedAfterAction": true
+      }
+    ],
+    "dataRows": [
+      "Export data",
+      "Shared chats",
+      "Memory preferences"
+    ],
+    "memoryPreferences": {
+      "memoryEnabled": true,
+      "chatSearchEnabled": false,
+      "memoryMode": "enabled"
+    },
+    "validation": {
+      "malformedLocationStatus": 400,
+      "unknownPrivacyFieldStatus": 400,
+      "malformedRetentionStatus": 400,
+      "unknownNotificationChannelFieldStatus": 400
+    }
+  },
+  "actionReceipts": {
+    "sharedChatsReceiptTitle": "Shared chats",
+    "sharedChatsStatus": "complete",
+    "exportedAt": "2026-06-22T22:51:14.693Z"
+  }
+}

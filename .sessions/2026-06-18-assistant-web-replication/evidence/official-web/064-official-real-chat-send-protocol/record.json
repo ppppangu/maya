@@ -1,0 +1,378 @@
+{
+  "id": "064-official-real-chat-send-protocol",
+  "capturedAt": "2026-06-19T21:15:00+08:00",
+  "scope": "Logged-in official Claude Web new-chat send using a normal research question.",
+  "privacy": {
+    "storedCookieValues": false,
+    "storedAuthorizationValues": false,
+    "storedFullPromptOrResponseText": false,
+    "storedHeaderNames": true,
+    "redaction": "Sensitive header values and natural-language prompt/response text are redacted. Organization and conversation identifiers are represented as placeholders in route shapes."
+  },
+  "browser": {
+    "surface": "Chrome extension controlled tab",
+    "startUrl": "https://claude.ai/new",
+    "resultUrlShape": "https://claude.ai/chat/:conversationId",
+    "resultTitle": "Online cascade learning cost-reduction question"
+  },
+  "testInput": {
+    "kind": "normal research question in Chinese",
+    "explicitProtocolCapturePromptUsed": false,
+    "promptLength": 25
+  },
+  "completionRequest": {
+    "method": "POST",
+    "pathShape": "/api/organizations/:organizationId/chat_conversations/:conversationId/completion",
+    "status": 200,
+    "requestType": "Fetch",
+    "initiatorType": "script",
+    "accept": "text/event-stream",
+    "contentType": "application/json",
+    "refererShape": "https://claude.ai/new",
+    "manualRequestHeaderNames": [
+      "Content-Type",
+      "accept",
+      "anthropic-client-platform",
+      "anthropic-device-id"
+    ],
+    "browserOwnedRequestHeaderNames": [
+      "Referer",
+      "User-Agent",
+      "sec-ch-ua",
+      "sec-ch-ua-arch",
+      "sec-ch-ua-bitness",
+      "sec-ch-ua-full-version",
+      "sec-ch-ua-full-version-list",
+      "sec-ch-ua-mobile",
+      "sec-ch-ua-model",
+      "sec-ch-ua-platform",
+      "sec-ch-ua-platform-version"
+    ],
+    "selectedHeaderValues": {
+      "Content-Type": "application/json",
+      "accept": "text/event-stream",
+      "anthropic-client-platform": "web_claude_ai"
+    },
+    "responseContentType": "text/event-stream; charset=utf-8",
+    "responseHeaderNames": [
+      "access-control-allow-credentials",
+      "access-control-allow-origin",
+      "alt-svc",
+      "cache-control",
+      "cf-cache-status",
+      "cf-ray",
+      "content-type",
+      "date",
+      "request-id",
+      "server",
+      "server-timing",
+      "strict-transport-security",
+      "vary",
+      "x-robots-tag"
+    ],
+    "encodedDataLength": 5372
+  },
+  "completionBody": {
+    "keys": [
+      "prompt",
+      "timezone",
+      "locale",
+      "model",
+      "effort",
+      "thinking_mode",
+      "tools",
+      "turn_message_uuids",
+      "attachments",
+      "files",
+      "sync_sources",
+      "rendering_mode",
+      "create_conversation_params"
+    ],
+    "prompt": {
+      "type": "string",
+      "length": 25,
+      "redacted": true
+    },
+    "timezone": "Asia/Shanghai",
+    "locale": "en-US",
+    "model": "claude-opus-4-8",
+    "effort": "max",
+    "thinking_mode": "off",
+    "attachmentsLength": 0,
+    "filesLength": 0,
+    "syncSourcesLength": 0,
+    "rendering_mode": "messages",
+    "turn_message_uuids": {
+      "human_message_uuid": "uuid-like",
+      "assistant_message_uuid": "uuid-like"
+    },
+    "create_conversation_params": {
+      "name": "",
+      "model": "claude-opus-4-8",
+      "include_conversation_preferences": true,
+      "paprika_mode": null,
+      "compass_mode": null,
+      "tool_search_mode": "auto",
+      "is_temporary": false,
+      "enabled_imagine": true
+    }
+  },
+  "toolsManifest": {
+    "count": 13,
+    "items": [
+      {
+        "index": 0,
+        "name": "show_widget",
+        "keys": [
+          "name",
+          "description",
+          "input_schema",
+          "integration_name",
+          "is_mcp_app"
+        ],
+        "integration_name": "visualize",
+        "is_mcp_app": true,
+        "descriptionLength": 648,
+        "input_schema": {
+          "type": "object",
+          "propertyNames": [
+            "loading_messages",
+            "title",
+            "widget_code"
+          ],
+          "required": [
+            "loading_messages",
+            "title",
+            "widget_code"
+          ]
+        }
+      },
+      {
+        "index": 1,
+        "name": "read_me",
+        "keys": [
+          "name",
+          "description",
+          "input_schema",
+          "integration_name",
+          "is_mcp_app"
+        ],
+        "integration_name": "visualize",
+        "is_mcp_app": false,
+        "descriptionLength": 348,
+        "input_schema": {
+          "type": "object",
+          "propertyNames": [
+            "modules",
+            "platform"
+          ],
+          "required": null
+        }
+      },
+      {
+        "index": 2,
+        "name": "web_search",
+        "type": "web_search_v0"
+      },
+      {
+        "index": 3,
+        "name": "artifacts",
+        "type": "artifacts_v0"
+      },
+      {
+        "index": 4,
+        "name": "repl",
+        "type": "repl_v0"
+      },
+      {
+        "index": 5,
+        "name": "weather_fetch",
+        "type": "widget"
+      },
+      {
+        "index": 6,
+        "name": "recipe_display_v0",
+        "type": "widget"
+      },
+      {
+        "index": 7,
+        "name": "places_map_display_v0",
+        "type": "widget"
+      },
+      {
+        "index": 8,
+        "name": "message_compose_v1",
+        "type": "widget"
+      },
+      {
+        "index": 9,
+        "name": "ask_user_input_v0",
+        "type": "widget"
+      },
+      {
+        "index": 10,
+        "name": "recommend_claude_apps",
+        "type": "widget"
+      },
+      {
+        "index": 11,
+        "name": "places_search",
+        "type": "widget"
+      },
+      {
+        "index": 12,
+        "name": "fetch_sports_data",
+        "type": "widget"
+      }
+    ]
+  },
+  "completionSse": {
+    "bodyAvailableViaCdp": true,
+    "blockCount": 25,
+    "eventTypes": [
+      "conversation_ready",
+      "message_start",
+      "content_block_start",
+      "content_block_delta",
+      "content_block_delta",
+      "content_block_delta",
+      "content_block_delta",
+      "content_block_delta",
+      "content_block_delta",
+      "content_block_delta",
+      "content_block_delta",
+      "content_block_delta",
+      "content_block_delta",
+      "content_block_delta",
+      "content_block_delta",
+      "content_block_delta",
+      "content_block_delta",
+      "content_block_delta",
+      "content_block_delta",
+      "content_block_delta",
+      "content_block_delta",
+      "content_block_stop",
+      "message_delta",
+      "message_limit",
+      "message_stop"
+    ],
+    "messageStartShape": {
+      "message": {
+        "id": "chatcompl_*",
+        "type": "message",
+        "role": "assistant",
+        "model": "claude-opus-4-8",
+        "parent_uuid": "human_message_uuid",
+        "uuid": "assistant_message_uuid",
+        "content": [],
+        "stop_reason": null,
+        "stop_sequence": null,
+        "stop_details": null,
+        "trace_id": "redacted",
+        "request_id": "req_*"
+      },
+      "discarded_parent_message_uuid": null
+    },
+    "contentBlockStartShape": {
+      "index": 0,
+      "content_block": {
+        "start_timestamp": "iso-timestamp",
+        "stop_timestamp": null,
+        "flags": null,
+        "type": "text",
+        "text": "",
+        "citations": []
+      }
+    },
+    "contentBlockDeltaShape": {
+      "index": 0,
+      "delta": {
+        "type": "text_delta",
+        "text": "redacted string chunks"
+      }
+    },
+    "messageDeltaShape": {
+      "delta": {
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "stop_details": null
+      }
+    },
+    "messageLimitShape": {
+      "type": "within_limit",
+      "representativeClaim": "five_hour",
+      "overageDisabledReason": "org_level_disabled",
+      "overageInUse": false,
+      "windows": {
+        "5h": {
+          "status": "within_limit",
+          "resets_at": 1781886600,
+          "utilization": 0.05
+        },
+        "7d": {
+          "status": "within_limit",
+          "resets_at": 1782277200,
+          "utilization": 0.05
+        }
+      },
+      "resolved": {
+        "status": "ok",
+        "limit": {
+          "kind": "session",
+          "group": "session",
+          "percent": 5,
+          "severity": "normal",
+          "resets_at": "2026-06-19T16:30:00+00:00",
+          "scope": null,
+          "is_active": true
+        },
+        "spend": null,
+        "disabled_reason": "org_level_disabled",
+        "cta": null,
+        "fallback_cta": null
+      }
+    }
+  },
+  "postCompletionFanout": [
+    "GET /api/organizations/:organizationId",
+    "GET /api/organizations/:organizationId/sync/settings",
+    "GET /api/organizations/:organizationId/subscription_details?cached=true",
+    "GET /api/organizations/:organizationId/notification/preferences",
+    "GET /api/account_profile",
+    "GET /api/organizations/:organizationId/projects?include_harmony_projects=true&limit=200&creator_filter=is_creator",
+    "GET /api/organizations/:organizationId/projects?include_harmony_projects=true&limit=200&creator_filter=is_not_creator",
+    "GET /api/organizations/:organizationId/cowork_settings",
+    "GET /api/organizations/:organizationId/model_configs/claude-opus-4-8",
+    "GET /api/organizations/:organizationId/memory/settings",
+    "GET /api/organizations/:organizationId/memory",
+    "GET /api/organizations/discoverable",
+    "POST /api/organizations/:organizationId/chat_conversations/:conversationId/title",
+    "GET /api/organizations/:organizationId/artifacts/:conversationId/versions?source=w",
+    "GET /api/organizations/:organizationId/chat_conversations/:conversationId?tree=True&rendering_mode=messages&render_all_tools=true&consistency=eventual",
+    "GET /api/organizations/:organizationId/chat_conversations/:conversationId?tree=True&rendering_mode=messages&render_all_tools=true&consistency=strong"
+  ],
+  "titleRequest": {
+    "method": "POST",
+    "pathShape": "/api/organizations/:organizationId/chat_conversations/:conversationId/title",
+    "status": 200,
+    "bodyKeys": [
+      "message_content",
+      "recent_titles"
+    ],
+    "message_content": {
+      "type": "string",
+      "length": 25,
+      "redacted": true
+    },
+    "recent_titles": {
+      "type": "array",
+      "length": 0
+    }
+  },
+  "localImplications": [
+    "The selected official model id for the visible Opus 4.8 Max model is claude-opus-4-8.",
+    "New Chat completion sends effort=max, not default, for this selected model.",
+    "Completion request headers remain the narrow official boundary; post-completion refresh requests include client sha/version/activity headers.",
+    "Local model config and validation should accept current official ids instead of local display-derived ids."
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "official-live-chat-mermaid-code-table-chrome-2026-06-23",
+  "surface": "chat",
+  "route": "/new?incognito= follow-up temporary chat",
+  "action": "Google Chrome logged-in official follow-up chat request returning Mermaid SVG, TypeScript code block, and Markdown table shape",
+  "createdAt": "2026-06-23T10:41:34.000Z",
+  "source": "official-chrome-controlled-shape",
+  "browser": "google-chrome-extension",
+  "captureMode": "official-live-shape-only-safe-summary",
+  "scenario": "mermaid_code_table_followup",
+  "observedBoundaries": {
+    "entryRoute": "/new?incognito=",
+    "urlPathAfterChat": "/new",
+    "completionEndpoint": "/api/organizations/:organizationId/chat_conversations/:conversationId/completion",
+    "requestBodyFamily": "followup_parent_message_uuid"
+  },
+  "viewportMatrix": [
+    {
+      "width": 1707,
+      "height": 932,
+      "devicePixelRatio": 1.5
+    }
+  ],
+  "safety": {
+    "credentialValuesPersisted": false,
+    "browserProfileDataPersisted": false,
+    "requestBodiesPersisted": false,
+    "responseBodiesPersisted": false,
+    "browserStorageRead": false,
+    "cloudflareDynamicValuesPersisted": false,
+    "rawPromptOrResponsePersisted": false,
+    "rawPromptPersisted": false,
+    "rawAssistantTextPersisted": false,
+    "rawTitlePersisted": false,
+    "controlledPromptOrResponsePersisted": false,
+    "rawToolInputOrResultPersisted": false,
+    "rawCitationPayloadPersisted": false,
+    "pathIdentifiersGeneralized": true,
+    "streamBodyPartial": false,
+    "omittedCredentialHeaderNames": []
+  }
+}

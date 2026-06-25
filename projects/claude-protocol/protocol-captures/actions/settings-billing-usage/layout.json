@@ -1,0 +1,51 @@
+{
+  "source": "local-controlled-contract",
+  "viewportMatrix": [
+    {
+      "width": 1440,
+      "height": 900,
+      "dialogWidth": 860,
+      "sidebarWidth": 260,
+      "contentMaxWidth": 560
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "dialogWidth": 840,
+      "sidebarWidth": 250,
+      "contentMaxWidth": 540
+    },
+    {
+      "width": 900,
+      "height": 1100,
+      "dialogWidth": 820,
+      "sidebarWidth": 240,
+      "contentMaxWidth": 520
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "dialogWidth": 390,
+      "sidebarWidth": 390,
+      "contentMaxWidth": 342
+    }
+  ],
+  "controlStates": {
+    "billingAdjustPlan": [
+      "default",
+      "hover",
+      "focus-visible"
+    ],
+    "usageCreditSwitch": [
+      "off",
+      "hover",
+      "focus-visible",
+      "disabled"
+    ],
+    "usageMeters": [
+      "zero",
+      "partial",
+      "inactive"
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "source": "local-controlled-contract",
+  "viewportMatrix": [
+    {
+      "width": 1440,
+      "height": 900,
+      "sidebarWidth": 280,
+      "mainInsetLeft": 280,
+      "composerMaxWidth": 760,
+      "composerBottom": 24,
+      "contentMaxWidth": 900
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "sidebarWidth": 268,
+      "mainInsetLeft": 268,
+      "composerMaxWidth": 720,
+      "composerBottom": 20,
+      "contentMaxWidth": 860
+    },
+    {
+      "width": 900,
+      "height": 1100,
+      "sidebarWidth": 240,
+      "mainInsetLeft": 240,
+      "composerMaxWidth": 620,
+      "composerBottom": 20,
+      "contentMaxWidth": 620
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "sidebarWidth": 0,
+      "mainInsetLeft": 0,
+      "composerMaxWidth": 358,
+      "composerBottom": 14,
+      "contentMaxWidth": 358
+    }
+  ],
+  "controlStates": {
+    "sidebarButtons": [
+      "default",
+      "hover",
+      "focus-visible",
+      "active"
+    ],
+    "composerButtons": [
+      "default",
+      "hover",
+      "focus-visible",
+      "disabled"
+    ],
+    "routeReloadKeepsLayoutStable": true
+  }
+}

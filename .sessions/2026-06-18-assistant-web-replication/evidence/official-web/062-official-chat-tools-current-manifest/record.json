@@ -1,0 +1,210 @@
+{
+  "id": "062-official-chat-tools-current-manifest",
+  "capturedAt": "2026-06-19T20:55:00+08:00",
+  "source": "logged-in official Claude web via in-app browser CDP Network requestWillBeSent postData",
+  "privacy": {
+    "rawCookiesPersisted": false,
+    "authorizationValuesPersisted": false,
+    "accountIdentifiersPersisted": false,
+    "organizationIdentifiersPersisted": false,
+    "conversationIdentifiersPersisted": false,
+    "promptOrResponseTextPersisted": false,
+    "rawToolDescriptionsPersisted": false,
+    "notes": "The request body was parsed in memory. Evidence records public tool names, order, key shape, schema property names, enum values, and numeric constraints; long official prose descriptions are not persisted."
+  },
+  "completionRequest": {
+    "method": "POST",
+    "urlPattern": "https://claude.ai/api/organizations/[uuid]/chat_conversations/[uuid]/completion",
+    "toolCount": 13,
+    "tools": [
+      {
+        "index": 0,
+        "keys": [
+          "name",
+          "description",
+          "input_schema",
+          "integration_name",
+          "is_mcp_app"
+        ],
+        "name": "show_widget",
+        "integration_name": "visualize",
+        "is_mcp_app": true,
+        "descriptionLength": 648,
+        "inputSchema": {
+          "type": "object",
+          "required": [
+            "loading_messages",
+            "title",
+            "widget_code"
+          ],
+          "properties": {
+            "loading_messages": {
+              "type": "array",
+              "itemType": "string",
+              "minItems": 1,
+              "maxItems": 4
+            },
+            "title": {
+              "type": "string"
+            },
+            "widget_code": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "index": 1,
+        "keys": [
+          "name",
+          "description",
+          "input_schema",
+          "integration_name",
+          "is_mcp_app"
+        ],
+        "name": "read_me",
+        "integration_name": "visualize",
+        "is_mcp_app": false,
+        "descriptionLength": 348,
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "modules": {
+              "type": "array",
+              "itemType": "string"
+            },
+            "platform": {
+              "type": "string",
+              "enum": [
+                "mobile",
+                "desktop",
+                "unknown"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "index": 2,
+        "keys": [
+          "type",
+          "name"
+        ],
+        "type": "web_search_v0",
+        "name": "web_search"
+      },
+      {
+        "index": 3,
+        "keys": [
+          "type",
+          "name"
+        ],
+        "type": "artifacts_v0",
+        "name": "artifacts"
+      },
+      {
+        "index": 4,
+        "keys": [
+          "type",
+          "name"
+        ],
+        "type": "repl_v0",
+        "name": "repl"
+      },
+      {
+        "index": 5,
+        "keys": [
+          "type",
+          "name"
+        ],
+        "type": "widget",
+        "name": "weather_fetch"
+      },
+      {
+        "index": 6,
+        "keys": [
+          "type",
+          "name"
+        ],
+        "type": "widget",
+        "name": "recipe_display_v0"
+      },
+      {
+        "index": 7,
+        "keys": [
+          "type",
+          "name"
+        ],
+        "type": "widget",
+        "name": "places_map_display_v0"
+      },
+      {
+        "index": 8,
+        "keys": [
+          "type",
+          "name"
+        ],
+        "type": "widget",
+        "name": "message_compose_v1"
+      },
+      {
+        "index": 9,
+        "keys": [
+          "type",
+          "name"
+        ],
+        "type": "widget",
+        "name": "ask_user_input_v0"
+      },
+      {
+        "index": 10,
+        "keys": [
+          "type",
+          "name"
+        ],
+        "type": "widget",
+        "name": "recommend_claude_apps"
+      },
+      {
+        "index": 11,
+        "keys": [
+          "type",
+          "name"
+        ],
+        "type": "widget",
+        "name": "places_search"
+      },
+      {
+        "index": 12,
+        "keys": [
+          "type",
+          "name"
+        ],
+        "type": "widget",
+        "name": "fetch_sports_data"
+      }
+    ]
+  },
+  "implementationBoundary": {
+    "safeToPersist": [
+      "tool order",
+      "tool names",
+      "tool type values",
+      "schema property names",
+      "schema primitive types",
+      "enum values",
+      "required lists",
+      "minItems",
+      "maxItems"
+    ],
+    "notPersisted": [
+      "prompt text",
+      "response text",
+      "credential-bearing headers",
+      "device ids",
+      "organization ids",
+      "conversation ids",
+      "long official prose descriptions"
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "id": "startup-reload-official-2026-06-21",
+  "surface": "workspace",
+  "route": "/projects",
+  "action": "reload official Claude Projects page and capture startup fan-out",
+  "createdAt": "2026-06-20T23:37:42.48Z",
+  "source": "official-live-shape-only",
+  "viewportMatrix": [
+    {
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "width": 900,
+      "height": 1100
+    },
+    {
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "safety": {
+    "credentialValuesPersisted": false,
+    "browserProfileDataPersisted": false,
+    "requestBodiesPersisted": false,
+    "responseBodiesPersisted": false,
+    "browserStorageRead": false,
+    "officialVisibleTextPersisted": false,
+    "dynamicIdentifiersRedacted": true,
+    "controlledPromptOrResponseMayBePersisted": false,
+    "omittedCredentialHeaderNames": [],
+    "cloudflareDynamicValuesPersisted": false
+  },
+  "notes": "Official Chrome startup reload shape-only capture. Raw DOM text, header values, request bodies, response bodies, and dynamic identifiers are not persisted."
+}

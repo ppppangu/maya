@@ -1,0 +1,38 @@
+{
+  "id": "official-live-incognito-followup-chrome-2026-06-24",
+  "surface": "chat",
+  "route": "/new?incognito=",
+  "action": "Google Chrome logged-in official incognito temporary chat follow-up request and SSE shape capture",
+  "createdAt": "2026-06-23T20:24:40.467Z",
+  "source": "official-live-shape-only",
+  "browser": "google-chrome-extension",
+  "captureMode": "official-live-shape-only-safe-summary",
+  "scenario": "incognito_followup",
+  "requestedRoutes": [
+    "/new?incognito="
+  ],
+  "observedBoundaries": {
+    "incognitoEntry": "/new?incognito=",
+    "completionEndpoint": "/api/organizations/:organizationId/chat_conversations/:conversationId/completion",
+    "followupRequestShape": "parent_message_uuid without create_conversation_params",
+    "followupStreamShape": "message_start without conversation_ready"
+  },
+  "safety": {
+    "credentialValuesPersisted": false,
+    "browserProfileDataPersisted": false,
+    "requestBodiesPersisted": false,
+    "responseBodiesPersisted": false,
+    "browserStorageRead": false,
+    "cloudflareDynamicValuesPersisted": false,
+    "rawPromptOrResponsePersisted": false,
+    "rawPromptPersisted": false,
+    "rawAssistantTextPersisted": false,
+    "rawTitlePersisted": false,
+    "controlledPromptOrResponseMayBePersisted": false,
+    "rawToolInputOrResultPersisted": false,
+    "rawCitationPayloadPersisted": false,
+    "pathIdentifiersGeneralized": true,
+    "omittedCredentialHeaderNames": [],
+    "screenshotPersisted": false
+  }
+}

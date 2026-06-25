@@ -1,0 +1,45 @@
+{
+  "id": "projects-list-detail",
+  "surface": "projects",
+  "route": "/projects,/project/:id",
+  "action": "exercise controlled projects list and detail lifecycle",
+  "createdAt": "2026-06-23T09:53:47.679Z",
+  "source": "local-controlled-projects-lifecycle",
+  "viewportMatrix": [
+    {
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "width": 900,
+      "height": 1100
+    },
+    {
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "safety": {
+    "credentialValuesPersisted": false,
+    "browserProfileDataPersisted": false,
+    "controlledPromptOrResponseMayBePersisted": true,
+    "omittedCredentialHeaderNames": []
+  },
+  "screenshot": {
+    "path": "projects/claude-protocol/protocol-captures/actions/projects-list-detail/screenshot.png",
+    "route": "/project/proj-evidence-review",
+    "viewport": {
+      "width": 1707,
+      "height": 876
+    },
+    "source": "local-controlled-projects-browser-smoke",
+    "origin": "local-localhost-controlled",
+    "officialClaudeAi": false
+  },
+  "browserSmokeRunId": "mqthg1v7-edb38aa0",
+  "notes": "Controlled local projects list/detail lifecycle capture."
+}

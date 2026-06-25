@@ -1,0 +1,93 @@
+{
+  "projectsRoute": {
+    "route": "/projects",
+    "ariaLabel": "Projects",
+    "heading": "Projects",
+    "searchPlaceholder": "Search projects...",
+    "sortMenu": {
+      "triggerLabel": "Sort projects",
+      "options": [
+        "Last updated",
+        "Date created"
+      ],
+      "selectedStateAttribute": "aria-current"
+    },
+    "primaryAction": "New project",
+    "createDialog": {
+      "ariaLabel": "Create a project",
+      "fields": [
+        "What are you working on?",
+        "What are you trying to achieve?"
+      ],
+      "submitLabel": "Create project"
+    },
+    "rowMenuItems": [
+      "Star",
+      "Edit details",
+      "Archive",
+      "Delete"
+    ],
+    "rowMenuInteractions": {
+      "editDetails": {
+        "opensDialog": "Edit project details",
+        "fields": [
+          "Name",
+          "Description"
+        ],
+        "submitLabel": "Save",
+        "mutation": "PUT /api/organizations/:organizationId/projects/:projectId",
+        "shortcutRenameRemoved": true
+      }
+    }
+  },
+  "projectDetailRoute": {
+    "route": "/project/proj-mqqgvrno-k6zx6d",
+    "headingBeforeUpdate": "Controlled projects lifecycle",
+    "headingAfterUpdate": "Controlled projects lifecycle renamed",
+    "actionLabels": [
+      "More options for project",
+      "Star project",
+      "Add files or project context",
+      "Project chat settings"
+    ],
+    "composer": {
+      "ariaLabel": "Project prompt",
+      "visiblePrompt": "How can I help you today?",
+      "sourceRoute": "/project/proj-mqqgvrno-k6zx6d",
+      "destinationRoute": "/chat/:conversationId",
+      "expectedCompletionField": "create_conversation_params.project_uuid",
+      "parityNote": "Project prompt submits directly from the project detail composer, matching official project chat evidence."
+    },
+    "sidePanel": {
+      "ariaLabel": "Project context",
+      "sections": [
+        "Instructions",
+        "Files"
+      ],
+      "knowledgeCreateDialogAriaLabel": "Add project content"
+    }
+  },
+  "focusAndInteractionStates": {
+    "clickableControls": [
+      "Sort projects",
+      "New project",
+      "More options for project row",
+      "Star",
+      "Edit details",
+      "Archive",
+      "Delete",
+      "Project prompt",
+      "Add files or project context",
+      "Project chat settings",
+      "Edit instructions",
+      "Remove project knowledge"
+    ],
+    "statesCaptured": [
+      "default",
+      "hover",
+      "focus-visible",
+      "aria-expanded",
+      "disabled create-submit"
+    ]
+  }
+}

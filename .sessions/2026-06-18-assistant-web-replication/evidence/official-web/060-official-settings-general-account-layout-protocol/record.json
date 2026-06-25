@@ -1,0 +1,109 @@
+{
+  "capturedAt": "2026-06-19T11:54:00.000Z",
+  "source": "claude.ai logged-in browser, sanitized visible DOM and CDP event shapes only",
+  "proxyRequired": true,
+  "privacy": {
+    "persistedCookies": false,
+    "persistedTokens": false,
+    "persistedRequestBodies": false,
+    "persistedResponseBodies": false,
+    "redactedAccountIdentity": true,
+    "redactedChatContent": true
+  },
+  "general": {
+    "hash": "#settings/general",
+    "viewport": {
+      "width": 1707,
+      "height": 876
+    },
+    "dialog": {
+      "x": 374,
+      "y": 78,
+      "width": 960,
+      "height": 720
+    },
+    "nav": {
+      "x": 374,
+      "y": 78,
+      "width": 192,
+      "height": 720
+    },
+    "searchInput": {
+      "x": 426,
+      "y": 96,
+      "width": 119,
+      "height": 20
+    },
+    "closeButton": {
+      "x": 1290,
+      "y": 90,
+      "width": 32,
+      "height": 32
+    },
+    "navItems": [
+      { "label": "General", "current": true, "rect": { "x": 386, "y": 172, "width": 167, "height": 32 } },
+      { "label": "Account", "current": false, "rect": { "x": 386, "y": 205, "width": 167, "height": 32 } },
+      { "label": "Privacy", "current": false, "rect": { "x": 386, "y": 238, "width": 167, "height": 32 } },
+      { "label": "Billing", "current": false, "rect": { "x": 386, "y": 271, "width": 167, "height": 32 } },
+      { "label": "Usage", "current": false, "rect": { "x": 386, "y": 304, "width": 167, "height": 32 } },
+      { "label": "Capabilities", "current": false, "rect": { "x": 386, "y": 337, "width": 167, "height": 32 } },
+      { "label": "Connectors", "current": false, "rect": { "x": 386, "y": 370, "width": 167, "height": 32 } },
+      { "label": "Claude Code", "current": false, "rect": { "x": 386, "y": 403, "width": 167, "height": 32 } },
+      { "label": "Claude in Chrome", "current": false, "rect": { "x": 386, "y": 436, "width": 167, "height": 32 } }
+    ],
+    "headings": [
+      { "label": "Profile", "rect": { "x": 590, "y": 138, "width": 48, "height": 20 } },
+      { "label": "Preferences", "rect": { "x": 590, "y": 621, "width": 89, "height": 20 } },
+      { "label": "Voice", "rect": { "x": 590, "y": 879, "width": 40, "height": 20 } },
+      { "label": "Notifications", "rect": { "x": 590, "y": 1124, "width": 95, "height": 20 } }
+    ],
+    "firstViewportRows": [
+      { "label": "Avatar", "rect": { "x": 590, "y": 174, "width": 710, "height": 65 } },
+      { "label": "Full name", "rect": { "x": 590, "y": 239, "width": 710, "height": 57 } },
+      { "label": "What should Claude call you?", "rect": { "x": 590, "y": 295, "width": 710, "height": 57 } },
+      { "label": "What best describes your work?", "rect": { "x": 590, "y": 352, "width": 710, "height": 57 } },
+      { "label": "Instructions for Claude", "rect": { "x": 590, "y": 409, "width": 710, "height": 173 } }
+    ],
+    "requestShapes": [
+      { "method": "GET", "path": "/api/organizations/:organizationId/memory/settings" },
+      { "method": "GET", "path": "/api/organizations/:organizationId/kyc_status" },
+      { "method": "GET", "path": "/api/account_profile" },
+      { "method": "GET", "path": "/api/organizations/:organizationId/notification/preferences" },
+      { "method": "POST", "path": "/api/auth/token_bakeoff" }
+    ],
+    "responseShapes": [
+      { "status": 200, "path": "/api/organizations/:organizationId/memory/settings" },
+      { "status": 200, "path": "/api/organizations/:organizationId/kyc_status" },
+      { "status": 200, "path": "/api/account_profile" },
+      { "status": 200, "path": "/api/organizations/:organizationId/notification/preferences" },
+      { "status": 204, "path": "/api/auth/token_bakeoff" }
+    ]
+  },
+  "account": {
+    "hash": "#settings/account",
+    "dialog": {
+      "x": 374,
+      "y": 78,
+      "width": 960,
+      "height": 720
+    },
+    "navCurrent": "Account",
+    "headings": [
+      { "label": "Account", "rect": { "x": 590, "y": 138, "width": 61, "height": 20 } },
+      { "label": "Active sessions", "rect": { "x": 590, "y": 370, "width": 113, "height": 20 } }
+    ],
+    "firstViewportRows": [
+      { "label": "Log out of all devices", "rect": { "x": 590, "y": 174, "width": 720, "height": 53 }, "action": "Log out" },
+      { "label": "Delete account", "rect": { "x": 590, "y": 227, "width": 720, "height": 57 }, "action": "Delete account" },
+      { "label": "Organization ID", "rect": { "x": 590, "y": 283, "width": 720, "height": 47 }, "action": "Copy organization ID" }
+    ],
+    "requestShapes": [
+      { "method": "GET", "path": "/api/account/deletion-allowed" },
+      { "method": "GET", "path": "/api/auth/sessions/list-active?page=1&per_page=10&application_slug=claude-ai" }
+    ],
+    "responseShapes": [
+      { "status": 200, "path": "/api/account/deletion-allowed" },
+      { "status": 200, "path": "/api/auth/sessions/list-active?page=1&per_page=10&application_slug=claude-ai" }
+    ]
+  }
+}

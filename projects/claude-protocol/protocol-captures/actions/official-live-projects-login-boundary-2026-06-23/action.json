@@ -1,0 +1,24 @@
+{
+  "id": "official-live-projects-login-boundary-2026-06-23",
+  "surface": "projects",
+  "route": "/projects",
+  "action": "open official Claude Projects in in-app browser and capture current route-boundary shape",
+  "createdAt": "2026-06-22T16:04:33.374Z",
+  "source": "official-live-shape-only",
+  "viewportMatrix": [
+    {
+      "width": 1280,
+      "height": 720
+    }
+  ],
+  "safety": {
+    "credentialValuesPersisted": false,
+    "browserProfileDataPersisted": false,
+    "controlledPromptOrResponseMayBePersisted": false,
+    "omittedCredentialHeaderNames": [],
+    "requestBodiesPersisted": false,
+    "responseBodiesPersisted": false,
+    "browserStorageRead": false,
+    "cloudflareDynamicValuesPersisted": false
+  }
+}

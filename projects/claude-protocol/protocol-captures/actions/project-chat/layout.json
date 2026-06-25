@@ -1,0 +1,33 @@
+{
+  "source": "local-controlled-contract",
+  "viewportMatrix": [
+    {
+      "width": 1440,
+      "height": 900,
+      "mainColumnMinWidth": 620,
+      "sidePanelWidth": 336,
+      "composerCardMinHeight": 132
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "mainColumnMinWidth": 560,
+      "sidePanelWidth": 320,
+      "composerCardMinHeight": 132
+    },
+    {
+      "width": 900,
+      "height": 1100,
+      "mainColumnMinWidth": 520,
+      "sidePanelWidth": 300,
+      "composerCardMinHeight": 132
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "mainColumnMinWidth": 342,
+      "sidePanelWidth": 342,
+      "composerCardMinHeight": 132
+    }
+  ]
+}

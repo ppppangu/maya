@@ -1,0 +1,115 @@
+{
+  "body": {
+    "h": 932,
+    "w": 1707.33
+  },
+  "detailAnchors": {
+    "addContentButton": null,
+    "chatsHeading": {
+      "rect": {
+        "h": 932,
+        "w": 288,
+        "x": 0,
+        "y": 0
+      },
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+        "borderRadius": "0px",
+        "color": "rgb(11, 11, 11)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "21px"
+      },
+      "text": "Chats in this project"
+    },
+    "composer": {
+      "rect": {
+        "h": 1,
+        "w": 1,
+        "x": 1260.1,
+        "y": 549.79
+      },
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "rgb(11, 11, 11)",
+        "borderRadius": "0px",
+        "color": "rgb(11, 11, 11)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "21px"
+      },
+      "text": ""
+    },
+    "instructionsButton": null,
+    "manageAccessButton": null,
+    "projectKnowledgeHeading": {
+      "rect": {
+        "h": 932,
+        "w": 1707.33,
+        "x": 0,
+        "y": 0
+      },
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "rgb(31, 31, 30)",
+        "borderRadius": "0px",
+        "color": "rgb(18, 18, 18)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "24px"
+      },
+      "text": "Project knowledge"
+    },
+    "projectTitle": {
+      "rect": {
+        "h": 31.2,
+        "w": 192,
+        "x": 384.67,
+        "y": 122
+      },
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+        "borderRadius": "0px",
+        "color": "rgb(55, 55, 52)",
+        "fontFamily": "\"Anthropic Serif\", Georgia, \"Arial Hebrew\", \"Noto Sans Hebrew\", \"Times New Roman\", Times, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", \"PingFang TC\", \"Microsoft JhengHei\", \"Noto Sans CJK TC\", \"Hiragino Sans\", \"Yu Gothic\", Meiryo, \"Noto Sans CJK JP\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", \"Noto Sans CJK KR\", serif",
+        "fontSize": "24px",
+        "fontWeight": "500",
+        "lineHeight": "31.2px"
+      },
+      "text": "[redacted official visible text]"
+    },
+    "sidebarProjectsLink": {
+      "rect": {
+        "h": 32,
+        "w": 261.33,
+        "x": 8,
+        "y": 122.67
+      },
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "rgba(0, 0, 0, 0)",
+        "borderRadius": "9px",
+        "color": "rgb(55, 55, 52)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "fontSize": "12px",
+        "fontWeight": "430",
+        "lineHeight": "16px"
+      },
+      "text": "Projects"
+    }
+  },
+  "source": "official-live-shape-only",
+  "viewport": {
+    "devicePixelRatio": 1.5,
+    "height": 932,
+    "width": 1707
+  },
+  "route": "/project/:project_uuid",
+  "screenshotPersisted": false,
+  "officialScreenshotOmittedReason": "raw official project/chat titles are not persisted in shape-only evidence"
+}

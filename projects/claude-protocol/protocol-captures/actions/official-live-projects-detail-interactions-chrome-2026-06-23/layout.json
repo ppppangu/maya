@@ -1,0 +1,702 @@
+{
+  "viewport": {
+    "devicePixelRatio": 1.5,
+    "height": 932,
+    "width": 1707
+  },
+  "route": "/project/:project_uuid",
+  "screenshotPersisted": false,
+  "anchors": {
+    "topbarButtons": [
+      {
+        "aria": "More options",
+        "rect": {
+          "h": 28,
+          "w": 28,
+          "x": 1034,
+          "y": 120
+        },
+        "role": null,
+        "tag": "button",
+        "text": "[official-glyph]",
+        "visible": true
+      },
+      {
+        "aria": "Star project",
+        "rect": {
+          "h": 28,
+          "w": 28,
+          "x": 1066,
+          "y": 120
+        },
+        "role": null,
+        "tag": "button",
+        "text": "[official-glyph]",
+        "visible": true
+      },
+      {
+        "aria": "Add files",
+        "rect": {
+          "h": 32,
+          "w": 32,
+          "x": 401.33,
+          "y": 274.66
+        },
+        "role": null,
+        "tag": "button",
+        "text": "[official-glyph]",
+        "visible": true
+      },
+      {
+        "aria": "Add files",
+        "rect": {
+          "h": 28,
+          "w": 28,
+          "x": 1542,
+          "y": 223.96
+        },
+        "role": null,
+        "tag": "button",
+        "text": "[official-glyph]",
+        "visible": true
+      }
+    ],
+    "actionMenu": {
+      "menu": {
+        "aria": "[redacted official visible text]",
+        "rect": {
+          "h": 113,
+          "w": 129.8,
+          "x": 932,
+          "y": 154
+        },
+        "role": "menu",
+        "style": {
+          "backgroundColor": "rgb(255, 255, 255)",
+          "borderRadius": "12px",
+          "boxShadow": "[present]",
+          "color": "rgb(11, 11, 11)",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20px"
+        }
+      },
+      "items": [
+        {
+          "rect": {
+            "h": 32,
+            "w": 121.8,
+            "x": 936,
+            "y": 158
+          },
+          "role": "menuitem",
+          "style": {
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "8px",
+            "color": "rgb(11, 11, 11)",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "lineHeight": "20px"
+          },
+          "tag": "div",
+          "text": "Edit details",
+          "visible": true
+        },
+        {
+          "rect": {
+            "h": 32,
+            "w": 121.8,
+            "x": 936,
+            "y": 199
+          },
+          "role": "menuitem",
+          "style": {
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "8px",
+            "color": "rgb(11, 11, 11)",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "lineHeight": "20px"
+          },
+          "tag": "div",
+          "text": "Archive",
+          "visible": true
+        },
+        {
+          "rect": {
+            "h": 32,
+            "w": 121.8,
+            "x": 936,
+            "y": 231
+          },
+          "role": "menuitem",
+          "style": {
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "8px",
+            "color": "rgb(142, 38, 38)",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "lineHeight": "20px"
+          },
+          "tag": "div",
+          "text": "Delete",
+          "visible": true
+        }
+      ]
+    },
+    "editDetailsDialog": {
+      "present": true,
+      "dialog": {
+        "aria": "",
+        "rect": {
+          "h": 352.8,
+          "w": 509.6,
+          "x": 598.87,
+          "y": 289.6
+        },
+        "role": "dialog",
+        "style": {
+          "backgroundColor": "rgb(255, 255, 255)",
+          "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+          "borderRadius": "12px",
+          "color": "rgb(11, 11, 11)",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20px"
+        }
+      },
+      "visibleFields": [
+        {
+          "aria": "",
+          "placeholder": "",
+          "rect": {
+            "h": 31.36,
+            "w": 462.56,
+            "x": 622.39,
+            "y": 369.96
+          },
+          "style": {
+            "backgroundColor": "rgba(255, 255, 255, 0.5)",
+            "borderColor": "rgb(11, 11, 11)",
+            "borderRadius": "8px",
+            "color": "rgb(11, 11, 11)",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "lineHeight": "20px"
+          },
+          "tag": "input",
+          "valuePresent": true,
+          "valueRedacted": true
+        },
+        {
+          "aria": "",
+          "placeholder": "",
+          "rect": {
+            "h": 133.28,
+            "w": 462.56,
+            "x": 622.39,
+            "y": 438.56
+          },
+          "style": {
+            "backgroundColor": "rgba(255, 255, 255, 0.5)",
+            "borderColor": "rgb(11, 11, 11)",
+            "borderRadius": "8px",
+            "color": "rgb(11, 11, 11)",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "lineHeight": "20px"
+          },
+          "tag": "textarea",
+          "valuePresent": false,
+          "valueRedacted": false
+        }
+      ],
+      "buttons": [
+        {
+          "aria": "",
+          "rect": {
+            "h": 31.36,
+            "w": 69.53,
+            "x": 952.89,
+            "y": 587.52
+          },
+          "style": {
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+            "borderRadius": "8px",
+            "color": "rgb(11, 11, 11)",
+            "fontSize": "14px",
+            "fontWeight": "550",
+            "lineHeight": "20px"
+          },
+          "tag": "button",
+          "text": "Cancel",
+          "visible": true
+        },
+        {
+          "aria": "",
+          "rect": {
+            "h": 31.36,
+            "w": 54.69,
+            "x": 1030.26,
+            "y": 587.52
+          },
+          "style": {
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+            "borderRadius": "8px",
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "14px",
+            "fontWeight": "550",
+            "lineHeight": "20px"
+          },
+          "tag": "button",
+          "text": "Save",
+          "visible": true
+        }
+      ],
+      "labels": [
+        {
+          "rect": {
+            "h": 25.48,
+            "w": 431.2,
+            "x": 622.39,
+            "y": 309.2
+          },
+          "style": {
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+            "borderRadius": "0px",
+            "color": "rgb(11, 11, 11)",
+            "fontSize": "22px",
+            "fontWeight": "580",
+            "lineHeight": "26px"
+          },
+          "tag": "h2",
+          "text": "Edit details",
+          "visible": true
+        },
+        {
+          "rect": {
+            "h": 13.72,
+            "w": 462.56,
+            "x": 622.39,
+            "y": 348.4
+          },
+          "style": {
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+            "borderRadius": "0px",
+            "color": "rgb(11, 11, 11)",
+            "fontSize": "14px",
+            "fontWeight": "550",
+            "lineHeight": "14px"
+          },
+          "tag": "label",
+          "text": "[redacted official visible text]",
+          "visible": true
+        },
+        {
+          "rect": {
+            "h": 13.72,
+            "w": 462.56,
+            "x": 622.39,
+            "y": 417
+          },
+          "style": {
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+            "borderRadius": "0px",
+            "color": "rgb(11, 11, 11)",
+            "fontSize": "14px",
+            "fontWeight": "550",
+            "lineHeight": "14px"
+          },
+          "tag": "label",
+          "text": "Description",
+          "visible": true
+        }
+      ],
+      "saved": false
+    },
+    "archiveConfirm": {
+      "present": true,
+      "dialogRoleObserved": false,
+      "title": "Archive project",
+      "bodyTemplate": "Are you sure you want to archive [redacted official visible text]?",
+      "buttons": [
+        {
+          "aria": "",
+          "rect": {
+            "h": 31.36,
+            "w": 69.53,
+            "x": 873.78,
+            "y": 480.7
+          },
+          "style": {
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "8px",
+            "color": "rgb(11, 11, 11)",
+            "fontSize": "14px",
+            "fontWeight": "550",
+            "lineHeight": "20px"
+          },
+          "text": "Cancel",
+          "visible": true
+        },
+        {
+          "aria": "",
+          "rect": {
+            "h": 31.36,
+            "w": 75,
+            "x": 951.15,
+            "y": 480.7
+          },
+          "style": {
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "8px",
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "14px",
+            "fontWeight": "550",
+            "lineHeight": "20px"
+          },
+          "text": "Archive",
+          "visible": true
+        }
+      ],
+      "textNodes": [
+        {
+          "rect": {
+            "h": 25.48,
+            "w": 344.96,
+            "x": 681.19,
+            "y": 416.02
+          },
+          "style": {
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "color": "rgb(11, 11, 11)",
+            "fontSize": "22px",
+            "fontWeight": "580",
+            "lineHeight": "26px"
+          },
+          "tag": "h2",
+          "text": "Archive project",
+          "visible": true
+        },
+        {
+          "rect": {
+            "h": 19.6,
+            "w": 344.96,
+            "x": 681.19,
+            "y": 445.42
+          },
+          "style": {
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "color": "rgb(82, 81, 78)",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "lineHeight": "20px"
+          },
+          "tag": "p",
+          "text": "Are you sure you want to archive [redacted official visible text]?",
+          "visible": true
+        }
+      ],
+      "confirmed": false
+    },
+    "deleteConfirm": {
+      "present": true,
+      "title": "Delete project",
+      "bodyTemplate": "Are you sure you want to delete [redacted official visible text]?",
+      "buttons": [
+        {
+          "aria": "",
+          "rect": {
+            "h": 31.36,
+            "w": 69.53,
+            "x": 881.65,
+            "y": 480.7
+          },
+          "style": {
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "8px",
+            "color": "rgb(11, 11, 11)",
+            "fontSize": "14px",
+            "fontWeight": "550",
+            "lineHeight": "20px"
+          },
+          "text": "Cancel",
+          "visible": true
+        },
+        {
+          "aria": "",
+          "rect": {
+            "h": 31.36,
+            "w": 67.13,
+            "x": 959.02,
+            "y": 480.7
+          },
+          "style": {
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "8px",
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "14px",
+            "fontWeight": "550",
+            "lineHeight": "20px"
+          },
+          "text": "Delete",
+          "visible": true
+        }
+      ],
+      "textNodes": [
+        {
+          "rect": {
+            "h": 25.48,
+            "w": 344.96,
+            "x": 681.19,
+            "y": 416.02
+          },
+          "style": {
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "color": "rgb(11, 11, 11)",
+            "fontSize": "22px",
+            "fontWeight": "580",
+            "lineHeight": "26px"
+          },
+          "tag": "h2",
+          "text": "Delete project",
+          "visible": true
+        },
+        {
+          "rect": {
+            "h": 19.6,
+            "w": 344.96,
+            "x": 681.19,
+            "y": 445.42
+          },
+          "style": {
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "color": "rgb(82, 81, 78)",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "lineHeight": "20px"
+          },
+          "tag": "p",
+          "text": "Are you sure you want to delete [redacted official visible text]?",
+          "visible": true
+        }
+      ],
+      "confirmed": false
+    },
+    "addFilesEntrypoint": {
+      "entrypointObserved": true,
+      "entrypoint": {
+        "aria": "Add files",
+        "rect": {
+          "h": 32,
+          "w": 32,
+          "x": 401.33,
+          "y": 274.66
+        },
+        "role": null,
+        "tag": "button",
+        "text": "[official-glyph]",
+        "visible": true
+      },
+      "menuPresented": false,
+      "sampledItems": [
+        {
+          "aria": "Add files",
+          "rect": {
+            "h": 32,
+            "w": 32,
+            "x": 401.33,
+            "y": 274.66
+          },
+          "role": null,
+          "style": {
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "8px",
+            "boxShadow": "none",
+            "color": "rgb(11, 11, 11)",
+            "fontSize": "14px",
+            "fontWeight": "550",
+            "lineHeight": "20px"
+          },
+          "tag": "button",
+          "text": "[official-glyph]",
+          "visible": true
+        }
+      ],
+      "submittedUploadOrConnector": false
+    },
+    "instructionsDialog": {
+      "present": true,
+      "dialog": {
+        "aria": "",
+        "rect": {
+          "h": 499.8,
+          "w": 705.6,
+          "x": 500.87,
+          "y": 216.1
+        },
+        "role": "dialog",
+        "style": {
+          "backgroundColor": "rgb(255, 255, 255)",
+          "borderRadius": "12px",
+          "color": "rgb(11, 11, 11)",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20px"
+        }
+      },
+      "fields": [
+        {
+          "aria": "[redacted official visible text]",
+          "placeholder": "[redacted official visible text]",
+          "rect": {
+            "h": 313.6,
+            "w": 658.56,
+            "x": 524.39,
+            "y": 316.06
+          },
+          "style": {
+            "backgroundColor": "rgba(255, 255, 255, 0.5)",
+            "borderRadius": "8px",
+            "color": "rgb(11, 11, 11)",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "lineHeight": "20px"
+          },
+          "tag": "textarea",
+          "valuePresent": false,
+          "valueRedacted": false,
+          "visible": true
+        }
+      ],
+      "buttons": [
+        {
+          "aria": "",
+          "rect": {
+            "h": 118.67,
+            "w": 123.1,
+            "x": 1165.33,
+            "y": 579.96
+          },
+          "style": {
+            "backgroundColor": "rgb(255, 255, 255)",
+            "borderRadius": "0px",
+            "color": "rgb(11, 11, 11)",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "lineHeight": "21px"
+          },
+          "text": "",
+          "visible": true
+        },
+        {
+          "aria": "",
+          "rect": {
+            "h": 118.67,
+            "w": 123.1,
+            "x": 1165.33,
+            "y": 711.96
+          },
+          "style": {
+            "backgroundColor": "rgb(255, 255, 255)",
+            "borderRadius": "0px",
+            "color": "rgb(11, 11, 11)",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "lineHeight": "21px"
+          },
+          "text": "",
+          "visible": true
+        },
+        {
+          "aria": "",
+          "rect": {
+            "h": 31.36,
+            "w": 69.53,
+            "x": 968.48,
+            "y": 661.02
+          },
+          "style": {
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "8px",
+            "color": "rgb(11, 11, 11)",
+            "fontSize": "14px",
+            "fontWeight": "550",
+            "lineHeight": "20px"
+          },
+          "text": "Cancel",
+          "visible": true
+        },
+        {
+          "aria": "",
+          "rect": {
+            "h": 31.36,
+            "w": 137.1,
+            "x": 1045.85,
+            "y": 661.02
+          },
+          "style": {
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "8px",
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "14px",
+            "fontWeight": "550",
+            "lineHeight": "20px"
+          },
+          "text": "[redacted official visible text]",
+          "visible": true
+        }
+      ],
+      "textNodes": [
+        {
+          "rect": {
+            "h": 25.48,
+            "w": 658.56,
+            "x": 524.39,
+            "y": 235.7
+          },
+          "style": {
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "color": "rgb(11, 11, 11)",
+            "fontSize": "22px",
+            "fontWeight": "580",
+            "lineHeight": "26px"
+          },
+          "tag": "h2",
+          "text": "[redacted official visible text]",
+          "visible": true
+        },
+        {
+          "rect": {
+            "h": 39.2,
+            "w": 658.56,
+            "x": 524.39,
+            "y": 265.1
+          },
+          "style": {
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "color": "rgb(82, 81, 78)",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "lineHeight": "20px"
+          },
+          "tag": "p",
+          "text": "[redacted official visible text]",
+          "visible": true
+        }
+      ],
+      "saved": false
+    }
+  }
+}

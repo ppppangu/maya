@@ -1,0 +1,33 @@
+{
+  "id": "official-live-settings-privacy-chrome-2026-06-24",
+  "surface": "settings",
+  "route": "/new#settings/data-privacy-controls",
+  "finalRouteShape": "/new#settings/data-privacy-controls",
+  "action": "open official Claude Settings Privacy in Google Chrome and capture safe UI/protocol shape",
+  "createdAt": "2026-06-23T20:26:40.911Z",
+  "source": "official-live-settings-privacy-chrome-2026-06-24",
+  "origin": "official-claude-ai",
+  "officialClaudeAi": true,
+  "browser": "google-chrome-extension",
+  "captureMode": "authenticated-ui-and-protocol-shape",
+  "viewportMatrix": [
+    {
+      "width": 1707,
+      "height": 876
+    }
+  ],
+  "networkRecordCount": 30,
+  "screenshotPersisted": false,
+  "safety": {
+    "credentialValuesPersisted": false,
+    "browserProfileDataPersisted": false,
+    "controlledPromptOrResponseMayBePersisted": false,
+    "omittedCredentialHeaderNames": [],
+    "requestBodiesPersisted": false,
+    "responseBodiesPersisted": false,
+    "headerValuesPersisted": false,
+    "browserStorageRead": false,
+    "pathIdentifiersGeneralized": true,
+    "screenshotPersisted": false
+  }
+}

@@ -1,0 +1,275 @@
+{
+  "source": "official-live-shape-only",
+  "browser": "google-chrome-extension",
+  "scenario": "incognito_simple",
+  "route": "/new?incognito=",
+  "viewport": {
+    "width": 1707,
+    "height": 876,
+    "devicePixelRatio": 1.5
+  },
+  "incognito": {
+    "composer": {
+      "chatInput": {
+        "rect": {
+          "x": 488.33,
+          "y": 754.94,
+          "width": 716.67,
+          "height": 22.4
+        },
+        "style": {
+          "color": "rgb(11, 11, 11)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+          "borderRadius": "0px",
+          "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "430",
+          "lineHeight": "22.4px"
+        }
+      },
+      "addButton": {
+        "rect": {
+          "x": 484.33,
+          "y": 789.33,
+          "width": 32,
+          "height": 32
+        },
+        "style": {
+          "color": "rgb(11, 11, 11)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+          "borderRadius": "8px",
+          "fontSize": "14px",
+          "fontWeight": "550",
+          "lineHeight": "20px"
+        }
+      },
+      "modelButton": {
+        "rect": {
+          "x": 996.68,
+          "y": 789.33,
+          "width": 128.32,
+          "height": 32
+        },
+        "style": {
+          "color": "rgb(55, 55, 52)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderColor": "rgba(0, 0, 0, 0)",
+          "borderRadius": "8px",
+          "fontSize": "12px",
+          "fontWeight": "430",
+          "lineHeight": "16px"
+        }
+      },
+      "settingsButton": {
+        "rect": {
+          "x": 1133,
+          "y": 789.33,
+          "width": 32,
+          "height": 32
+        },
+        "style": {
+          "color": "rgb(55, 55, 52)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+          "borderRadius": "8px",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "21px"
+        }
+      },
+      "sendButton": {
+        "rect": {
+          "x": 1173,
+          "y": 789.33,
+          "width": 32,
+          "height": 32
+        },
+        "style": {
+          "color": "rgb(255, 255, 255)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderColor": "rgba(0, 0, 0, 0)",
+          "borderRadius": "8px",
+          "fontSize": "14px",
+          "fontWeight": "500",
+          "lineHeight": "19.6px"
+        }
+      },
+      "exitIncognitoButton": {
+        "rect": {
+          "x": 1663.33,
+          "y": 10,
+          "width": 32,
+          "height": 32
+        },
+        "style": {
+          "color": "rgb(255, 255, 255)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderColor": "rgba(0, 0, 0, 0)",
+          "borderRadius": "6px",
+          "fontSize": "14px",
+          "fontWeight": "430",
+          "lineHeight": "19.6px"
+        }
+      }
+    },
+    "messages": {
+      "user": {
+        "rect": {
+          "x": 876.51,
+          "y": 110,
+          "width": 311.16,
+          "height": 26.4
+        },
+        "rawTextPersisted": false
+      },
+      "assistant": {
+        "rawTextPersisted": false
+      }
+    },
+    "messageActions": [
+      {
+        "testid": "action-bar-edit",
+        "ariaLabel": "Edit",
+        "rect": {
+          "x": 1139.67,
+          "y": 150.4,
+          "width": 32,
+          "height": 32
+        },
+        "style": {
+          "color": "rgb(137, 135, 129)",
+          "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+          "borderRadius": "8px",
+          "fontSize": "14px",
+          "fontWeight": "550"
+        }
+      },
+      {
+        "testid": "action-bar-copy",
+        "ariaLabel": "Copy",
+        "rect": {
+          "x": 1171.67,
+          "y": 150.4,
+          "width": 32,
+          "height": 32
+        },
+        "style": {
+          "color": "rgb(137, 135, 129)",
+          "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+          "borderRadius": "8px",
+          "fontSize": "14px",
+          "fontWeight": "550"
+        }
+      },
+      {
+        "testid": "action-bar-copy",
+        "ariaLabel": "Copy",
+        "rect": {
+          "x": 483.67,
+          "y": 222.4,
+          "width": 32,
+          "height": 32
+        },
+        "style": {
+          "color": "rgb(137, 135, 129)",
+          "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+          "borderRadius": "8px",
+          "fontSize": "14px",
+          "fontWeight": "550"
+        }
+      },
+      {
+        "testid": "action-bar-read-aloud",
+        "ariaLabel": "Read aloud",
+        "rect": {
+          "x": 515.67,
+          "y": 222.4,
+          "width": 32,
+          "height": 32
+        },
+        "style": {
+          "color": "rgb(137, 135, 129)",
+          "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+          "borderRadius": "8px",
+          "fontSize": "14px",
+          "fontWeight": "550"
+        }
+      },
+      {
+        "testid": "action-bar-retry",
+        "ariaLabel": "Retry",
+        "rect": {
+          "x": 547.67,
+          "y": 222.4,
+          "width": 32,
+          "height": 32
+        },
+        "style": {
+          "color": "rgb(137, 135, 129)",
+          "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+          "borderRadius": "8px",
+          "fontSize": "14px",
+          "fontWeight": "550"
+        }
+      }
+    ],
+    "workspaceSignals": {
+      "sidebarPresent": false,
+      "incognitoUrl": true
+    }
+  },
+  "ask404": {
+    "route": "/ask",
+    "viewport": {
+      "width": 1707,
+      "height": 876
+    },
+    "heading": {
+      "rect": {
+        "x": 579.63,
+        "y": 392.8,
+        "width": 548.07,
+        "height": 40
+      },
+      "style": {
+        "color": "rgb(55, 55, 52)",
+        "fontFamily": "\"Anthropic Serif\", Georgia, \"Arial Hebrew\", \"Noto Sans Hebrew\", \"Times New Roman\", Times, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", \"PingFang TC\", \"Microsoft JhengHei\", \"Noto Sans CJK TC\", \"Hiragino Sans\", \"Yu Gothic\", Meiryo, \"Noto Sans CJK JP\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", \"Noto Sans CJK KR\", serif",
+        "fontSize": "36px",
+        "fontWeight": "400",
+        "lineHeight": "40px"
+      }
+    },
+    "subheading": {
+      "rect": {
+        "x": 579.63,
+        "y": 440.8,
+        "width": 548.07,
+        "height": 22.4
+      },
+      "style": {
+        "color": "rgb(123, 121, 116)",
+        "fontSize": "16px",
+        "fontWeight": "430",
+        "lineHeight": "22.4px"
+      }
+    },
+    "goBackHome": {
+      "rect": {
+        "x": 790.28,
+        "y": 487.2,
+        "width": 126.75,
+        "height": 36
+      },
+      "style": {
+        "color": "rgb(255, 255, 255)",
+        "borderColor": "rgba(0, 0, 0, 0)",
+        "borderRadius": "8px",
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "lineHeight": "19.6px"
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "capturedAt": "2026-06-22T15:33:00.144Z",
+  "surface": "official claude.ai projects via Codex in-app browser",
+  "startUrl": "https://claude.ai/projects",
+  "finalUrl": "https://claude.ai/login?from=logout",
+  "finalTitle": "Sign in - Claude",
+  "result": "login_boundary_after_reload",
+  "observations": [
+    "Initial direct navigation to /projects briefly rendered the authenticated Projects shell with sidebar links Home, New chat, Chats, Projects and a Loading status.",
+    "A refresh used for Network capture redirected the tab to the signed-out login/plans page.",
+    "The capture contained Datadog RUM POST requests only; no Projects workspace API fan-out was available after the redirect."
+  ],
+  "safety": {
+    "credentialHeadersPersisted": false,
+    "dynamicTraceValuesPersisted": false,
+    "requestBodiesPersisted": false
+  }
+}

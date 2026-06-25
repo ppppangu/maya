@@ -1,0 +1,109 @@
+{
+  "id": "057-official-chat-detail-action-menus",
+  "capturedAt": "2026-06-19T01:34:00+08:00",
+  "captureSource": "Logged-in official Claude chat detail page observed through Browser/Playwright with redaction",
+  "redactionPolicy": [
+    "Do not persist cookies, Authorization, CSRF, or token headers.",
+    "Replace account names, private chat titles, private project names, UUIDs, prompts, and responses with placeholders.",
+    "Do not click controls that could immediately publish, share externally, delete, star, or move official account data."
+  ],
+  "officialTopbarMoreMenu": {
+    "entry": {
+      "buttonAriaPattern": "More options for [redacted-title]",
+      "rect": {
+        "x": 447,
+        "y": 10,
+        "width": 28,
+        "height": 28
+      }
+    },
+    "menu": {
+      "role": "menu",
+      "rect": {
+        "x": 325,
+        "y": 44,
+        "width": 151,
+        "height": 145
+      },
+      "items": [
+        {
+          "label": "Star",
+          "role": "menuitem",
+          "dataTestId": "star-chat-trigger",
+          "height": 32
+        },
+        {
+          "label": "Rename",
+          "role": "menuitem",
+          "dataTestId": "rename-chat-trigger",
+          "height": 32
+        },
+        {
+          "label": "Add to project",
+          "role": "menuitem",
+          "dataTestId": "move-to-project-trigger",
+          "height": 32
+        },
+        {
+          "label": "Delete",
+          "role": "menuitem",
+          "dataTestId": "delete-chat-trigger",
+          "height": 32,
+          "separatedFromPriorItems": true
+        }
+      ]
+    }
+  },
+  "officialInlineRename": {
+    "trigger": "Topbar menu item Rename",
+    "shape": {
+      "tag": "input",
+      "ariaLabel": "Chat name",
+      "dataTestId": "name-chat",
+      "value": "[redacted-current-title]",
+      "rect": {
+        "x": 310,
+        "y": 14,
+        "width": 135,
+        "height": 20
+      }
+    },
+    "safety": "Escape was used to cancel without saving."
+  },
+  "officialMoveChatDialog": {
+    "trigger": "Topbar menu item Add to project",
+    "shape": {
+      "role": "dialog",
+      "title": "Move chat",
+      "detail": "Select a project to move this chat into.",
+      "closeAriaLabel": "Close",
+      "rect": {
+        "x": 550,
+        "y": 376,
+        "width": 520,
+        "height": 402
+      }
+    },
+    "combobox": {
+      "role": "combobox",
+      "ariaLabel": "Search or create a project",
+      "placeholder": "Search or create a project"
+    },
+    "projectOptions": {
+      "role": "option",
+      "labels": [
+        "[redacted-project]",
+        "[redacted-project]"
+      ],
+      "rowHeight": 40
+    },
+    "safety": "The dialog was closed without selecting a project."
+  },
+  "shareBoundary": {
+    "observedButton": {
+      "dataTestId": "wiggle-controls-actions-share",
+      "label": "Share"
+    },
+    "notClickedReason": "Clicking Share may create or alter externally visible sharing state; this capture records the button only. Local replica share protocol remains backend-owned and local-only."
+  }
+}

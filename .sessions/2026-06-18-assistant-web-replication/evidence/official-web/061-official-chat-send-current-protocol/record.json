@@ -1,0 +1,232 @@
+{
+  "id": "061-official-chat-send-current-protocol",
+  "capturedAt": "2026-06-19T20:23:39+08:00",
+  "source": "logged-in official Claude web via in-app browser CDP Network events",
+  "privacy": {
+    "rawCookiesPersisted": false,
+    "authorizationValuesPersisted": false,
+    "accountIdentifiersPersisted": false,
+    "organizationIdentifiersPersisted": false,
+    "conversationIdentifiersPersisted": false,
+    "promptOrResponseTextPersisted": false,
+    "notes": "Only URL patterns, method names, header names, body field names, and SSE data shapes are recorded."
+  },
+  "officialCompletionRequest": {
+    "method": "POST",
+    "urlPattern": "https://claude.ai/api/organizations/[uuid]/chat_conversations/[uuid]/completion",
+    "requestContentType": "application/json",
+    "accept": "text/event-stream",
+    "responseStatus": 200,
+    "responseContentType": "text/event-stream; charset=utf-8",
+    "headerNamesObserved": [
+      "Content-Type",
+      "Referer",
+      "User-Agent",
+      "accept",
+      "anthropic-client-platform",
+      "anthropic-device-id",
+      "sec-ch-ua",
+      "sec-ch-ua-arch",
+      "sec-ch-ua-bitness",
+      "sec-ch-ua-full-version",
+      "sec-ch-ua-full-version-list",
+      "sec-ch-ua-mobile",
+      "sec-ch-ua-model",
+      "sec-ch-ua-platform",
+      "sec-ch-ua-platform-version"
+    ],
+    "headersNotObservedOnThisCompletion": [
+      "anthropic-anonymous-id",
+      "anthropic-client-sha",
+      "anthropic-client-version",
+      "traceparent",
+      "tracestate",
+      "x-activity-session-id",
+      "x-datadog-origin",
+      "x-datadog-parent-id",
+      "x-datadog-sampling-priority",
+      "x-datadog-trace-id"
+    ],
+    "manualHeaderBoundary": "The web adapter should set content type, accept, anthropic-client-platform, and anthropic-device-id. Referer, User-Agent, and sec-ch-* are browser-owned.",
+    "bodyShape": {
+      "topLevelKeys": [
+        "prompt",
+        "timezone",
+        "locale",
+        "model",
+        "effort",
+        "thinking_mode",
+        "tools",
+        "turn_message_uuids",
+        "attachments",
+        "files",
+        "sync_sources",
+        "rendering_mode",
+        "create_conversation_params"
+      ],
+      "tools": {
+        "type": "array",
+        "observedLength": 13,
+        "sampleKeys": [
+          "name",
+          "description",
+          "input_schema",
+          "integration_name",
+          "is_mcp_app"
+        ],
+        "sampleInputSchemaShape": {
+          "type": "object",
+          "properties": {
+            "loading_messages": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": "number",
+              "maxItems": "number",
+              "description": "string"
+            },
+            "title": {
+              "type": "string",
+              "description": "string"
+            },
+            "widget_code": {
+              "type": "string",
+              "description": "string"
+            }
+          },
+          "required": {
+            "type": "array",
+            "observedLength": 3
+          }
+        }
+      },
+      "turn_message_uuids": {
+        "human_message_uuid": "uuid",
+        "assistant_message_uuid": "uuid"
+      },
+      "attachments": [],
+      "files": [],
+      "sync_sources": [],
+      "rendering_mode": "messages",
+      "create_conversation_params": {
+        "keys": [
+          "name",
+          "model",
+          "include_conversation_preferences",
+          "paprika_mode",
+          "compass_mode",
+          "tool_search_mode",
+          "is_temporary",
+          "enabled_imagine"
+        ]
+      }
+    }
+  },
+  "officialSseLifecycle": {
+    "rawBodyReadableViaCdp": true,
+    "eventNamesInOrder": [
+      "conversation_ready",
+      "message_start",
+      "content_block_start",
+      "content_block_delta",
+      "content_block_delta",
+      "content_block_stop",
+      "message_delta",
+      "message_limit",
+      "message_stop"
+    ],
+    "eventDataShapes": {
+      "conversation_ready": [
+        "type"
+      ],
+      "message_start.message": [
+        "id",
+        "type",
+        "role",
+        "model",
+        "parent_uuid",
+        "uuid",
+        "content",
+        "stop_reason",
+        "stop_sequence",
+        "stop_details",
+        "trace_id",
+        "request_id"
+      ],
+      "content_block_start.content_block": [
+        "start_timestamp",
+        "stop_timestamp",
+        "flags",
+        "type",
+        "text",
+        "citations"
+      ],
+      "content_block_delta.delta": [
+        "type",
+        "text"
+      ],
+      "content_block_stop": [
+        "type",
+        "index",
+        "stop_timestamp"
+      ],
+      "message_delta.delta": [
+        "stop_reason",
+        "stop_sequence",
+        "stop_details"
+      ],
+      "message_limit.message_limit": [
+        "type",
+        "resetsAt",
+        "remaining",
+        "perModelLimit",
+        "representativeClaim",
+        "overageDisabledReason",
+        "overageInUse",
+        "windows",
+        "resolved"
+      ],
+      "message_stop": [
+        "type"
+      ]
+    }
+  },
+  "postCompletionFollowUpRequests": [
+    {
+      "method": "GET",
+      "urlPattern": "https://claude.ai/api/organizations/[uuid]"
+    },
+    {
+      "method": "GET",
+      "urlPattern": "https://claude.ai/api/organizations/[uuid]/memory"
+    },
+    {
+      "method": "GET",
+      "urlPattern": "https://claude.ai/api/organizations/[uuid]/mcp/v2/bootstrap",
+      "responseContentType": "text/event-stream; charset=utf-8"
+    },
+    {
+      "method": "POST",
+      "urlPattern": "https://claude.ai/api/organizations/[uuid]/chat_conversations/[uuid]/title"
+    },
+    {
+      "method": "GET",
+      "urlPattern": "https://claude.ai/api/organizations/[uuid]/artifacts/[uuid]/versions?source=w",
+      "condition": "Observed when the generated conversation references an artifact id."
+    },
+    {
+      "method": "GET",
+      "urlPattern": "https://claude.ai/api/organizations/[uuid]/chat_conversations/[uuid]?tree=True&rendering_mode=messages&render_all_tools=true&consistency=eventual"
+    },
+    {
+      "method": "GET",
+      "urlPattern": "https://claude.ai/api/organizations/[uuid]/chat_conversations/[uuid]?tree=True&rendering_mode=messages&render_all_tools=true&consistency=strong"
+    }
+  ],
+  "implementationNotes": [
+    "This capture supersedes 052 for Chat completion headers and post-completion fan-out.",
+    "Tool input_schema is no longer just an empty object in official current traffic; local implementation must replace placeholder schemas with captured official rich schemas before this surface is complete.",
+    "Use normal user-like prompts for future live probes; do not persist prompt or response text in evidence."
+  ]
+}

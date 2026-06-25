@@ -1,0 +1,47 @@
+{
+  "source": "local-controlled-contract",
+  "viewportMatrix": [
+    {
+      "width": 1440,
+      "height": 900,
+      "dialogWidth": 480,
+      "publicContentMaxWidth": 760
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "dialogWidth": 460,
+      "publicContentMaxWidth": 720
+    },
+    {
+      "width": 900,
+      "height": 1100,
+      "dialogWidth": 460,
+      "publicContentMaxWidth": 680
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "dialogWidth": 358,
+      "publicContentMaxWidth": 358
+    }
+  ],
+  "controlStates": {
+    "shareButton": [
+      "default",
+      "hover",
+      "focus-visible",
+      "loading"
+    ],
+    "copyButton": [
+      "default",
+      "hover",
+      "focus-visible"
+    ],
+    "revokeButton": [
+      "default",
+      "hover",
+      "focus-visible"
+    ]
+  }
+}

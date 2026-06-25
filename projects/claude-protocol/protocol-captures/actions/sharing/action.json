@@ -1,0 +1,33 @@
+{
+  "id": "sharing",
+  "surface": "sharing",
+  "route": "/chat,/share/:id",
+  "action": "create inspect and revoke shared chat link",
+  "createdAt": "2026-06-23T09:44:01.854Z",
+  "source": "local-controlled-sharing",
+  "viewportMatrix": [
+    {
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "width": 900,
+      "height": 1100
+    },
+    {
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "safety": {
+    "credentialValuesPersisted": false,
+    "browserProfileDataPersisted": false,
+    "controlledPromptOrResponseMayBePersisted": true,
+    "omittedCredentialHeaderNames": []
+  },
+  "notes": "Controlled local shared-chat lifecycle capture."
+}

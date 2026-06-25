@@ -1,0 +1,30 @@
+{
+  "id": "official-live-projects-chrome-authenticated-2026-06-23",
+  "surface": "projects",
+  "route": "/projects",
+  "action": "open official Claude Projects in Chrome logged-in profile and capture authenticated non-credential shape",
+  "createdAt": "2026-06-23T04:15:00.000+08:00",
+  "source": "official-live-shape-only",
+  "browser": "google-chrome-extension",
+  "captureMode": "authenticated-shape-only",
+  "viewportMatrix": [
+    {
+      "width": 1707,
+      "height": 876,
+      "devicePixelRatio": 1.5
+    }
+  ],
+  "safety": {
+    "credentialValuesPersisted": false,
+    "browserProfileDataPersisted": false,
+    "controlledPromptOrResponseMayBePersisted": false,
+    "omittedCredentialHeaderNames": [],
+    "requestBodiesPersisted": false,
+    "responseBodiesPersisted": false,
+    "headerValuesPersisted": false,
+    "browserStorageRead": false,
+    "cloudflareDynamicValuesPersisted": false,
+    "pathIdentifiersGeneralized": true,
+    "unsafeBoundaryPathRecordsOmitted": 1
+  }
+}

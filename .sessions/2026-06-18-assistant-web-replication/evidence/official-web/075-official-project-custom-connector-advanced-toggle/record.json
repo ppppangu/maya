@@ -1,0 +1,361 @@
+{
+  "id": "075-official-project-custom-connector-advanced-toggle",
+  "source": "official-web",
+  "route": "https://claude.ai/project/:projectId",
+  "capturedAt": "2026-06-20T07:52:36.755Z",
+  "viewport": {
+    "height": 876,
+    "width": 1707
+  },
+  "action": "project-custom-connector-advanced-toggle",
+  "privacy": {
+    "credentialValuesPersisted": false,
+    "rawCookiesPersisted": false,
+    "rawAuthHeadersPersisted": false,
+    "screenshotPersisted": false,
+    "note": "Screenshots were used for visual confirmation only and were not persisted because the project background can contain private content."
+  },
+  "behavior": {
+    "defaultState": "advanced fields expanded",
+    "clickAdvancedOnce": "OAuth Client ID and OAuth Client Secret are visually collapsed; modal height changes from 512px to 424px.",
+    "clickAdvancedAgain": "OAuth fields expand again; modal returns to 512px.",
+    "ariaExpandedOnButton": null,
+    "networkRequestsAfterToggle": []
+  },
+  "states": {
+    "defaultExpanded": {
+      "modal": {
+        "height": 512,
+        "width": 536,
+        "x": 585.67,
+        "y": 182
+      },
+      "buttons": [
+        {
+          "text": "",
+          "rawIconText": "",
+          "ariaLabel": "Close",
+          "ariaExpanded": null,
+          "disabled": false,
+          "rect": {
+            "height": 32,
+            "width": 32,
+            "x": 1073.67,
+            "y": 198
+          }
+        },
+        {
+          "text": "Advanced settings",
+          "rawIconText": "",
+          "ariaLabel": null,
+          "ariaExpanded": null,
+          "disabled": false,
+          "rect": {
+            "height": 20,
+            "width": 142.7,
+            "x": 609.67,
+            "y": 398
+          }
+        },
+        {
+          "text": "Cancel",
+          "ariaLabel": null,
+          "ariaExpanded": null,
+          "disabled": false,
+          "rect": {
+            "height": 32,
+            "width": 70.95,
+            "x": 967.11,
+            "y": 638
+          }
+        },
+        {
+          "text": "Add",
+          "ariaLabel": null,
+          "ariaExpanded": null,
+          "disabled": true,
+          "rect": {
+            "height": 32,
+            "width": 51.6,
+            "x": 1046.06,
+            "y": 638
+          }
+        }
+      ],
+      "inputs": [
+        {
+          "placeholder": "Name",
+          "type": null,
+          "ariaInvalid": null,
+          "rect": {
+            "height": 32,
+            "width": 488,
+            "x": 609.67,
+            "y": 294
+          },
+          "visibleDomNode": true
+        },
+        {
+          "placeholder": "Remote MCP server URL",
+          "type": null,
+          "ariaInvalid": null,
+          "rect": {
+            "height": 32,
+            "width": 488,
+            "x": 609.67,
+            "y": 342
+          },
+          "visibleDomNode": true
+        },
+        {
+          "placeholder": "OAuth Client ID (optional)",
+          "type": null,
+          "ariaInvalid": null,
+          "rect": {
+            "height": 32,
+            "width": 488,
+            "x": 609.67,
+            "y": 426
+          },
+          "visibleDomNode": true
+        },
+        {
+          "placeholder": "OAuth Client Secret (optional)",
+          "type": "password",
+          "ariaInvalid": null,
+          "rect": {
+            "height": 32,
+            "width": 488,
+            "x": 609.67,
+            "y": 474
+          },
+          "visibleDomNode": true
+        }
+      ],
+      "modalTextSample": "Add custom connectorBETAConnect Claude to your data and tools. Learn more about connectors or get started with pre-built ones.Advanced settingsOnly use connectors from developers you trust. Anthropic does not control which tools developers make available and cannot verify that they will work as intended or that they won't change.Building an MCP server? Report issues and subscribe to updates hereCancelAdd"
+    },
+    "collapsed": {
+      "modal": {
+        "height": 424,
+        "width": 536,
+        "x": 585.67,
+        "y": 226
+      },
+      "buttons": [
+        {
+          "text": "",
+          "rawIconText": "",
+          "ariaLabel": "Close",
+          "ariaExpanded": null,
+          "disabled": false,
+          "rect": {
+            "height": 32,
+            "width": 32,
+            "x": 1073.67,
+            "y": 242
+          }
+        },
+        {
+          "text": "Advanced settings",
+          "rawIconText": "",
+          "ariaLabel": null,
+          "ariaExpanded": null,
+          "disabled": false,
+          "rect": {
+            "height": 20,
+            "width": 142.7,
+            "x": 609.67,
+            "y": 442
+          }
+        },
+        {
+          "text": "Cancel",
+          "ariaLabel": null,
+          "ariaExpanded": null,
+          "disabled": false,
+          "rect": {
+            "height": 32,
+            "width": 70.95,
+            "x": 967.11,
+            "y": 594
+          }
+        },
+        {
+          "text": "Add",
+          "ariaLabel": null,
+          "ariaExpanded": null,
+          "disabled": true,
+          "rect": {
+            "height": 32,
+            "width": 51.6,
+            "x": 1046.06,
+            "y": 594
+          }
+        }
+      ],
+      "inputs": [
+        {
+          "placeholder": "Name",
+          "type": null,
+          "ariaInvalid": null,
+          "rect": {
+            "height": 32,
+            "width": 488,
+            "x": 609.67,
+            "y": 338
+          },
+          "visibleDomNode": true
+        },
+        {
+          "placeholder": "Remote MCP server URL",
+          "type": null,
+          "ariaInvalid": null,
+          "rect": {
+            "height": 32,
+            "width": 488,
+            "x": 609.67,
+            "y": 386
+          },
+          "visibleDomNode": true
+        },
+        {
+          "placeholder": "OAuth Client ID (optional)",
+          "type": null,
+          "ariaInvalid": null,
+          "rect": {
+            "height": 32,
+            "width": 488,
+            "x": 609.67,
+            "y": 470
+          },
+          "visibleDomNode": true
+        },
+        {
+          "placeholder": "OAuth Client Secret (optional)",
+          "type": "password",
+          "ariaInvalid": null,
+          "rect": {
+            "height": 32,
+            "width": 488,
+            "x": 609.67,
+            "y": 518
+          },
+          "visibleDomNode": true
+        }
+      ],
+      "clippedOauthFieldParents": [],
+      "modalTextSample": "Add custom connectorBETAConnect Claude to your data and tools. Learn more about connectors or get started with pre-built ones.Advanced settingsOnly use connectors from developers you trust. Anthropic does not control which tools developers make available and cannot verify that they will work as intended or that they won't change.Building an MCP server? Report issues and subscribe to updates hereCancelAdd"
+    },
+    "reexpanded": {
+      "modal": {
+        "height": 512,
+        "width": 536,
+        "x": 585.67,
+        "y": 182
+      },
+      "buttons": [
+        {
+          "text": "",
+          "rawIconText": "",
+          "ariaLabel": "Close",
+          "ariaExpanded": null,
+          "disabled": false,
+          "rect": {
+            "height": 32,
+            "width": 32,
+            "x": 1073.67,
+            "y": 198
+          }
+        },
+        {
+          "text": "Advanced settings",
+          "rawIconText": "",
+          "ariaLabel": null,
+          "ariaExpanded": null,
+          "disabled": false,
+          "rect": {
+            "height": 20,
+            "width": 142.7,
+            "x": 609.67,
+            "y": 398
+          }
+        },
+        {
+          "text": "Cancel",
+          "ariaLabel": null,
+          "ariaExpanded": null,
+          "disabled": false,
+          "rect": {
+            "height": 32,
+            "width": 70.95,
+            "x": 967.11,
+            "y": 638
+          }
+        },
+        {
+          "text": "Add",
+          "ariaLabel": null,
+          "ariaExpanded": null,
+          "disabled": true,
+          "rect": {
+            "height": 32,
+            "width": 51.6,
+            "x": 1046.06,
+            "y": 638
+          }
+        }
+      ],
+      "inputs": [
+        {
+          "placeholder": "Name",
+          "type": null,
+          "ariaInvalid": null,
+          "rect": {
+            "height": 32,
+            "width": 488,
+            "x": 609.67,
+            "y": 294
+          },
+          "visibleDomNode": true
+        },
+        {
+          "placeholder": "Remote MCP server URL",
+          "type": null,
+          "ariaInvalid": null,
+          "rect": {
+            "height": 32,
+            "width": 488,
+            "x": 609.67,
+            "y": 342
+          },
+          "visibleDomNode": true
+        },
+        {
+          "placeholder": "OAuth Client ID (optional)",
+          "type": null,
+          "ariaInvalid": null,
+          "rect": {
+            "height": 32,
+            "width": 488,
+            "x": 609.67,
+            "y": 426
+          },
+          "visibleDomNode": true
+        },
+        {
+          "placeholder": "OAuth Client Secret (optional)",
+          "type": "password",
+          "ariaInvalid": null,
+          "rect": {
+            "height": 32,
+            "width": 488,
+            "x": 609.67,
+            "y": 474
+          },
+          "visibleDomNode": true
+        }
+      ],
+      "modalTextSample": "Add custom connectorBETAConnect Claude to your data and tools. Learn more about connectors or get started with pre-built ones.Advanced settingsOnly use connectors from developers you trust. Anthropic does not control which tools developers make available and cannot verify that they will work as intended or that they won't change.Building an MCP server? Report issues and subscribe to updates hereCancelAdd"
+    }
+  }
+}

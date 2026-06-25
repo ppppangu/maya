@@ -1,0 +1,67 @@
+{
+  "session": "2026-06-23-claude-projects-chrome-official",
+  "purpose": "Separate official Claude Projects screenshot evidence from local localhost-controlled comparison screenshots stored in the same capture session.",
+  "officialScreenshots": [
+    {
+      "path": ".sessions/2026-06-23-claude-projects-chrome-official/official-projects-chrome-viewport.png",
+      "route": "/projects",
+      "viewport": {
+        "width": 1707,
+        "height": 932,
+        "devicePixelRatio": 1.5
+      },
+      "imageFormat": "jpeg",
+      "source": "official-google-chrome-authenticated-projects-list",
+      "origin": "official-claude-ai",
+      "officialClaudeAi": true,
+      "sanitizedCompanions": [
+        ".sessions/2026-06-23-claude-projects-chrome-official/official-projects-dom-summary.json",
+        ".sessions/2026-06-23-claude-projects-chrome-official/official-projects-network-summary.json"
+      ]
+    }
+  ],
+  "localComparisonScreenshots": [
+    {
+      "path": ".sessions/2026-06-23-claude-projects-chrome-official/local-project-detail-first-viewport.png",
+      "route": "/project/:id",
+      "viewport": {
+        "width": 1707,
+        "height": 876
+      },
+      "imageFormat": "png",
+      "source": "local-controlled-project-detail-comparison",
+      "origin": "local-localhost-controlled",
+      "officialClaudeAi": false
+    },
+    {
+      "path": ".sessions/2026-06-23-claude-projects-chrome-official/local-project-detail-first-viewport-after-search-input.png",
+      "route": "/project/:id",
+      "viewport": {
+        "width": 1707,
+        "height": 876
+      },
+      "imageFormat": "png",
+      "source": "local-controlled-project-detail-comparison",
+      "origin": "local-localhost-controlled",
+      "officialClaudeAi": false
+    },
+    {
+      "path": ".sessions/2026-06-23-claude-projects-chrome-official/local-project-detail-first-viewport-after-sidebar-policy.png",
+      "route": "/project/:id",
+      "viewport": {
+        "width": 1707,
+        "height": 876
+      },
+      "imageFormat": "png",
+      "source": "local-controlled-project-detail-comparison",
+      "origin": "local-localhost-controlled",
+      "officialClaudeAi": false
+    }
+  ],
+  "rules": {
+    "doNotTreatLocalComparisonsAsOfficial": true,
+    "officialScreenshotBasenamePrefix": "official-",
+    "localComparisonBasenamePrefix": "local-",
+    "officialEvidenceCanBeComparedToLocalSmoke": true
+  }
+}

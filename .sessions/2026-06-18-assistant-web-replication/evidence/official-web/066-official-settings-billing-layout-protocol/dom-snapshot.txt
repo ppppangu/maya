@@ -1,0 +1,215 @@
+- navigation:
+  - link:
+    - /url: /new
+  - button [disabled]:
+    - generic: 
+    - generic: 
+  - link:
+    - /url: /new
+    - generic: 
+  - link:
+    - /url: /recents
+    - generic: 
+    - text: Chats
+  - link:
+    - /url: /projects
+    - generic: 
+    - text: Projects
+  - link:
+    - /url: /artifacts
+    - generic: 
+  - link:
+    - /url: /customize
+    - generic: 
+  - heading [level=2]:
+    - button:
+      - generic: 
+  - list:
+    - link:
+      - /url: /code
+      - generic: 
+    - link:
+      - /url: /design
+      - generic: 
+  - heading [level=2]:
+    - button [expanded]:
+      - generic: 
+  - list:
+    - link:
+      - /url: /chat/6519a740-605e-442a-8c2f-e4e4c3975906
+      - generic: 大模型幻觉控制在金融应用中的研究
+    - link:
+      - /url: /chat/0241b77f-6382-499d-a6c5-fd99fb49164a
+      - generic: 金融风控中的数据漂移与概念漂移监控
+    - link:
+      - /url: /chat/c9f580ac-36c3-46f8-8313-1c45e95e9055
+      - generic: 在线级联学习降低推理成本的原理
+    - link:
+      - /url: /chat/218112b6-4840-4f46-9154-84ec9c17252a
+      - generic: Protocol capture procedure
+    - link:
+      - /url: /chat/56b46645-6c6f-4d5d-af8d-4e5c06bbf76e
+      - generic: 在线集成学习与知识蒸馏的区别
+    - link:
+      - /url: /chat/21560ab7-4991-4342-9acf-26807a0d181e
+      - generic: Online cascade learning paper download
+    - link:
+      - /url: /chat/935eb0ad-6878-4171-ab72-1e49fbc6c3b7
+      - generic: Protocol verification
+    - link:
+      - /url: /chat/2b9c08d0-042d-4d68-ad98-b6596b17238e
+      - generic: Cloudflare tunnel速度优化方法
+    - link:
+      - /url: /chat/0d03ce20-d613-449a-a98d-88ddfa08bb47
+      - generic: 您好
+    - link:
+      - /url: /chat/a0efefd5-f7d2-42ee-a90e-d26e18c34e1a
+      - generic: AI在金融风控中的应用
+    - link:
+      - /url: /chat/c13b8bf8-dc3b-4c23-8904-f877a9cf69bd
+      - generic: Claude桌面端Customize功能说明
+    - link:
+      - /url: /chat/20ba6ef0-7de4-466a-b4ef-5cf124c14c07
+      - generic: 大模型驱动交易的风控机制
+    - link:
+      - /url: /chat/4f467ec5-b0d2-4736-a9e6-2317e0f50f1e
+      - generic: 向非专业老师讲解研究核心问题
+    - link:
+      - /url: /chat/fb7d48ea-2839-4a6d-917c-50d5300f5e91
+      - generic: 英文文献翻译成中文PDF的API
+    - link:
+      - /url: /chat/923d5208-edd2-442c-adbf-575b0f05ea05
+      - generic: 大模型幻觉控制与金融应用研究
+    - link:
+      - /url: /chat/58875f02-1786-41b0-b3b6-d881eb9ea26d
+      - generic: 世界神话中的幻境意象词汇
+    - link:
+      - /url: /chat/3c68e794-8504-4fa9-a951-485a180b5077
+      - generic: 远端操作ChatGPT网页的实时方案
+    - link:
+      - /url: /chat/6973953d-0d84-4a44-bf6f-26d6eb50ac50
+      - generic: Creating a personalized study plan
+    - link:
+      - /url: /chat/08cc55ae-83bb-4a67-81ff-b314cdb2d5e0
+      - generic: 论文审核与管理术语翻译
+    - link:
+      - /url: /chat/9e950004-b855-4185-bb16-dbe9e4d86427
+      - generic: 学术期刊水平评估
+    - link:
+      - /url: /chat/17661de0-10f5-496f-86ff-fb98180cf712
+      - generic: pty与虚拟沙箱的关系
+    - link:
+      - /url: /chat/e8edc39f-e94f-4db5-9fa2-f58a307d4bc4
+      - generic: MCP工具搜索文献
+    - link:
+      - /url: /chat/09add413-bee4-49a2-bbb0-2ff1c86c7fdc
+      - generic: 繁星的英文翻译
+    - link:
+      - /url: /chat/f714f97f-014e-4e06-a4c2-b2ec0d70b47b
+      - generic: oz-skills 仓库结构学习指南
+    - link:
+      - /url: /chat/eed0a08e-32bb-4a40-8976-b2d516cb7113
+      - generic: Omni流式模型的设计思路
+    - link:
+      - /url: /chat/8e766a44-3f66-41ef-b7af-757ba6464bf3
+      - generic: 应用管理研究论文方向
+    - link:
+      - /url: /chat/428a1938-9599-47e4-8126-66f1fd9b63fd
+      - generic: 词元标准需求发言稿
+    - link:
+      - /url: /chat/48ac4c30-6078-4ef8-9de5-a1790d627c77
+      - generic: cujson和simdjson对比调研
+    - link:
+      - /url: /chat/edb37edc-894d-461b-a44b-d36b57e4d0af
+      - generic: AI sensitivity analysis framework for corporate strategy
+    - link:
+      - /url: /chat/322409a3-fbb5-4f16-a6a4-82b9999b1c76
+      - generic: 转换为Word文档
+  - link:
+    - /url: /recents
+  - link:
+    - /url: /downloads
+    - generic: 
+  - button:
+    - generic: DO
+- navigation:
+  - button:
+  - generic: Customize
+  - link:
+    - /url: /customize/skills
+    - generic: Skills
+  - link:
+    - /url: /customize/connectors
+    - generic: Connectors
+  - separator
+  - generic: Personal plugins
+  - button:
+    - generic: 
+  - paragraph: Give Claude role-level expertise with plugins
+  - button:
+    - generic: Browse plugins
+- heading [level=1]: Customize Claude
+- paragraph: Skills, connectors, and plugins shape how Claude works with you.
+- button:
+  - generic: Connect your apps
+  - generic: Let Claude read and write to the tools you already use.
+- link:
+  - /url: /customize/skills
+  - generic: Create new skills
+  - generic: Teach Claude your processes, team norms, and expertise.
+- button:
+  - generic: Browse plugins
+  - generic: Add pre-built knowledge for your field.
+- region "Notifications (F8)":
+  - list:
+    - status:
+      - img "Warning"
+      - generic: Your previous message wasn't sent. You can try again.
+      - button "Close":
+- iframe
+- dialog "Settings":
+  - navigation "Settings":
+    - heading "Settings" [level=2]
+    - button:
+      - generic: 
+      - textbox "Search settings":
+        - /placeholder: Search
+    - generic: Settings
+    - list:
+      - button "General":
+        - generic: 
+        - generic: General
+      - button "Account":
+        - generic: 
+        - generic: Account
+      - button "Privacy":
+        - generic: 
+        - generic: Privacy
+      - button "Billing" [active]:
+        - generic: 
+        - generic: Billing
+      - button "Usage":
+        - generic: 
+        - generic: Usage
+      - button "Capabilities":
+        - generic: 
+        - generic: Capabilities
+      - button "Connectors":
+        - generic: 
+        - generic: Connectors
+      - button "Claude Code":
+        - generic: 
+        - generic: Claude Code
+      - button "Claude in Chrome":
+        - generic: 
+        - generic: Claude in Chrome
+  - button "Close":
+    - generic: 
+  - heading "Max plan" [level=2]
+  - paragraph: 20x more usage than Pro
+  - link "Adjust plan":
+    - /url: /upgrade?from=billing
+    - generic: Adjust plan
+  - heading "Subscribed via Android app" [level=3]:
+    - text: Subscribed via Android app
+  - paragraph: Manage subscription and view invoices on your Android device

@@ -1,0 +1,894 @@
+{
+  "id": "072-official-projects-search-empty-state",
+  "capturedAt": "2026-06-20T06:31:36.673Z",
+  "source": "official claude.ai logged-in web",
+  "route": "/projects",
+  "action": "type unmatched query in Search projects",
+  "queryShape": "[query]",
+  "viewport": {
+    "width": 1707,
+    "height": 876,
+    "dpr": 1
+  },
+  "state": {
+    "href": "https://claude.ai/projects?search=zz-project-empty-mqlzc5oy",
+    "query": "zz-project-empty-mqlzc5oy",
+    "viewport": {
+      "width": 1707,
+      "height": 876,
+      "dpr": 1
+    },
+    "bodyText": "\n\n\nNew chat\n\nChats\n\nProjects\n\nArtifacts\n\nCustomize\nProducts\n\n\nCode\n\nDesign\nRecents\n\n统一流处理和批处理的资源效率问题\n统一流处理和批处理的资源效率问题\nDAgger式在线模仿学习方法\nDAgger式在线模仿学习方法\n大模型幻觉控制在金融应用中的研究\n大模型幻觉控制在金融应用中的研究\n级联在线学习代码讲解\n级联在线学习代码讲解\n文献综述逻辑与第34章写作方案\n文献综述逻辑与第34章写作方案\nProtocol ping test\nProtocol ping test\nWindows Codex调用WSL中Claude的开源项目\nWindows Codex调用WSL中Claude的开源项目\n金融风控中的数据漂移与概念漂移监控\n金融风控中的数据漂移与概念漂移监控\n在线级联学习降低推理成本的原理\n在线级联学习降低推理成本的原理\nProtocol capture procedure\nProtocol capture procedure\n在线集成学习与知识蒸馏的区别\n在线集成学习与知识蒸馏的区别\nOnline cascade learning paper download\nOnline cascade learning paper download\nProtocol verification\nProtocol verification\nCloudflare tunnel速度优化方法\nCloudflare tunnel速度优化方法\n您好\n您好\nAI在金融风控中的应用\nAI在金融风控中的应用\nClaude桌面端Customize功能说明\nClaude桌面端Customize功能说明\n大模型驱动交易的风控机制\n大模型驱动交易的风控机制\n向非专业老师讲解研究核心问题\n向非专业老师讲解研究核心问题\n英文文献翻译成中文PDF的API\n英文文献翻译成中文PDF的API\n大模型幻觉控制与金融应用研究\n大模型幻觉控制与金融应用研究\n世界神话中的幻境意象词汇\n世界神话中的幻境意象词汇\n远端操作ChatGPT网页的实时方案\n远端操作ChatGPT网页的实时方案\nCreating a personalized study plan\nCreating a personalized study plan\n论文审核与管理术语翻译\n论文审核与管理术语翻译\n学术期刊水平评估\n学术期刊水平评估\npty与虚拟沙箱的关系\npty与虚拟沙箱的关系\nMCP工具搜索文献\nMCP工具搜索文献\n繁星的英文翻译\n繁星的英文翻译\noz-skills 仓库结构学习指南\noz-skills 仓库结构学习指南\nAll chats\n\nDO\nDavid Obi\nMax plan\nProjects\nSort by\nLast updated\n\nNew project\n\n\n\nResults update as you type. Press Down Arrow to go to results, Escape to return here.\n\nNo projects match \"zz-project-empty-mqlzc5oy\"\n\nNo projects matching “zz-project-empty-mqlzc5oy”",
+    "controls": [
+      {
+        "i": 0,
+        "tag": "NAV",
+        "role": null,
+        "aria": "Sidebar",
+        "placeholder": null,
+        "text": "   New chat  Chats  Projects  Artifacts  Customize Products   Code  Design Recents  统一流处理和批处理的资源效率问题 统一流处理和批处理的资源效率问题 DAgger式在线模仿学习方法 DAgger式在线模仿学习方法 大模型幻觉控制在金融应用中的研究 大模型幻觉控制在金融应用中的研究 级联在线学习代码讲解 级联在线学习代码讲解 文献综",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 48.79,
+          "height": 876
+        },
+        "className": "flex flex-col px-0 fixed left-0 border-r-0.5 h-screen lg:bg-gradient-to-t from-bg-200/5 to-bg-200/30 border-border-300 bg-bg-100 transition-[background-color,border-color,box-shado"
+      },
+      {
+        "i": 1,
+        "tag": "A",
+        "role": null,
+        "aria": "Home",
+        "placeholder": null,
+        "text": "",
+        "rect": {
+          "x": 16,
+          "y": 14,
+          "width": 68.33,
+          "height": 20
+        },
+        "className": "flex flex-col justify-start items-top"
+      },
+      {
+        "i": 2,
+        "tag": "svg",
+        "role": "img",
+        "aria": "Claude",
+        "placeholder": null,
+        "text": "",
+        "rect": {
+          "x": 16,
+          "y": 14,
+          "width": 68.33,
+          "height": 20
+        },
+        "className": "[object SVGAnimatedString]"
+      },
+      {
+        "i": 3,
+        "tag": "BUTTON",
+        "role": null,
+        "aria": "Open sidebar",
+        "placeholder": null,
+        "text": " ",
+        "rect": {
+          "x": 14.13,
+          "y": 8,
+          "width": 24,
+          "height": 24
+        },
+        "className": "cds-reset group/btn relative isolate inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap select-none cursor-[var(--cds-cursor-interactive)] aria-disabled:cur"
+      },
+      {
+        "i": 4,
+        "tag": "A",
+        "role": null,
+        "aria": "New chat",
+        "placeholder": null,
+        "text": " New chat",
+        "rect": {
+          "x": 8,
+          "y": 56,
+          "width": 32.13,
+          "height": 32
+        },
+        "className": "inline-flex\n  items-center\n  justify-center\n  relative\n  isolate\n  shrink-0\n  can-focus\n  select-none\n  disabled:pointer-events-none\n  disabled:opacity-50\n  disabled:shadow-none\n  "
+      },
+      {
+        "i": 5,
+        "tag": "A",
+        "role": null,
+        "aria": "Chats",
+        "placeholder": null,
+        "text": " Chats",
+        "rect": {
+          "x": 8,
+          "y": 89.67,
+          "width": 32,
+          "height": 32
+        },
+        "className": "inline-flex\n  items-center\n  justify-center\n  relative\n  isolate\n  shrink-0\n  can-focus\n  select-none\n  disabled:pointer-events-none\n  disabled:opacity-50\n  disabled:shadow-none\n  "
+      },
+      {
+        "i": 6,
+        "tag": "A",
+        "role": null,
+        "aria": "Projects",
+        "placeholder": null,
+        "text": " Projects",
+        "rect": {
+          "x": 8,
+          "y": 122.67,
+          "width": 32,
+          "height": 32
+        },
+        "className": "inline-flex\n  items-center\n  justify-center\n  relative\n  isolate\n  shrink-0\n  can-focus\n  select-none\n  disabled:pointer-events-none\n  disabled:opacity-50\n  disabled:shadow-none\n  "
+      },
+      {
+        "i": 7,
+        "tag": "A",
+        "role": null,
+        "aria": "Artifacts",
+        "placeholder": null,
+        "text": " Artifacts",
+        "rect": {
+          "x": 8,
+          "y": 155.67,
+          "width": 32,
+          "height": 32
+        },
+        "className": "inline-flex\n  items-center\n  justify-center\n  relative\n  isolate\n  shrink-0\n  can-focus\n  select-none\n  disabled:pointer-events-none\n  disabled:opacity-50\n  disabled:shadow-none\n  "
+      },
+      {
+        "i": 8,
+        "tag": "A",
+        "role": null,
+        "aria": "Customize",
+        "placeholder": null,
+        "text": " Customize",
+        "rect": {
+          "x": 8,
+          "y": 188.67,
+          "width": 32,
+          "height": 32
+        },
+        "className": "inline-flex\n  items-center\n  justify-center\n  relative\n  isolate\n  shrink-0\n  can-focus\n  select-none\n  disabled:pointer-events-none\n  disabled:opacity-50\n  disabled:shadow-none\n  "
+      },
+      {
+        "i": 9,
+        "tag": "A",
+        "role": null,
+        "aria": "Code",
+        "placeholder": null,
+        "text": " Code",
+        "rect": {
+          "x": 8,
+          "y": 264.67,
+          "width": 32,
+          "height": 32
+        },
+        "className": "inline-flex\n  items-center\n  justify-center\n  relative\n  isolate\n  shrink-0\n  can-focus\n  select-none\n  disabled:pointer-events-none\n  disabled:opacity-50\n  disabled:shadow-none\n  "
+      },
+      {
+        "i": 10,
+        "tag": "A",
+        "role": null,
+        "aria": "Design",
+        "placeholder": null,
+        "text": " Design",
+        "rect": {
+          "x": 8,
+          "y": 297.67,
+          "width": 32,
+          "height": 32
+        },
+        "className": "inline-flex\n  items-center\n  justify-center\n  relative\n  isolate\n  shrink-0\n  can-focus\n  select-none\n  disabled:pointer-events-none\n  disabled:opacity-50\n  disabled:shadow-none\n  "
+      },
+      {
+        "i": 11,
+        "tag": "A",
+        "role": null,
+        "aria": null,
+        "placeholder": null,
+        "text": "统一流处理和批处理的资源效率问题 统一流处理和批处理的资源效率问题",
+        "rect": {
+          "x": 8,
+          "y": 373.67,
+          "width": 32,
+          "height": 32
+        },
+        "className": "inline-flex\n  items-center\n  justify-center\n  relative\n  isolate\n  shrink-0\n  can-focus\n  select-none\n  disabled:pointer-events-none\n  disabled:opacity-50\n  disabled:shadow-none\n  "
+      },
+      {
+        "i": 13,
+        "tag": "A",
+        "role": null,
+        "aria": null,
+        "placeholder": null,
+        "text": "DAgger式在线模仿学习方法 DAgger式在线模仿学习方法",
+        "rect": {
+          "x": 8,
+          "y": 406.67,
+          "width": 32,
+          "height": 32
+        },
+        "className": "inline-flex\n  items-center\n  justify-center\n  relative\n  isolate\n  shrink-0\n  can-focus\n  select-none\n  disabled:pointer-events-none\n  disabled:opacity-50\n  disabled:shadow-none\n  "
+      },
+      {
+        "i": 15,
+        "tag": "A",
+        "role": null,
+        "aria": null,
+        "placeholder": null,
+        "text": "大模型幻觉控制在金融应用中的研究 大模型幻觉控制在金融应用中的研究",
+        "rect": {
+          "x": 8,
+          "y": 439.67,
+          "width": 32,
+          "height": 32
+        },
+        "className": "inline-flex\n  items-center\n  justify-center\n  relative\n  isolate\n  shrink-0\n  can-focus\n  select-none\n  disabled:pointer-events-none\n  disabled:opacity-50\n  disabled:shadow-none\n  "
+      },
+      {
+        "i": 17,
+        "tag": "A",
+        "role": null,
+        "aria": null,
+        "placeholder": null,
+        "text": "级联在线学习代码讲解 级联在线学习代码讲解",
+        "rect": {
+          "x": 8,
+          "y": 472.67,
+          "width": 32,
+          "height": 32
+        },
+        "className": "inline-flex\n  items-center\n  justify-center\n  relative\n  isolate\n  shrink-0\n  can-focus\n  select-none\n  disabled:pointer-events-none\n  disabled:opacity-50\n  disabled:shadow-none\n  "
+      },
+      {
+        "i": 19,
+        "tag": "A",
+        "role": null,
+        "aria": null,
+        "placeholder": null,
+        "text": "文献综述逻辑与第34章写作方案 文献综述逻辑与第34章写作方案",
+        "rect": {
+          "x": 8,
+          "y": 505.67,
+          "width": 32,
+          "height": 32
+        },
+        "className": "inline-flex\n  items-center\n  justify-center\n  relative\n  isolate\n  shrink-0\n  can-focus\n  select-none\n  disabled:pointer-events-none\n  disabled:opacity-50\n  disabled:shadow-none\n  "
+      },
+      {
+        "i": 21,
+        "tag": "A",
+        "role": null,
+        "aria": null,
+        "placeholder": null,
+        "text": "Protocol ping test Protocol ping test",
+        "rect": {
+          "x": 8,
+          "y": 538.67,
+          "width": 32,
+          "height": 32
+        },
+        "className": "inline-flex\n  items-center\n  justify-center\n  relative\n  isolate\n  shrink-0\n  can-focus\n  select-none\n  disabled:pointer-events-none\n  disabled:opacity-50\n  disabled:shadow-none\n  "
+      },
+      {
+        "i": 23,
+        "tag": "A",
+        "role": null,
+        "aria": null,
+        "placeholder": null,
+        "text": "Windows Codex调用WSL中Claude的开源项目 Windows Codex调用WSL中Claude的开源项目",
+        "rect": {
+          "x": 8,
+          "y": 571.67,
+          "width": 32,
+          "height": 32
+        },
+        "className": "inline-flex\n  items-center\n  justify-center\n  relative\n  isolate\n  shrink-0\n  can-focus\n  select-none\n  disabled:pointer-events-none\n  disabled:opacity-50\n  disabled:shadow-none\n  "
+      },
+      {
+        "i": 25,
+        "tag": "A",
+        "role": null,
+        "aria": null,
+        "placeholder": null,
+        "text": "金融风控中的数据漂移与概念漂移监控 金融风控中的数据漂移与概念漂移监控",
+        "rect": {
+          "x": 8,
+          "y": 604.67,
+          "width": 32,
+          "height": 32
+        },
+        "className": "inline-flex\n  items-center\n  justify-center\n  relative\n  isolate\n  shrink-0\n  can-focus\n  select-none\n  disabled:pointer-events-none\n  disabled:opacity-50\n  disabled:shadow-none\n  "
+      },
+      {
+        "i": 27,
+        "tag": "A",
+        "role": null,
+        "aria": null,
+        "placeholder": null,
+        "text": "在线级联学习降低推理成本的原理 在线级联学习降低推理成本的原理",
+        "rect": {
+          "x": 8,
+          "y": 637.67,
+          "width": 32,
+          "height": 32
+        },
+        "className": "inline-flex\n  items-center\n  justify-center\n  relative\n  isolate\n  shrink-0\n  can-focus\n  select-none\n  disabled:pointer-events-none\n  disabled:opacity-50\n  disabled:shadow-none\n  "
+      },
+      {
+        "i": 29,
+        "tag": "A",
+        "role": null,
+        "aria": null,
+        "placeholder": null,
+        "text": "Protocol capture procedure Protocol capture procedure",
+        "rect": {
+          "x": 8,
+          "y": 670.67,
+          "width": 32,
+          "height": 32
+        },
+        "className": "inline-flex\n  items-center\n  justify-center\n  relative\n  isolate\n  shrink-0\n  can-focus\n  select-none\n  disabled:pointer-events-none\n  disabled:opacity-50\n  disabled:shadow-none\n  "
+      },
+      {
+        "i": 31,
+        "tag": "A",
+        "role": null,
+        "aria": null,
+        "placeholder": null,
+        "text": "在线集成学习与知识蒸馏的区别 在线集成学习与知识蒸馏的区别",
+        "rect": {
+          "x": 8,
+          "y": 703.67,
+          "width": 32,
+          "height": 32
+        },
+        "className": "inline-flex\n  items-center\n  justify-center\n  relative\n  isolate\n  shrink-0\n  can-focus\n  select-none\n  disabled:pointer-events-none\n  disabled:opacity-50\n  disabled:shadow-none\n  "
+      },
+      {
+        "i": 33,
+        "tag": "A",
+        "role": null,
+        "aria": null,
+        "placeholder": null,
+        "text": "Online cascade learning paper download Online cascade learning paper download",
+        "rect": {
+          "x": 8,
+          "y": 736.67,
+          "width": 32,
+          "height": 32
+        },
+        "className": "inline-flex\n  items-center\n  justify-center\n  relative\n  isolate\n  shrink-0\n  can-focus\n  select-none\n  disabled:pointer-events-none\n  disabled:opacity-50\n  disabled:shadow-none\n  "
+      },
+      {
+        "i": 35,
+        "tag": "A",
+        "role": null,
+        "aria": null,
+        "placeholder": null,
+        "text": "Protocol verification Protocol verification",
+        "rect": {
+          "x": 8,
+          "y": 769.67,
+          "width": 32,
+          "height": 32
+        },
+        "className": "inline-flex\n  items-center\n  justify-center\n  relative\n  isolate\n  shrink-0\n  can-focus\n  select-none\n  disabled:pointer-events-none\n  disabled:opacity-50\n  disabled:shadow-none\n  "
+      },
+      {
+        "i": 37,
+        "tag": "A",
+        "role": null,
+        "aria": null,
+        "placeholder": null,
+        "text": "Cloudflare tunnel速度优化方法 Cloudflare tunnel速度优化方法",
+        "rect": {
+          "x": 8,
+          "y": 802.67,
+          "width": 32,
+          "height": 32
+        },
+        "className": "inline-flex\n  items-center\n  justify-center\n  relative\n  isolate\n  shrink-0\n  can-focus\n  select-none\n  disabled:pointer-events-none\n  disabled:opacity-50\n  disabled:shadow-none\n  "
+      },
+      {
+        "i": 39,
+        "tag": "A",
+        "role": null,
+        "aria": null,
+        "placeholder": null,
+        "text": "您好 您好",
+        "rect": {
+          "x": 8,
+          "y": 835.67,
+          "width": 32,
+          "height": 32
+        },
+        "className": "inline-flex\n  items-center\n  justify-center\n  relative\n  isolate\n  shrink-0\n  can-focus\n  select-none\n  disabled:pointer-events-none\n  disabled:opacity-50\n  disabled:shadow-none\n  "
+      },
+      {
+        "i": 41,
+        "tag": "A",
+        "role": null,
+        "aria": null,
+        "placeholder": null,
+        "text": "AI在金融风控中的应用 AI在金融风控中的应用",
+        "rect": {
+          "x": 8,
+          "y": 868.67,
+          "width": 32,
+          "height": 32
+        },
+        "className": "inline-flex\n  items-center\n  justify-center\n  relative\n  isolate\n  shrink-0\n  can-focus\n  select-none\n  disabled:pointer-events-none\n  disabled:opacity-50\n  disabled:shadow-none\n  "
+      },
+      {
+        "i": 43,
+        "tag": "A",
+        "role": null,
+        "aria": null,
+        "placeholder": null,
+        "text": "Claude桌面端Customize功能说明 Claude桌面端Customize功能说明",
+        "rect": {
+          "x": 8,
+          "y": 901.67,
+          "width": 32,
+          "height": 32
+        },
+        "className": "inline-flex\n  items-center\n  justify-center\n  relative\n  isolate\n  shrink-0\n  can-focus\n  select-none\n  disabled:pointer-events-none\n  disabled:opacity-50\n  disabled:shadow-none\n  "
+      },
+      {
+        "i": 45,
+        "tag": "A",
+        "role": null,
+        "aria": null,
+        "placeholder": null,
+        "text": "大模型驱动交易的风控机制 大模型驱动交易的风控机制",
+        "rect": {
+          "x": 8,
+          "y": 934.67,
+          "width": 32,
+          "height": 32
+        },
+        "className": "inline-flex\n  items-center\n  justify-center\n  relative\n  isolate\n  shrink-0\n  can-focus\n  select-none\n  disabled:pointer-events-none\n  disabled:opacity-50\n  disabled:shadow-none\n  "
+      },
+      {
+        "i": 47,
+        "tag": "A",
+        "role": null,
+        "aria": null,
+        "placeholder": null,
+        "text": "向非专业老师讲解研究核心问题 向非专业老师讲解研究核心问题",
+        "rect": {
+          "x": 8,
+          "y": 967.67,
+          "width": 32,
+          "height": 32
+        },
+        "className": "inline-flex\n  items-center\n  justify-center\n  relative\n  isolate\n  shrink-0\n  can-focus\n  select-none\n  disabled:pointer-events-none\n  disabled:opacity-50\n  disabled:shadow-none\n  "
+      },
+      {
+        "i": 49,
+        "tag": "A",
+        "role": null,
+        "aria": null,
+        "placeholder": null,
+        "text": "英文文献翻译成中文PDF的API 英文文献翻译成中文PDF的API",
+        "rect": {
+          "x": 8,
+          "y": 1000.67,
+          "width": 32,
+          "height": 32
+        },
+        "className": "inline-flex\n  items-center\n  justify-center\n  relative\n  isolate\n  shrink-0\n  can-focus\n  select-none\n  disabled:pointer-events-none\n  disabled:opacity-50\n  disabled:shadow-none\n  "
+      },
+      {
+        "i": 51,
+        "tag": "A",
+        "role": null,
+        "aria": null,
+        "placeholder": null,
+        "text": "大模型幻觉控制与金融应用研究 大模型幻觉控制与金融应用研究",
+        "rect": {
+          "x": 8,
+          "y": 1033.67,
+          "width": 32,
+          "height": 32
+        },
+        "className": "inline-flex\n  items-center\n  justify-center\n  relative\n  isolate\n  shrink-0\n  can-focus\n  select-none\n  disabled:pointer-events-none\n  disabled:opacity-50\n  disabled:shadow-none\n  "
+      },
+      {
+        "i": 53,
+        "tag": "A",
+        "role": null,
+        "aria": null,
+        "placeholder": null,
+        "text": "世界神话中的幻境意象词汇 世界神话中的幻境意象词汇",
+        "rect": {
+          "x": 8,
+          "y": 1066.67,
+          "width": 32,
+          "height": 32
+        },
+        "className": "inline-flex\n  items-center\n  justify-center\n  relative\n  isolate\n  shrink-0\n  can-focus\n  select-none\n  disabled:pointer-events-none\n  disabled:opacity-50\n  disabled:shadow-none\n  "
+      },
+      {
+        "i": 55,
+        "tag": "A",
+        "role": null,
+        "aria": null,
+        "placeholder": null,
+        "text": "远端操作ChatGPT网页的实时方案 远端操作ChatGPT网页的实时方案",
+        "rect": {
+          "x": 8,
+          "y": 1099.67,
+          "width": 32,
+          "height": 32
+        },
+        "className": "inline-flex\n  items-center\n  justify-center\n  relative\n  isolate\n  shrink-0\n  can-focus\n  select-none\n  disabled:pointer-events-none\n  disabled:opacity-50\n  disabled:shadow-none\n  "
+      },
+      {
+        "i": 57,
+        "tag": "A",
+        "role": null,
+        "aria": null,
+        "placeholder": null,
+        "text": "Creating a personalized study plan Creating a personalized study plan",
+        "rect": {
+          "x": 8,
+          "y": 1132.67,
+          "width": 32,
+          "height": 32
+        },
+        "className": "inline-flex\n  items-center\n  justify-center\n  relative\n  isolate\n  shrink-0\n  can-focus\n  select-none\n  disabled:pointer-events-none\n  disabled:opacity-50\n  disabled:shadow-none\n  "
+      },
+      {
+        "i": 59,
+        "tag": "A",
+        "role": null,
+        "aria": null,
+        "placeholder": null,
+        "text": "论文审核与管理术语翻译 论文审核与管理术语翻译",
+        "rect": {
+          "x": 8,
+          "y": 1165.67,
+          "width": 32,
+          "height": 32
+        },
+        "className": "inline-flex\n  items-center\n  justify-center\n  relative\n  isolate\n  shrink-0\n  can-focus\n  select-none\n  disabled:pointer-events-none\n  disabled:opacity-50\n  disabled:shadow-none\n  "
+      },
+      {
+        "i": 61,
+        "tag": "A",
+        "role": null,
+        "aria": null,
+        "placeholder": null,
+        "text": "学术期刊水平评估 学术期刊水平评估",
+        "rect": {
+          "x": 8,
+          "y": 1198.67,
+          "width": 32,
+          "height": 32
+        },
+        "className": "inline-flex\n  items-center\n  justify-center\n  relative\n  isolate\n  shrink-0\n  can-focus\n  select-none\n  disabled:pointer-events-none\n  disabled:opacity-50\n  disabled:shadow-none\n  "
+      },
+      {
+        "i": 63,
+        "tag": "A",
+        "role": null,
+        "aria": null,
+        "placeholder": null,
+        "text": "pty与虚拟沙箱的关系 pty与虚拟沙箱的关系",
+        "rect": {
+          "x": 8,
+          "y": 1231.67,
+          "width": 32,
+          "height": 32
+        },
+        "className": "inline-flex\n  items-center\n  justify-center\n  relative\n  isolate\n  shrink-0\n  can-focus\n  select-none\n  disabled:pointer-events-none\n  disabled:opacity-50\n  disabled:shadow-none\n  "
+      },
+      {
+        "i": 65,
+        "tag": "A",
+        "role": null,
+        "aria": null,
+        "placeholder": null,
+        "text": "MCP工具搜索文献 MCP工具搜索文献",
+        "rect": {
+          "x": 8,
+          "y": 1264.67,
+          "width": 32,
+          "height": 32
+        },
+        "className": "inline-flex\n  items-center\n  justify-center\n  relative\n  isolate\n  shrink-0\n  can-focus\n  select-none\n  disabled:pointer-events-none\n  disabled:opacity-50\n  disabled:shadow-none\n  "
+      },
+      {
+        "i": 67,
+        "tag": "A",
+        "role": null,
+        "aria": null,
+        "placeholder": null,
+        "text": "繁星的英文翻译 繁星的英文翻译",
+        "rect": {
+          "x": 8,
+          "y": 1297.67,
+          "width": 32,
+          "height": 32
+        },
+        "className": "inline-flex\n  items-center\n  justify-center\n  relative\n  isolate\n  shrink-0\n  can-focus\n  select-none\n  disabled:pointer-events-none\n  disabled:opacity-50\n  disabled:shadow-none\n  "
+      },
+      {
+        "i": 69,
+        "tag": "A",
+        "role": null,
+        "aria": null,
+        "placeholder": null,
+        "text": "oz-skills 仓库结构学习指南 oz-skills 仓库结构学习指南",
+        "rect": {
+          "x": 8,
+          "y": 1330.67,
+          "width": 32,
+          "height": 32
+        },
+        "className": "inline-flex\n  items-center\n  justify-center\n  relative\n  isolate\n  shrink-0\n  can-focus\n  select-none\n  disabled:pointer-events-none\n  disabled:opacity-50\n  disabled:shadow-none\n  "
+      },
+      {
+        "i": 71,
+        "tag": "A",
+        "role": null,
+        "aria": null,
+        "placeholder": null,
+        "text": "All chats",
+        "rect": {
+          "x": 8,
+          "y": 1362.67,
+          "width": 32,
+          "height": 32
+        },
+        "className": "inline-flex\n  items-center\n  justify-center\n  relative\n  isolate\n  shrink-0\n  can-focus\n  select-none\n  disabled:pointer-events-none\n  disabled:opacity-50\n  disabled:shadow-none\n  "
+      },
+      {
+        "i": 72,
+        "tag": "A",
+        "role": null,
+        "aria": "Get apps and extensions",
+        "placeholder": null,
+        "text": "",
+        "rect": {
+          "x": 8,
+          "y": 779.33,
+          "width": 32.13,
+          "height": 32
+        },
+        "className": "inline-flex\n  items-center\n  justify-center\n  relative\n  isolate\n  shrink-0\n  can-focus\n  select-none\n  disabled:pointer-events-none\n  disabled:opacity-50\n  disabled:shadow-none\n  "
+      },
+      {
+        "i": 73,
+        "tag": "BUTTON",
+        "role": null,
+        "aria": "David Obi, Settings",
+        "placeholder": null,
+        "text": "DO David Obi Max plan",
+        "rect": {
+          "x": 0,
+          "y": 820,
+          "width": 48.13,
+          "height": 48
+        },
+        "className": "inline-flex\n  items-center\n  justify-center\n  relative\n  isolate\n  shrink-0\n  can-focus\n  select-none\n  disabled:pointer-events-none\n  disabled:opacity-50\n  disabled:shadow-none\n  "
+      },
+      {
+        "i": 74,
+        "tag": "BUTTON",
+        "role": null,
+        "aria": "Sort projects",
+        "placeholder": null,
+        "text": "Sort by Last updated ",
+        "rect": {
+          "x": 985.88,
+          "y": 64,
+          "width": 184.67,
+          "height": 32
+        },
+        "className": "cds-reset group/btn relative isolate inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap select-none cursor-[var(--cds-cursor-interactive)] aria-disabled:cur"
+      },
+      {
+        "i": 75,
+        "tag": "BUTTON",
+        "role": null,
+        "aria": null,
+        "placeholder": null,
+        "text": "New project",
+        "rect": {
+          "x": 1182.54,
+          "y": 64,
+          "width": 106.52,
+          "height": 32
+        },
+        "className": "cds-reset group/btn relative isolate inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap select-none cursor-[var(--cds-cursor-interactive)] aria-disabled:cur"
+      },
+      {
+        "i": 76,
+        "tag": "INPUT",
+        "role": "searchbox",
+        "aria": "Search projects",
+        "placeholder": "Search projects...",
+        "value": "zz-project-empty-mqlzc5oy",
+        "text": "",
+        "rect": {
+          "x": 501.06,
+          "y": 120,
+          "width": 736,
+          "height": 40
+        },
+        "className": "cds-input cds-reset min-w-0 flex-1 h-full bg-transparent border-0 p-0 outline-none text-body text-primary focus-visible:shadow-none placeholder:text-muted disabled:opacity-50"
+      },
+      {
+        "i": 77,
+        "tag": "BUTTON",
+        "role": null,
+        "aria": "Clear search",
+        "placeholder": null,
+        "text": "",
+        "rect": {
+          "x": 1255.06,
+          "y": 126,
+          "width": 28,
+          "height": 28
+        },
+        "className": "cds-reset group/btn relative isolate inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap select-none cursor-[var(--cds-cursor-interactive)] aria-disabled:cur"
+      },
+      {
+        "i": 78,
+        "tag": "P",
+        "role": "status",
+        "aria": null,
+        "placeholder": null,
+        "text": "No projects match \"zz-project-empty-mqlzc5oy\"",
+        "rect": {
+          "x": 456.06,
+          "y": 159,
+          "width": 1,
+          "height": 1
+        },
+        "className": "sr-only"
+      },
+      {
+        "i": 79,
+        "tag": "P",
+        "role": "status",
+        "aria": null,
+        "placeholder": null,
+        "text": "",
+        "rect": {
+          "x": 456.06,
+          "y": 159,
+          "width": 1,
+          "height": 1
+        },
+        "className": "sr-only"
+      },
+      {
+        "i": 80,
+        "tag": "DIV",
+        "role": "region",
+        "aria": "Notifications (F8)",
+        "placeholder": null,
+        "text": "",
+        "rect": {
+          "x": 0,
+          "y": 876,
+          "width": 1707.33,
+          "height": 0
+        },
+        "className": ""
+      }
+    ],
+    "main": [
+      {
+        "i": 0,
+        "tag": "MAIN",
+        "role": null,
+        "aria": null,
+        "text": "No projects matching “zz-project-empty-mqlzc5oy”",
+        "rect": {
+          "x": 425.06,
+          "y": 224,
+          "width": 896,
+          "height": 44
+        },
+        "className": "mx-auto mt-4 w-full flex-1 px-4 md:px-8 lg:mt-6 max-w-4xl !mt-1"
+      }
+    ]
+  },
+  "network": {
+    "captureSource": "CDP Runtime performance Resource Timing after real input event",
+    "focusedNetwork": [
+      {
+        "step": 1,
+        "method": "GET",
+        "url": "/api/organizations/:organizationId/projects_v2?limit=30&offset=0&filter=is_creator&order_by=updated_at&searchQuery=%5Bquery%5D&is_archived=false",
+        "initiatorType": "fetch",
+        "startTime": 156125.6,
+        "duration": 835.7,
+        "transferSize": 379,
+        "decodedBodySize": 75,
+        "status": null,
+        "statusSource": "official browser Resource Timing; HTTP status is not exposed",
+        "credentialValuesPersisted": false,
+        "bodyPersisted": false
+      }
+    ],
+    "endpointSet": [
+      "/api/organizations/:organizationId/projects_v2?limit=30&offset=0&filter=is_creator&order_by=updated_at&searchQuery=%5Bquery%5D&is_archived=false"
+    ]
+  },
+  "assertions": {
+    "searchInputPresent": true,
+    "queryApplied": true,
+    "projectsHeadingPresent": true,
+    "noVisibleProjectCardsForQuery": true,
+    "emptyTextObserved": true,
+    "projectSearchRequestObserved": true,
+    "projectListEmptyTextObserved": true
+  },
+  "safety": {
+    "credentialValuesPersisted": false,
+    "headerValuesPersisted": false,
+    "requestBodiesPersisted": false,
+    "responseBodiesPersisted": false,
+    "browserProfileStoragePersisted": false
+  },
+  "projectListControls": [
+    {
+      "i": 6,
+      "tag": "A",
+      "role": null,
+      "aria": "Projects",
+      "placeholder": null,
+      "text": " Projects",
+      "rect": {
+        "x": 8,
+        "y": 122.67,
+        "width": 32,
+        "height": 32
+      },
+      "className": "inline-flex\n  items-center\n  justify-center\n  relative\n  isolate\n  shrink-0\n  can-focus\n  select-none\n  disabled:pointer-events-none\n  disabled:opacity-50\n  disabled:shadow-none\n  "
+    },
+    {
+      "i": 78,
+      "tag": "P",
+      "role": "status",
+      "aria": null,
+      "placeholder": null,
+      "text": "No projects match \"zz-project-empty-mqlzc5oy\"",
+      "rect": {
+        "x": 456.06,
+        "y": 159,
+        "width": 1,
+        "height": 1
+      },
+      "className": "sr-only"
+    }
+  ],
+  "visibleEmptyText": {
+    "textShape": "No projects matching “[query]”",
+    "rect": {
+      "x": 457.06,
+      "y": 224,
+      "width": 832,
+      "height": 20
+    },
+    "style": {
+      "color": "rgb(137, 135, 129)",
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "lineHeight": "20px",
+      "textAlign": "center"
+    },
+    "source": "recaptured official geometry with equivalent unmatched query"
+  }
+}

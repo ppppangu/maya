@@ -1,0 +1,33 @@
+{
+  "id": "settings-capabilities-developer",
+  "surface": "settings",
+  "route": "/settings/capabilities,/settings/customize-connectors,/settings/developer,/settings/experience",
+  "action": "load and update capability connector claude code and chrome settings",
+  "createdAt": "2026-06-23T03:40:07.779Z",
+  "source": "local-controlled-settings-capabilities-developer",
+  "viewportMatrix": [
+    {
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "width": 900,
+      "height": 1100
+    },
+    {
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "safety": {
+    "credentialValuesPersisted": false,
+    "browserProfileDataPersisted": false,
+    "controlledPromptOrResponseMayBePersisted": true,
+    "omittedCredentialHeaderNames": []
+  },
+  "notes": "Controlled local Settings Capabilities, Connectors, Claude Code, and Claude in Chrome lifecycle capture."
+}

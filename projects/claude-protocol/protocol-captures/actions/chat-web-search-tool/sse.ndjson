@@ -1,0 +1,20 @@
+{"type":"conversation_ready"}
+{"type":"message_start","message":{"type":"message","id":"a4bd74e5-9a9a-479d-9680-010148026c56","uuid":"a4bd74e5-9a9a-479d-9680-010148026c56","role":"assistant","model":"claude-opus-4-8","content":[],"stop_reason":null,"stop_sequence":null,"stop_details":null,"parent_uuid":"76560c11-df97-4356-98da-9458894d5958","trace_id":"76560c11-df97-4356-98da-9458894d5958","request_id":"76560c11-df97-4356-98da-9458894d5958"}}
+{"type":"content_block_start","index":0,"content_block":{"start_timestamp":"2026-06-23T10:02:57.160Z","stop_timestamp":null,"flags":null,"type":"tool_use","id":"toolu_76560c11-df97-4356-98da-9458894d5958","name":"web_search","input":{},"display_content":null,"approval_options":null,"message":null}}
+{"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"{\"query\":"}}
+{"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"\"controlled protocol capture query\""}}
+{"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"}"}}
+{"type":"content_block_stop","index":0,"stop_timestamp":"2026-06-23T10:02:57.161Z"}
+{"type":"content_block_start","index":1,"content_block":{"start_timestamp":"2026-06-23T10:02:57.161Z","stop_timestamp":null,"flags":null,"type":"tool_result","tool_use_id":"toolu_76560c11-df97-4356-98da-9458894d5958","name":"web_search","content":[],"display_content":null,"structured_content":null,"meta":null,"is_error":false,"message":null}}
+{"type":"content_block_delta","index":1,"delta":{"type":"input_json_delta","partial_json":"{\"query\":\"controlled protocol capture query\",\"results\":[{\"title\":\"Controlled search result\",\"url\":\"https://example.invalid/search-result\"}]}"}}
+{"type":"content_block_stop","index":1,"stop_timestamp":"2026-06-23T10:02:57.161Z"}
+{"type":"content_block_start","index":2,"content_block":{"start_timestamp":"2026-06-23T10:02:57.161Z","stop_timestamp":null,"flags":null,"type":"text","text":"","citations":[]}}
+{"type":"content_block_delta","index":2,"delta":{"type":"text_delta","text":"I checked the controlled search tool path. "}}
+{"type":"content_block_delta","index":2,"delta":{"type":"citation_start_delta","citation":{"uuid":"cite-76560c11-df97-4356-98da-9458894d5958","title":"Controlled search result","url":"https://example.invalid/search-result","metadata":null,"origin_tool_name":"web_search","sources":[]}}}
+{"type":"content_block_delta","index":2,"delta":{"type":"text_delta","text":"The mock stream preserves text deltas, citations, and message limit metadata"}}
+{"type":"content_block_delta","index":2,"delta":{"type":"citation_end_delta","citation_uuid":"cite-76560c11-df97-4356-98da-9458894d5958"}}
+{"type":"content_block_delta","index":2,"delta":{"type":"text_delta","text":"."}}
+{"type":"content_block_stop","index":2,"stop_timestamp":"2026-06-23T10:02:57.161Z"}
+{"type":"message_delta","delta":{"stop_reason":"end_turn","stop_sequence":null,"stop_details":null}}
+{"type":"message_limit","message_limit":{"type":"within_limit","representativeClaim":"session","overageDisabledReason":"org_level_disabled","overageInUse":false,"windows":{"5h":{"status":"within_limit","resets_at":1782226977,"utilization":0.24},"7d":{"status":"within_limit","resets_at":1782813777,"utilization":0.08}},"resolved":{"status":"ok","limit":{"kind":"session","group":"session","percent":24,"severity":"normal","resets_at":"2026-06-23T15:02:57.161Z","scope":null,"is_active":true},"spend":null,"disabled_reason":"org_level_disabled","notice":null}}}
+{"type":"message_stop"}

@@ -1,0 +1,364 @@
+{
+  "id": "settings-visual",
+  "surface": "settings",
+  "route": "/new#settings/general,/new#settings/account,/new#settings/data-privacy-controls,/new#settings/billing,/new#settings/usage,/new#settings/capabilities,/new#settings/customize-skills,/new#settings/customize-connectors,/new#settings/customize-plugins,/new#settings/claude-code,/new#settings/browser-extension",
+  "action": "render Settings sections and capture responsive visual/control metrics",
+  "createdAt": "2026-06-25T12:01:19.887Z",
+  "source": "local-controlled-settings-browser-smoke",
+  "viewport": {
+    "width": 1707,
+    "height": 876
+  },
+  "routeLifecycle": {
+    "settingsGeneralPath": {
+      "pathname": "/new",
+      "hash": "#settings/general",
+      "dialogPresent": true,
+      "activeSection": "general",
+      "activeNavText": "General"
+    },
+    "rootSettingsHash": {
+      "pathname": "/new",
+      "hash": "#settings/general",
+      "dialogPresent": true,
+      "activeSection": "general",
+      "activeNavText": "General"
+    },
+    "settingsTrailingSlash": {
+      "pathname": "/new",
+      "hash": "#settings/general",
+      "dialogPresent": true,
+      "activeSection": "general",
+      "activeNavText": "General"
+    },
+    "settingsUnknownDeepPath": {
+      "pathname": "/new",
+      "hash": "#settings/general",
+      "dialogPresent": true,
+      "activeSection": "general",
+      "activeNavText": "General"
+    },
+    "legacyCustomizeHash": {
+      "pathname": "/new",
+      "hash": "#settings/general",
+      "dialogPresent": true,
+      "activeSection": "general",
+      "activeNavText": "General"
+    }
+  },
+  "settingsSidebarStructure": {
+    "source": "local-controlled-settings-browser-smoke",
+    "groupLabelOrder": [
+      "Settings",
+      "Customize"
+    ],
+    "groupLabels": [
+      {
+        "present": true,
+        "tag": "div",
+        "text": "Settings",
+        "href": null,
+        "targetHref": null,
+        "dataRoute": null,
+        "role": null,
+        "ariaCurrent": null,
+        "rect": {
+          "x": 386.5,
+          "y": 134,
+          "width": 167,
+          "height": 26,
+          "top": 134,
+          "right": 553.5,
+          "bottom": 160,
+          "left": 386.5
+        },
+        "style": {
+          "color": "rgb(109, 106, 96)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderColor": "rgb(109, 106, 96)",
+          "borderRadius": "0px",
+          "fontSize": "12px",
+          "fontWeight": "400",
+          "lineHeight": "14px",
+          "padding": "12px 8px 0px",
+          "display": "block"
+        }
+      },
+      {
+        "present": true,
+        "tag": "div",
+        "text": "Customize",
+        "href": null,
+        "targetHref": null,
+        "dataRoute": null,
+        "role": null,
+        "ariaCurrent": null,
+        "rect": {
+          "x": 386.5,
+          "y": 447,
+          "width": 167,
+          "height": 26,
+          "top": 447,
+          "right": 553.5,
+          "bottom": 473,
+          "left": 386.5
+        },
+        "style": {
+          "color": "rgb(109, 106, 96)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderColor": "rgb(109, 106, 96)",
+          "borderRadius": "0px",
+          "fontSize": "12px",
+          "fontWeight": "400",
+          "lineHeight": "14px",
+          "padding": "12px 8px 0px",
+          "display": "block"
+        }
+      }
+    ],
+    "settingsEntryLabels": [
+      "General",
+      "Account",
+      "Privacy",
+      "Billing",
+      "Usage",
+      "Capabilities",
+      "Claude Code",
+      "Claude in Chrome"
+    ],
+    "settingsEntryCount": 8,
+    "customizeGroupLabel": {
+      "present": true,
+      "tag": "div",
+      "text": "Customize",
+      "href": null,
+      "targetHref": null,
+      "dataRoute": null,
+      "role": null,
+      "ariaCurrent": null,
+      "rect": {
+        "x": 386.5,
+        "y": 447,
+        "width": 167,
+        "height": 26,
+        "top": 447,
+        "right": 553.5,
+        "bottom": 473,
+        "left": 386.5
+      },
+      "style": {
+        "color": "rgb(109, 106, 96)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "rgb(109, 106, 96)",
+        "borderRadius": "0px",
+        "fontSize": "12px",
+        "fontWeight": "400",
+        "lineHeight": "14px",
+        "padding": "12px 8px 0px",
+        "display": "block"
+      }
+    },
+    "customizeEntryLabels": [
+      "Skills",
+      "Connectors",
+      "Plugins"
+    ],
+    "customizeEntryCount": 3,
+    "customizeNamedEntryButtonCount": 3,
+    "customizeEntries": [
+      {
+        "present": true,
+        "tag": "button",
+        "text": "Skills",
+        "href": null,
+        "targetHref": "/customize/skills",
+        "dataRoute": null,
+        "role": null,
+        "ariaCurrent": null,
+        "rect": {
+          "x": 386.5,
+          "y": 485,
+          "width": 167,
+          "height": 32,
+          "top": 485,
+          "right": 553.5,
+          "bottom": 517,
+          "left": 386.5
+        },
+        "style": {
+          "color": "rgb(77, 73, 66)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderColor": "rgb(77, 73, 66)",
+          "borderRadius": "8px",
+          "fontSize": "14px",
+          "fontWeight": "520",
+          "lineHeight": "20px",
+          "padding": "0px 10px",
+          "display": "grid"
+        }
+      },
+      {
+        "present": true,
+        "tag": "button",
+        "text": "Connectors",
+        "href": null,
+        "targetHref": "/customize/connectors",
+        "dataRoute": null,
+        "role": null,
+        "ariaCurrent": null,
+        "rect": {
+          "x": 386.5,
+          "y": 518,
+          "width": 167,
+          "height": 32,
+          "top": 518,
+          "right": 553.5,
+          "bottom": 550,
+          "left": 386.5
+        },
+        "style": {
+          "color": "rgb(77, 73, 66)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderColor": "rgb(77, 73, 66)",
+          "borderRadius": "8px",
+          "fontSize": "14px",
+          "fontWeight": "520",
+          "lineHeight": "20px",
+          "padding": "0px 10px",
+          "display": "grid"
+        }
+      },
+      {
+        "present": true,
+        "tag": "button",
+        "text": "Plugins",
+        "href": null,
+        "targetHref": "/customize",
+        "dataRoute": null,
+        "role": null,
+        "ariaCurrent": null,
+        "rect": {
+          "x": 386.5,
+          "y": 551,
+          "width": 167,
+          "height": 32,
+          "top": 551,
+          "right": 553.5,
+          "bottom": 583,
+          "left": 386.5
+        },
+        "style": {
+          "color": "rgb(77, 73, 66)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderColor": "rgb(77, 73, 66)",
+          "borderRadius": "8px",
+          "fontSize": "14px",
+          "fontWeight": "520",
+          "lineHeight": "20px",
+          "padding": "0px 10px",
+          "display": "grid"
+        }
+      }
+    ],
+    "customizeTextLeftNavButtonCount": 0,
+    "customizeTextLeftNavLinkCount": 0,
+    "globalRouteCustomizeEntry": {
+      "present": true,
+      "tag": "a",
+      "text": "Customize",
+      "href": "/customize",
+      "targetHref": null,
+      "dataRoute": "customize",
+      "role": null,
+      "ariaCurrent": null,
+      "rect": {
+        "x": 8,
+        "y": 188.66,
+        "width": 261.33,
+        "height": 32,
+        "top": 188.66,
+        "right": 269.33,
+        "bottom": 220.66,
+        "left": 8
+      },
+      "style": {
+        "color": "rgb(55, 55, 52)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "rgba(0, 0, 0, 0)",
+        "borderRadius": "9px",
+        "fontSize": "12px",
+        "fontWeight": "430",
+        "lineHeight": "16px",
+        "padding": "6px 8px",
+        "display": "flex"
+      }
+    },
+    "capabilitiesMovedTextLink": {
+      "present": true,
+      "tag": "a",
+      "text": "Customize",
+      "href": "/customize/skills",
+      "targetHref": null,
+      "dataRoute": null,
+      "role": null,
+      "ariaCurrent": null,
+      "rect": {
+        "x": 708.03,
+        "y": 990.47,
+        "width": 65,
+        "height": 16,
+        "top": 990.47,
+        "right": 773.03,
+        "bottom": 1006.47,
+        "left": 708.03
+      },
+      "style": {
+        "color": "rgb(24, 79, 149)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "rgb(24, 79, 149)",
+        "borderRadius": "2px",
+        "fontSize": "13px",
+        "fontWeight": "400",
+        "lineHeight": "16px",
+        "padding": "0px",
+        "display": "block"
+      }
+    }
+  },
+  "viewportMatrix": [
+    {
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "width": 900,
+      "height": 1100
+    },
+    {
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "screenshot": {
+    "path": "projects/claude-protocol/protocol-captures/actions/settings-visual/screenshot.png",
+    "route": "/new#settings/general",
+    "viewport": {
+      "width": 1707,
+      "height": 876
+    },
+    "source": "local-controlled-settings-browser-smoke",
+    "origin": "local-localhost-controlled",
+    "officialClaudeAi": false
+  },
+  "safety": {
+    "credentialValuesPersisted": false,
+    "browserProfileDataPersisted": false,
+    "controlledPromptOrResponseMayBePersisted": false,
+    "omittedCredentialHeaderNames": []
+  },
+  "notes": "Controlled local Settings visual browser smoke capture."
+}

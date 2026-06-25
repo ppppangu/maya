@@ -1,0 +1,40 @@
+{
+  "source": "official-chrome-controlled-shape",
+  "viewport": { "width": 1707, "height": 876, "devicePixelRatio": 1.5 },
+  "sidebar": {
+    "expanded": {
+      "nav": { "x": 0, "y": 0, "width": 288, "height": 876 },
+      "main": { "x": 352.667, "width": 1280 },
+      "buttons": [
+        { "ariaLabel": "Search", "x": 223.333, "y": 8, "width": 24, "height": 24, "codepoints": ["U+E0D3"], "color": "rgb(82, 81, 78)" },
+        { "ariaLabel": "Close sidebar", "x": 251.333, "y": 8, "width": 24, "height": 24, "codepoints": ["U+E0DD"], "color": "rgb(82, 81, 78)" },
+        { "ariaLabel": "Group by", "x": 241.333, "y": 280.667, "width": 24, "height": 24, "codepoints": ["U+E070"], "color": "rgb(123, 121, 116)" }
+      ],
+      "links": [
+        { "path": "/new", "ariaLabel": "Home", "x": 16, "y": 14, "width": 68.333, "height": 20, "codepoints": [], "color": "rgb(11, 11, 11)", "fontSize": "14px", "padding": "0px" },
+        { "path": "/new", "ariaLabel": "New chat", "x": 8, "y": 56, "width": 271.333, "height": 32, "codepoints": ["U+E001", "U+004E"], "color": "rgb(55, 55, 52)", "fontSize": "12px", "padding": "6px 16px" },
+        { "path": "/recents", "ariaLabel": "Chats", "x": 8, "y": 89.667, "width": 261.333, "height": 32, "codepoints": ["U+E039", "U+0043"], "color": "rgb(55, 55, 52)", "fontSize": "12px", "padding": "6px 16px" },
+        { "path": "/projects", "ariaLabel": "Projects", "x": 8, "y": 122.667, "width": 261.333, "height": 32, "codepoints": ["U+E0C9", "U+0050"], "color": "rgb(55, 55, 52)", "fontSize": "12px", "padding": "6px 16px" },
+        { "path": "/artifacts", "ariaLabel": "Artifacts", "x": 8, "y": 155.667, "width": 261.333, "height": 32, "codepoints": ["U+E017", "U+0041"], "color": "rgb(55, 55, 52)", "fontSize": "12px", "padding": "6px 16px" },
+        { "path": "/customize", "ariaLabel": "Customize", "x": 8, "y": 188.667, "width": 261.333, "height": 32, "codepoints": ["U+E100", "U+0043"], "color": "rgb(55, 55, 52)", "fontSize": "12px", "padding": "6px 16px" }
+      ]
+    },
+    "closed": {
+      "nav": { "x": 0, "y": 0, "width": 48.792, "height": 876 },
+      "main": { "x": 233.063, "width": 1280 },
+      "buttons": [
+        { "ariaLabel": "Open sidebar", "x": 14.125, "y": 8, "width": 24, "height": 24, "codepoints": ["U+E0DD", "U+E0DF"], "color": "rgb(82, 81, 78)" }
+      ],
+      "links": [
+        { "path": "/new", "ariaLabel": "Home", "x": 16, "y": 14, "width": 68.333, "height": 20, "codepoints": [], "color": "rgb(11, 11, 11)", "fontSize": "14px", "padding": "0px" },
+        { "path": "/new", "ariaLabel": "New chat", "x": 8, "y": 56, "width": 32.125, "height": 32, "codepoints": ["U+E001", "U+004E"], "color": "rgb(55, 55, 52)", "fontSize": "12px", "padding": "6px 16px" },
+        { "path": "/recents", "ariaLabel": "Chats", "x": 8, "y": 89.667, "width": 32, "height": 32, "codepoints": ["U+E039", "U+0043"], "color": "rgb(55, 55, 52)", "fontSize": "12px", "padding": "6px 16px" },
+        { "path": "/projects", "ariaLabel": "Projects", "x": 8, "y": 122.667, "width": 32, "height": 32, "codepoints": ["U+E0C9", "U+0050"], "color": "rgb(55, 55, 52)", "fontSize": "12px", "padding": "6px 16px" },
+        { "path": "/artifacts", "ariaLabel": "Artifacts", "x": 8, "y": 155.667, "width": 32, "height": 32, "codepoints": ["U+E017", "U+0041"], "color": "rgb(55, 55, 52)", "fontSize": "12px", "padding": "6px 16px" },
+        { "path": "/customize", "ariaLabel": "Customize", "x": 8, "y": 188.667, "width": 32, "height": 32, "codepoints": ["U+E100", "U+0043"], "color": "rgb(55, 55, 52)", "fontSize": "12px", "padding": "6px 16px" },
+        { "path": "/code", "ariaLabel": "Code", "x": 8, "y": 264.667, "width": 32, "height": 32, "codepoints": ["U+E048", "U+0043"], "color": "rgb(55, 55, 52)", "fontSize": "12px", "padding": "6px 16px" },
+        { "path": "/design", "ariaLabel": "Design", "x": 8, "y": 297.667, "width": 32, "height": 32, "codepoints": ["U+E0B8", "U+0044"], "color": "rgb(55, 55, 52)", "fontSize": "12px", "padding": "6px 16px" }
+      ]
+    }
+  }
+}

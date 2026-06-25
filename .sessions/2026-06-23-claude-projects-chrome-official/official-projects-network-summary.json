@@ -1,0 +1,245 @@
+{
+  "source": "official-chrome-network-summary-sanitized",
+  "capturedAt": "2026-06-22T20:07:48.413Z",
+  "count": 29,
+  "entries": [
+    {
+      "index": 0,
+      "method": "GET",
+      "path": "/api/organizations/:uuid/experiences/claude_web?locale=en-US",
+      "status": null,
+      "type": "Fetch",
+      "mimeType": null
+    },
+    {
+      "index": 1,
+      "method": "GET",
+      "path": "/projects",
+      "status": 200,
+      "type": "Document",
+      "mimeType": "text/html"
+    },
+    {
+      "index": 2,
+      "method": "GET",
+      "path": "/images/cursor-chat.png",
+      "status": 200,
+      "type": "Image",
+      "mimeType": "image/png"
+    },
+    {
+      "index": 3,
+      "method": "GET",
+      "path": "/api/organizations/:uuid/sync/settings",
+      "status": 200,
+      "type": "Fetch",
+      "mimeType": "application/json"
+    },
+    {
+      "index": 4,
+      "method": "GET",
+      "path": "/api/organizations/:uuid/projects?include_harmony_projects=true&limit=30&starred=true",
+      "status": 200,
+      "type": "Fetch",
+      "mimeType": "application/json"
+    },
+    {
+      "index": 5,
+      "method": "GET",
+      "path": "/api/accounts/:uuid/invites",
+      "status": 200,
+      "type": "Fetch",
+      "mimeType": "application/json"
+    },
+    {
+      "index": 6,
+      "method": "GET",
+      "path": "/api/organizations/discoverable",
+      "status": 200,
+      "type": "Fetch",
+      "mimeType": "application/json"
+    },
+    {
+      "index": 7,
+      "method": "GET",
+      "path": "/api/billing/:uuid/gift/purchase_eligibility",
+      "status": 200,
+      "type": "Fetch",
+      "mimeType": "application/json"
+    },
+    {
+      "index": 8,
+      "method": "GET",
+      "path": "/api/organizations/:uuid/overage_spend_limit",
+      "status": 200,
+      "type": "Fetch",
+      "mimeType": "application/json"
+    },
+    {
+      "index": 9,
+      "method": "GET",
+      "path": "/api/organizations/:uuid/cowork_settings",
+      "status": 200,
+      "type": "Fetch",
+      "mimeType": "application/json"
+    },
+    {
+      "index": 10,
+      "method": "GET",
+      "path": "/api/claude_code/organizations/:uuid/user_settings",
+      "status": 200,
+      "type": "Fetch",
+      "mimeType": "application/json"
+    },
+    {
+      "index": 11,
+      "method": "GET",
+      "path": "/api/organizations/:uuid/projects_v2?limit=30&offset=0&filter=is_creator&order_by=updated_at&is_archived=true",
+      "status": 200,
+      "type": "Fetch",
+      "mimeType": "application/json"
+    },
+    {
+      "index": 12,
+      "method": "GET",
+      "path": "/api/organizations/:uuid/projects_v2?limit=30&offset=0&filter=is_creator&order_by=updated_at&searchQuery=&is_archived=false",
+      "status": 200,
+      "type": "Fetch",
+      "mimeType": "application/json"
+    },
+    {
+      "index": 13,
+      "method": "GET",
+      "path": "/api/organizations/:uuid/projects/count",
+      "status": 200,
+      "type": "Fetch",
+      "mimeType": "application/json"
+    },
+    {
+      "index": 14,
+      "method": "GET",
+      "path": "/api/organizations/:uuid/experiences/claude_web?locale=en-US",
+      "status": 200,
+      "type": "Fetch",
+      "mimeType": "application/json"
+    },
+    {
+      "index": 15,
+      "method": "GET",
+      "path": "/api/organizations/:uuid/projects/:uuid",
+      "status": 200,
+      "type": "Fetch",
+      "mimeType": "application/json"
+    },
+    {
+      "index": 16,
+      "method": "GET",
+      "path": "/api/organizations/:uuid/projects/:uuid/accounts",
+      "status": 200,
+      "type": "Fetch",
+      "mimeType": "application/json"
+    },
+    {
+      "index": 17,
+      "method": "GET",
+      "path": "/api/organizations/:uuid/projects/:uuid/permissions",
+      "status": 200,
+      "type": "Fetch",
+      "mimeType": "application/json"
+    },
+    {
+      "index": 18,
+      "method": "GET",
+      "path": "/api/organizations/:uuid/projects/:uuid",
+      "status": 200,
+      "type": "Fetch",
+      "mimeType": "application/json"
+    },
+    {
+      "index": 19,
+      "method": "GET",
+      "path": "/api/organizations/:uuid/projects/:uuid/accounts",
+      "status": 200,
+      "type": "Fetch",
+      "mimeType": "application/json"
+    },
+    {
+      "index": 20,
+      "method": "GET",
+      "path": "/api/organizations/:uuid/projects/:uuid/permissions",
+      "status": 200,
+      "type": "Fetch",
+      "mimeType": "application/json"
+    },
+    {
+      "index": 21,
+      "method": "GET",
+      "path": "/api/organizations/:uuid/projects/:uuid",
+      "status": 200,
+      "type": "Fetch",
+      "mimeType": "application/json"
+    },
+    {
+      "index": 22,
+      "method": "GET",
+      "path": "/api/organizations/:uuid/projects/:uuid/accounts",
+      "status": 200,
+      "type": "Fetch",
+      "mimeType": "application/json"
+    },
+    {
+      "index": 23,
+      "method": "GET",
+      "path": "/api/organizations/:uuid/projects/:uuid/permissions",
+      "status": 200,
+      "type": "Fetch",
+      "mimeType": "application/json"
+    },
+    {
+      "index": 24,
+      "method": "GET",
+      "path": "/api/organizations/:uuid/projects/:uuid",
+      "status": 200,
+      "type": "Fetch",
+      "mimeType": "application/json"
+    },
+    {
+      "index": 25,
+      "method": "GET",
+      "path": "/api/organizations/:uuid/projects/:uuid/accounts",
+      "status": 200,
+      "type": "Fetch",
+      "mimeType": "application/json"
+    },
+    {
+      "index": 26,
+      "method": "GET",
+      "path": "/api/organizations/:uuid/projects/:uuid/permissions",
+      "status": 200,
+      "type": "Fetch",
+      "mimeType": "application/json"
+    },
+    {
+      "index": 27,
+      "method": "DELETE",
+      "path": "/v1/projects/:firebase_project/registrations/[redacted-fcm-registration-token]",
+      "status": null,
+      "type": "Fetch",
+      "mimeType": null
+    },
+    {
+      "index": 28,
+      "method": "OPTIONS",
+      "path": "/v1/projects/:firebase_project/registrations/[redacted-fcm-registration-token]",
+      "status": null,
+      "type": "Other",
+      "mimeType": null
+    }
+  ],
+  "safety": {
+    "rawHeaderValuesPersisted": false,
+    "requestBodiesPersisted": false,
+    "responseBodiesPersisted": false,
+    "dynamicIdentifiersRedacted": true
+  }
+}

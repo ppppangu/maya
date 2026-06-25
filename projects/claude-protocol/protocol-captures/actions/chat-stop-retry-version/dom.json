@@ -1,0 +1,23 @@
+{
+  "expectedTranscript": {
+    "scenario": "retry_version",
+    "messageStatus": "complete",
+    "contentText": "This retry-style response represents a second assistant version. The stored transcript can still use the same official stream family.",
+    "toolCards": 0,
+    "artifactCards": 0,
+    "choiceCard": false,
+    "markdownBlocks": {
+      "mermaidFence": false,
+      "codeFence": false,
+      "table": false
+    },
+    "messageLimit": true,
+    "stopReason": "end_turn"
+  },
+  "officialBlocksObserved": [
+    "text",
+    "text",
+    "message_delta",
+    "message_limit"
+  ]
+}

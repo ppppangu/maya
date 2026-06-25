@@ -1,0 +1,22 @@
+{
+  "expectedTranscript": {
+    "scenario": "rate_limit",
+    "messageStatus": "error",
+    "contentText": "Message limit reached. Try again after the reset window.",
+    "toolCards": 0,
+    "artifactCards": 0,
+    "choiceCard": false,
+    "markdownBlocks": {
+      "mermaidFence": false,
+      "codeFence": false,
+      "table": false
+    },
+    "messageLimit": true,
+    "stopReason": null
+  },
+  "officialBlocksObserved": [
+    "text",
+    "text",
+    "message_limit"
+  ]
+}

@@ -1,0 +1,30 @@
+:root {
+  color: var(--aui-color-ink, #121212);
+  background: var(--aui-color-canvas, #f8f8f6);
+  font-family: var(--aui-font-sans, "Anthropic Sans", system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}

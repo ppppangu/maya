@@ -1,0 +1,33 @@
+{
+  "id": "official-live-projects-detail-chrome-2026-06-23",
+  "surface": "projects",
+  "route": "/project/:project_uuid",
+  "action": "open official Claude Projects in Chrome, enter an existing Project detail, reload, and capture authenticated detail fan-out shape",
+  "createdAt": "2026-06-23T06:35:00.000+08:00",
+  "source": "official-live-shape-only",
+  "browser": "google-chrome-extension",
+  "captureMode": "authenticated-project-detail-reload-shape-only",
+  "viewportMatrix": [
+    {
+      "devicePixelRatio": 1.5,
+      "height": 932,
+      "width": 1707
+    }
+  ],
+  "safety": {
+    "credentialValuesPersisted": false,
+    "browserProfileDataPersisted": false,
+    "controlledPromptOrResponseMayBePersisted": false,
+    "omittedCredentialHeaderNames": [],
+    "requestBodiesPersisted": false,
+    "responseBodiesPersisted": false,
+    "headerValuesPersisted": false,
+    "browserStorageRead": false,
+    "cloudflareDynamicValuesPersisted": false,
+    "pathIdentifiersGeneralized": true,
+    "rawVisibleTextPersisted": false,
+    "screenshotPersisted": false,
+    "userInitiatedMutatingOfficialRequestsSubmitted": false,
+    "automaticOfficialSyncRequestObserved": true
+  }
+}

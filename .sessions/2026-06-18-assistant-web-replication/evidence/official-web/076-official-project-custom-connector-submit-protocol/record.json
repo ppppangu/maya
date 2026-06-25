@@ -1,0 +1,335 @@
+{
+  "id": "076-official-project-custom-connector-submit-protocol",
+  "source": "official-web",
+  "route": "https://claude.ai/project/:projectId",
+  "capturedAt": "2026-06-20T08:22:53.215Z",
+  "action": "project-custom-connector-submit-protocol",
+  "privacy": {
+    "credentialValuesPersisted": false,
+    "rawCookiesPersisted": false,
+    "rawAuthHeadersPersisted": false,
+    "screenshotPersisted": false,
+    "browserStoragePersisted": false,
+    "note": "Official request cookies/auth headers were not persisted. Stable organization/project/remote-server ids and device/activity ids are redacted to placeholders."
+  },
+  "behavior": {
+    "entryPath": "Project composer add button -> Add connector -> Add custom connector",
+    "filledByCoordinates": true,
+    "submitBody": {
+      "name": "Protocol capture connector 2026-06-20",
+      "url": "https://example.invalid/mcp",
+      "id_jag_config": null,
+      "attestations": []
+    },
+    "submitResult": "POST returns 201 with a remote server object, then GET remote_servers returns a bare array, then bootstrap is opened as text/event-stream.",
+    "cleanup": "Created official test connector was deleted after capture with DELETE /api/organizations/:organizationId/mcp/remote_servers/:remoteServerId -> 204."
+  },
+  "network": [
+    {
+      "eventMethods": [
+        "Network.requestWillBeSent",
+        "Network.requestWillBeSentExtraInfo",
+        "Network.responseReceivedExtraInfo",
+        "Network.responseReceived",
+        "Network.dataReceived",
+        "Network.loadingFinished"
+      ],
+      "request": {
+        "method": "POST",
+        "url": "https://claude.ai/api/organizations/:organizationId/mcp/remote_servers",
+        "path": "/api/organizations/:organizationId/mcp/remote_servers",
+        "headerNames": [
+          "Referer",
+          "User-Agent",
+          "anthropic-anonymous-id",
+          "anthropic-client-platform",
+          "anthropic-client-sha",
+          "anthropic-client-version",
+          "anthropic-device-id",
+          "content-type",
+          "sec-ch-ua",
+          "sec-ch-ua-arch",
+          "sec-ch-ua-bitness",
+          "sec-ch-ua-full-version",
+          "sec-ch-ua-full-version-list",
+          "sec-ch-ua-mobile",
+          "sec-ch-ua-model",
+          "sec-ch-ua-platform",
+          "sec-ch-ua-platform-version",
+          "x-activity-session-id"
+        ],
+        "safeHeaderValues": {
+          "Referer": "https://claude.ai/project/:projectId",
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+          "anthropic-client-platform": "web_claude_ai",
+          "anthropic-client-sha": "6c92ca252ea58bd5899ac830482e478dd193d171",
+          "anthropic-client-version": "1.0.0",
+          "anthropic-device-id": ":uuid",
+          "content-type": "application/json",
+          "sec-ch-ua": "\"Google Chrome\";v=\"149\", \"Chromium\";v=\"149\", \"Not)A;Brand\";v=\"24\"",
+          "sec-ch-ua-arch": "\"x86\"",
+          "sec-ch-ua-bitness": "\"64\"",
+          "sec-ch-ua-full-version": "\"149.0.7827.116\"",
+          "sec-ch-ua-full-version-list": "\"Google Chrome\";v=\"149.0.7827.116\", \"Chromium\";v=\"149.0.7827.116\", \"Not)A;Brand\";v=\"24.0.0.0\"",
+          "sec-ch-ua-mobile": "?0",
+          "sec-ch-ua-model": "\"\"",
+          "sec-ch-ua-platform": "\"Windows\"",
+          "sec-ch-ua-platform-version": "\"19.0.0\""
+        },
+        "postData": {
+          "name": "Protocol capture connector 2026-06-20",
+          "url": "https://example.invalid/mcp",
+          "id_jag_config": null,
+          "attestations": []
+        }
+      },
+      "response": {
+        "status": 201,
+        "url": "https://claude.ai/api/organizations/:organizationId/mcp/remote_servers",
+        "path": "/api/organizations/:organizationId/mcp/remote_servers",
+        "mimeType": "application/json",
+        "headerNames": [
+          "access-control-allow-credentials",
+          "access-control-allow-origin",
+          "alt-svc",
+          "cf-cache-status",
+          "cf-ray",
+          "content-type",
+          "date",
+          "request-id",
+          "server",
+          "strict-transport-security",
+          "vary",
+          "x-robots-tag"
+        ],
+        "safeHeaderValues": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "uuid": ":remoteServerId",
+          "name": "Protocol capture connector 2026-06-20",
+          "url": "https://example.invalid/mcp",
+          "created_at": "2026-06-20T08:04:51.216430Z",
+          "updated_at": "2026-06-20T08:04:51.216433Z",
+          "mcp_directory_server_uuid": null,
+          "custom_oauth_client_id": null,
+          "has_custom_oauth_credentials": false,
+          "custom_oauth_client_secret_mask": null,
+          "sensitive_data_types": null,
+          "id_jag_config": null,
+          "install_summary": null,
+          "install_inputs": null,
+          "warnings": []
+        }
+      }
+    },
+    {
+      "eventMethods": [
+        "Network.requestWillBeSentExtraInfo",
+        "Network.requestWillBeSent",
+        "Network.responseReceivedExtraInfo",
+        "Network.responseReceived",
+        "Network.dataReceived",
+        "Network.loadingFinished"
+      ],
+      "request": {
+        "method": "GET",
+        "url": "https://claude.ai/api/organizations/:organizationId/mcp/remote_servers",
+        "path": "/api/organizations/:organizationId/mcp/remote_servers",
+        "headerNames": [
+          "Referer",
+          "User-Agent",
+          "anthropic-anonymous-id",
+          "anthropic-client-platform",
+          "anthropic-client-sha",
+          "anthropic-client-version",
+          "anthropic-device-id",
+          "content-type",
+          "sec-ch-ua",
+          "sec-ch-ua-arch",
+          "sec-ch-ua-bitness",
+          "sec-ch-ua-full-version",
+          "sec-ch-ua-full-version-list",
+          "sec-ch-ua-mobile",
+          "sec-ch-ua-model",
+          "sec-ch-ua-platform",
+          "sec-ch-ua-platform-version",
+          "x-activity-session-id"
+        ],
+        "safeHeaderValues": {
+          "Referer": "https://claude.ai/project/:projectId",
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+          "anthropic-client-platform": "web_claude_ai",
+          "anthropic-client-sha": "6c92ca252ea58bd5899ac830482e478dd193d171",
+          "anthropic-client-version": "1.0.0",
+          "anthropic-device-id": ":uuid",
+          "content-type": "application/json",
+          "sec-ch-ua": "\"Google Chrome\";v=\"149\", \"Chromium\";v=\"149\", \"Not)A;Brand\";v=\"24\"",
+          "sec-ch-ua-arch": "\"x86\"",
+          "sec-ch-ua-bitness": "\"64\"",
+          "sec-ch-ua-full-version": "\"149.0.7827.116\"",
+          "sec-ch-ua-full-version-list": "\"Google Chrome\";v=\"149.0.7827.116\", \"Chromium\";v=\"149.0.7827.116\", \"Not)A;Brand\";v=\"24.0.0.0\"",
+          "sec-ch-ua-mobile": "?0",
+          "sec-ch-ua-model": "\"\"",
+          "sec-ch-ua-platform": "\"Windows\"",
+          "sec-ch-ua-platform-version": "\"19.0.0\""
+        },
+        "postData": null
+      },
+      "response": {
+        "status": 200,
+        "url": "https://claude.ai/api/organizations/:organizationId/mcp/remote_servers",
+        "path": "/api/organizations/:organizationId/mcp/remote_servers",
+        "mimeType": "application/json",
+        "headerNames": [
+          "alt-svc",
+          "cf-cache-status",
+          "cf-ray",
+          "content-encoding",
+          "content-type",
+          "date",
+          "request-id",
+          "server",
+          "strict-transport-security",
+          "vary",
+          "x-robots-tag"
+        ],
+        "safeHeaderValues": {
+          "content-type": "application/json"
+        },
+        "body": [
+          {
+            "uuid": ":remoteServerId",
+            "name": "Protocol capture connector 2026-06-20",
+            "url": "https://example.invalid/mcp",
+            "created_at": "2026-06-20T08:04:51.216430Z",
+            "updated_at": "2026-06-20T08:04:51.216433Z",
+            "mcp_directory_server_uuid": null,
+            "custom_oauth_client_id": null,
+            "has_custom_oauth_credentials": false,
+            "custom_oauth_client_secret_mask": null,
+            "sensitive_data_types": null,
+            "id_jag_config": null,
+            "install_summary": null,
+            "install_inputs": null,
+            "warnings": []
+          }
+        ]
+      }
+    },
+    {
+      "eventMethods": [
+        "Network.requestWillBeSent",
+        "Network.requestWillBeSentExtraInfo",
+        "Network.responseReceivedExtraInfo",
+        "Network.responseReceived",
+        "Network.dataReceived",
+        "Network.eventSourceMessageReceived",
+        "Network.dataReceived",
+        "Network.eventSourceMessageReceived",
+        "Network.eventSourceMessageReceived",
+        "Network.eventSourceMessageReceived",
+        "Network.dataReceived",
+        "Network.loadingFinished"
+      ],
+      "request": {
+        "method": "GET",
+        "url": "https://claude.ai/api/organizations/:organizationId/mcp/v2/bootstrap",
+        "path": "/api/organizations/:organizationId/mcp/v2/bootstrap",
+        "headerNames": [
+          "Accept",
+          "Referer",
+          "User-Agent",
+          "sec-ch-ua",
+          "sec-ch-ua-arch",
+          "sec-ch-ua-bitness",
+          "sec-ch-ua-full-version",
+          "sec-ch-ua-full-version-list",
+          "sec-ch-ua-mobile",
+          "sec-ch-ua-model",
+          "sec-ch-ua-platform",
+          "sec-ch-ua-platform-version"
+        ],
+        "safeHeaderValues": {
+          "Accept": "text/event-stream",
+          "Referer": "https://claude.ai/project/:projectId",
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+          "sec-ch-ua": "\"Google Chrome\";v=\"149\", \"Chromium\";v=\"149\", \"Not)A;Brand\";v=\"24\"",
+          "sec-ch-ua-arch": "\"x86\"",
+          "sec-ch-ua-bitness": "\"64\"",
+          "sec-ch-ua-full-version": "\"149.0.7827.116\"",
+          "sec-ch-ua-full-version-list": "\"Google Chrome\";v=\"149.0.7827.116\", \"Chromium\";v=\"149.0.7827.116\", \"Not)A;Brand\";v=\"24.0.0.0\"",
+          "sec-ch-ua-mobile": "?0",
+          "sec-ch-ua-model": "\"\"",
+          "sec-ch-ua-platform": "\"Windows\"",
+          "sec-ch-ua-platform-version": "\"19.0.0\""
+        },
+        "postData": null
+      },
+      "response": {
+        "status": 200,
+        "url": "https://claude.ai/api/organizations/:organizationId/mcp/v2/bootstrap",
+        "path": "/api/organizations/:organizationId/mcp/v2/bootstrap",
+        "mimeType": "text/event-stream",
+        "headerNames": [
+          "alt-svc",
+          "cache-control",
+          "cf-cache-status",
+          "cf-ray",
+          "content-encoding",
+          "content-type",
+          "date",
+          "request-id",
+          "server",
+          "strict-transport-security",
+          "vary",
+          "x-robots-tag"
+        ],
+        "safeHeaderValues": {
+          "content-type": "text/event-stream; charset=utf-8"
+        },
+        "body": null
+      }
+    }
+  ],
+  "cleanup": {
+    "method": "DELETE",
+    "path": "/api/organizations/:organizationId/mcp/remote_servers/:remoteServerId",
+    "status": 204,
+    "requestHeaderNames": [
+      "Referer",
+      "User-Agent",
+      "sec-ch-ua",
+      "sec-ch-ua-arch",
+      "sec-ch-ua-bitness",
+      "sec-ch-ua-full-version",
+      "sec-ch-ua-full-version-list",
+      "sec-ch-ua-mobile",
+      "sec-ch-ua-model",
+      "sec-ch-ua-platform",
+      "sec-ch-ua-platform-version"
+    ],
+    "safeHeaderValues": {
+      "Referer": "https://claude.ai/project/:projectId",
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+      "sec-ch-ua": "\"Google Chrome\";v=\"149\", \"Chromium\";v=\"149\", \"Not)A;Brand\";v=\"24\"",
+      "sec-ch-ua-arch": "\"x86\"",
+      "sec-ch-ua-bitness": "\"64\"",
+      "sec-ch-ua-full-version": "\"149.0.7827.116\"",
+      "sec-ch-ua-full-version-list": "\"Google Chrome\";v=\"149.0.7827.116\", \"Chromium\";v=\"149.0.7827.116\", \"Not)A;Brand\";v=\"24.0.0.0\"",
+      "sec-ch-ua-mobile": "?0",
+      "sec-ch-ua-model": "\"\"",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "sec-ch-ua-platform-version": "\"19.0.0\""
+    }
+  },
+  "assertions": {
+    "postUsesOfficialPath": true,
+    "postBodyUsesOfficialKeys": true,
+    "postResponseStatus": 201,
+    "listRefreshIsBareArray": true,
+    "bootstrapAcceptsEventStream": true,
+    "bootstrapMimeType": "text/event-stream",
+    "deleteCleanupStatus": 204
+  }
+}

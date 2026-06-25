@@ -1,0 +1,62 @@
+{
+  "source": "local-controlled-customize-surface",
+  "routeCoverage": [
+    {
+      "route": "/customize",
+      "coveredByInteraction": "customizeOverview"
+    },
+    {
+      "route": "/customize/connectors",
+      "coveredByInteraction": "customizeConnectorsDirectoryConnector/customizeConnectorsCustomConnector"
+    },
+    {
+      "route": "/customize/skills",
+      "coveredByInteraction": "customizeSkills"
+    }
+  ],
+  "viewportMatrix": [
+    {
+      "name": "desktop-1440x900",
+      "width": 1440,
+      "height": 900,
+      "projectSmokeViewportMatrixPresent": true,
+      "horizontalOverflowGuard": "inherited-from-projects-browser-smoke-projectViewportMatrix"
+    },
+    {
+      "name": "compact-1280x720",
+      "width": 1280,
+      "height": 720,
+      "projectSmokeViewportMatrixPresent": true,
+      "horizontalOverflowGuard": "inherited-from-projects-browser-smoke-projectViewportMatrix"
+    },
+    {
+      "name": "portrait-900x1100",
+      "width": 900,
+      "height": 1100,
+      "projectSmokeViewportMatrixPresent": true,
+      "horizontalOverflowGuard": "inherited-from-projects-browser-smoke-projectViewportMatrix"
+    },
+    {
+      "name": "mobile-390x844",
+      "width": 390,
+      "height": 844,
+      "projectSmokeViewportMatrixPresent": true,
+      "horizontalOverflowGuard": "inherited-from-projects-browser-smoke-projectViewportMatrix"
+    }
+  ],
+  "directoryModal": {
+    "sections": [
+      "Skills",
+      "Connectors",
+      "Plugins"
+    ],
+    "pluginEntrypoints": [
+      "overview-main",
+      "overview-side",
+      "overview-add",
+      "connectors-side",
+      "skills-side"
+    ],
+    "pluginLifecycle": "customizePluginsLifecycle"
+  }
+}

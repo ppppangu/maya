@@ -1,0 +1,158 @@
+{
+  "source": "official-live-projects-detail-effort-menu-chrome-2026-06-24",
+  "origin": "official-claude-ai",
+  "officialClaudeAi": true,
+  "screenshotPersisted": false,
+  "route": {
+    "pathShape": "/project/:project_uuid"
+  },
+  "viewport": {
+    "devicePixelRatio": 1.5,
+    "height": 876,
+    "width": 1707
+  },
+  "anchors": {
+    "modelButton": {
+      "h": 32,
+      "w": 128.32,
+      "x": 751.41,
+      "y": 274.66
+    },
+    "primaryMenu": {
+      "h": 288,
+      "w": 269.84,
+      "x": 610,
+      "y": 310.67
+    },
+    "primaryMenuItems": [
+      {
+        "role": "menuitemradio",
+        "text": "Fable 5Currently unavailableFor your toughest challenges",
+        "rect": {
+          "h": 49.5,
+          "w": 261.84,
+          "x": 614,
+          "y": 314.67
+        }
+      },
+      {
+        "role": "menuitemradio",
+        "text": "Opus 4.8For complex tasks",
+        "rect": {
+          "h": 49.5,
+          "w": 261.84,
+          "x": 614,
+          "y": 364.17
+        }
+      },
+      {
+        "role": "menuitemradio",
+        "text": "Sonnet 4.6Most efficient for everyday tasks",
+        "rect": {
+          "h": 49.5,
+          "w": 261.84,
+          "x": 614,
+          "y": 413.67
+        }
+      },
+      {
+        "role": "menuitemradio",
+        "text": "Haiku 4.5Fastest for quick answers",
+        "rect": {
+          "h": 49.5,
+          "w": 261.84,
+          "x": 614,
+          "y": 463.17
+        }
+      },
+      {
+        "role": "menuitem",
+        "text": "EffortMax",
+        "rect": {
+          "h": 32,
+          "w": 261.84,
+          "x": 614,
+          "y": 521.67
+        }
+      },
+      {
+        "role": "menuitem",
+        "text": "More models",
+        "rect": {
+          "h": 32,
+          "w": 261.84,
+          "x": 614,
+          "y": 562.67
+        }
+      }
+    ],
+    "effortSubmenu": {
+      "h": 269,
+      "w": 320,
+      "x": 882,
+      "y": 284.67
+    },
+    "effortSubmenuItems": [
+      {
+        "role": "menuitemradio",
+        "text": "Low",
+        "rect": {
+          "h": 32,
+          "w": 312,
+          "x": 886,
+          "y": 328.67
+        }
+      },
+      {
+        "role": "menuitemradio",
+        "text": "Medium",
+        "rect": {
+          "h": 32,
+          "w": 312,
+          "x": 886,
+          "y": 360.67
+        }
+      },
+      {
+        "role": "menuitemradio",
+        "text": "HighDefault",
+        "rect": {
+          "h": 32,
+          "w": 312,
+          "x": 886,
+          "y": 392.67
+        }
+      },
+      {
+        "role": "menuitemradio",
+        "text": "Extra",
+        "rect": {
+          "h": 32,
+          "w": 312,
+          "x": 886,
+          "y": 424.67
+        }
+      },
+      {
+        "role": "menuitemradio",
+        "text": "Max",
+        "rect": {
+          "h": 32,
+          "w": 312,
+          "x": 886,
+          "y": 456.67
+        }
+      },
+      {
+        "role": "menuitem",
+        "text": "ThinkingCan think for more complex tasks",
+        "rect": {
+          "h": 52,
+          "w": 312,
+          "x": 886,
+          "y": 497.67
+        }
+      }
+    ]
+  }
+}

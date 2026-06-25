@@ -1,0 +1,381 @@
+{
+  "id": "054-official-customize-settings-protocol",
+  "capturedAt": "2026-06-19T00:00:00+08:00",
+  "captureSource": "Logged-in official Claude web page observed through Browser/CDP with redaction",
+  "redactionPolicy": [
+    "Do not persist cookies, Authorization, CSRF, or token headers.",
+    "Replace organization/account/conversation/project/session UUIDs with [uuid].",
+    "Do not persist private chat titles, private project names, email addresses, account names, active-session device identifiers, billing identifiers, or payment details.",
+    "Record endpoint shape, request method, public setting labels, and response top-level shape only."
+  ],
+  "officialCustomizeOverview": {
+    "route": "https://claude.ai/customize",
+    "title": "Customize - Claude",
+    "visibleStructure": [
+      "Global rail exposes Home, New chat, Chats, Projects, Artifacts, Customize, Products, Code, Design, Recents, All chats, apps/extensions, and account settings entry.",
+      "Secondary Customize panel exposes Skills, Connectors, Personal plugins, Add plugin, and Browse plugins.",
+      "Main overview exposes three large action rows: Connect your apps, Create new skills, and Browse plugins."
+    ],
+    "networkFanout": [
+      "GET /edge-api/bootstrap/[uuid]/app_start?statsig_hashing_algorithm=djb2&growthbook_format=sdk&include_system_prompts=false",
+      "GET /api/organizations/[uuid]/sync/settings",
+      "GET /api/organizations/[uuid]/experiences/claude_web?locale=en-US",
+      "GET /api/organizations/[uuid]/projects?include_harmony_projects=true&limit=30&starred=true",
+      "GET /api/organizations/[uuid]/chat_conversations_v2?limit=30&starred=true&consistency=eventual",
+      "GET /api/organizations/[uuid]/chat_conversations_v2?limit=30&starred=false&consistency=eventual",
+      "GET /api/account_profile",
+      "GET /api/accounts/[uuid]/invites",
+      "GET /api/organizations/discoverable",
+      "GET /api/billing/[uuid]/gift/purchase_eligibility",
+      "GET /api/organizations/[uuid]/subscription_details?cached=true",
+      "GET /api/organizations/[uuid]/overage_spend_limit",
+      "GET /api/organizations/[uuid]/cowork_settings",
+      "GET /api/claude_code/organizations/[uuid]/user_settings",
+      "GET /api/bootstrap/[uuid]/current_user_access",
+      "GET /api/organizations/[uuid]/marketplaces/list-default-marketplaces",
+      "GET /api/organizations/[uuid]/plugins/list-plugins?enabled_only=true",
+      "GET /api/organizations/[uuid]/marketplaces/list-account-marketplaces",
+      "GET /api/organizations/[uuid]/memory/settings"
+    ]
+  },
+  "officialConnectorsRoute": {
+    "route": "https://claude.ai/customize/connectors",
+    "title": "Customize - Claude",
+    "visibleStructure": [
+      "Left pane heading: Connectors.",
+      "Connector category: Web.",
+      "Visible connector detail: GitHub Integration.",
+      "Connected state exposes Disconnect action.",
+      "Detail text explains GitHub access across Claude products and product areas such as Chat, Projects, and Claude Code."
+    ],
+    "networkFanoutAdditions": [
+      "GET /api/organizations/[uuid]/sync/github/auth",
+      "GET /api/oauth/organizations/[uuid]/oauth_tokens?application_slug=xcode",
+      "GET /api/organizations/[uuid]/mcp/v2/bootstrap"
+    ]
+  },
+  "officialAccountMenu": {
+    "entryTestId": "user-menu-button",
+    "settingsTestId": "user-menu-settings",
+    "visibleItems": [
+      "Settings",
+      "Language",
+      "Get help",
+      "View all plans",
+      "Get apps and extensions",
+      "Learn more",
+      "Log out"
+    ]
+  },
+  "officialSettingsModal": {
+    "routePattern": "https://claude.ai/customize/connectors#settings/:section",
+    "visibleNavigation": [
+      "General",
+      "Account",
+      "Privacy",
+      "Billing",
+      "Usage",
+      "Capabilities",
+      "Connectors",
+      "Claude Code",
+      "Claude in Chrome"
+    ],
+    "general": {
+      "routeHash": "#settings/general",
+      "groups": [
+        "Profile",
+        "Preferences",
+        "Voice",
+        "Notifications"
+      ],
+      "visibleControls": [
+        "Search settings",
+        "Full name",
+        "Display name",
+        "Work description combobox",
+        "Instructions for Claude",
+        "Anthropic Serif",
+        "Spoken language",
+        "Voice style",
+        "Voice speed"
+      ],
+      "networkFanout": [
+        "GET /api/organizations/[uuid]/skills/list-skills",
+        "GET /api/organizations/[uuid]/kyc_status",
+        "GET /api/organizations/[uuid]/notification/preferences",
+        "POST /api/event_logging/v2/batch { events }"
+      ]
+    },
+    "account": {
+      "routeHash": "#settings/account",
+      "groups": [
+        "Account",
+        "Active sessions"
+      ],
+      "visibleControls": [
+        "Log out of all devices",
+        "Log out",
+        "Delete account",
+        "Organization ID"
+      ],
+      "networkFanout": [
+        "GET /api/account/deletion-allowed",
+        "GET /api/auth/sessions/list-active?page=1&per_page=10&application_slug=claude-ai"
+      ]
+    },
+    "privacy": {
+      "routeHash": "#settings/data-privacy-controls",
+      "groups": [
+        "How we protect your data",
+        "How we use your data",
+        "Preferences",
+        "Your data"
+      ],
+      "visibleControls": [
+        "Privacy Center",
+        "Privacy Policy",
+        "Location metadata",
+        "Help improve our AI models",
+        "Export data",
+        "Manage"
+      ],
+      "networkFanout": []
+    },
+    "billing": {
+      "routeHash": "#settings/billing",
+      "visibleControls": [
+        "Plan heading",
+        "Adjust plan",
+        "Subscription source row"
+      ],
+      "networkFanout": [
+        "GET /api/organizations/[uuid]/subscription_details",
+        "GET /api/stripe/[uuid]/balance",
+        "POST /api/billing/[uuid]/consumer_pricing { billingInterval }",
+        "GET /api/organizations/[uuid]/paused_subscription_details"
+      ]
+    },
+    "usage": {
+      "routeHash": "#settings/usage",
+      "groups": [
+        "Plan usage limits",
+        "Weekly limits",
+        "Usage credits"
+      ],
+      "visibleControls": [
+        "Refresh usage limits",
+        "More information",
+        "Learn more"
+      ],
+      "networkFanout": [
+        "GET /api/organizations/[uuid]/overage_credit_grant",
+        "GET /api/organizations/[uuid]/prepaid/credits",
+        "GET /api/organizations/[uuid]/payment_method",
+        "GET /api/organizations/[uuid]/usage"
+      ]
+    },
+    "capabilities": {
+      "routeHash": "#settings/capabilities",
+      "groups": [
+        "Memory",
+        "General",
+        "Visuals",
+        "Code execution and file creation",
+        "Skills"
+      ],
+      "visibleControls": [
+        "Search and reference chats",
+        "Start import",
+        "Load tools when needed",
+        "Connector search",
+        "Switch models when a message is flagged",
+        "Artifacts",
+        "AI-powered artifacts",
+        "Inline visualizations",
+        "Package managers only",
+        "Allowed domain input",
+        "Add",
+        "Customize"
+      ],
+      "networkFanout": [
+        "GET /api/organizations/[uuid]/memory/settings",
+        "GET /api/organizations/[uuid]/memory"
+      ]
+    },
+    "connectors": {
+      "routeHash": "#settings/connectors",
+      "visibleControls": [
+        "Connectors",
+        "Customize"
+      ],
+      "networkFanout": []
+    },
+    "claudeCode": {
+      "routeHash": "#settings/claude-code",
+      "groups": [
+        "General",
+        "Code appearance",
+        "Appearance",
+        "Pull requests",
+        "Authorization tokens",
+        "Claude Code (CLI, Desktop, IDE)"
+      ],
+      "visibleControls": [
+        "Classify session states",
+        "Switch models when a message is flagged",
+        "Claude Light",
+        "Claude Dark",
+        "Code font family",
+        "High-contrast dark theme",
+        "Create pull requests automatically",
+        "Autofix pull requests",
+        "Delete",
+        "Manage"
+      ],
+      "networkFanout": [
+        "GET /api/oauth/organizations/[uuid]/oauth_tokens?application_slug=claude-code",
+        "GET /api/organizations/[uuid]",
+        "GET /api/organizations/[uuid]/referral/eligibility?campaign=claude_code_guest_pass&source=claude_code"
+      ]
+    },
+    "claudeInChrome": {
+      "routeHash": "#settings/browser-extension",
+      "groups": [
+        "Claude in Chrome settings",
+        "Site permissions"
+      ],
+      "visibleControls": [
+        "Select default policy"
+      ],
+      "networkFanout": []
+    }
+  },
+  "localImplementationUpdate": {
+    "changedFiles": [
+      "projects/claude-webbackend/src/server.ts",
+      "projects/web/src/adapters/workspaceBackend.ts",
+      "projects/web/src/pages/WorkspacePage.tsx",
+      "projects/claude-protocol/src/index.ts",
+      "projects/claude-webbackend/src/provider.ts",
+      "projects/claude-webbackend/src/server.ts",
+      "projects/web/src/adapters/chatBackend.ts",
+      "projects/web/src/pages/WorkspacePage.tsx",
+      "projects/claude-webbackend/README.md"
+    ],
+    "settingsAliasesAdded": [
+      "GET /api/account/deletion-allowed",
+      "GET /api/auth/sessions/list-active",
+      "GET /api/organizations/:id/skills/list-skills",
+      "GET /api/organizations/:id/notification/preferences",
+      "GET /api/organizations/:id/kyc_status",
+      "GET /api/organizations/:id/subscription_details",
+      "GET /api/organizations/:id/paused_subscription_details",
+      "GET /api/organizations/:id/overage_credit_grant",
+      "GET /api/organizations/:id/prepaid/credits",
+      "GET /api/organizations/:id/payment_method",
+      "GET /api/organizations/:id/usage",
+      "GET /api/organizations/:id/memory/settings",
+      "GET /api/organizations/:id/memory",
+      "GET /api/organizations/:id/mcp/v2/bootstrap",
+      "GET /api/organizations/:id/referral/eligibility",
+      "GET /api/stripe/:id/balance",
+      "POST /api/billing/:id/consumer_pricing",
+      "GET /api/oauth/organizations/:id/oauth_tokens"
+    ],
+    "chatProtocolCleanup": [
+      "Removed the earlier local streamed-text event alias from shared protocol types.",
+      "Removed top-level streamed text shortcut from emitted chunks.",
+      "Backend persistence now reads streamed text only from content_block_delta.delta.text.",
+      "Web stream consumer now reads streamed text only from content_block_delta.delta.text."
+    ],
+    "frontendFanoutUpdate": [
+      "Opening or switching the local Settings modal now prefetches local official-style Settings aliases for the active section.",
+      "The canonical UI state still comes from /api/session and /api/settings; alias prefetch is used to reproduce the official page fan-out without creating a second settings source."
+    ]
+  },
+  "verification": {
+    "build": "pnpm build passed after the settings alias, frontend fan-out, and stream protocol cleanup.",
+    "contentDeltaScan": "rg scan over projects/ and this session evidence found no remaining earlier local streamed-text event alias name.",
+    "tempBackend": "Started latest built backend on http://127.0.0.1:8797 with ASSISTANT_STORE_PATH=.tmp/official-settings-alias-test.json, then stopped it after verification.",
+    "aliasSmokePaths": [
+      {
+        "path": "/api/auth/sessions/list-active?page=1&per_page=10&application_slug=claude-ai",
+        "keys": [
+          "has_more",
+          "page",
+          "per_page",
+          "sessions",
+          "total"
+        ]
+      },
+      {
+        "path": "/api/account/deletion-allowed",
+        "keys": [
+          "allowed",
+          "localOnly",
+          "reason"
+        ]
+      },
+      {
+        "path": "/api/organizations/local/skills/list-skills",
+        "keys": [
+          "skills"
+        ]
+      },
+      {
+        "path": "/api/organizations/local/notification/preferences",
+        "keys": [
+          "preferences"
+        ]
+      },
+      {
+        "path": "/api/organizations/local/subscription_details",
+        "keys": [
+          "localOnly",
+          "plan",
+          "subscription"
+        ]
+      },
+      {
+        "path": "/api/organizations/local/usage",
+        "keys": [
+          "counts",
+          "effort",
+          "localOnly",
+          "selected_model"
+        ]
+      },
+      {
+        "path": "/api/organizations/local/memory/settings",
+        "keys": [
+          "chat_search_enabled",
+          "enabled",
+          "localOnly"
+        ]
+      },
+      {
+        "path": "/api/oauth/organizations/local/oauth_tokens?application_slug=claude-code",
+        "keys": [
+          "application_slug",
+          "localOnly",
+          "tokens"
+        ]
+      },
+      {
+        "path": "/api/billing/local/consumer_pricing",
+        "keys": [
+          "billingInterval",
+          "localOnly",
+          "plan",
+          "prices"
+        ]
+      }
+    ]
+  },
+  "remainingGaps": [
+    "Official response bodies for private billing/account/session values are intentionally not copied.",
+    "Settings write/update request bodies remain to be captured using safe non-destructive toggles or local-only equivalents.",
+    "Connector OAuth connect/disconnect side-effect requests are not executed against the official account in this capture.",
+    "Exact visual spacing still needs side-by-side local/official comparison after local settings UI is updated to consume the new alias endpoints where appropriate."
+  ]
+}

@@ -1,0 +1,1385 @@
+{
+  "source": "local-controlled-incognito-chat",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "before": {
+    "page": {
+      "present": true,
+      "ariaLabel": null,
+      "disabled": null,
+      "placeholder": null,
+      "testid": null,
+      "text": "Greetings, whoever you areOpus 4.8 Max Incognito chats aren’t saved to history or used to train models.Learn more about how your data is used.Incognito chat",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 900,
+        "top": 0,
+        "right": 1440,
+        "bottom": 900,
+        "left": 0
+      },
+      "style": {
+        "backgroundColor": "rgb(248, 248, 246)",
+        "borderColor": "rgb(18, 18, 18)",
+        "borderRadius": "0px",
+        "boxShadow": "none",
+        "color": "rgb(18, 18, 18)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "normal",
+        "padding": "0px"
+      }
+    },
+    "main": {
+      "present": true,
+      "ariaLabel": null,
+      "disabled": null,
+      "placeholder": null,
+      "testid": null,
+      "text": "Greetings, whoever you areOpus 4.8 Max Incognito chats aren’t saved to history or used to train models.Learn more about how your data is used.Incognito chat",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 900,
+        "top": 0,
+        "right": 1440,
+        "bottom": 900,
+        "left": 0
+      },
+      "style": {
+        "backgroundColor": "rgb(248, 248, 246)",
+        "borderColor": "rgb(18, 18, 18)",
+        "borderRadius": "0px",
+        "boxShadow": "none",
+        "color": "rgb(18, 18, 18)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "normal",
+        "padding": "0px"
+      }
+    },
+    "newChat": {
+      "present": true,
+      "ariaLabel": "New chat",
+      "disabled": null,
+      "placeholder": null,
+      "testid": null,
+      "text": "Greetings, whoever you areOpus 4.8 Max Incognito chats aren’t saved to history or used to train models.Learn more about how your data is used.Incognito chat",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 900,
+        "top": 0,
+        "right": 1440,
+        "bottom": 900,
+        "left": 0
+      },
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "rgb(18, 18, 18)",
+        "borderRadius": "0px",
+        "boxShadow": "none",
+        "color": "rgb(18, 18, 18)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "normal",
+        "padding": "42px 24px 110px"
+      }
+    },
+    "heading": {
+      "present": true,
+      "ariaLabel": null,
+      "disabled": null,
+      "placeholder": null,
+      "testid": null,
+      "text": "Greetings, whoever you are",
+      "rect": {
+        "x": 450,
+        "y": 278.41,
+        "width": 540,
+        "height": 47.25,
+        "top": 278.41,
+        "right": 990,
+        "bottom": 325.66,
+        "left": 450
+      },
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "rgb(46, 45, 42)",
+        "borderRadius": "0px",
+        "boxShadow": "none",
+        "color": "rgb(46, 45, 42)",
+        "fontFamily": "Georgia, \"Times New Roman\", serif",
+        "fontSize": "45px",
+        "fontWeight": "500",
+        "lineHeight": "47.25px",
+        "padding": "0px"
+      }
+    },
+    "composer": {
+      "present": true,
+      "ariaLabel": "Chat prompt",
+      "disabled": null,
+      "placeholder": null,
+      "testid": null,
+      "text": "Opus 4.8 Max",
+      "rect": {
+        "x": 384,
+        "y": 367.66,
+        "width": 672,
+        "height": 122.38,
+        "top": 367.66,
+        "right": 1056,
+        "bottom": 490.03,
+        "left": 384
+      },
+      "style": {
+        "backgroundColor": "rgb(255, 253, 250)",
+        "borderColor": "rgba(31, 31, 30, 0.16)",
+        "borderRadius": "0px 0px 16px 16px",
+        "boxShadow": "rgba(31, 31, 30, 0.09) 0px 12px 38px 0px",
+        "color": "rgb(18, 18, 18)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "normal",
+        "padding": "0px"
+      }
+    },
+    "chatInput": {
+      "present": true,
+      "ariaLabel": "Write your prompt to Claude",
+      "disabled": false,
+      "placeholder": "How can I help you today?",
+      "testid": "chat-input",
+      "text": "",
+      "rect": {
+        "x": 385,
+        "y": 368.66,
+        "width": 670,
+        "height": 72.38,
+        "top": 368.66,
+        "right": 1055,
+        "bottom": 441.03,
+        "left": 385
+      },
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "rgb(31, 31, 30)",
+        "borderRadius": "0px",
+        "boxShadow": "none",
+        "color": "rgb(31, 31, 30)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "23.2px",
+        "padding": "18px 20px 8px"
+      }
+    },
+    "addButton": {
+      "present": true,
+      "ariaLabel": "Add files, connectors, and more",
+      "disabled": false,
+      "placeholder": null,
+      "testid": null,
+      "text": "",
+      "rect": {
+        "x": 401,
+        "y": 443.03,
+        "width": 32,
+        "height": 32,
+        "top": 443.03,
+        "right": 433,
+        "bottom": 475.03,
+        "left": 401
+      },
+      "style": {
+        "backgroundColor": "rgb(240, 238, 231)",
+        "borderColor": "rgb(82, 81, 78)",
+        "borderRadius": "9px",
+        "boxShadow": "none",
+        "color": "rgb(82, 81, 78)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "normal",
+        "padding": "1px 6px"
+      }
+    },
+    "modelButton": {
+      "present": true,
+      "ariaLabel": "Model: Opus 4.8 Max Max",
+      "disabled": false,
+      "placeholder": null,
+      "testid": "model-selector-dropdown",
+      "text": "Opus 4.8 Max",
+      "rect": {
+        "x": 764.25,
+        "y": 443.03,
+        "width": 122.75,
+        "height": 32,
+        "top": 443.03,
+        "right": 887,
+        "bottom": 475.03,
+        "left": 764.25
+      },
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "rgb(52, 51, 47)",
+        "borderRadius": "9px",
+        "boxShadow": "none",
+        "color": "rgb(52, 51, 47)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "normal",
+        "padding": "0px 9px"
+      }
+    },
+    "settingsButton": {
+      "present": true,
+      "ariaLabel": "Settings",
+      "disabled": false,
+      "placeholder": null,
+      "testid": null,
+      "text": "",
+      "rect": {
+        "x": 894,
+        "y": 443.03,
+        "width": 32,
+        "height": 32,
+        "top": 443.03,
+        "right": 926,
+        "bottom": 475.03,
+        "left": 894
+      },
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "rgb(82, 81, 78)",
+        "borderRadius": "9px",
+        "boxShadow": "none",
+        "color": "rgb(82, 81, 78)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "normal",
+        "padding": "1px 6px"
+      }
+    },
+    "voiceButton": {
+      "present": true,
+      "ariaLabel": "Press and hold to record",
+      "disabled": false,
+      "placeholder": null,
+      "testid": null,
+      "text": "",
+      "rect": {
+        "x": 933,
+        "y": 443.03,
+        "width": 32,
+        "height": 32,
+        "top": 443.03,
+        "right": 965,
+        "bottom": 475.03,
+        "left": 933
+      },
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "rgb(82, 81, 78)",
+        "borderRadius": "9px",
+        "boxShadow": "none",
+        "color": "rgb(82, 81, 78)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "normal",
+        "padding": "1px 6px"
+      }
+    },
+    "voiceModeButton": {
+      "present": true,
+      "ariaLabel": "Use voice mode",
+      "disabled": false,
+      "placeholder": null,
+      "testid": null,
+      "text": "",
+      "rect": {
+        "x": 972,
+        "y": 443.03,
+        "width": 32,
+        "height": 32,
+        "top": 443.03,
+        "right": 1004,
+        "bottom": 475.03,
+        "left": 972
+      },
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "rgb(82, 81, 78)",
+        "borderRadius": "9px",
+        "boxShadow": "none",
+        "color": "rgb(82, 81, 78)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "normal",
+        "padding": "1px 6px"
+      }
+    },
+    "sendButton": {
+      "present": true,
+      "ariaLabel": "Send message",
+      "disabled": true,
+      "placeholder": null,
+      "testid": null,
+      "text": "",
+      "rect": {
+        "x": 1011,
+        "y": 443.03,
+        "width": 32,
+        "height": 32,
+        "top": 443.03,
+        "right": 1043,
+        "bottom": 475.03,
+        "left": 1011
+      },
+      "style": {
+        "backgroundColor": "rgb(199, 92, 61)",
+        "borderColor": "rgb(255, 253, 250)",
+        "borderRadius": "9px",
+        "boxShadow": "none",
+        "color": "rgb(255, 253, 250)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "normal",
+        "padding": "1px 6px"
+      }
+    },
+    "exitIncognitoButton": {
+      "present": true,
+      "ariaLabel": "Exit incognito",
+      "disabled": false,
+      "placeholder": null,
+      "testid": null,
+      "text": "",
+      "rect": {
+        "x": 1398,
+        "y": 10,
+        "width": 32,
+        "height": 32,
+        "top": 10,
+        "right": 1430,
+        "bottom": 42,
+        "left": 1398
+      },
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "rgb(18, 18, 18)",
+        "borderRadius": "6px",
+        "boxShadow": "none",
+        "color": "rgb(18, 18, 18)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "normal",
+        "padding": "0px"
+      }
+    },
+    "messages": [],
+    "messageActions": [],
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "horizontalOverflow": false
+  },
+  "after": {
+    "page": {
+      "present": true,
+      "ariaLabel": null,
+      "disabled": null,
+      "placeholder": null,
+      "testid": null,
+      "text": "You said: Say pong for the incognito boundary check.Say pong for the incognito boundary check.Jun 23Claude responded: pongpongMessage limit checkedwithin_limit · session · Reset window unavailableShow more1/1Opus 4.8 Max Incognito chats aren’t saved to history or used to train models.Learn more about how your data is used.Incognito chat",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 900,
+        "top": 0,
+        "right": 1440,
+        "bottom": 900,
+        "left": 0
+      },
+      "style": {
+        "backgroundColor": "rgb(248, 248, 246)",
+        "borderColor": "rgb(18, 18, 18)",
+        "borderRadius": "0px",
+        "boxShadow": "none",
+        "color": "rgb(18, 18, 18)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "normal",
+        "padding": "0px"
+      }
+    },
+    "main": {
+      "present": true,
+      "ariaLabel": null,
+      "disabled": null,
+      "placeholder": null,
+      "testid": null,
+      "text": "You said: Say pong for the incognito boundary check.Say pong for the incognito boundary check.Jun 23Claude responded: pongpongMessage limit checkedwithin_limit · session · Reset window unavailableShow more1/1Opus 4.8 Max Incognito chats aren’t saved to history or used to train models.Learn more about how your data is used.Incognito chat",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 900,
+        "top": 0,
+        "right": 1440,
+        "bottom": 900,
+        "left": 0
+      },
+      "style": {
+        "backgroundColor": "rgb(248, 248, 246)",
+        "borderColor": "rgb(18, 18, 18)",
+        "borderRadius": "0px",
+        "boxShadow": "none",
+        "color": "rgb(18, 18, 18)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "normal",
+        "padding": "0px"
+      }
+    },
+    "newChat": {
+      "present": true,
+      "ariaLabel": "New chat",
+      "disabled": null,
+      "placeholder": null,
+      "testid": null,
+      "text": "You said: Say pong for the incognito boundary check.Say pong for the incognito boundary check.Jun 23Claude responded: pongpongMessage limit checkedwithin_limit · session · Reset window unavailableShow more1/1Opus 4.8 Max Incognito chats aren’t saved to history or used to train models.Learn more about how your data is used.Incognito chat",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 900,
+        "top": 0,
+        "right": 1440,
+        "bottom": 900,
+        "left": 0
+      },
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "rgb(18, 18, 18)",
+        "borderRadius": "0px",
+        "boxShadow": "none",
+        "color": "rgb(18, 18, 18)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "normal",
+        "padding": "64px 24px 32px"
+      }
+    },
+    "heading": {
+      "present": false,
+      "ariaLabel": null,
+      "disabled": null,
+      "placeholder": null,
+      "testid": null,
+      "text": "",
+      "rect": null,
+      "style": null
+    },
+    "composer": {
+      "present": true,
+      "ariaLabel": "Chat prompt",
+      "disabled": null,
+      "placeholder": null,
+      "testid": null,
+      "text": "Opus 4.8 Max",
+      "rect": {
+        "x": 384,
+        "y": 682.06,
+        "width": 672,
+        "height": 122.38,
+        "top": 682.06,
+        "right": 1056,
+        "bottom": 804.44,
+        "left": 384
+      },
+      "style": {
+        "backgroundColor": "rgb(255, 253, 250)",
+        "borderColor": "rgba(31, 31, 30, 0.16)",
+        "borderRadius": "0px 0px 16px 16px",
+        "boxShadow": "rgba(31, 31, 30, 0.09) 0px 12px 38px 0px",
+        "color": "rgb(18, 18, 18)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "normal",
+        "padding": "0px"
+      }
+    },
+    "chatInput": {
+      "present": true,
+      "ariaLabel": "Write your prompt to Claude",
+      "disabled": false,
+      "placeholder": "How can I help you today?",
+      "testid": "chat-input",
+      "text": "",
+      "rect": {
+        "x": 385,
+        "y": 683.06,
+        "width": 670,
+        "height": 72.38,
+        "top": 683.06,
+        "right": 1055,
+        "bottom": 755.44,
+        "left": 385
+      },
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "rgb(31, 31, 30)",
+        "borderRadius": "0px",
+        "boxShadow": "none",
+        "color": "rgb(31, 31, 30)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "23.2px",
+        "padding": "18px 20px 8px"
+      }
+    },
+    "addButton": {
+      "present": true,
+      "ariaLabel": "Add files, connectors, and more",
+      "disabled": false,
+      "placeholder": null,
+      "testid": null,
+      "text": "",
+      "rect": {
+        "x": 401,
+        "y": 757.44,
+        "width": 32,
+        "height": 32,
+        "top": 757.44,
+        "right": 433,
+        "bottom": 789.44,
+        "left": 401
+      },
+      "style": {
+        "backgroundColor": "rgb(240, 238, 231)",
+        "borderColor": "rgb(82, 81, 78)",
+        "borderRadius": "9px",
+        "boxShadow": "none",
+        "color": "rgb(82, 81, 78)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "normal",
+        "padding": "1px 6px"
+      }
+    },
+    "modelButton": {
+      "present": true,
+      "ariaLabel": "Model: Opus 4.8 Max Max",
+      "disabled": false,
+      "placeholder": null,
+      "testid": "model-selector-dropdown",
+      "text": "Opus 4.8 Max",
+      "rect": {
+        "x": 764.25,
+        "y": 757.44,
+        "width": 122.75,
+        "height": 32,
+        "top": 757.44,
+        "right": 887,
+        "bottom": 789.44,
+        "left": 764.25
+      },
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "rgb(52, 51, 47)",
+        "borderRadius": "9px",
+        "boxShadow": "none",
+        "color": "rgb(52, 51, 47)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "normal",
+        "padding": "0px 9px"
+      }
+    },
+    "settingsButton": {
+      "present": true,
+      "ariaLabel": "Settings",
+      "disabled": false,
+      "placeholder": null,
+      "testid": null,
+      "text": "",
+      "rect": {
+        "x": 894,
+        "y": 757.44,
+        "width": 32,
+        "height": 32,
+        "top": 757.44,
+        "right": 926,
+        "bottom": 789.44,
+        "left": 894
+      },
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "rgb(82, 81, 78)",
+        "borderRadius": "9px",
+        "boxShadow": "none",
+        "color": "rgb(82, 81, 78)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "normal",
+        "padding": "1px 6px"
+      }
+    },
+    "voiceButton": {
+      "present": true,
+      "ariaLabel": "Press and hold to record",
+      "disabled": false,
+      "placeholder": null,
+      "testid": null,
+      "text": "",
+      "rect": {
+        "x": 933,
+        "y": 757.44,
+        "width": 32,
+        "height": 32,
+        "top": 757.44,
+        "right": 965,
+        "bottom": 789.44,
+        "left": 933
+      },
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "rgb(82, 81, 78)",
+        "borderRadius": "9px",
+        "boxShadow": "none",
+        "color": "rgb(82, 81, 78)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "normal",
+        "padding": "1px 6px"
+      }
+    },
+    "voiceModeButton": {
+      "present": true,
+      "ariaLabel": "Use voice mode",
+      "disabled": false,
+      "placeholder": null,
+      "testid": null,
+      "text": "",
+      "rect": {
+        "x": 972,
+        "y": 757.44,
+        "width": 32,
+        "height": 32,
+        "top": 757.44,
+        "right": 1004,
+        "bottom": 789.44,
+        "left": 972
+      },
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "rgb(82, 81, 78)",
+        "borderRadius": "9px",
+        "boxShadow": "none",
+        "color": "rgb(82, 81, 78)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "normal",
+        "padding": "1px 6px"
+      }
+    },
+    "sendButton": {
+      "present": true,
+      "ariaLabel": "Send message",
+      "disabled": true,
+      "placeholder": null,
+      "testid": null,
+      "text": "",
+      "rect": {
+        "x": 1011,
+        "y": 757.44,
+        "width": 32,
+        "height": 32,
+        "top": 757.44,
+        "right": 1043,
+        "bottom": 789.44,
+        "left": 1011
+      },
+      "style": {
+        "backgroundColor": "rgb(199, 92, 61)",
+        "borderColor": "rgb(255, 253, 250)",
+        "borderRadius": "9px",
+        "boxShadow": "none",
+        "color": "rgb(255, 253, 250)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "normal",
+        "padding": "1px 6px"
+      }
+    },
+    "exitIncognitoButton": {
+      "present": true,
+      "ariaLabel": "Exit incognito",
+      "disabled": false,
+      "placeholder": null,
+      "testid": null,
+      "text": "",
+      "rect": {
+        "x": 1398,
+        "y": 10,
+        "width": 32,
+        "height": 32,
+        "top": 10,
+        "right": 1430,
+        "bottom": 42,
+        "left": 1398
+      },
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "rgb(18, 18, 18)",
+        "borderRadius": "6px",
+        "boxShadow": "none",
+        "color": "rgb(18, 18, 18)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "normal",
+        "padding": "0px"
+      }
+    },
+    "messages": [
+      {
+        "role": "user",
+        "status": "complete",
+        "text": "You said: Say pong for the incognito boundary check.Say pong for the incognito boundary check.Jun 23",
+        "rect": {
+          "x": 402,
+          "y": 413.47,
+          "width": 720,
+          "height": 57.8,
+          "top": 413.47,
+          "right": 1122,
+          "bottom": 471.27,
+          "left": 402
+        },
+        "rawTextPersisted": true
+      },
+      {
+        "role": "assistant",
+        "status": "complete",
+        "text": "Claude responded: pongpongMessage limit checkedwithin_limit · session · Reset window unavailableShow more1/1",
+        "rect": {
+          "x": 318,
+          "y": 495.27,
+          "width": 720,
+          "height": 154.8,
+          "top": 495.27,
+          "right": 1038,
+          "bottom": 650.06,
+          "left": 318
+        },
+        "rawTextPersisted": true
+      }
+    ],
+    "messageActions": [
+      {
+        "testid": "action-bar-edit",
+        "ariaLabel": "Edit",
+        "rect": {
+          "x": 1070,
+          "y": 446.27,
+          "width": 25,
+          "height": 25,
+          "top": 446.27,
+          "right": 1095,
+          "bottom": 471.27,
+          "left": 1070
+        },
+        "style": {
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderColor": "rgb(98, 95, 88)",
+          "borderRadius": "7px",
+          "boxShadow": "none",
+          "color": "rgb(98, 95, 88)",
+          "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+          "fontSize": "12px",
+          "fontWeight": "650",
+          "lineHeight": "normal",
+          "padding": "0px"
+        }
+      },
+      {
+        "testid": "action-bar-copy",
+        "ariaLabel": "Copy",
+        "rect": {
+          "x": 1097,
+          "y": 446.27,
+          "width": 25,
+          "height": 25,
+          "top": 446.27,
+          "right": 1122,
+          "bottom": 471.27,
+          "left": 1097
+        },
+        "style": {
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderColor": "rgb(98, 95, 88)",
+          "borderRadius": "7px",
+          "boxShadow": "none",
+          "color": "rgb(98, 95, 88)",
+          "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+          "fontSize": "12px",
+          "fontWeight": "650",
+          "lineHeight": "normal",
+          "padding": "0px"
+        }
+      },
+      {
+        "testid": "action-bar-copy",
+        "ariaLabel": "Copy",
+        "rect": {
+          "x": 318,
+          "y": 625.06,
+          "width": 25,
+          "height": 25,
+          "top": 625.06,
+          "right": 343,
+          "bottom": 650.06,
+          "left": 318
+        },
+        "style": {
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderColor": "rgb(98, 95, 88)",
+          "borderRadius": "7px",
+          "boxShadow": "none",
+          "color": "rgb(98, 95, 88)",
+          "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+          "fontSize": "12px",
+          "fontWeight": "650",
+          "lineHeight": "normal",
+          "padding": "0px"
+        }
+      },
+      {
+        "testid": "action-bar-read-aloud",
+        "ariaLabel": "Read aloud",
+        "rect": {
+          "x": 345,
+          "y": 625.06,
+          "width": 25,
+          "height": 25,
+          "top": 625.06,
+          "right": 370,
+          "bottom": 650.06,
+          "left": 345
+        },
+        "style": {
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderColor": "rgb(98, 95, 88)",
+          "borderRadius": "7px",
+          "boxShadow": "none",
+          "color": "rgb(98, 95, 88)",
+          "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+          "fontSize": "12px",
+          "fontWeight": "650",
+          "lineHeight": "normal",
+          "padding": "0px"
+        }
+      },
+      {
+        "testid": "action-bar-retry",
+        "ariaLabel": "Retry",
+        "rect": {
+          "x": 426,
+          "y": 625.06,
+          "width": 25,
+          "height": 25,
+          "top": 625.06,
+          "right": 451,
+          "bottom": 650.06,
+          "left": 426
+        },
+        "style": {
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderColor": "rgb(98, 95, 88)",
+          "borderRadius": "7px",
+          "boxShadow": "none",
+          "color": "rgb(98, 95, 88)",
+          "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+          "fontSize": "12px",
+          "fontWeight": "650",
+          "lineHeight": "normal",
+          "padding": "0px"
+        }
+      }
+    ],
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "horizontalOverflow": false
+  },
+  "ask404": {
+    "page": {
+      "present": true,
+      "ariaLabel": "Page not found",
+      "href": null,
+      "text": "Page not foundClaude can help with many things, but finding this page isn’t one of them.Go back home",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 900,
+        "top": 0,
+        "right": 1440,
+        "bottom": 900,
+        "left": 0
+      },
+      "style": {
+        "backgroundColor": "rgb(250, 247, 239)",
+        "borderColor": "rgb(55, 55, 52)",
+        "borderRadius": "0px",
+        "boxShadow": "none",
+        "color": "rgb(55, 55, 52)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "normal",
+        "padding": "24px"
+      }
+    },
+    "copy": {
+      "present": true,
+      "ariaLabel": null,
+      "href": null,
+      "text": "Page not foundClaude can help with many things, but finding this page isn’t one of them.Go back home",
+      "rect": {
+        "x": 446,
+        "y": 380.8,
+        "width": 548,
+        "height": 138.41,
+        "top": 380.8,
+        "right": 994,
+        "bottom": 519.2,
+        "left": 446
+      },
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "rgb(55, 55, 52)",
+        "borderRadius": "0px",
+        "boxShadow": "none",
+        "color": "rgb(55, 55, 52)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "normal",
+        "padding": "0px"
+      }
+    },
+    "heading": {
+      "present": true,
+      "ariaLabel": null,
+      "href": null,
+      "text": "Page not found",
+      "rect": {
+        "x": 599.95,
+        "y": 380.8,
+        "width": 240.08,
+        "height": 40,
+        "top": 380.8,
+        "right": 840.03,
+        "bottom": 420.8,
+        "left": 599.95
+      },
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "rgb(55, 55, 52)",
+        "borderRadius": "0px",
+        "boxShadow": "none",
+        "color": "rgb(55, 55, 52)",
+        "fontFamily": "\"Anthropic Serif\", Georgia, \"Times New Roman\", Times, serif",
+        "fontSize": "36px",
+        "fontWeight": "400",
+        "lineHeight": "40px",
+        "padding": "0px"
+      }
+    },
+    "subheading": {
+      "present": true,
+      "ariaLabel": null,
+      "href": null,
+      "text": "Claude can help with many things, but finding this page isn’t one of them.",
+      "rect": {
+        "x": 459.55,
+        "y": 436.8,
+        "width": 520.91,
+        "height": 22.41,
+        "top": 436.8,
+        "right": 980.45,
+        "bottom": 459.2,
+        "left": 459.55
+      },
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "rgb(123, 121, 116)",
+        "borderRadius": "0px",
+        "boxShadow": "none",
+        "color": "rgb(123, 121, 116)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "430",
+        "lineHeight": "22.4px",
+        "padding": "0px"
+      }
+    },
+    "goBackHome": {
+      "present": true,
+      "ariaLabel": null,
+      "href": "/new",
+      "text": "Go back home",
+      "rect": {
+        "x": 656.16,
+        "y": 483.2,
+        "width": 127.69,
+        "height": 36,
+        "top": 483.2,
+        "right": 783.84,
+        "bottom": 519.2,
+        "left": 656.16
+      },
+      "style": {
+        "backgroundColor": "rgb(55, 55, 52)",
+        "borderColor": "rgb(255, 255, 255)",
+        "borderRadius": "8px",
+        "boxShadow": "none",
+        "color": "rgb(255, 255, 255)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "lineHeight": "19.6px",
+        "padding": "0px 18px"
+      }
+    },
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "horizontalOverflow": false
+  },
+  "exitIncognito": {
+    "before": {
+      "page": {
+        "present": true,
+        "ariaLabel": null,
+        "disabled": null,
+        "text": "New chatCtrl+⇧+OChatsProjectsArtifactsCustomizeProductsCodeDesignRecentsWorkspace overviewAll chatsCUClaude userMax planAll projectsDraft workspaceWelcome, Claude userClaude Fable 5 is currently unavailable.Learn moreOpus 4.8 Max Claude is AI and can make mistakes. Please double-check responses.WriteLearnCodeLife stuffClaude's choice",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 900,
+          "top": 0,
+          "right": 1440,
+          "bottom": 900,
+          "left": 0
+        },
+        "style": {
+          "backgroundColor": "rgb(248, 248, 246)",
+          "borderColor": "rgb(18, 18, 18)",
+          "borderRadius": "0px",
+          "boxShadow": "none",
+          "color": "rgb(18, 18, 18)",
+          "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "normal",
+          "padding": "0px"
+        }
+      },
+      "heading": {
+        "present": true,
+        "ariaLabel": null,
+        "disabled": null,
+        "text": "Welcome, Claude user",
+        "rect": {
+          "x": 643.05,
+          "y": 255.59,
+          "width": 441.91,
+          "height": 47.25,
+          "top": 255.59,
+          "right": 1084.95,
+          "bottom": 302.84,
+          "left": 643.05
+        },
+        "style": {
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderColor": "rgb(46, 45, 42)",
+          "borderRadius": "0px",
+          "boxShadow": "none",
+          "color": "rgb(46, 45, 42)",
+          "fontFamily": "Georgia, \"Times New Roman\", serif",
+          "fontSize": "45px",
+          "fontWeight": "500",
+          "lineHeight": "47.25px",
+          "padding": "0px"
+        }
+      },
+      "incognitoButton": {
+        "present": true,
+        "ariaLabel": "Exit incognito",
+        "disabled": false,
+        "text": "",
+        "rect": {
+          "x": 1398,
+          "y": 10,
+          "width": 32,
+          "height": 32,
+          "top": 10,
+          "right": 1430,
+          "bottom": 42,
+          "left": 1398
+        },
+        "style": {
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderColor": "rgb(18, 18, 18)",
+          "borderRadius": "6px",
+          "boxShadow": "none",
+          "color": "rgb(18, 18, 18)",
+          "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "normal",
+          "padding": "0px"
+        }
+      }
+    },
+    "after": {
+      "page": {
+        "present": true,
+        "ariaLabel": null,
+        "disabled": null,
+        "text": "New chatCtrl+⇧+OChatsProjectsArtifactsCustomizeProductsCodeDesignRecentsWorkspace overviewAll chatsCUClaude userMax planAll projectsDraft workspaceWelcome, Claude userClaude Fable 5 is currently unavailable.Learn moreOpus 4.8 Max Claude is AI and can make mistakes. Please double-check responses.WriteLearnCodeLife stuffClaude's choice",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 900,
+          "top": 0,
+          "right": 1440,
+          "bottom": 900,
+          "left": 0
+        },
+        "style": {
+          "backgroundColor": "rgb(248, 248, 246)",
+          "borderColor": "rgb(18, 18, 18)",
+          "borderRadius": "0px",
+          "boxShadow": "none",
+          "color": "rgb(18, 18, 18)",
+          "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "normal",
+          "padding": "0px"
+        }
+      },
+      "heading": {
+        "present": true,
+        "ariaLabel": null,
+        "disabled": null,
+        "text": "Welcome, Claude user",
+        "rect": {
+          "x": 643.05,
+          "y": 255.59,
+          "width": 441.91,
+          "height": 47.25,
+          "top": 255.59,
+          "right": 1084.95,
+          "bottom": 302.84,
+          "left": 643.05
+        },
+        "style": {
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderColor": "rgb(46, 45, 42)",
+          "borderRadius": "0px",
+          "boxShadow": "none",
+          "color": "rgb(46, 45, 42)",
+          "fontFamily": "Georgia, \"Times New Roman\", serif",
+          "fontSize": "45px",
+          "fontWeight": "500",
+          "lineHeight": "47.25px",
+          "padding": "0px"
+        }
+      },
+      "incognitoButton": {
+        "present": true,
+        "ariaLabel": "Use incognito",
+        "disabled": false,
+        "text": "",
+        "rect": {
+          "x": 1398,
+          "y": 10,
+          "width": 32,
+          "height": 32,
+          "top": 10,
+          "right": 1430,
+          "bottom": 42,
+          "left": 1398
+        },
+        "style": {
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderColor": "rgb(55, 55, 52)",
+          "borderRadius": "6px",
+          "boxShadow": "none",
+          "color": "rgb(55, 55, 52)",
+          "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "normal",
+          "padding": "0px"
+        }
+      },
+      "sidebar": {
+        "present": true,
+        "ariaLabel": "Sidebar",
+        "disabled": null,
+        "text": "New chatCtrl+⇧+OChatsProjectsArtifactsCustomizeProductsCodeDesignRecentsWorkspace overviewAll chatsCUClaude userMax planAll projectsDraft workspace",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 288,
+          "height": 900,
+          "top": 0,
+          "right": 288,
+          "bottom": 900,
+          "left": 0
+        },
+        "style": {
+          "backgroundColor": "rgb(248, 248, 246)",
+          "borderColor": "rgb(11, 11, 11) rgba(31, 31, 30, 0.15) rgb(11, 11, 11) rgb(11, 11, 11)",
+          "borderRadius": "0px",
+          "boxShadow": "none",
+          "color": "rgb(11, 11, 11)",
+          "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "normal",
+          "padding": "0px"
+        }
+      }
+    },
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "horizontalOverflow": false
+  },
+  "clientPersistence": {
+    "keyCountBefore": 1,
+    "keyCountAfter": 1,
+    "deviceIdKeyPresentBefore": true,
+    "deviceIdKeyPresentAfter": true
+  },
+  "controlStates": {
+    "chatInput": [
+      "default",
+      "focus-visible",
+      "submitting"
+    ],
+    "sendButton": [
+      "disabled",
+      "enabled",
+      "submitting",
+      "disabled-after-response"
+    ],
+    "incognitoToggle": [
+      "active",
+      "hover",
+      "focus-visible"
+    ],
+    "exitIncognito": [
+      "active",
+      "click-to-new"
+    ]
+  },
+  "viewportMatrix": [
+    {
+      "width": 1440,
+      "height": 900,
+      "route": "/new?incognito=",
+      "headingLabel": "Greetings, whoever you are",
+      "promptPlaceholder": "How can I help you today?",
+      "sidebarPresent": false,
+      "horizontalOverflow": false,
+      "mainWidth": 1440,
+      "composerWidth": 672,
+      "chatInputWidth": 670,
+      "sendButtonDisabled": true
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "route": "/new?incognito=",
+      "headingLabel": "Greetings, whoever you are",
+      "promptPlaceholder": "How can I help you today?",
+      "sidebarPresent": false,
+      "horizontalOverflow": false,
+      "mainWidth": 1280,
+      "composerWidth": 672,
+      "chatInputWidth": 670,
+      "sendButtonDisabled": true
+    },
+    {
+      "width": 900,
+      "height": 1100,
+      "route": "/new?incognito=",
+      "headingLabel": "Greetings, whoever you are",
+      "promptPlaceholder": "How can I help you today?",
+      "sidebarPresent": false,
+      "horizontalOverflow": false,
+      "mainWidth": 900,
+      "composerWidth": 672,
+      "chatInputWidth": 670,
+      "sendButtonDisabled": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "route": "/new?incognito=",
+      "headingLabel": "Greetings, whoever you are",
+      "promptPlaceholder": "How can I help you today?",
+      "sidebarPresent": false,
+      "horizontalOverflow": false,
+      "mainWidth": 390,
+      "composerWidth": 342,
+      "chatInputWidth": 340,
+      "sendButtonDisabled": true
+    }
+  ]
+}

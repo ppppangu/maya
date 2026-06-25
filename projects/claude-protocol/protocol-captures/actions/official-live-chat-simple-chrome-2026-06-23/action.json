@@ -1,0 +1,28 @@
+{
+  "id": "official-live-chat-simple-chrome-2026-06-23",
+  "surface": "chat",
+  "route": "/new -> /chat/:conversationId",
+  "action": "Chrome logged-in official simple chat request, DOM, and action-bar shape capture",
+  "createdAt": "2026-06-23T03:26:10.945Z",
+  "source": "official-chrome-controlled-shape",
+  "scenario": "simple",
+  "viewportMatrix": [
+    {
+      "width": 1707,
+      "height": 876,
+      "devicePixelRatio": 1.5
+    }
+  ],
+  "safety": {
+    "credentialValuesPersisted": false,
+    "browserProfileDataPersisted": false,
+    "requestBodiesPersisted": false,
+    "responseBodiesPersisted": false,
+    "browserStorageRead": false,
+    "rawPromptOrResponsePersisted": false,
+    "rawToolInputOrResultPersisted": false,
+    "rawCitationPayloadPersisted": false,
+    "controlledPromptOrResponsePersisted": false,
+    "streamBodyPartial": true
+  }
+}

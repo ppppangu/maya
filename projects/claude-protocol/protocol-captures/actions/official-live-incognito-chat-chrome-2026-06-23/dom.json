@@ -1,0 +1,82 @@
+{
+  "source": "official-live-shape-only",
+  "browser": "google-chrome-extension",
+  "scenario": "incognito_simple",
+  "state": "official_incognito_simple_complete_shape",
+  "route": "/new?incognito=",
+  "title": "New chat - Claude",
+  "urlPath": "/new?incognito=",
+  "incognito": {
+    "headingLabel": "Greetings, whoever you are",
+    "promptPlaceholder": "How can I help you today?",
+    "privacyNoticeLabel": "Incognito chats aren\u2019t saved to history or used to train models. Learn more about how your data is used.",
+    "rawNoticeTextPersisted": false,
+    "controls": {
+      "chatInput": {
+        "testid": "chat-input",
+        "ariaLabel": "Write your prompt to Claude",
+        "disabled": false
+      },
+      "addButton": {
+        "ariaLabel": "Add files, connectors, and more",
+        "disabled": false
+      },
+      "modelButton": {
+        "testid": "model-selector-dropdown",
+        "ariaLabel": "Model: Opus 4.8 Max",
+        "labelShape": "Opus 4.8 Max"
+      },
+      "settingsButton": {
+        "ariaLabel": "Settings",
+        "disabled": false
+      },
+      "voiceButton": {
+        "ariaLabel": "Press and hold to record",
+        "disabled": false
+      },
+      "sendButton": {
+        "ariaLabel": "Send message",
+        "disabledAfterResponse": true
+      },
+      "exitIncognitoButton": {
+        "ariaLabel": "Exit incognito",
+        "disabled": false
+      }
+    },
+    "workspaceSignals": {
+      "incognitoUrl": true,
+      "sidebarPresent": false
+    },
+    "transcript": {
+      "userMessageVisible": true,
+      "assistantMessageVisible": true,
+      "rawPromptPersisted": false,
+      "rawAssistantTextPersisted": false,
+      "rawTitlePersisted": false,
+      "promptShape": "OMITTED_OFFICIAL_CONTENT",
+      "assistantShape": "OMITTED_OFFICIAL_CONTENT",
+      "actionButtons": [
+        "action-bar-edit",
+        "action-bar-copy",
+        "action-bar-copy",
+        "action-bar-read-aloud",
+        "action-bar-retry"
+      ],
+      "assistantActionButtons": [
+        "action-bar-copy",
+        "action-bar-read-aloud",
+        "action-bar-retry"
+      ]
+    }
+  },
+  "ask404": {
+    "route": "/ask",
+    "title": "Claude",
+    "headingLabel": "Page not found",
+    "subheadingLabel": "Claude can help with many things, but finding this page isn\u2019t one of them.",
+    "goBackHome": {
+      "label": "Go back home",
+      "href": "/new"
+    }
+  }
+}

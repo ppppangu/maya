@@ -1,0 +1,1491 @@
+{
+  "source": "local-controlled-customize-surface",
+  "routes": [
+    "/customize",
+    "/customize/connectors",
+    "/customize/skills"
+  ],
+  "excludedRoutes": [
+    "/code",
+    "/design",
+    "/customize/plugins"
+  ],
+  "overview": {
+    "location": "/customize",
+    "panelHeading": "Customize",
+    "panelLinks": [
+      {
+        "text": "Skills",
+        "href": "/customize/skills",
+        "ariaCurrent": null
+      },
+      {
+        "text": "Connectors",
+        "href": "/customize/connectors",
+        "ariaCurrent": null
+      }
+    ],
+    "personalPlugins": {
+      "text": "Personal pluginsGive Claude role-level expertise with pluginsBrowse plugins",
+      "addButton": {
+        "present": true,
+        "text": "",
+        "ariaLabel": "Add plugin",
+        "ariaCurrent": null,
+        "ariaSelected": null,
+        "disabled": false
+      },
+      "browseButton": {
+        "present": true,
+        "text": "Browse plugins",
+        "ariaLabel": null,
+        "ariaCurrent": null,
+        "ariaSelected": null,
+        "disabled": false
+      }
+    },
+    "actionRows": [
+      {
+        "present": true,
+        "text": "Connect your appsLet Claude read and write to the tools you already use.",
+        "ariaLabel": null,
+        "ariaCurrent": null,
+        "ariaSelected": null,
+        "disabled": false
+      },
+      {
+        "present": true,
+        "text": "Create new skillsTeach Claude your processes, team norms, and expertise.",
+        "ariaLabel": null,
+        "ariaCurrent": null,
+        "ariaSelected": null,
+        "disabled": false
+      },
+      {
+        "present": true,
+        "text": "Browse pluginsAdd pre-built knowledge for your field.",
+        "ariaLabel": null,
+        "ariaCurrent": null,
+        "ariaSelected": null,
+        "disabled": false
+      }
+    ],
+    "connectAppsNavigation": {
+      "location": "/customize/connectors",
+      "heading": "Connectors",
+      "activeCustomizeLink": {
+        "present": true,
+        "text": "Connectors",
+        "ariaLabel": null,
+        "ariaCurrent": "page",
+        "ariaSelected": null,
+        "disabled": false
+      }
+    },
+    "createSkillsNavigation": {
+      "location": "/customize/skills",
+      "heading": "Skills",
+      "activeCustomizeLink": {
+        "present": true,
+        "text": "Skills",
+        "ariaLabel": null,
+        "ariaCurrent": "page",
+        "ariaSelected": null,
+        "disabled": false
+      }
+    },
+    "pluginDirectoryEntrypoints": {
+      "mainBrowsePlugins": {
+        "opener": {
+          "present": true,
+          "text": "Browse pluginsAdd pre-built knowledge for your field.",
+          "ariaLabel": null,
+          "ariaCurrent": null,
+          "ariaSelected": null,
+          "disabled": false
+        },
+        "opened": {
+          "present": true,
+          "title": "Directory",
+          "selectedSection": "Plugins",
+          "selectedCategoryTab": "Anthropic & Partners",
+          "sections": [
+            "Skills",
+            "Connectors",
+            "Plugins"
+          ],
+          "cards": [
+            {
+              "title": "Lusha",
+              "provider": "Lusha",
+              "button": {
+                "present": true,
+                "text": "",
+                "ariaLabel": "Install Lusha",
+                "ariaCurrent": null,
+                "ariaSelected": null,
+                "disabled": false
+              }
+            },
+            {
+              "title": "Carta investors",
+              "provider": "Carta",
+              "button": {
+                "present": true,
+                "text": "",
+                "ariaLabel": "Install Carta investors",
+                "ariaCurrent": null,
+                "ariaSelected": null,
+                "disabled": false
+              }
+            },
+            {
+              "title": "Datadog",
+              "provider": "Datadog",
+              "button": {
+                "present": true,
+                "text": "",
+                "ariaLabel": "Install Datadog",
+                "ariaCurrent": null,
+                "ariaSelected": null,
+                "disabled": false
+              }
+            },
+            {
+              "title": "Qodo skills",
+              "provider": "Qodo.ai",
+              "button": {
+                "present": true,
+                "text": "",
+                "ariaLabel": "Install Qodo skills",
+                "ariaCurrent": null,
+                "ariaSelected": null,
+                "disabled": false
+              }
+            }
+          ]
+        }
+      },
+      "sideBrowsePlugins": {
+        "opener": {
+          "present": true,
+          "text": "Browse plugins",
+          "ariaLabel": null,
+          "ariaCurrent": null,
+          "ariaSelected": null,
+          "disabled": false
+        },
+        "opened": {
+          "present": true,
+          "title": "Directory",
+          "selectedSection": "Plugins",
+          "selectedCategoryTab": "Anthropic & Partners",
+          "sections": [
+            "Skills",
+            "Connectors",
+            "Plugins"
+          ],
+          "cards": [
+            {
+              "title": "Lusha",
+              "provider": "Lusha",
+              "button": {
+                "present": true,
+                "text": "",
+                "ariaLabel": "Install Lusha",
+                "ariaCurrent": null,
+                "ariaSelected": null,
+                "disabled": false
+              }
+            },
+            {
+              "title": "Carta investors",
+              "provider": "Carta",
+              "button": {
+                "present": true,
+                "text": "",
+                "ariaLabel": "Install Carta investors",
+                "ariaCurrent": null,
+                "ariaSelected": null,
+                "disabled": false
+              }
+            },
+            {
+              "title": "Datadog",
+              "provider": "Datadog",
+              "button": {
+                "present": true,
+                "text": "",
+                "ariaLabel": "Install Datadog",
+                "ariaCurrent": null,
+                "ariaSelected": null,
+                "disabled": false
+              }
+            },
+            {
+              "title": "Qodo skills",
+              "provider": "Qodo.ai",
+              "button": {
+                "present": true,
+                "text": "",
+                "ariaLabel": "Install Qodo skills",
+                "ariaCurrent": null,
+                "ariaSelected": null,
+                "disabled": false
+              }
+            }
+          ]
+        }
+      },
+      "addPlugin": {
+        "opener": {
+          "present": true,
+          "text": "",
+          "ariaLabel": "Add plugin",
+          "ariaCurrent": null,
+          "ariaSelected": null,
+          "disabled": false
+        },
+        "opened": {
+          "present": true,
+          "title": "Directory",
+          "selectedSection": "Plugins",
+          "selectedCategoryTab": "Anthropic & Partners",
+          "sections": [
+            "Skills",
+            "Connectors",
+            "Plugins"
+          ],
+          "cards": [
+            {
+              "title": "Lusha",
+              "provider": "Lusha",
+              "button": {
+                "present": true,
+                "text": "",
+                "ariaLabel": "Install Lusha",
+                "ariaCurrent": null,
+                "ariaSelected": null,
+                "disabled": false
+              }
+            },
+            {
+              "title": "Carta investors",
+              "provider": "Carta",
+              "button": {
+                "present": true,
+                "text": "",
+                "ariaLabel": "Install Carta investors",
+                "ariaCurrent": null,
+                "ariaSelected": null,
+                "disabled": false
+              }
+            },
+            {
+              "title": "Datadog",
+              "provider": "Datadog",
+              "button": {
+                "present": true,
+                "text": "",
+                "ariaLabel": "Install Datadog",
+                "ariaCurrent": null,
+                "ariaSelected": null,
+                "disabled": false
+              }
+            },
+            {
+              "title": "Qodo skills",
+              "provider": "Qodo.ai",
+              "button": {
+                "present": true,
+                "text": "",
+                "ariaLabel": "Install Qodo skills",
+                "ariaCurrent": null,
+                "ariaSelected": null,
+                "disabled": false
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sidePanelPlugins": {
+    "connectors": {
+      "location": "/customize/connectors",
+      "heading": "Connectors",
+      "activeCustomizeLink": {
+        "present": true,
+        "text": "Connectors",
+        "ariaLabel": null,
+        "ariaExpanded": null,
+        "ariaCurrent": "page",
+        "disabled": false
+      },
+      "personalPlugins": {
+        "present": true,
+        "text": "Personal pluginsGive Claude role-level expertise with pluginsBrowse plugins",
+        "ariaLabel": null,
+        "ariaExpanded": null,
+        "ariaCurrent": null,
+        "disabled": false
+      },
+      "browsePlugins": {
+        "opener": {
+          "present": true,
+          "text": "Browse plugins",
+          "ariaLabel": null,
+          "ariaExpanded": null,
+          "ariaCurrent": null,
+          "disabled": false
+        },
+        "opened": {
+          "present": true,
+          "title": "Directory",
+          "selectedSection": "Plugins",
+          "selectedCategoryTab": "Anthropic & Partners",
+          "sections": [
+            "Skills",
+            "Connectors",
+            "Plugins"
+          ],
+          "cards": [
+            {
+              "title": "Lusha",
+              "provider": "Lusha",
+              "button": {
+                "present": true,
+                "text": "",
+                "ariaLabel": "Install Lusha",
+                "ariaExpanded": null,
+                "ariaCurrent": null,
+                "disabled": false
+              }
+            },
+            {
+              "title": "Carta investors",
+              "provider": "Carta",
+              "button": {
+                "present": true,
+                "text": "",
+                "ariaLabel": "Install Carta investors",
+                "ariaExpanded": null,
+                "ariaCurrent": null,
+                "disabled": false
+              }
+            },
+            {
+              "title": "Datadog",
+              "provider": "Datadog",
+              "button": {
+                "present": true,
+                "text": "",
+                "ariaLabel": "Install Datadog",
+                "ariaExpanded": null,
+                "ariaCurrent": null,
+                "disabled": false
+              }
+            },
+            {
+              "title": "Qodo skills",
+              "provider": "Qodo.ai",
+              "button": {
+                "present": true,
+                "text": "",
+                "ariaLabel": "Install Qodo skills",
+                "ariaExpanded": null,
+                "ariaCurrent": null,
+                "disabled": false
+              }
+            }
+          ]
+        }
+      },
+      "addPlugin": {
+        "opener": {
+          "present": true,
+          "text": "",
+          "ariaLabel": "Add plugin",
+          "ariaExpanded": null,
+          "ariaCurrent": null,
+          "disabled": false
+        },
+        "opened": {
+          "present": true,
+          "title": "Directory",
+          "selectedSection": "Plugins",
+          "selectedCategoryTab": "Anthropic & Partners",
+          "sections": [
+            "Skills",
+            "Connectors",
+            "Plugins"
+          ],
+          "cards": [
+            {
+              "title": "Lusha",
+              "provider": "Lusha",
+              "button": {
+                "present": true,
+                "text": "",
+                "ariaLabel": "Install Lusha",
+                "ariaExpanded": null,
+                "ariaCurrent": null,
+                "disabled": false
+              }
+            },
+            {
+              "title": "Carta investors",
+              "provider": "Carta",
+              "button": {
+                "present": true,
+                "text": "",
+                "ariaLabel": "Install Carta investors",
+                "ariaExpanded": null,
+                "ariaCurrent": null,
+                "disabled": false
+              }
+            },
+            {
+              "title": "Datadog",
+              "provider": "Datadog",
+              "button": {
+                "present": true,
+                "text": "",
+                "ariaLabel": "Install Datadog",
+                "ariaExpanded": null,
+                "ariaCurrent": null,
+                "disabled": false
+              }
+            },
+            {
+              "title": "Qodo skills",
+              "provider": "Qodo.ai",
+              "button": {
+                "present": true,
+                "text": "",
+                "ariaLabel": "Install Qodo skills",
+                "ariaExpanded": null,
+                "ariaCurrent": null,
+                "disabled": false
+              }
+            }
+          ]
+        }
+      }
+    },
+    "skills": {
+      "location": "/customize/skills",
+      "heading": "Skills",
+      "activeCustomizeLink": {
+        "present": true,
+        "text": "Skills",
+        "ariaLabel": null,
+        "ariaExpanded": null,
+        "ariaCurrent": "page",
+        "disabled": false
+      },
+      "personalPlugins": {
+        "present": true,
+        "text": "Personal pluginsGive Claude role-level expertise with pluginsBrowse plugins",
+        "ariaLabel": null,
+        "ariaExpanded": null,
+        "ariaCurrent": null,
+        "disabled": false
+      },
+      "browsePlugins": {
+        "opener": {
+          "present": true,
+          "text": "Browse plugins",
+          "ariaLabel": null,
+          "ariaExpanded": null,
+          "ariaCurrent": null,
+          "disabled": false
+        },
+        "opened": {
+          "present": true,
+          "title": "Directory",
+          "selectedSection": "Plugins",
+          "selectedCategoryTab": "Anthropic & Partners",
+          "sections": [
+            "Skills",
+            "Connectors",
+            "Plugins"
+          ],
+          "cards": [
+            {
+              "title": "Lusha",
+              "provider": "Lusha",
+              "button": {
+                "present": true,
+                "text": "",
+                "ariaLabel": "Install Lusha",
+                "ariaExpanded": null,
+                "ariaCurrent": null,
+                "disabled": false
+              }
+            },
+            {
+              "title": "Carta investors",
+              "provider": "Carta",
+              "button": {
+                "present": true,
+                "text": "",
+                "ariaLabel": "Install Carta investors",
+                "ariaExpanded": null,
+                "ariaCurrent": null,
+                "disabled": false
+              }
+            },
+            {
+              "title": "Datadog",
+              "provider": "Datadog",
+              "button": {
+                "present": true,
+                "text": "",
+                "ariaLabel": "Install Datadog",
+                "ariaExpanded": null,
+                "ariaCurrent": null,
+                "disabled": false
+              }
+            },
+            {
+              "title": "Qodo skills",
+              "provider": "Qodo.ai",
+              "button": {
+                "present": true,
+                "text": "",
+                "ariaLabel": "Install Qodo skills",
+                "ariaExpanded": null,
+                "ariaCurrent": null,
+                "disabled": false
+              }
+            }
+          ]
+        }
+      },
+      "addPlugin": {
+        "opener": {
+          "present": true,
+          "text": "",
+          "ariaLabel": "Add plugin",
+          "ariaExpanded": null,
+          "ariaCurrent": null,
+          "disabled": false
+        },
+        "opened": {
+          "present": true,
+          "title": "Directory",
+          "selectedSection": "Plugins",
+          "selectedCategoryTab": "Anthropic & Partners",
+          "sections": [
+            "Skills",
+            "Connectors",
+            "Plugins"
+          ],
+          "cards": [
+            {
+              "title": "Lusha",
+              "provider": "Lusha",
+              "button": {
+                "present": true,
+                "text": "",
+                "ariaLabel": "Install Lusha",
+                "ariaExpanded": null,
+                "ariaCurrent": null,
+                "disabled": false
+              }
+            },
+            {
+              "title": "Carta investors",
+              "provider": "Carta",
+              "button": {
+                "present": true,
+                "text": "",
+                "ariaLabel": "Install Carta investors",
+                "ariaExpanded": null,
+                "ariaCurrent": null,
+                "disabled": false
+              }
+            },
+            {
+              "title": "Datadog",
+              "provider": "Datadog",
+              "button": {
+                "present": true,
+                "text": "",
+                "ariaLabel": "Install Datadog",
+                "ariaExpanded": null,
+                "ariaCurrent": null,
+                "disabled": false
+              }
+            },
+            {
+              "title": "Qodo skills",
+              "provider": "Qodo.ai",
+              "button": {
+                "present": true,
+                "text": "",
+                "ariaLabel": "Install Qodo skills",
+                "ariaExpanded": null,
+                "ariaCurrent": null,
+                "disabled": false
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "plugins": {
+    "lifecycle": {
+      "location": "/customize",
+      "sourceInteractionPath": "projects-list-detail.interactions.customizePluginsLifecycle",
+      "opener": {
+        "present": true,
+        "text": "Browse pluginsAdd pre-built knowledge for your field.",
+        "ariaLabel": null,
+        "ariaPressed": null,
+        "ariaBusy": null,
+        "disabled": false
+      },
+      "dialogTitle": "Directory",
+      "selectedSection": "Plugins",
+      "selectedCategoryTab": "Anthropic & Partners",
+      "sections": [
+        "Skills",
+        "Connectors",
+        "Plugins"
+      ],
+      "cardTitle": "Carta investors",
+      "provider": "Carta",
+      "beforeButton": {
+        "present": true,
+        "text": "",
+        "ariaLabel": "Install Carta investors",
+        "ariaPressed": "false",
+        "ariaBusy": null,
+        "disabled": false
+      },
+      "afterInstallButton": {
+        "present": true,
+        "text": "✓",
+        "ariaLabel": "Remove Carta investors",
+        "ariaPressed": "true",
+        "ariaBusy": null,
+        "disabled": false
+      },
+      "afterRemoveButton": {
+        "present": true,
+        "text": "",
+        "ariaLabel": "Install Carta investors",
+        "ariaPressed": "false",
+        "ariaBusy": null,
+        "disabled": false
+      },
+      "afterReinstallButton": {
+        "present": true,
+        "text": "✓",
+        "ariaLabel": "Remove Carta investors",
+        "ariaPressed": "true",
+        "ariaBusy": null,
+        "disabled": false
+      },
+      "afterCleanupButton": {
+        "present": true,
+        "text": "",
+        "ariaLabel": "Install Carta investors",
+        "ariaPressed": "false",
+        "ariaBusy": null,
+        "disabled": false
+      },
+      "closed": true
+    }
+  },
+  "connectors": {
+    "directory": {
+      "location": "/customize/connectors",
+      "addButton": {
+        "present": true,
+        "text": "",
+        "ariaLabel": "Add connector",
+        "ariaExpanded": null,
+        "ariaPressed": null,
+        "ariaBusy": null,
+        "disabled": false
+      },
+      "addMenuItems": [
+        {
+          "present": true,
+          "text": "Browse connectors",
+          "ariaLabel": null,
+          "ariaExpanded": null,
+          "ariaPressed": null,
+          "ariaBusy": null,
+          "disabled": false
+        },
+        {
+          "present": true,
+          "text": "Add custom connector",
+          "ariaLabel": null,
+          "ariaExpanded": null,
+          "ariaPressed": null,
+          "ariaBusy": null,
+          "disabled": false
+        }
+      ],
+      "dialogTitle": "Directory",
+      "initialGridLabel": "Connectors",
+      "sections": [
+        "Skills",
+        "Connectors",
+        "Plugins"
+      ],
+      "cardTitle": "Slack",
+      "provider": "Slack",
+      "beforeButton": {
+        "present": true,
+        "text": "",
+        "ariaLabel": "Install Slack",
+        "ariaExpanded": null,
+        "ariaPressed": "false",
+        "ariaBusy": null,
+        "disabled": false
+      },
+      "afterInstallButton": {
+        "present": true,
+        "text": "✓",
+        "ariaLabel": "Remove Slack",
+        "ariaExpanded": null,
+        "ariaPressed": "true",
+        "ariaBusy": null,
+        "disabled": false
+      },
+      "afterRemoveButton": {
+        "present": true,
+        "text": "",
+        "ariaLabel": "Install Slack",
+        "ariaExpanded": null,
+        "ariaPressed": "false",
+        "ariaBusy": null,
+        "disabled": false
+      },
+      "rowVisible": true,
+      "rowText": "SlackNot connected",
+      "detailAction": {
+        "present": true,
+        "text": "Connect",
+        "ariaLabel": null,
+        "ariaExpanded": null,
+        "ariaPressed": null,
+        "ariaBusy": null,
+        "disabled": false
+      }
+    },
+    "customConnector": {
+      "location": "/customize/connectors",
+      "addButton": {
+        "present": true,
+        "ariaLabel": "Add connector",
+        "ariaExpanded": null,
+        "ariaInvalid": null,
+        "placeholder": null,
+        "type": "button",
+        "disabled": false,
+        "text": ""
+      },
+      "addMenuItems": [
+        {
+          "present": true,
+          "ariaLabel": null,
+          "ariaExpanded": null,
+          "ariaInvalid": null,
+          "placeholder": null,
+          "type": "button",
+          "disabled": false,
+          "text": "Browse connectors"
+        },
+        {
+          "present": true,
+          "ariaLabel": null,
+          "ariaExpanded": null,
+          "ariaInvalid": null,
+          "placeholder": null,
+          "type": "button",
+          "disabled": false,
+          "text": "Add custom connector"
+        }
+      ],
+      "initialDialog": {
+        "present": true,
+        "title": "Add custom connectorBETA",
+        "placeholders": [
+          "Name",
+          "Remote MCP server URL",
+          "OAuth Client ID (optional)",
+          "OAuth Client Secret (optional)"
+        ],
+        "submitDisabled": true,
+        "urlInvalid": null,
+        "advancedButton": {
+          "present": true,
+          "ariaLabel": null,
+          "ariaExpanded": null,
+          "ariaInvalid": null,
+          "placeholder": null,
+          "type": "button",
+          "disabled": false,
+          "text": "Advanced settings"
+        },
+        "cancelButton": {
+          "present": true,
+          "ariaLabel": null,
+          "ariaExpanded": null,
+          "ariaInvalid": null,
+          "placeholder": null,
+          "type": "button",
+          "disabled": false,
+          "text": "Cancel"
+        },
+        "addButton": {
+          "present": true,
+          "ariaLabel": null,
+          "ariaExpanded": null,
+          "ariaInvalid": null,
+          "placeholder": null,
+          "type": "submit",
+          "disabled": true,
+          "text": "Add"
+        },
+        "closeButton": {
+          "present": true,
+          "ariaLabel": "Close",
+          "ariaExpanded": null,
+          "ariaInvalid": null,
+          "placeholder": null,
+          "type": "button",
+          "disabled": false,
+          "text": ""
+        },
+        "errorPresent": false,
+        "errorText": "",
+        "advanced": {
+          "present": true,
+          "open": true,
+          "collapsed": false,
+          "opacity": "1",
+          "maxHeight": "80px",
+          "pointerEvents": "auto",
+          "inputPlaceholders": [
+            "OAuth Client ID (optional)",
+            "OAuth Client Secret (optional)"
+          ],
+          "visibleInputCount": 2
+        }
+      },
+      "collapsedDialog": {
+        "present": true,
+        "title": "Add custom connectorBETA",
+        "placeholders": [
+          "Name",
+          "Remote MCP server URL",
+          "OAuth Client ID (optional)",
+          "OAuth Client Secret (optional)"
+        ],
+        "submitDisabled": true,
+        "urlInvalid": null,
+        "advancedButton": {
+          "present": true,
+          "ariaLabel": null,
+          "ariaExpanded": null,
+          "ariaInvalid": null,
+          "placeholder": null,
+          "type": "button",
+          "disabled": false,
+          "text": "Advanced settings"
+        },
+        "cancelButton": {
+          "present": true,
+          "ariaLabel": null,
+          "ariaExpanded": null,
+          "ariaInvalid": null,
+          "placeholder": null,
+          "type": "button",
+          "disabled": false,
+          "text": "Cancel"
+        },
+        "addButton": {
+          "present": true,
+          "ariaLabel": null,
+          "ariaExpanded": null,
+          "ariaInvalid": null,
+          "placeholder": null,
+          "type": "submit",
+          "disabled": true,
+          "text": "Add"
+        },
+        "closeButton": {
+          "present": true,
+          "ariaLabel": "Close",
+          "ariaExpanded": null,
+          "ariaInvalid": null,
+          "placeholder": null,
+          "type": "button",
+          "disabled": false,
+          "text": ""
+        },
+        "errorPresent": false,
+        "errorText": "",
+        "advanced": {
+          "present": true,
+          "open": false,
+          "collapsed": true,
+          "opacity": "0",
+          "maxHeight": "0px",
+          "pointerEvents": "none",
+          "inputPlaceholders": [
+            "OAuth Client ID (optional)",
+            "OAuth Client Secret (optional)"
+          ],
+          "visibleInputCount": 0
+        }
+      },
+      "reexpandedDialog": {
+        "present": true,
+        "title": "Add custom connectorBETA",
+        "placeholders": [
+          "Name",
+          "Remote MCP server URL",
+          "OAuth Client ID (optional)",
+          "OAuth Client Secret (optional)"
+        ],
+        "submitDisabled": true,
+        "urlInvalid": null,
+        "advancedButton": {
+          "present": true,
+          "ariaLabel": null,
+          "ariaExpanded": null,
+          "ariaInvalid": null,
+          "placeholder": null,
+          "type": "button",
+          "disabled": false,
+          "text": "Advanced settings"
+        },
+        "cancelButton": {
+          "present": true,
+          "ariaLabel": null,
+          "ariaExpanded": null,
+          "ariaInvalid": null,
+          "placeholder": null,
+          "type": "button",
+          "disabled": false,
+          "text": "Cancel"
+        },
+        "addButton": {
+          "present": true,
+          "ariaLabel": null,
+          "ariaExpanded": null,
+          "ariaInvalid": null,
+          "placeholder": null,
+          "type": "submit",
+          "disabled": true,
+          "text": "Add"
+        },
+        "closeButton": {
+          "present": true,
+          "ariaLabel": "Close",
+          "ariaExpanded": null,
+          "ariaInvalid": null,
+          "placeholder": null,
+          "type": "button",
+          "disabled": false,
+          "text": ""
+        },
+        "errorPresent": false,
+        "errorText": "",
+        "advanced": {
+          "present": true,
+          "open": true,
+          "collapsed": false,
+          "opacity": "1",
+          "maxHeight": "80px",
+          "pointerEvents": "auto",
+          "inputPlaceholders": [
+            "OAuth Client ID (optional)",
+            "OAuth Client Secret (optional)"
+          ],
+          "visibleInputCount": 2
+        }
+      },
+      "invalidUrlState": {
+        "present": true,
+        "title": "Add custom connectorBETA",
+        "placeholders": [
+          "Name",
+          "Remote MCP server URL",
+          "OAuth Client ID (optional)",
+          "OAuth Client Secret (optional)"
+        ],
+        "submitDisabled": true,
+        "urlInvalid": "true",
+        "advancedButton": {
+          "present": true,
+          "ariaLabel": null,
+          "ariaExpanded": null,
+          "ariaInvalid": null,
+          "placeholder": null,
+          "type": "button",
+          "disabled": false,
+          "text": "Advanced settings"
+        },
+        "cancelButton": {
+          "present": true,
+          "ariaLabel": null,
+          "ariaExpanded": null,
+          "ariaInvalid": null,
+          "placeholder": null,
+          "type": "button",
+          "disabled": false,
+          "text": "Cancel"
+        },
+        "addButton": {
+          "present": true,
+          "ariaLabel": null,
+          "ariaExpanded": null,
+          "ariaInvalid": null,
+          "placeholder": null,
+          "type": "submit",
+          "disabled": true,
+          "text": "Add"
+        },
+        "closeButton": {
+          "present": true,
+          "ariaLabel": "Close",
+          "ariaExpanded": null,
+          "ariaInvalid": null,
+          "placeholder": null,
+          "type": "button",
+          "disabled": false,
+          "text": ""
+        },
+        "errorPresent": true,
+        "errorText": "URL must start with 'https'",
+        "advanced": {
+          "present": true,
+          "open": true,
+          "collapsed": false,
+          "opacity": "1",
+          "maxHeight": "80px",
+          "pointerEvents": "auto",
+          "inputPlaceholders": [
+            "OAuth Client ID (optional)",
+            "OAuth Client Secret (optional)"
+          ],
+          "visibleInputCount": 2
+        }
+      },
+      "validDialog": {
+        "submitDisabled": false,
+        "urlInvalid": null
+      },
+      "validationState": {
+        "text": "URL must start with 'https'",
+        "invalidUrlSubmitDisabled": true,
+        "invalidUrlAriaInvalid": "true",
+        "validHttpsSubmitDisabled": false,
+        "validHttpsAriaInvalid": null,
+        "validHttpsErrorPresent": false
+      },
+      "advancedStates": {
+        "initial": {
+          "present": true,
+          "open": true,
+          "collapsed": false,
+          "opacity": "1",
+          "maxHeight": "80px",
+          "pointerEvents": "auto",
+          "inputPlaceholders": [
+            "OAuth Client ID (optional)",
+            "OAuth Client Secret (optional)"
+          ],
+          "visibleInputCount": 2
+        },
+        "collapsed": {
+          "present": true,
+          "open": false,
+          "collapsed": true,
+          "opacity": "0",
+          "maxHeight": "0px",
+          "pointerEvents": "none",
+          "inputPlaceholders": [
+            "OAuth Client ID (optional)",
+            "OAuth Client Secret (optional)"
+          ],
+          "visibleInputCount": 0
+        },
+        "reexpanded": {
+          "present": true,
+          "open": true,
+          "collapsed": false,
+          "opacity": "1",
+          "maxHeight": "80px",
+          "pointerEvents": "auto",
+          "inputPlaceholders": [
+            "OAuth Client ID (optional)",
+            "OAuth Client Secret (optional)"
+          ],
+          "visibleInputCount": 2
+        }
+      },
+      "cancelState": {
+        "closed": true,
+        "preMutationCount": 0,
+        "afterMutationCount": 0,
+        "mutationDelta": 0
+      },
+      "escapeState": {
+        "before": {
+          "present": true,
+          "title": "Add custom connectorBETA",
+          "placeholders": [
+            "Name",
+            "Remote MCP server URL",
+            "OAuth Client ID (optional)",
+            "OAuth Client Secret (optional)"
+          ],
+          "submitDisabled": true,
+          "urlInvalid": null,
+          "advancedButton": {
+            "present": true,
+            "ariaLabel": null,
+            "ariaExpanded": null,
+            "ariaInvalid": null,
+            "placeholder": null,
+            "type": "button",
+            "disabled": false,
+            "text": "Advanced settings"
+          },
+          "cancelButton": {
+            "present": true,
+            "ariaLabel": null,
+            "ariaExpanded": null,
+            "ariaInvalid": null,
+            "placeholder": null,
+            "type": "button",
+            "disabled": false,
+            "text": "Cancel"
+          },
+          "addButton": {
+            "present": true,
+            "ariaLabel": null,
+            "ariaExpanded": null,
+            "ariaInvalid": null,
+            "placeholder": null,
+            "type": "submit",
+            "disabled": true,
+            "text": "Add"
+          },
+          "closeButton": {
+            "present": true,
+            "ariaLabel": "Close",
+            "ariaExpanded": null,
+            "ariaInvalid": null,
+            "placeholder": null,
+            "type": "button",
+            "disabled": false,
+            "text": ""
+          },
+          "errorPresent": false,
+          "errorText": "",
+          "advanced": {
+            "present": true,
+            "open": true,
+            "collapsed": false,
+            "opacity": "1",
+            "maxHeight": "80px",
+            "pointerEvents": "auto",
+            "inputPlaceholders": [
+              "OAuth Client ID (optional)",
+              "OAuth Client Secret (optional)"
+            ],
+            "visibleInputCount": 2
+          }
+        },
+        "closed": true,
+        "preMutationCount": 0,
+        "afterMutationCount": 0,
+        "mutationDelta": 0
+      },
+      "connectorName": "Customize smoke connector",
+      "connectorUrl": "https://example.invalid/customize-mcp",
+      "rowVisible": true,
+      "rowText": "Customize smoke connectorNeeds attention",
+      "detailAction": {
+        "present": true,
+        "ariaLabel": null,
+        "ariaExpanded": null,
+        "ariaInvalid": null,
+        "placeholder": null,
+        "type": "button",
+        "disabled": true,
+        "text": "Review"
+      },
+      "standardSubmit": {
+        "name": "Customize smoke connector",
+        "url": "https://example.invalid/customize-mcp",
+        "oauth": false,
+        "eventStartIndex": 0,
+        "eventCount": 7,
+        "dialogClosed": true,
+        "rowVisible": true,
+        "rowText": "Customize smoke connectorNeeds attention",
+        "detailAction": {
+          "present": true,
+          "ariaLabel": null,
+          "ariaExpanded": null,
+          "ariaInvalid": null,
+          "placeholder": null,
+          "type": "button",
+          "disabled": true,
+          "text": "Review"
+        },
+        "postObserved": true,
+        "listObserved": true,
+        "bootstrapObserved": true,
+        "connectorsListObserved": true,
+        "postStatus": 201,
+        "listStatus": 200,
+        "bootstrapStatus": 200,
+        "connectorsListStatus": 200,
+        "postRequestKeys": [
+          "attestations",
+          "id_jag_config",
+          "name",
+          "url"
+        ],
+        "postResponseKeys": [
+          "created_at",
+          "custom_oauth_client_id",
+          "custom_oauth_client_secret_mask",
+          "has_custom_oauth_credentials",
+          "id_jag_config",
+          "install_inputs",
+          "install_summary",
+          "mcp_directory_server_uuid",
+          "name",
+          "sensitive_data_types",
+          "updated_at",
+          "url",
+          "uuid",
+          "warnings"
+        ],
+        "listResponseShape": {
+          "type": "array",
+          "length": 1,
+          "itemKeys": [
+            "created_at",
+            "custom_oauth_client_id",
+            "custom_oauth_client_secret_mask",
+            "has_custom_oauth_credentials",
+            "id_jag_config",
+            "install_inputs",
+            "install_summary",
+            "mcp_directory_server_uuid",
+            "name",
+            "sensitive_data_types",
+            "updated_at",
+            "url",
+            "uuid",
+            "warnings"
+          ]
+        },
+        "listItem": {
+          "custom_oauth_client_id": null,
+          "custom_oauth_client_secret_mask": null,
+          "has_custom_oauth_credentials": false
+        },
+        "bootstrapEventNames": [
+          "server_list",
+          "server_base",
+          "first_pass_complete",
+          "completed"
+        ],
+        "bootstrapServerListItem": {
+          "custom_oauth_client_id": null,
+          "hasCustomOauthMaskKey": false
+        },
+        "bootstrapServerBase": {
+          "custom_oauth_client_id": null,
+          "hasCustomOauthMaskKey": false
+        },
+        "cleanupStatus": 204,
+        "cleanupObserved": true,
+        "cleanupListStatus": 200,
+        "cleanupListContainsCreatedConnector": false
+      },
+      "oauthSubmit": {
+        "name": "Customize OAuth smoke connector",
+        "url": "https://example.invalid/customize-oauth-mcp",
+        "oauth": true,
+        "eventStartIndex": 7,
+        "eventCount": 7,
+        "dialogClosed": true,
+        "rowVisible": true,
+        "rowText": "Customize OAuth smoke connectorNeeds attention",
+        "detailAction": {
+          "present": true,
+          "ariaLabel": null,
+          "ariaExpanded": null,
+          "ariaInvalid": null,
+          "placeholder": null,
+          "type": "button",
+          "disabled": true,
+          "text": "Review"
+        },
+        "postObserved": true,
+        "listObserved": true,
+        "bootstrapObserved": true,
+        "connectorsListObserved": true,
+        "postStatus": 201,
+        "listStatus": 200,
+        "bootstrapStatus": 200,
+        "connectorsListStatus": 200,
+        "postRequestKeys": [
+          "attestations",
+          "custom_oauth_client_id",
+          "custom_oauth_client_secret",
+          "id_jag_config",
+          "name",
+          "url"
+        ],
+        "postResponseKeys": [
+          "created_at",
+          "custom_oauth_client_id",
+          "custom_oauth_client_secret_mask",
+          "has_custom_oauth_credentials",
+          "id_jag_config",
+          "install_inputs",
+          "install_summary",
+          "mcp_directory_server_uuid",
+          "name",
+          "sensitive_data_types",
+          "updated_at",
+          "url",
+          "uuid",
+          "warnings"
+        ],
+        "listResponseShape": {
+          "type": "array",
+          "length": 1,
+          "itemKeys": [
+            "created_at",
+            "custom_oauth_client_id",
+            "custom_oauth_client_secret_mask",
+            "has_custom_oauth_credentials",
+            "id_jag_config",
+            "install_inputs",
+            "install_summary",
+            "mcp_directory_server_uuid",
+            "name",
+            "sensitive_data_types",
+            "updated_at",
+            "url",
+            "uuid",
+            "warnings"
+          ]
+        },
+        "listItem": {
+          "custom_oauth_client_id": null,
+          "custom_oauth_client_secret_mask": null,
+          "has_custom_oauth_credentials": true
+        },
+        "bootstrapEventNames": [
+          "server_list",
+          "server_base",
+          "first_pass_complete",
+          "completed"
+        ],
+        "bootstrapServerListItem": {
+          "custom_oauth_client_id": null,
+          "hasCustomOauthMaskKey": false
+        },
+        "bootstrapServerBase": {
+          "custom_oauth_client_id": null,
+          "hasCustomOauthMaskKey": false
+        },
+        "cleanupStatus": 204,
+        "cleanupObserved": true,
+        "cleanupListStatus": 200,
+        "cleanupListContainsCreatedConnector": false
+      }
+    }
+  },
+  "skills": {
+    "location": "/customize/skills",
+    "heading": "Skills",
+    "activeCustomizeLink": "page",
+    "initialCategories": [
+      {
+        "present": true,
+        "text": "All",
+        "ariaLabel": null,
+        "ariaPressed": "true",
+        "disabled": false
+      },
+      {
+        "present": true,
+        "text": "Development",
+        "ariaLabel": null,
+        "ariaPressed": "false",
+        "disabled": false
+      },
+      {
+        "present": true,
+        "text": "Writing",
+        "ariaLabel": null,
+        "ariaPressed": "false",
+        "disabled": false
+      }
+    ],
+    "searchState": {
+      "query": "Code review",
+      "rowText": "Code reviewEnabled",
+      "visibleRows": [
+        "Code reviewEnabled"
+      ]
+    },
+    "dialogBeforeSubmit": {
+      "title": "Create skill",
+      "submit": {
+        "present": true,
+        "text": "Create skill",
+        "ariaLabel": null,
+        "ariaPressed": null,
+        "disabled": false
+      },
+      "placeholders": [
+        "Research notes",
+        "Describe when Claude should use this skill",
+        "Give Claude concrete rules to follow",
+        "Summarize a paper, Draft a PRD"
+      ]
+    },
+    "skillName": "Smoke research synthesis",
+    "skillCategory": "Research",
+    "rowVisible": true,
+    "rowText": "Smoke research synthesisEnabled",
+    "afterDisableButton": {
+      "present": true,
+      "text": "Enable",
+      "ariaLabel": null,
+      "ariaPressed": null,
+      "disabled": false
+    },
+    "afterEnableButton": {
+      "present": true,
+      "text": "Disable",
+      "ariaLabel": null,
+      "ariaPressed": null,
+      "disabled": false
+    }
+  }
+}

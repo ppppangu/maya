@@ -1,0 +1,23 @@
+{
+  "expectedTranscript": {
+    "scenario": "artifact_widget",
+    "messageStatus": "complete",
+    "contentText": "I created a controlled artifact placeholder. The stream carries artifact metadata while text still arrives through delta.text.",
+    "toolCards": 0,
+    "artifactCards": 1,
+    "choiceCard": false,
+    "markdownBlocks": {
+      "mermaidFence": false,
+      "codeFence": false,
+      "table": false
+    },
+    "messageLimit": true,
+    "stopReason": "end_turn"
+  },
+  "officialBlocksObserved": [
+    "text",
+    "text",
+    "message_delta",
+    "message_limit"
+  ]
+}

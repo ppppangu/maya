@@ -1,0 +1,33 @@
+{
+  "id": "auth-entry",
+  "surface": "auth",
+  "route": "/login",
+  "action": "start safe auth boundary receipts",
+  "createdAt": "2026-06-22T01:55:57.711Z",
+  "source": "local-controlled-auth-entry",
+  "viewportMatrix": [
+    {
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "width": 900,
+      "height": 1100
+    },
+    {
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "safety": {
+    "credentialValuesPersisted": false,
+    "browserProfileDataPersisted": false,
+    "controlledPromptOrResponseMayBePersisted": true,
+    "omittedCredentialHeaderNames": []
+  },
+  "notes": "Controlled local auth-entry boundary capture."
+}

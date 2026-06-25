@@ -1,0 +1,37 @@
+{
+  "id": "official-live-projects-detail-model-menu-chrome-2026-06-24",
+  "surface": "projects",
+  "route": "/project/:project_uuid",
+  "action": "open official Claude Project detail in Google Chrome and capture the project composer model menu shape without selecting a model",
+  "createdAt": "2026-06-23T20:49:37.689Z",
+  "source": "official-live-shape-only",
+  "origin": "official-claude-ai",
+  "officialClaudeAi": true,
+  "browser": "google-chrome-extension",
+  "captureMode": "authenticated-project-detail-model-menu-shape-only",
+  "viewportMatrix": [
+    {
+      "devicePixelRatio": 1.5,
+      "height": 898,
+      "width": 1707
+    }
+  ],
+  "safety": {
+    "credentialValuesPersisted": false,
+    "browserProfileDataPersisted": false,
+    "controlledPromptOrResponseMayBePersisted": false,
+    "requestBodiesPersisted": false,
+    "responseBodiesPersisted": false,
+    "headerValuesPersisted": false,
+    "browserStorageRead": false,
+    "cloudflareDynamicValuesPersisted": false,
+    "pathIdentifiersGeneralized": true,
+    "rawProjectTitlePersisted": false,
+    "rawProjectIdentifierPersisted": false,
+    "rawVisibleProjectTextPersisted": false,
+    "rawPromptOrResponsePersisted": false,
+    "screenshotPersisted": false,
+    "userInitiatedMutatingOfficialRequestsSubmitted": false,
+    "officialModelSelectionSubmitted": false
+  }
+}

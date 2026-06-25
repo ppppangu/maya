@@ -1,0 +1,135 @@
+{
+  "source": "official-live-settings-account-sessions-chrome-2026-06-23",
+  "origin": "official-claude-ai",
+  "officialClaudeAi": true,
+  "viewport": {
+    "devicePixelRatio": 1.5,
+    "height": 876,
+    "width": 1707
+  },
+  "activeSessionsHeadingRect": {
+    "bottom": 389.89,
+    "height": 20,
+    "left": 589.67,
+    "right": 702.57,
+    "top": 369.89,
+    "width": 112.91,
+    "x": 589.67,
+    "y": 369.89
+  },
+  "activeSessionsTableRect": {
+    "bottom": 645.22,
+    "height": 227.33,
+    "left": 577.67,
+    "right": 1321.67,
+    "top": 417.89,
+    "width": 744,
+    "x": 577.67,
+    "y": 417.89
+  },
+  "activeSessionsRowRects": [
+    {
+      "bottom": 499.22,
+      "height": 49.33,
+      "left": 577.67,
+      "right": 1321.67,
+      "top": 449.89,
+      "width": 744,
+      "x": 577.67,
+      "y": 449.89
+    },
+    {
+      "bottom": 547.89,
+      "height": 48.67,
+      "left": 577.67,
+      "right": 1321.67,
+      "top": 499.22,
+      "width": 744,
+      "x": 577.67,
+      "y": 499.22
+    },
+    {
+      "bottom": 596.55,
+      "height": 48.67,
+      "left": 577.67,
+      "right": 1321.67,
+      "top": 547.89,
+      "width": 744,
+      "x": 577.67,
+      "y": 547.89
+    },
+    {
+      "bottom": 645.22,
+      "height": 48.67,
+      "left": 577.67,
+      "right": 1321.67,
+      "top": 596.55,
+      "width": 744,
+      "x": 577.67,
+      "y": 596.55
+    }
+  ],
+  "activeSessionsButtonRects": [
+    {
+      "bottom": 490.55,
+      "height": 32,
+      "left": 1285.67,
+      "right": 1317.67,
+      "top": 458.55,
+      "width": 32,
+      "x": 1285.67,
+      "y": 458.55
+    },
+    {
+      "bottom": 539.22,
+      "height": 32,
+      "left": 1285.67,
+      "right": 1317.67,
+      "top": 507.22,
+      "width": 32,
+      "x": 1285.67,
+      "y": 507.22
+    },
+    {
+      "bottom": 587.89,
+      "height": 32,
+      "left": 1285.67,
+      "right": 1317.67,
+      "top": 555.89,
+      "width": 32,
+      "x": 1285.67,
+      "y": 555.89
+    },
+    {
+      "bottom": 636.55,
+      "height": 32,
+      "left": 1285.67,
+      "right": 1317.67,
+      "top": 604.55,
+      "width": 32,
+      "x": 1285.67,
+      "y": 604.55
+    }
+  ],
+  "nonCurrentSessionMenuRect": {
+    "bottom": 583.33,
+    "height": 40,
+    "left": 1180.67,
+    "right": 1308.67,
+    "top": 543.33,
+    "width": 128,
+    "x": 1180.67,
+    "y": 543.33
+  },
+  "currentSessionMenuRect": {
+    "bottom": 634,
+    "height": 40,
+    "left": 1190,
+    "right": 1318,
+    "top": 594,
+    "width": 128,
+    "x": 1190,
+    "y": 594
+  },
+  "screenshotPersisted": false
+}

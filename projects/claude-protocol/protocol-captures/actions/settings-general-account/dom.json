@@ -1,0 +1,92 @@
+{
+  "settingsDialog": {
+    "ariaLabel": "Settings",
+    "searchPlaceholder": "Search settings",
+    "sections": [
+      "Profile",
+      "Account",
+      "Appearance",
+      "Notifications"
+    ]
+  },
+  "profileSection": {
+    "dataSection": "general",
+    "editableFields": [
+      "Full name",
+      "Preferred name",
+      "What do you do?"
+    ],
+    "updatedDisplayName": "Controlled profile user",
+    "kycStatus": "not_required",
+    "ravenEligible": false,
+    "discoverableOrganizationCount": 0,
+    "pendingDomainClaim": null,
+    "updatedPreferences": {
+      "theme": "dark",
+      "chatFont": "system-sans",
+      "colorTheme": "dark",
+      "density": "compact",
+      "motion": "reduced",
+      "language": "English",
+      "spokenLanguage": "English",
+      "voiceStyle": "direct",
+      "voiceSpeed": "faster"
+    },
+    "modelDefaults": {
+      "malformedPreferenceStatus": 400,
+      "unsupportedSettingsUpdateFieldStatus": 400,
+      "rejectedUnknownModelStatus": 400,
+      "selectedModel": "sonnet-4.8",
+      "effort": "default",
+      "appStartSelectedModel": "sonnet-4.8",
+      "appStartDefaultModel": "sonnet-4.8",
+      "appStartEffort": "default",
+      "selectorDefaultModel": "default"
+    }
+  },
+  "accountSection": {
+    "activeSessionCount": 4,
+    "deletionAllowed": true,
+    "organizationRole": "owner",
+    "accountInviteCount": 0,
+    "coworkEnabled": false,
+    "actionReceipts": [
+      "copy-organization-id",
+      "logout-current-device",
+      "logout-all-devices",
+      "delete-account"
+    ],
+    "destructiveActionGuard": {
+      "deleteAccountStatus": "attention",
+      "deleted": false
+    },
+    "sessionActionGuard": {
+      "currentSessionRevoked": false,
+      "officialSessionTouched": false,
+      "sessionMenuRole": "menu",
+      "sessionMenuItem": "Log out",
+      "sessionMenuImmediatePost": false,
+      "unsupportedActionFieldStatus": 400
+    }
+  },
+  "notificationSection": {
+    "preferences": [
+      "notifications_enabled",
+      "response_completion_notifications",
+      "code_notifications",
+      "code_permission_notifications",
+      "code_email_notifications",
+      "dispatch_notifications"
+    ],
+    "malformedNotificationStatus": 400,
+    "updatedPreferences": {
+      "notifications_enabled": true,
+      "response_completion_notifications": true,
+      "code_notifications": false,
+      "code_permission_notifications": true,
+      "code_email_notifications": true,
+      "dispatch_notifications": true
+    },
+    "channelCount": 0
+  }
+}

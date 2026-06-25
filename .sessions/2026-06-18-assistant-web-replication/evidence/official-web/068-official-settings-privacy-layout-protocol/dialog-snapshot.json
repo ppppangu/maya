@@ -1,0 +1,1472 @@
+{
+  "dialogRect": {
+    "height": 720,
+    "width": 960,
+    "x": 373.6666870117187,
+    "y": 78
+  },
+  "items": [
+    {
+      "ariaLabel": null,
+      "className": "text-title font-semibold text-primary sr-only",
+      "href": null,
+      "rect": {
+        "height": 1,
+        "width": 1,
+        "x": 384.6666870117187,
+        "y": 89
+      },
+      "role": null,
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(11, 11, 11)",
+        "fontSize": "22px",
+        "fontWeight": "580",
+        "lineHeight": "26px"
+      },
+      "tag": "h2",
+      "text": "Settings",
+      "type": null
+    },
+    {
+      "ariaLabel": null,
+      "className": "shrink-0 text-muted",
+      "href": null,
+      "rect": {
+        "height": 20,
+        "width": 20,
+        "x": 393.6666870117187,
+        "y": 96
+      },
+      "role": null,
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(137, 135, 129)",
+        "fontSize": "20px",
+        "fontWeight": "433.25",
+        "lineHeight": "20px"
+      },
+      "tag": "span",
+      "text": "",
+      "type": null
+    },
+    {
+      "ariaLabel": "Search settings",
+      "checked": false,
+      "className": "cds-input hide-focus-ring min-w-0 flex-1 border-0 bg-transparent p-0 text-body text-primary outline-none placeholder:text-muted focus-visible:!shadow-none",
+      "href": null,
+      "rect": {
+        "height": 20,
+        "width": 119.33333587646484,
+        "x": 425.6666870117187,
+        "y": 96
+      },
+      "role": null,
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(11, 11, 11)",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "20px"
+      },
+      "tag": "input",
+      "text": "Search settings",
+      "type": "text"
+    },
+    {
+      "ariaLabel": null,
+      "className": "flex h-control w-full cursor-pointer items-center gap-sm rounded px-sm text-left text-body transition-colors text-secondary hover:bg-fill-ghost-hover hover:text",
+      "href": null,
+      "rect": {
+        "height": 32,
+        "width": 167.33334350585938,
+        "x": 385.6666870117187,
+        "y": 172
+      },
+      "role": null,
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(82, 81, 78)",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "20px"
+      },
+      "tag": "button",
+      "text": "General",
+      "type": null
+    },
+    {
+      "ariaLabel": null,
+      "className": "shrink-0 text-secondary",
+      "href": null,
+      "rect": {
+        "height": 20,
+        "width": 20,
+        "x": 393.6666870117187,
+        "y": 178
+      },
+      "role": null,
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(82, 81, 78)",
+        "fontSize": "20px",
+        "fontWeight": "433.25",
+        "lineHeight": "20px"
+      },
+      "tag": "span",
+      "text": "",
+      "type": null
+    },
+    {
+      "ariaLabel": null,
+      "className": "min-w-0 flex-1 truncate",
+      "href": null,
+      "rect": {
+        "height": 20,
+        "width": 119.33333587646484,
+        "x": 425.6666870117187,
+        "y": 178
+      },
+      "role": null,
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(82, 81, 78)",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "20px"
+      },
+      "tag": "span",
+      "text": "General",
+      "type": null
+    },
+    {
+      "ariaLabel": null,
+      "className": "",
+      "href": null,
+      "rect": {
+        "height": 32,
+        "width": 167.33334350585938,
+        "x": 385.6666870117187,
+        "y": 205
+      },
+      "role": null,
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(11, 11, 11)",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "20px"
+      },
+      "tag": "li",
+      "text": "Account",
+      "type": null
+    },
+    {
+      "ariaLabel": null,
+      "className": "flex h-control w-full cursor-pointer items-center gap-sm rounded px-sm text-left text-body transition-colors text-secondary hover:bg-fill-ghost-hover hover:text",
+      "href": null,
+      "rect": {
+        "height": 32,
+        "width": 167.33334350585938,
+        "x": 385.6666870117187,
+        "y": 205
+      },
+      "role": null,
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(82, 81, 78)",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "20px"
+      },
+      "tag": "button",
+      "text": "Account",
+      "type": null
+    },
+    {
+      "ariaLabel": null,
+      "className": "shrink-0 text-secondary",
+      "href": null,
+      "rect": {
+        "height": 20,
+        "width": 20,
+        "x": 393.6666870117187,
+        "y": 211
+      },
+      "role": null,
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(82, 81, 78)",
+        "fontSize": "20px",
+        "fontWeight": "433.25",
+        "lineHeight": "20px"
+      },
+      "tag": "span",
+      "text": "",
+      "type": null
+    },
+    {
+      "ariaLabel": null,
+      "className": "min-w-0 flex-1 truncate",
+      "href": null,
+      "rect": {
+        "height": 20,
+        "width": 119.33333587646484,
+        "x": 425.6666870117187,
+        "y": 211
+      },
+      "role": null,
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(82, 81, 78)",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "20px"
+      },
+      "tag": "span",
+      "text": "Account",
+      "type": null
+    },
+    {
+      "ariaLabel": null,
+      "className": "",
+      "href": null,
+      "rect": {
+        "height": 32,
+        "width": 167.33334350585938,
+        "x": 385.6666870117187,
+        "y": 238
+      },
+      "role": null,
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(11, 11, 11)",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "20px"
+      },
+      "tag": "li",
+      "text": "Privacy",
+      "type": null
+    },
+    {
+      "ariaLabel": null,
+      "className": "flex h-control w-full cursor-pointer items-center gap-sm rounded px-sm text-left text-body transition-colors bg-alpha-2 font-medium text-primary",
+      "href": null,
+      "rect": {
+        "height": 32,
+        "width": 167.33334350585938,
+        "x": 385.6666870117187,
+        "y": 238
+      },
+      "role": null,
+      "style": {
+        "backgroundColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+        "color": "rgb(11, 11, 11)",
+        "fontSize": "14px",
+        "fontWeight": "550",
+        "lineHeight": "20px"
+      },
+      "tag": "button",
+      "text": "Privacy",
+      "type": null
+    },
+    {
+      "ariaLabel": null,
+      "className": "shrink-0 text-secondary",
+      "href": null,
+      "rect": {
+        "height": 20,
+        "width": 20,
+        "x": 393.6666870117187,
+        "y": 244
+      },
+      "role": null,
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(82, 81, 78)",
+        "fontSize": "20px",
+        "fontWeight": "433.25",
+        "lineHeight": "20px"
+      },
+      "tag": "span",
+      "text": "",
+      "type": null
+    },
+    {
+      "ariaLabel": null,
+      "className": "min-w-0 flex-1 truncate",
+      "href": null,
+      "rect": {
+        "height": 20,
+        "width": 119.33333587646484,
+        "x": 425.6666870117187,
+        "y": 244
+      },
+      "role": null,
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(11, 11, 11)",
+        "fontSize": "14px",
+        "fontWeight": "550",
+        "lineHeight": "20px"
+      },
+      "tag": "span",
+      "text": "Privacy",
+      "type": null
+    },
+    {
+      "ariaLabel": null,
+      "className": "flex h-control w-full cursor-pointer items-center gap-sm rounded px-sm text-left text-body transition-colors text-secondary hover:bg-fill-ghost-hover hover:text",
+      "href": null,
+      "rect": {
+        "height": 32,
+        "width": 167.33334350585938,
+        "x": 385.6666870117187,
+        "y": 271
+      },
+      "role": null,
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(82, 81, 78)",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "20px"
+      },
+      "tag": "button",
+      "text": "Billing",
+      "type": null
+    },
+    {
+      "ariaLabel": null,
+      "className": "shrink-0 text-secondary",
+      "href": null,
+      "rect": {
+        "height": 20,
+        "width": 20,
+        "x": 393.6666870117187,
+        "y": 277
+      },
+      "role": null,
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(82, 81, 78)",
+        "fontSize": "20px",
+        "fontWeight": "433.25",
+        "lineHeight": "20px"
+      },
+      "tag": "span",
+      "text": "",
+      "type": null
+    },
+    {
+      "ariaLabel": null,
+      "className": "min-w-0 flex-1 truncate",
+      "href": null,
+      "rect": {
+        "height": 20,
+        "width": 119.33333587646484,
+        "x": 425.6666870117187,
+        "y": 277
+      },
+      "role": null,
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(82, 81, 78)",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "20px"
+      },
+      "tag": "span",
+      "text": "Billing",
+      "type": null
+    },
+    {
+      "ariaLabel": null,
+      "className": "flex h-control w-full cursor-pointer items-center gap-sm rounded px-sm text-left text-body transition-colors text-secondary hover:bg-fill-ghost-hover hover:text",
+      "href": null,
+      "rect": {
+        "height": 32,
+        "width": 167.33334350585938,
+        "x": 385.6666870117187,
+        "y": 304
+      },
+      "role": null,
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(82, 81, 78)",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "20px"
+      },
+      "tag": "button",
+      "text": "Usage",
+      "type": null
+    },
+    {
+      "ariaLabel": null,
+      "className": "shrink-0 text-secondary",
+      "href": null,
+      "rect": {
+        "height": 20,
+        "width": 20,
+        "x": 393.6666870117187,
+        "y": 310
+      },
+      "role": null,
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(82, 81, 78)",
+        "fontSize": "20px",
+        "fontWeight": "433.25",
+        "lineHeight": "20px"
+      },
+      "tag": "span",
+      "text": "",
+      "type": null
+    },
+    {
+      "ariaLabel": null,
+      "className": "min-w-0 flex-1 truncate",
+      "href": null,
+      "rect": {
+        "height": 20,
+        "width": 119.33333587646484,
+        "x": 425.6666870117187,
+        "y": 310
+      },
+      "role": null,
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(82, 81, 78)",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "20px"
+      },
+      "tag": "span",
+      "text": "Usage",
+      "type": null
+    },
+    {
+      "ariaLabel": null,
+      "className": "flex h-control w-full cursor-pointer items-center gap-sm rounded px-sm text-left text-body transition-colors text-secondary hover:bg-fill-ghost-hover hover:text",
+      "href": null,
+      "rect": {
+        "height": 32,
+        "width": 167.33334350585938,
+        "x": 385.6666870117187,
+        "y": 337
+      },
+      "role": null,
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(82, 81, 78)",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "20px"
+      },
+      "tag": "button",
+      "text": "Capabilities",
+      "type": null
+    },
+    {
+      "ariaLabel": null,
+      "className": "shrink-0 text-secondary",
+      "href": null,
+      "rect": {
+        "height": 20,
+        "width": 20,
+        "x": 393.6666870117187,
+        "y": 343
+      },
+      "role": null,
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(82, 81, 78)",
+        "fontSize": "20px",
+        "fontWeight": "433.25",
+        "lineHeight": "20px"
+      },
+      "tag": "span",
+      "text": "",
+      "type": null
+    },
+    {
+      "ariaLabel": null,
+      "className": "min-w-0 flex-1 truncate",
+      "href": null,
+      "rect": {
+        "height": 20,
+        "width": 119.33333587646484,
+        "x": 425.6666870117187,
+        "y": 343
+      },
+      "role": null,
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(82, 81, 78)",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "20px"
+      },
+      "tag": "span",
+      "text": "Capabilities",
+      "type": null
+    },
+    {
+      "ariaLabel": null,
+      "className": "flex h-control w-full cursor-pointer items-center gap-sm rounded px-sm text-left text-body transition-colors text-secondary hover:bg-fill-ghost-hover hover:text",
+      "href": null,
+      "rect": {
+        "height": 32,
+        "width": 167.33334350585938,
+        "x": 385.6666870117187,
+        "y": 370
+      },
+      "role": null,
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(82, 81, 78)",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "20px"
+      },
+      "tag": "button",
+      "text": "Connectors",
+      "type": null
+    },
+    {
+      "ariaLabel": null,
+      "className": "shrink-0 text-secondary",
+      "href": null,
+      "rect": {
+        "height": 20,
+        "width": 20,
+        "x": 393.6666870117187,
+        "y": 376
+      },
+      "role": null,
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(82, 81, 78)",
+        "fontSize": "20px",
+        "fontWeight": "433.25",
+        "lineHeight": "20px"
+      },
+      "tag": "span",
+      "text": "",
+      "type": null
+    },
+    {
+      "ariaLabel": null,
+      "className": "min-w-0 flex-1 truncate",
+      "href": null,
+      "rect": {
+        "height": 20,
+        "width": 119.33333587646484,
+        "x": 425.6666870117187,
+        "y": 376
+      },
+      "role": null,
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(82, 81, 78)",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "20px"
+      },
+      "tag": "span",
+      "text": "Connectors",
+      "type": null
+    },
+    {
+      "ariaLabel": null,
+      "className": "flex h-control w-full cursor-pointer items-center gap-sm rounded px-sm text-left text-body transition-colors text-secondary hover:bg-fill-ghost-hover hover:text",
+      "href": null,
+      "rect": {
+        "height": 32,
+        "width": 167.33334350585938,
+        "x": 385.6666870117187,
+        "y": 403
+      },
+      "role": null,
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(82, 81, 78)",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "20px"
+      },
+      "tag": "button",
+      "text": "Claude Code",
+      "type": null
+    },
+    {
+      "ariaLabel": null,
+      "className": "shrink-0 text-secondary",
+      "href": null,
+      "rect": {
+        "height": 20,
+        "width": 20,
+        "x": 393.6666870117187,
+        "y": 409
+      },
+      "role": null,
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(82, 81, 78)",
+        "fontSize": "20px",
+        "fontWeight": "433.25",
+        "lineHeight": "20px"
+      },
+      "tag": "span",
+      "text": "",
+      "type": null
+    },
+    {
+      "ariaLabel": null,
+      "className": "min-w-0 flex-1 truncate",
+      "href": null,
+      "rect": {
+        "height": 20,
+        "width": 119.33333587646484,
+        "x": 425.6666870117187,
+        "y": 409
+      },
+      "role": null,
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(82, 81, 78)",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "20px"
+      },
+      "tag": "span",
+      "text": "Claude Code",
+      "type": null
+    },
+    {
+      "ariaLabel": null,
+      "className": "flex h-control w-full cursor-pointer items-center gap-sm rounded px-sm text-left text-body transition-colors text-secondary hover:bg-fill-ghost-hover hover:text",
+      "href": null,
+      "rect": {
+        "height": 32,
+        "width": 167.33334350585938,
+        "x": 385.6666870117187,
+        "y": 436
+      },
+      "role": null,
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(82, 81, 78)",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "20px"
+      },
+      "tag": "button",
+      "text": "Claude in Chrome",
+      "type": null
+    },
+    {
+      "ariaLabel": null,
+      "className": "shrink-0 text-secondary",
+      "href": null,
+      "rect": {
+        "height": 20,
+        "width": 20,
+        "x": 393.6666870117187,
+        "y": 442
+      },
+      "role": null,
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(82, 81, 78)",
+        "fontSize": "20px",
+        "fontWeight": "433.25",
+        "lineHeight": "20px"
+      },
+      "tag": "span",
+      "text": "",
+      "type": null
+    },
+    {
+      "ariaLabel": null,
+      "className": "min-w-0 flex-1 truncate",
+      "href": null,
+      "rect": {
+        "height": 20,
+        "width": 119.33333587646484,
+        "x": 425.6666870117187,
+        "y": 442
+      },
+      "role": null,
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(82, 81, 78)",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "20px"
+      },
+      "tag": "span",
+      "text": "Claude in Chrome",
+      "type": null
+    },
+    {
+      "ariaLabel": "Close",
+      "className": "cds-reset group/btn relative isolate inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap select-none cursor-[var(--cds-cursor-interactive",
+      "href": null,
+      "rect": {
+        "height": 32,
+        "width": 32,
+        "x": 1289.666748046875,
+        "y": 90
+      },
+      "role": null,
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(11, 11, 11)",
+        "fontSize": "14px",
+        "fontWeight": "550",
+        "lineHeight": "20px"
+      },
+      "tag": "button",
+      "text": "",
+      "type": null
+    },
+    {
+      "ariaLabel": null,
+      "className": "inline-flex items-center gap-1 ",
+      "href": null,
+      "rect": {
+        "height": 20,
+        "width": 20,
+        "x": 1295.666748046875,
+        "y": 96
+      },
+      "role": null,
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(11, 11, 11)",
+        "fontSize": "14px",
+        "fontWeight": "550",
+        "lineHeight": "20px"
+      },
+      "tag": "span",
+      "text": "",
+      "type": null
+    },
+    {
+      "ariaLabel": null,
+      "className": "",
+      "href": null,
+      "rect": {
+        "height": 20,
+        "width": 20,
+        "x": 1295.666748046875,
+        "y": 96
+      },
+      "role": null,
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(11, 11, 11)",
+        "fontSize": "20px",
+        "fontWeight": "433.25",
+        "lineHeight": "20px"
+      },
+      "tag": "span",
+      "text": "",
+      "type": null
+    },
+    {
+      "ariaLabel": null,
+      "className": "pb-md text-footnote",
+      "href": null,
+      "rect": {
+        "height": 44,
+        "width": 678,
+        "x": 605.6666870117188,
+        "y": 154
+      },
+      "role": null,
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(11, 11, 11)",
+        "fontSize": "13px",
+        "fontWeight": "400",
+        "lineHeight": "16px"
+      },
+      "tag": "p",
+      "text": "Anthropic believes in transparent data practices. Learn how your information is protected when using Anthropic products, and visit our Privacy Center and Privacy Policy for more details.",
+      "type": null
+    },
+    {
+      "ariaLabel": null,
+      "className": "cds-reset inline underline underline-offset-[3px] decoration-[color-mix(in_srgb,currentColor,transparent_60%)] transition duration-fast text-accent outline-none",
+      "href": "https://privacy.anthropic.com/",
+      "rect": {
+        "height": 16,
+        "width": 90.57292175292967,
+        "x": 809.4479370117188,
+        "y": 170
+      },
+      "role": null,
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(24, 79, 149)",
+        "fontSize": "13px",
+        "fontWeight": "400",
+        "lineHeight": "16px"
+      },
+      "tag": "a",
+      "text": "Privacy Center",
+      "type": null
+    },
+    {
+      "ariaLabel": null,
+      "className": "cds-reset inline underline underline-offset-[3px] decoration-[color-mix(in_srgb,currentColor,transparent_60%)] transition duration-fast text-accent outline-none",
+      "href": "https://www.anthropic.com/legal/privacy",
+      "rect": {
+        "height": 16,
+        "width": 83.39583587646484,
+        "x": 928.4583740234376,
+        "y": 170
+      },
+      "role": null,
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(24, 79, 149)",
+        "fontSize": "13px",
+        "fontWeight": "400",
+        "lineHeight": "16px"
+      },
+      "tag": "a",
+      "text": "Privacy Policy",
+      "type": null
+    },
+    {
+      "ariaLabel": null,
+      "className": "AccordionHeader",
+      "href": null,
+      "rect": {
+        "height": 35.60416793823242,
+        "width": 678,
+        "x": 605.6666870117188,
+        "y": 206.6666717529297
+      },
+      "role": null,
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(11, 11, 11)",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "20px"
+      },
+      "tag": "h3",
+      "text": "How we protect your data",
+      "type": null
+    },
+    {
+      "ariaLabel": null,
+      "className": "group flex w-full items-center",
+      "href": null,
+      "rect": {
+        "height": 35.60416793823242,
+        "width": 678,
+        "x": 605.6666870117188,
+        "y": 206.6666717529297
+      },
+      "role": null,
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(11, 11, 11)",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "20px"
+      },
+      "tag": "button",
+      "text": "How we protect your data",
+      "type": null
+    },
+    {
+      "ariaLabel": null,
+      "className": "text-body leading-[140%] text-primary",
+      "href": null,
+      "rect": {
+        "height": 19.604167938232425,
+        "width": 169.86459350585938,
+        "x": 605.6666870117188,
+        "y": 214.6666717529297
+      },
+      "role": null,
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(11, 11, 11)",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "19.6px"
+      },
+      "tag": "p",
+      "text": "How we protect your data",
+      "type": null
+    },
+    {
+      "ariaLabel": null,
+      "className": "AccordionHeader",
+      "href": null,
+      "rect": {
+        "height": 35.60416793823242,
+        "width": 678,
+        "x": 605.6666870117188,
+        "y": 242.27084350585935
+      },
+      "role": null,
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(11, 11, 11)",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "20px"
+      },
+      "tag": "h3",
+      "text": "How we use your data",
+      "type": null
+    },
+    {
+      "ariaLabel": null,
+      "className": "group flex w-full items-center",
+      "href": null,
+      "rect": {
+        "height": 35.60416793823242,
+        "width": 678,
+        "x": 605.6666870117188,
+        "y": 242.27084350585935
+      },
+      "role": null,
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(11, 11, 11)",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "20px"
+      },
+      "tag": "button",
+      "text": "How we use your data",
+      "type": null
+    },
+    {
+      "ariaLabel": null,
+      "className": "text-body leading-[140%] text-primary",
+      "href": null,
+      "rect": {
+        "height": 19.604167938232425,
+        "width": 143.86459350585938,
+        "x": 605.6666870117188,
+        "y": 250.27084350585935
+      },
+      "role": null,
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(11, 11, 11)",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "19.6px"
+      },
+      "tag": "p",
+      "text": "How we use your data",
+      "type": null
+    },
+    {
+      "ariaLabel": null,
+      "className": "text-heading-semibold text-primary settings-row-title self-start",
+      "href": null,
+      "rect": {
+        "height": 20,
+        "width": 88.84375,
+        "x": 589.6666870117188,
+        "y": 317.875
+      },
+      "role": null,
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(11, 11, 11)",
+        "fontSize": "15px",
+        "fontWeight": "600",
+        "lineHeight": "20px"
+      },
+      "tag": "h3",
+      "text": "Preferences",
+      "type": null
+    },
+    {
+      "ariaLabel": null,
+      "className": "settings-row-title inline-block",
+      "href": null,
+      "rect": {
+        "height": 20,
+        "width": 122.82292175292967,
+        "x": 589.6666870117188,
+        "y": 365.875
+      },
+      "role": null,
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(11, 11, 11)",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "20px"
+      },
+      "tag": "span",
+      "text": "Location metadata",
+      "type": null
+    },
+    {
+      "ariaLabel": null,
+      "className": "cds-reset inline underline underline-offset-[3px] decoration-[color-mix(in_srgb,currentColor,transparent_60%)] transition duration-fast text-accent outline-none",
+      "href": "https://privacy.anthropic.com/en/articles/11186740-does-claude-use-my-location",
+      "rect": {
+        "height": 37.33333587646485,
+        "width": 641.5833740234375,
+        "x": 589.6666870117188,
+        "y": 391.2083435058594
+      },
+      "role": null,
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(24, 79, 149)",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "20px"
+      },
+      "tag": "a",
+      "text": "Learn more",
+      "type": null
+    },
+    {
+      "ariaLabel": "Location metadata",
+      "className": "cds-reset relative inline-flex shrink-0 rounded-full border-0 outline-none bg-[var(--cds-switch-track)] hover:bg-[var(--cds-switch-track-hover)] data-[checked]:",
+      "href": null,
+      "rect": {
+        "height": 20,
+        "width": 36,
+        "x": 1263.666748046875,
+        "y": 386.5416870117187
+      },
+      "role": "switch",
+      "style": {
+        "backgroundColor": "rgb(42, 120, 214)",
+        "color": "rgb(11, 11, 11)",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "20px"
+      },
+      "tag": "span",
+      "text": "Location metadata",
+      "type": null
+    },
+    {
+      "ariaLabel": null,
+      "checked": true,
+      "className": "",
+      "href": null,
+      "rect": {
+        "height": 1,
+        "width": 1,
+        "x": -1,
+        "y": -1
+      },
+      "role": null,
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(11, 11, 11)",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "20px"
+      },
+      "tag": "input",
+      "text": "",
+      "type": "checkbox"
+    },
+    {
+      "ariaLabel": null,
+      "className": "settings-row-title inline-block",
+      "href": null,
+      "rect": {
+        "height": 20,
+        "width": 178.67709350585938,
+        "x": 589.6666870117188,
+        "y": 466.5416870117187
+      },
+      "role": null,
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(11, 11, 11)",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "20px"
+      },
+      "tag": "span",
+      "text": "Help improve our AI models",
+      "type": null
+    },
+    {
+      "ariaLabel": null,
+      "className": "flex flex-col gap-xs",
+      "href": null,
+      "rect": {
+        "height": 40,
+        "width": 646,
+        "x": 589.6666870117188,
+        "y": 490.5416870117187
+      },
+      "role": null,
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(137, 135, 129)",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "20px"
+      },
+      "tag": "span",
+      "text": "Allow the use of your chats and coding sessions to train and improve Anthropic AI models. Learn more.",
+      "type": null
+    },
+    {
+      "ariaLabel": null,
+      "className": "",
+      "href": null,
+      "rect": {
+        "height": 40,
+        "width": 646,
+        "x": 589.6666870117188,
+        "y": 490.5416870117187
+      },
+      "role": null,
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(137, 135, 129)",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "20px"
+      },
+      "tag": "span",
+      "text": "Allow the use of your chats and coding sessions to train and improve Anthropic AI models. Learn more.",
+      "type": null
+    },
+    {
+      "ariaLabel": null,
+      "className": "cds-reset inline underline underline-offset-[3px] decoration-[color-mix(in_srgb,currentColor,transparent_60%)] transition duration-fast text-accent outline-none",
+      "href": "https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-model-improvement-privacy-settings",
+      "rect": {
+        "height": 37.33333587646485,
+        "width": 628.1875,
+        "x": 589.6666870117188,
+        "y": 491.875
+      },
+      "role": null,
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(24, 79, 149)",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "20px"
+      },
+      "tag": "a",
+      "text": "Learn more",
+      "type": null
+    },
+    {
+      "ariaLabel": "Help improve our AI models",
+      "className": "cds-reset relative inline-flex shrink-0 rounded-full border-0 outline-none bg-[var(--cds-switch-track)] hover:bg-[var(--cds-switch-track-hover)] data-[checked]:",
+      "href": null,
+      "rect": {
+        "height": 20,
+        "width": 36,
+        "x": 1263.666748046875,
+        "y": 488.5416870117187
+      },
+      "role": "switch",
+      "style": {
+        "backgroundColor": "rgb(42, 120, 214)",
+        "color": "rgb(11, 11, 11)",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "20px"
+      },
+      "tag": "span",
+      "text": "Help improve our AI models",
+      "type": null
+    },
+    {
+      "ariaLabel": null,
+      "checked": true,
+      "className": "",
+      "href": null,
+      "rect": {
+        "height": 1,
+        "width": 1,
+        "x": -1,
+        "y": -1
+      },
+      "role": null,
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(11, 11, 11)",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "20px"
+      },
+      "tag": "input",
+      "text": "",
+      "type": "checkbox"
+    },
+    {
+      "ariaLabel": null,
+      "className": "text-heading-semibold text-primary settings-row-title self-start",
+      "href": null,
+      "rect": {
+        "height": 20,
+        "width": 68.86458587646484,
+        "x": 589.6666870117188,
+        "y": 594.5416870117188
+      },
+      "role": null,
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(11, 11, 11)",
+        "fontSize": "15px",
+        "fontWeight": "600",
+        "lineHeight": "20px"
+      },
+      "tag": "h3",
+      "text": "Your data",
+      "type": null
+    },
+    {
+      "ariaLabel": null,
+      "className": "settings-row-title inline-block",
+      "href": null,
+      "rect": {
+        "height": 20,
+        "width": 77.80208587646484,
+        "x": 589.6666870117188,
+        "y": 648.5416870117188
+      },
+      "role": null,
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(11, 11, 11)",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "20px"
+      },
+      "tag": "span",
+      "text": "Export data",
+      "type": null
+    },
+    {
+      "ariaLabel": null,
+      "className": "cds-reset group/btn relative isolate inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap select-none cursor-[var(--cds-cursor-interactive",
+      "href": null,
+      "rect": {
+        "height": 32,
+        "width": 103.625,
+        "x": 1196.041748046875,
+        "y": 642.5416870117188
+      },
+      "role": null,
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(11, 11, 11)",
+        "fontSize": "14px",
+        "fontWeight": "550",
+        "lineHeight": "20px"
+      },
+      "tag": "button",
+      "text": "Export data",
+      "type": null
+    },
+    {
+      "ariaLabel": null,
+      "className": "inline-flex items-center gap-1 ",
+      "href": null,
+      "rect": {
+        "height": 20,
+        "width": 79.625,
+        "x": 1208.041748046875,
+        "y": 648.5416870117188
+      },
+      "role": null,
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(11, 11, 11)",
+        "fontSize": "14px",
+        "fontWeight": "550",
+        "lineHeight": "20px"
+      },
+      "tag": "span",
+      "text": "Export data",
+      "type": null
+    },
+    {
+      "ariaLabel": null,
+      "className": "settings-row-title inline-block",
+      "href": null,
+      "rect": {
+        "height": 20,
+        "width": 86.14583587646484,
+        "x": 589.6666870117188,
+        "y": 705.2083740234375
+      },
+      "role": null,
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(11, 11, 11)",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "20px"
+      },
+      "tag": "span",
+      "text": "Shared chats",
+      "type": null
+    },
+    {
+      "ariaLabel": null,
+      "className": "cds-reset group/btn relative isolate inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap select-none cursor-[var(--cds-cursor-interactive",
+      "href": null,
+      "rect": {
+        "height": 32,
+        "width": 77.76042175292969,
+        "x": 1221.90625,
+        "y": 699.2083740234375
+      },
+      "role": null,
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(11, 11, 11)",
+        "fontSize": "14px",
+        "fontWeight": "550",
+        "lineHeight": "20px"
+      },
+      "tag": "button",
+      "text": "Manage",
+      "type": null
+    },
+    {
+      "ariaLabel": null,
+      "className": "inline-flex items-center gap-1 ",
+      "href": null,
+      "rect": {
+        "height": 20,
+        "width": 53.76041793823242,
+        "x": 1233.90625,
+        "y": 705.2083740234375
+      },
+      "role": null,
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(11, 11, 11)",
+        "fontSize": "14px",
+        "fontWeight": "550",
+        "lineHeight": "20px"
+      },
+      "tag": "span",
+      "text": "Manage",
+      "type": null
+    },
+    {
+      "ariaLabel": null,
+      "className": "settings-row-title inline-block",
+      "href": null,
+      "rect": {
+        "height": 20,
+        "width": 138.7916717529297,
+        "x": 589.6666870117188,
+        "y": 761.875
+      },
+      "role": null,
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(11, 11, 11)",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "20px"
+      },
+      "tag": "span",
+      "text": "Memory preferences",
+      "type": null
+    },
+    {
+      "ariaLabel": null,
+      "className": "cds-reset group/btn relative isolate inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap select-none cursor-[var(--cds-cursor-interactive",
+      "href": null,
+      "rect": {
+        "height": 32,
+        "width": 97.76042175292967,
+        "x": 1201.90625,
+        "y": 755.875
+      },
+      "role": null,
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(11, 11, 11)",
+        "fontSize": "14px",
+        "fontWeight": "550",
+        "lineHeight": "20px"
+      },
+      "tag": "button",
+      "text": "Manage",
+      "type": null
+    },
+    {
+      "ariaLabel": null,
+      "className": "inline-flex items-center gap-1 ",
+      "href": null,
+      "rect": {
+        "height": 20,
+        "width": 73.76042175292969,
+        "x": 1213.90625,
+        "y": 761.875
+      },
+      "role": null,
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(11, 11, 11)",
+        "fontSize": "14px",
+        "fontWeight": "550",
+        "lineHeight": "20px"
+      },
+      "tag": "span",
+      "text": "Manage",
+      "type": null
+    },
+    {
+      "ariaLabel": null,
+      "className": "-mr-1",
+      "href": null,
+      "rect": {
+        "height": 20,
+        "width": 20,
+        "x": 1271.666748046875,
+        "y": 761.875
+      },
+      "role": null,
+      "style": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(11, 11, 11)",
+        "fontSize": "20px",
+        "fontWeight": "433.25",
+        "lineHeight": "20px"
+      },
+      "tag": "span",
+      "text": "",
+      "type": null
+    }
+  ],
+  "text": "SettingsSettingsGeneralAccountPrivacyBillingUsageCapabilitiesConnectorsClaude CodeClaude in ChromeAnthropic believes in transparent data practices. Learn how your information is protected when using Anthropic products, and visit our Privacy Center and Privacy Policy for more details.How we protect your dataHow we use your dataPreferencesLocation metadataAllow Claude to use coarse location metadata (city/region) to improve product experiences. Learn more.Help improve our AI modelsAllow the use of your chats and coding sessions to train and improve Anthropic AI models. Learn more.Your dataExport dataExport dataShared chatsManageMemory preferencesManage",
+  "title": "Customize - Claude",
+  "url": "https://claude.ai/customize#settings/data-privacy-controls",
+  "viewport": {
+    "height": 876,
+    "width": 1707
+  }
+}

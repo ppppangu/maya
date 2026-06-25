@@ -1,0 +1,360 @@
+{
+  "source": "official-live-settings-account-sessions-chrome-2026-06-23",
+  "origin": "official-claude-ai",
+  "officialClaudeAi": true,
+  "url": "https://claude.ai/new#settings/account",
+  "viewport": {
+    "devicePixelRatio": 1.5,
+    "height": 876,
+    "width": 1707
+  },
+  "activeHeading": {
+    "rect": {
+      "bottom": 389.89,
+      "height": 20,
+      "left": 589.67,
+      "right": 702.57,
+      "top": 369.89,
+      "width": 112.91,
+      "x": 589.67,
+      "y": 369.89
+    },
+    "style": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+      "borderRadius": "0px",
+      "boxShadow": "none",
+      "color": "rgb(11, 11, 11)",
+      "display": "block",
+      "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+      "fontSize": "15px",
+      "fontWeight": "600",
+      "lineHeight": "20px",
+      "padding": "0px"
+    },
+    "tag": "h3",
+    "text": "Active sessions"
+  },
+  "table": {
+    "rect": {
+      "bottom": 645.22,
+      "height": 227.33,
+      "left": 577.67,
+      "right": 1321.67,
+      "top": 417.89,
+      "width": 744,
+      "x": 577.67,
+      "y": 417.89
+    },
+    "style": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+      "borderRadius": "0px",
+      "boxShadow": "none",
+      "color": "rgb(11, 11, 11)",
+      "display": "table",
+      "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "lineHeight": "20px",
+      "padding": "0px"
+    },
+    "text": "Device Location Created Updated Claude Desktop (Windows) Los Angeles, California, US Jun 23, 2026, 4:50 PM Jun 23, 2026, 4:50 PM  Chrome (Windows) Los Angeles, California, US Jun 18, 2026, 12:33 AM Jun 19, 2026, 8:52 PM  Chrome (Windows) Current Los Angeles, California, US Jun 5, 2026, 5:17 PM Jun 23, 2026, 2:45 PM  Safari (Mac OS X) Bogotá, Bogota D.C., CO May 29, 2026, 6:13 AM May 29, 2026, 6:13 AM "
+  },
+  "sessionRows": [
+    {
+      "ariaLabel": "Session actions for Claude Desktop (Windows) created Jun 23, 2026, 4:50 PM",
+      "buttonRect": {
+        "bottom": 490.55,
+        "height": 32,
+        "left": 1285.67,
+        "right": 1317.67,
+        "top": 458.55,
+        "width": 32,
+        "x": 1285.67,
+        "y": 458.55
+      },
+      "buttonStyle": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+        "borderRadius": "8px",
+        "boxShadow": "none",
+        "color": "rgb(11, 11, 11)",
+        "display": "flex",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "550",
+        "lineHeight": "20px",
+        "padding": "0px"
+      },
+      "buttonText": "",
+      "rowRect": {
+        "bottom": 499.22,
+        "height": 49.33,
+        "left": 577.67,
+        "right": 1321.67,
+        "top": 449.89,
+        "width": 744,
+        "x": 577.67,
+        "y": 449.89
+      },
+      "rowStyle": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+        "borderRadius": "0px",
+        "boxShadow": "none",
+        "color": "rgb(11, 11, 11)",
+        "display": "table-row",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "20px",
+        "padding": "0px"
+      },
+      "rowText": "Claude Desktop (Windows) Los Angeles, California, US Jun 23, 2026, 4:50 PM Jun 23, 2026, 4:50 PM "
+    },
+    {
+      "ariaLabel": "Session actions for Chrome (Windows) created Jun 18, 2026, 12:33 AM",
+      "buttonRect": {
+        "bottom": 539.22,
+        "height": 32,
+        "left": 1285.67,
+        "right": 1317.67,
+        "top": 507.22,
+        "width": 32,
+        "x": 1285.67,
+        "y": 507.22
+      },
+      "buttonStyle": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+        "borderRadius": "8px",
+        "boxShadow": "none",
+        "color": "rgb(11, 11, 11)",
+        "display": "flex",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "550",
+        "lineHeight": "20px",
+        "padding": "0px"
+      },
+      "buttonText": "",
+      "rowRect": {
+        "bottom": 547.89,
+        "height": 48.67,
+        "left": 577.67,
+        "right": 1321.67,
+        "top": 499.22,
+        "width": 744,
+        "x": 577.67,
+        "y": 499.22
+      },
+      "rowStyle": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+        "borderRadius": "0px",
+        "boxShadow": "none",
+        "color": "rgb(11, 11, 11)",
+        "display": "table-row",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "20px",
+        "padding": "0px"
+      },
+      "rowText": "Chrome (Windows) Los Angeles, California, US Jun 18, 2026, 12:33 AM Jun 19, 2026, 8:52 PM "
+    },
+    {
+      "ariaLabel": "Session actions for Chrome (Windows) (current session)",
+      "buttonRect": {
+        "bottom": 587.89,
+        "height": 32,
+        "left": 1285.67,
+        "right": 1317.67,
+        "top": 555.89,
+        "width": 32,
+        "x": 1285.67,
+        "y": 555.89
+      },
+      "buttonStyle": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+        "borderRadius": "8px",
+        "boxShadow": "none",
+        "color": "rgb(11, 11, 11)",
+        "display": "flex",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "550",
+        "lineHeight": "20px",
+        "padding": "0px"
+      },
+      "buttonText": "",
+      "rowRect": {
+        "bottom": 596.55,
+        "height": 48.67,
+        "left": 577.67,
+        "right": 1321.67,
+        "top": 547.89,
+        "width": 744,
+        "x": 577.67,
+        "y": 547.89
+      },
+      "rowStyle": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+        "borderRadius": "0px",
+        "boxShadow": "none",
+        "color": "rgb(11, 11, 11)",
+        "display": "table-row",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "20px",
+        "padding": "0px"
+      },
+      "rowText": "Chrome (Windows) Current Los Angeles, California, US Jun 5, 2026, 5:17 PM Jun 23, 2026, 2:45 PM "
+    },
+    {
+      "ariaLabel": "Session actions for Safari (Mac OS X) created May 29, 2026, 6:13 AM",
+      "buttonRect": {
+        "bottom": 636.55,
+        "height": 32,
+        "left": 1285.67,
+        "right": 1317.67,
+        "top": 604.55,
+        "width": 32,
+        "x": 1285.67,
+        "y": 604.55
+      },
+      "buttonStyle": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+        "borderRadius": "8px",
+        "boxShadow": "none",
+        "color": "rgb(11, 11, 11)",
+        "display": "flex",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "550",
+        "lineHeight": "20px",
+        "padding": "0px"
+      },
+      "buttonText": "",
+      "rowRect": {
+        "bottom": 645.22,
+        "height": 48.67,
+        "left": 577.67,
+        "right": 1321.67,
+        "top": 596.55,
+        "width": 744,
+        "x": 577.67,
+        "y": 596.55
+      },
+      "rowStyle": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+        "borderRadius": "0px",
+        "boxShadow": "none",
+        "color": "rgb(11, 11, 11)",
+        "display": "table-row",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "20px",
+        "padding": "0px"
+      },
+      "rowText": "Safari (Mac OS X) Bogotá, Bogota D.C., CO May 29, 2026, 6:13 AM May 29, 2026, 6:13 AM "
+    }
+  ],
+  "nonCurrentSessionMenu": {
+    "items": [
+      {
+        "rect": {
+          "bottom": 579.33,
+          "height": 32,
+          "left": 1184.67,
+          "right": 1304.67,
+          "top": 547.33,
+          "width": 120,
+          "x": 1184.67,
+          "y": 547.33
+        },
+        "role": "menuitem",
+        "style": {
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+          "borderRadius": "8px",
+          "boxShadow": "none",
+          "color": "rgb(142, 38, 38)",
+          "display": "flex",
+          "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20px",
+          "padding": "6px 10px"
+        },
+        "text": "Terminate"
+      }
+    ],
+    "rect": {
+      "bottom": 583.33,
+      "height": 40,
+      "left": 1180.67,
+      "right": 1308.67,
+      "top": 543.33,
+      "width": 128,
+      "x": 1180.67,
+      "y": 543.33
+    },
+    "role": "menu",
+    "style": {
+      "backgroundColor": "rgb(255, 255, 255)",
+      "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+      "borderRadius": "12px",
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, color(srgb 0.0431373 0.0431373 0.0431373 / 0.1) 0px 0px 0px 0px inset, color(srgb 0.0431373 0.0431373 0.0431373 / 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.12) 0px 8px 24px 0px, rgba(0, 0, 0, 0.08) 0px 2px 6px 0px",
+      "color": "rgb(11, 11, 11)",
+      "display": "flex",
+      "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "lineHeight": "20px",
+      "padding": "0px"
+    },
+    "text": "Terminate"
+  },
+  "currentSessionMenu": {
+    "items": [
+      {
+        "rect": {
+          "bottom": 630,
+          "height": 32,
+          "left": 1194,
+          "right": 1314,
+          "top": 598,
+          "width": 120,
+          "x": 1194,
+          "y": 598
+        },
+        "role": "menuitem",
+        "text": "Log out"
+      }
+    ],
+    "rect": {
+      "bottom": 634,
+      "height": 40,
+      "left": 1190,
+      "right": 1318,
+      "top": 594,
+      "width": 128,
+      "x": 1190,
+      "y": 594
+    },
+    "text": "Log out"
+  },
+  "officialObservedMenuBehavior": {
+    "nonCurrentSessionItemText": "Terminate",
+    "currentSessionItemText": "Log out"
+  },
+  "screenshotPersisted": false
+}

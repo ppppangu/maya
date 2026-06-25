@@ -1,0 +1,39 @@
+{
+  "projectDetailSurface": {
+    "route": "/project/proj-evidence-review",
+    "ariaLabel": "Evidence review",
+    "projectPromptLabel": "Project prompt",
+    "composerAriaLabel": "Write your prompt to Claude",
+    "composerPlaceholder": "How can I help you today?",
+    "actionLabels": [
+      "More options for Evidence review",
+      "Star project",
+      "Add files or project context",
+      "Project chat settings"
+    ]
+  },
+  "projectContextPanel": {
+    "ariaLabel": "Project context",
+    "sections": [
+      "Instructions",
+      "Files"
+    ],
+    "knowledgeTitles": [
+      "Controlled project chat knowledge"
+    ]
+  },
+  "projectDetailSubmit": {
+    "sourceRoute": "/project/proj-evidence-review",
+    "destinationRoute": "/chat/evidence-project-chat-mqqgj7lq",
+    "completionRequestProjectUuid": "proj-evidence-review",
+    "clientRoute": "project",
+    "toolSearchMode": "auto",
+    "includesProjectKnowledgeSearch": true
+  },
+  "persistedConversation": {
+    "conversationId": "evidence-project-chat-mqqgj7lq",
+    "detailProjectUuid": "proj-evidence-review",
+    "projectDetailHasRetiredConversationsField": false,
+    "projectConversationsContainsConversation": true
+  }
+}

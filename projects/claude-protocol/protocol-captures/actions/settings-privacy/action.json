@@ -1,0 +1,45 @@
+{
+  "id": "settings-privacy",
+  "surface": "settings",
+  "route": "/settings/privacy",
+  "action": "toggle privacy preferences export data and manage shared chats",
+  "createdAt": "2026-06-22T22:51:14.765Z",
+  "source": "local-controlled-settings-privacy",
+  "viewportMatrix": [
+    {
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "width": 900,
+      "height": 1100
+    },
+    {
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "safety": {
+    "credentialValuesPersisted": false,
+    "browserProfileDataPersisted": false,
+    "controlledPromptOrResponseMayBePersisted": true,
+    "omittedCredentialHeaderNames": []
+  },
+  "screenshot": {
+    "path": "projects/claude-protocol/protocol-captures/actions/settings-privacy/screenshot.png",
+    "route": "/settings/privacy",
+    "viewport": {
+      "width": 1707,
+      "height": 876
+    },
+    "imageFormat": "png",
+    "source": "local-controlled-settings-privacy",
+    "origin": "local-localhost-controlled",
+    "officialClaudeAi": false
+  },
+  "notes": "Controlled local Settings Privacy lifecycle capture."
+}

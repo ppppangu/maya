@@ -1,0 +1,40 @@
+{
+  "id": "official-live-projects-cloudflare-blocked",
+  "surface": "projects",
+  "route": "/projects",
+  "action": "open official Claude Projects in in-app browser and capture non-credential blocked shape",
+  "createdAt": "2026-06-22T14:47:59.328Z",
+  "lastCheckedAt": "2026-06-22T17:57:30.000Z",
+  "source": "official-live-shape-only",
+  "attempts": [
+    {
+      "checkedAt": "2026-06-22T17:57:30.000Z",
+      "browser": "codex-in-app-browser",
+      "requestedPath": "/projects",
+      "observedTitle": "Just a moment...",
+      "observedPath": "/login",
+      "observedSearchKeys": [
+        "from"
+      ],
+      "result": "cloudflare_security_verification",
+      "credentialValuesPersisted": false,
+      "dynamicChallengeValuesPersisted": false
+    }
+  ],
+  "viewportMatrix": [
+    {
+      "width": 1280,
+      "height": 720
+    }
+  ],
+  "safety": {
+    "credentialValuesPersisted": false,
+    "browserProfileDataPersisted": false,
+    "controlledPromptOrResponseMayBePersisted": false,
+    "omittedCredentialHeaderNames": [],
+    "requestBodiesPersisted": false,
+    "responseBodiesPersisted": false,
+    "browserStorageRead": false,
+    "cloudflareDynamicValuesPersisted": false
+  }
+}

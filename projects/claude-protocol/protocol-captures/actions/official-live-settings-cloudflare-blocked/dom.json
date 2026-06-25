@@ -1,0 +1,115 @@
+{
+  "source": "official-live-shape-only",
+  "blocker": "cloudflare_challenge_or_login_gate",
+  "title": "Just a moment...",
+  "urlPath": "/login",
+  "headings": [
+    {
+      "tag": "h1",
+      "text": "claude.ai",
+      "rect": {
+        "x": 248,
+        "y": 128,
+        "w": 160,
+        "h": 50
+      },
+      "style": {
+        "color": "rgb(49, 49, 49)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "rgb(49, 49, 49)",
+        "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif",
+        "fontSize": "40px",
+        "fontWeight": "600",
+        "borderRadius": "0px"
+      }
+    },
+    {
+      "tag": "h2",
+      "text": "Performing security verification",
+      "rect": {
+        "x": 192,
+        "y": 186,
+        "w": 896,
+        "h": 30
+      },
+      "style": {
+        "color": "rgb(49, 49, 49)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "rgb(49, 49, 49)",
+        "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif",
+        "fontSize": "24px",
+        "fontWeight": "600",
+        "borderRadius": "0px"
+      }
+    },
+    {
+      "tag": "h2",
+      "text": "Verification successful. Waiting for claude.ai to respond",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "style": {
+        "color": "rgb(49, 49, 49)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "rgb(49, 49, 49)",
+        "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif",
+        "fontSize": "24px",
+        "fontWeight": "600",
+        "borderRadius": "0px"
+      }
+    }
+  ],
+  "controls": [
+    {
+      "tag": "a",
+      "role": null,
+      "aria": null,
+      "href": "https://www.cloudflare.com/",
+      "type": null,
+      "placeholder": null,
+      "text": "Cloudflare",
+      "rect": {
+        "x": 663,
+        "y": 686,
+        "w": 54,
+        "h": 18
+      },
+      "style": {
+        "color": "rgb(0, 0, 238)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "rgb(0, 0, 238)",
+        "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif",
+        "fontSize": "12px",
+        "fontWeight": "400",
+        "borderRadius": "0px"
+      }
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "aria": null,
+      "href": "https://www.cloudflare.com/privacypolicy/",
+      "type": null,
+      "placeholder": null,
+      "text": "Privacy",
+      "rect": {
+        "x": 735,
+        "y": 686,
+        "w": 37,
+        "h": 18
+      },
+      "style": {
+        "color": "rgb(0, 0, 238)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "rgb(0, 0, 238)",
+        "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif",
+        "fontSize": "12px",
+        "fontWeight": "400",
+        "borderRadius": "0px"
+      }
+    }
+  ]
+}

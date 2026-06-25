@@ -1,0 +1,89 @@
+{
+  "actionBars": {
+    "user": {
+      "ariaLabel": "Message actions",
+      "buttons": [
+        {
+          "ariaLabel": "Retry",
+          "title": "Retry",
+          "icon": "RotateCcw",
+          "network": false,
+          "expectedFocusTarget": "composer"
+        },
+        {
+          "ariaLabel": "Edit",
+          "title": "Edit",
+          "icon": "PenLine",
+          "network": false,
+          "expectedFocusTarget": "composer"
+        },
+        {
+          "ariaLabel": "Copy",
+          "title": "Copy",
+          "icon": "Copy",
+          "network": false,
+          "receiptLabel": "Copied"
+        }
+      ]
+    },
+    "assistant": {
+      "ariaLabel": "Message actions",
+      "buttons": [
+        {
+          "ariaLabel": "Copy",
+          "title": "Copy",
+          "icon": "Copy",
+          "network": false,
+          "receiptLabel": "Copied"
+        },
+        {
+          "ariaLabel": "Read aloud",
+          "title": "Read aloud",
+          "icon": "Volume2",
+          "network": true,
+          "ariaPressedAfterAction": true
+        },
+        {
+          "ariaLabel": "Give positive feedback",
+          "title": "Give positive feedback",
+          "icon": "ThumbsUp",
+          "network": true,
+          "ariaPressedAfterAction": true
+        },
+        {
+          "ariaLabel": "Give negative feedback",
+          "title": "Give negative feedback",
+          "icon": "ThumbsDown",
+          "network": true,
+          "ariaPressedAfterAction": false
+        },
+        {
+          "ariaLabel": "Retry",
+          "title": "Retry",
+          "icon": "RotateCcw",
+          "network": false,
+          "expectedFocusTarget": "composer"
+        }
+      ]
+    }
+  },
+  "versionControls": {
+    "ariaLabel": "Message versions",
+    "showMoreLabel": "Show message version details",
+    "currentVersionLabel": "Current message version",
+    "before": {
+      "activeVersionIndex": 0,
+      "versionCount": 2
+    },
+    "after": {
+      "activeVersionIndex": 1,
+      "versionCount": 2,
+      "currentText": "Understood. I will keep UI behavior evidence-backed, store only sanitized protocol shapes, and avoid persisting credentials or private account data."
+    }
+  },
+  "persistedState": {
+    "feedback": "positive",
+    "readAloudAt": "2026-06-20T00:00:00.000Z",
+    "detailReloadPreservesActionState": true
+  }
+}

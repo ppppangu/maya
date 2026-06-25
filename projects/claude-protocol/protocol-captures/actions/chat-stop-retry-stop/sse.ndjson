@@ -1,0 +1,8 @@
+{"type":"conversation_ready"}
+{"type":"message_start","message":{"type":"message","id":"da5a9130-c8f5-4792-986f-6b1fcc105e0d","uuid":"da5a9130-c8f5-4792-986f-6b1fcc105e0d","role":"assistant","model":"claude-opus-4-8","content":[],"stop_reason":null,"stop_sequence":null,"stop_details":null,"parent_uuid":"32c4d871-bcc5-469c-ae9b-57fce491d5b2","trace_id":"32c4d871-bcc5-469c-ae9b-57fce491d5b2","request_id":"32c4d871-bcc5-469c-ae9b-57fce491d5b2"}}
+{"type":"content_block_start","index":0,"content_block":{"start_timestamp":"2026-06-23T10:02:58.392Z","stop_timestamp":null,"flags":[],"type":"text","text":"","citations":[]}}
+{"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"This controlled stream stops early after a partial answer."}}
+{"type":"content_block_stop","index":0,"stop_timestamp":"2026-06-23T10:02:58.392Z"}
+{"type":"message_delta","delta":{"stop_reason":"max_tokens","stop_sequence":null,"stop_details":{"reason":"controlled mock stop scenario"}}}
+{"type":"message_limit","message_limit":{"type":"within_limit","representativeClaim":"session","overageDisabledReason":"org_level_disabled","overageInUse":false,"windows":{"5h":{"status":"within_limit","resets_at":1782226978,"utilization":0.24},"7d":{"status":"within_limit","resets_at":1782813778,"utilization":0.08}},"resolved":{"status":"ok","limit":{"kind":"session","group":"session","percent":24,"severity":"normal","resets_at":"2026-06-23T15:02:58.392Z","scope":null,"is_active":true},"spend":null,"disabled_reason":"org_level_disabled","notice":null}}}
+{"type":"message_stop"}

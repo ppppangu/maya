@@ -1,0 +1,29 @@
+{
+  "source": "local-controlled-contract",
+  "viewportMatrix": [
+    {
+      "width": 1440,
+      "height": 900,
+      "composerChipMaxWidth": 414,
+      "transcriptCardMaxWidth": 414
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "composerChipMaxWidth": 414,
+      "transcriptCardMaxWidth": 414
+    },
+    {
+      "width": 900,
+      "height": 1100,
+      "composerChipMaxWidth": 414,
+      "transcriptCardMaxWidth": 414
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "composerChipMaxWidth": 342,
+      "transcriptCardMaxWidth": 342
+    }
+  ]
+}

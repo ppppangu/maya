@@ -1,0 +1,26 @@
+{
+  "route": "/login",
+  "authCard": {
+    "controls": [
+      "Continue with Google",
+      "Email",
+      "Continue with email",
+      "Continue with SSO",
+      "Download desktop app"
+    ],
+    "visibleStatusTextAdded": false,
+    "screenReaderStatus": true
+  },
+  "boundary": {
+    "authStartPath": "/api/auth/start",
+    "methods": [
+      "email",
+      "google",
+      "sso"
+    ],
+    "applicationSlug": "claude-ai",
+    "anonymousSessionPreserved": true,
+    "credentialValuesPersisted": false,
+    "realSessionCreated": false
+  }
+}

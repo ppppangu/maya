@@ -1,0 +1,190 @@
+{
+  "source": "official-chrome-controlled-shape",
+  "browser": "google-chrome-extension",
+  "scenario": "mermaid_code_table_followup",
+  "viewport": {
+    "width": 1707,
+    "height": 932,
+    "devicePixelRatio": 1.5
+  },
+  "route": "/new?incognito= follow-up temporary chat",
+  "urlPathAfterChat": "/new",
+  "requestBodyFamily": "followup_parent_message_uuid",
+  "expectedCards": {
+    "tool": false,
+    "artifact": false,
+    "choice": false,
+    "mermaidSvg": true,
+    "codeBlock": true,
+    "codeCopyButton": true,
+    "table": true,
+    "limit": true
+  },
+  "messageNodeCount": 21,
+  "composer": {
+    "input": {
+      "rect": {
+        "x": 488,
+        "y": 811,
+        "width": 717,
+        "height": 22
+      },
+      "role": "textbox",
+      "ariaShape": "Write your prompt to Claude"
+    },
+    "model": {
+      "rect": {
+        "x": 997,
+        "y": 845,
+        "width": 128,
+        "height": 32
+      },
+      "ariaShape": "Model: Opus 4.8 Max"
+    },
+    "send": {
+      "rect": {
+        "x": 1173,
+        "y": 845,
+        "width": 32,
+        "height": 32
+      },
+      "ariaShape": "Send message",
+      "disabledAfterSend": true
+    }
+  },
+  "blocks": {
+    "assistantMessage": {
+      "rect": {
+        "x": 484,
+        "y": 231,
+        "width": 720,
+        "height": 512
+      },
+      "dataIsStreaming": "false"
+    },
+    "mermaidSvg": {
+      "rect": {
+        "x": 623,
+        "y": 248,
+        "width": 442,
+        "height": 169
+      },
+      "display": "block",
+      "overflowX": "hidden"
+    },
+    "codeBlock": {
+      "rect": {
+        "x": 484,
+        "y": 476,
+        "width": 719,
+        "height": 96
+      },
+      "borderRadius": "8px",
+      "fontFamily": "Anthropic Mono"
+    },
+    "codeCopyButton": {
+      "rect": {
+        "x": 1163,
+        "y": 454,
+        "width": 32,
+        "height": 32
+      },
+      "ariaShape": "Copy to clipboard"
+    },
+    "table": {
+      "rect": {
+        "x": 492,
+        "y": 585,
+        "width": 704,
+        "height": 121
+      },
+      "display": "table",
+      "fontFamily": "Anthropic Serif"
+    },
+    "assistantActionBar": {
+      "buttons": [
+        {
+          "testid": "action-bar-copy",
+          "rect": {
+            "x": 484,
+            "y": 743,
+            "width": 32,
+            "height": 32
+          }
+        },
+        {
+          "testid": "action-bar-read-aloud",
+          "rect": {
+            "x": 516,
+            "y": 743,
+            "width": 32,
+            "height": 32
+          }
+        },
+        {
+          "testid": "action-bar-retry",
+          "rect": {
+            "x": 548,
+            "y": 743,
+            "width": 32,
+            "height": 32
+          }
+        }
+      ]
+    }
+  },
+  "sseBodyReadback": {
+    "partial": false,
+    "eventCount": 10,
+    "deltaTextPersisted": false
+  },
+  "sseBlockSequence": [
+    {
+      "event": "message_start"
+    },
+    {
+      "event": "content_block_start",
+      "index": 0,
+      "blockType": "text"
+    },
+    {
+      "event": "content_block_delta",
+      "index": 0,
+      "deltaType": "text_delta",
+      "hasMermaidFence": true
+    },
+    {
+      "event": "content_block_delta",
+      "index": 0,
+      "deltaType": "text_delta",
+      "hasMarkdownTable": true
+    },
+    {
+      "event": "content_block_delta",
+      "index": 0,
+      "deltaType": "text_delta",
+      "hasTypeScriptFence": true
+    },
+    {
+      "event": "content_block_delta",
+      "index": 0,
+      "deltaType": "text_delta",
+      "hasMarkdownTable": true
+    },
+    {
+      "event": "content_block_stop",
+      "index": 0
+    },
+    {
+      "event": "message_delta",
+      "stopReason": "end_turn"
+    },
+    {
+      "event": "message_limit",
+      "limitType": "within_limit"
+    },
+    {
+      "event": "message_stop"
+    }
+  ]
+}

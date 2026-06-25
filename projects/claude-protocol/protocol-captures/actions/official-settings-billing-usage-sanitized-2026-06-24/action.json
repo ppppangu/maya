@@ -1,0 +1,38 @@
+{
+  "id": "official-settings-billing-usage-sanitized-2026-06-24",
+  "surface": "settings",
+  "route": "/customize#settings/billing,/customize#settings/usage",
+  "finalRouteShape": "/customize#settings/[billing|usage]",
+  "action": "derive safe official Claude Settings Billing and Usage UI/protocol shape from historical authenticated evidence 066 and 067",
+  "createdAt": "2026-06-23T21:45:00.000Z",
+  "source": "official-derived-shape-only",
+  "origin": "official-claude-ai",
+  "officialClaudeAi": true,
+  "browser": "google-chrome-extension",
+  "captureMode": "sanitized-ui-and-protocol-shape-derived-from-official-records",
+  "sourceRecordIds": [
+    "066-official-settings-billing-layout-protocol",
+    "067-official-settings-usage-layout-protocol"
+  ],
+  "viewportMatrix": [
+    {
+      "width": 1707,
+      "height": 876
+    }
+  ],
+  "networkRecordCount": 11,
+  "screenshotPersisted": false,
+  "safety": {
+    "credentialValuesPersisted": false,
+    "browserProfileDataPersisted": false,
+    "controlledPromptOrResponseMayBePersisted": false,
+    "omittedCredentialHeaderNames": [],
+    "requestBodiesPersisted": false,
+    "responseBodiesPersisted": false,
+    "headerValuesPersisted": false,
+    "browserStorageRead": false,
+    "pathIdentifiersGeneralized": true,
+    "screenshotPersisted": false,
+    "sensitiveBillingMutationPathsOmitted": true
+  }
+}

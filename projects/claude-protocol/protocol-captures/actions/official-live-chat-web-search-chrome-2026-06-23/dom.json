@@ -1,0 +1,223 @@
+{
+  "source": "official-chrome-controlled-shape",
+  "scenario": "web_search_tool",
+  "state": "chat_web_search_tool_complete",
+  "route": "/new -> /chat/:conversationId",
+  "urlPathBeforeChat": "/new",
+  "urlPathAfterChat": "/chat/:conversationId",
+  "titleShape": "generated-title-omitted",
+  "transcript": {
+    "rawPromptPersisted": false,
+    "rawAssistantTextPersisted": false,
+    "rawToolInputOrResultPersisted": false,
+    "userMessageVisible": true,
+    "userActionButtons": [
+      "action-bar-edit",
+      "action-bar-copy"
+    ],
+    "assistantActionButtons": [
+      "action-bar-copy",
+      "action-bar-read-aloud",
+      "action-bar-retry"
+    ],
+    "toolBlocksObservedFromSse": [
+      {
+        "type": "tool_use",
+        "name": "web_search"
+      },
+      {
+        "type": "tool_result",
+        "name": "web_search"
+      }
+    ],
+    "citationDeltaTypesObservedFromSse": [
+      "citation_start_delta",
+      "citation_end_delta"
+    ],
+    "textDeltasOmitted": 4,
+    "messageLimitObserved": true,
+    "messageStopObserved": true
+  },
+  "controls": [
+    {
+      "testid": "pin-sidebar-toggle",
+      "tag": "button",
+      "role": null,
+      "ariaShape": "Open sidebar",
+      "rect": {
+        "height": 24,
+        "width": 24,
+        "x": 14,
+        "y": 8
+      }
+    },
+    {
+      "testid": "chat-stale-nav-frame",
+      "tag": "div",
+      "role": null,
+      "ariaShape": null,
+      "rect": {
+        "height": 876,
+        "width": 1649,
+        "x": 49,
+        "y": 0
+      }
+    },
+    {
+      "testid": "chat-stale-nav-inert",
+      "tag": "div",
+      "role": null,
+      "ariaShape": null,
+      "rect": {
+        "height": 876,
+        "width": 1649,
+        "x": 49,
+        "y": 0
+      }
+    },
+    {
+      "testid": "page-header",
+      "tag": "header",
+      "role": null,
+      "ariaShape": null,
+      "rect": {
+        "height": 48,
+        "width": 1649,
+        "x": 49,
+        "y": 0
+      }
+    },
+    {
+      "testid": "chat-title-split",
+      "tag": "div",
+      "role": null,
+      "ariaShape": null,
+      "rect": {
+        "height": 28,
+        "width": 237,
+        "x": 61,
+        "y": 10
+      }
+    },
+    {
+      "testid": "user-message",
+      "tag": "div",
+      "role": null,
+      "ariaShape": null,
+      "rect": {
+        "height": 49,
+        "width": 580,
+        "x": 632,
+        "y": 98
+      }
+    },
+    {
+      "testid": "action-bar-edit",
+      "tag": "button",
+      "role": null,
+      "ariaShape": "Edit",
+      "rect": {
+        "height": 32,
+        "width": 32,
+        "x": 1164,
+        "y": 161
+      }
+    },
+    {
+      "testid": "action-bar-copy",
+      "tag": "button",
+      "role": null,
+      "ariaShape": "Copy",
+      "rect": {
+        "height": 32,
+        "width": 32,
+        "x": 1196,
+        "y": 161
+      }
+    },
+    {
+      "testid": "action-bar-copy",
+      "tag": "button",
+      "role": null,
+      "ariaShape": "Copy",
+      "rect": {
+        "height": 32,
+        "width": 32,
+        "x": 508,
+        "y": 272
+      }
+    },
+    {
+      "testid": "action-bar-read-aloud",
+      "tag": "button",
+      "role": null,
+      "ariaShape": "Read aloud",
+      "rect": {
+        "height": 32,
+        "width": 32,
+        "x": 540,
+        "y": 272
+      }
+    },
+    {
+      "testid": "action-bar-retry",
+      "tag": "button",
+      "role": null,
+      "ariaShape": "Retry",
+      "rect": {
+        "height": 32,
+        "width": 32,
+        "x": 636,
+        "y": 272
+      }
+    },
+    {
+      "testid": "chat-input",
+      "tag": "div",
+      "role": "textbox",
+      "ariaShape": "Write your prompt to Claude",
+      "rect": {
+        "height": 22,
+        "width": 717,
+        "x": 513,
+        "y": 763
+      }
+    },
+    {
+      "testid": "model-selector-dropdown",
+      "tag": "button",
+      "role": null,
+      "ariaShape": "Model: Opus 4.8 Max",
+      "rect": {
+        "height": 32,
+        "width": 128,
+        "x": 1021,
+        "y": 797
+      }
+    },
+    {
+      "testid": "wiggle-controls-actions",
+      "tag": "div",
+      "role": null,
+      "ariaShape": null,
+      "rect": {
+        "height": 48,
+        "width": 71,
+        "x": 1626,
+        "y": 0
+      }
+    },
+    {
+      "testid": "wiggle-controls-actions-share",
+      "tag": "button",
+      "role": null,
+      "ariaShape": null,
+      "rect": {
+        "height": 28,
+        "width": 59,
+        "x": 1626,
+        "y": 10
+      }
+    }
+  ]
+}

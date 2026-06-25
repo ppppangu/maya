@@ -1,0 +1,45 @@
+{
+  "id": "project-chat",
+  "surface": "projects",
+  "route": "/project/:id,/chat/:id",
+  "action": "send controlled project chat",
+  "createdAt": "2026-06-23T09:44:01.764Z",
+  "source": "local-controlled-project-chat",
+  "viewportMatrix": [
+    {
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "width": 900,
+      "height": 1100
+    },
+    {
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "safety": {
+    "credentialValuesPersisted": false,
+    "browserProfileDataPersisted": false,
+    "controlledPromptOrResponseMayBePersisted": true,
+    "omittedCredentialHeaderNames": []
+  },
+  "screenshot": {
+    "path": "projects/claude-protocol/protocol-captures/actions/project-chat/screenshot.png",
+    "route": "/project/:id,/chat/:id",
+    "source": "local-controlled-project-chat",
+    "origin": "local-localhost-controlled",
+    "officialClaudeAi": false,
+    "imageFormat": "png",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    }
+  },
+  "notes": "Controlled local project chat lifecycle capture."
+}

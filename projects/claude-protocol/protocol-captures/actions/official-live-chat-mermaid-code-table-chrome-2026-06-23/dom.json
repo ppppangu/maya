@@ -1,0 +1,257 @@
+{
+  "source": "official-chrome-controlled-shape",
+  "browser": "google-chrome-extension",
+  "scenario": "mermaid_code_table_followup",
+  "state": "chat_mermaid_code_table_complete_dom_request_shape_sse_full",
+  "route": "/new?incognito= follow-up temporary chat",
+  "urlPathAfterChat": "/new",
+  "transcript": {
+    "requestBodyFamily": "followup_parent_message_uuid",
+    "rawPromptPersisted": false,
+    "rawAssistantTextPersisted": false,
+    "rawToolInputOrResultPersisted": false,
+    "responseVisible": true,
+    "userMessageVisible": true,
+    "messageLimitVisibleInDom": true,
+    "markdownBlocks": {
+      "mermaidSvg": true,
+      "codeBlock": true,
+      "table": true
+    },
+    "actionButtons": [
+      "action-bar-edit",
+      "action-bar-copy",
+      "action-bar-copy",
+      "action-bar-read-aloud",
+      "action-bar-retry"
+    ],
+    "assistantActionButtons": [
+      "action-bar-copy",
+      "action-bar-read-aloud",
+      "action-bar-retry"
+    ],
+    "codeBlockButtons": [
+      "Copy to clipboard"
+    ],
+    "sseEventTypesObservedFromCdp": [
+      "message_start",
+      "content_block_start",
+      "content_block_delta",
+      "content_block_delta",
+      "content_block_delta",
+      "content_block_delta",
+      "content_block_stop",
+      "message_delta",
+      "message_limit",
+      "message_stop"
+    ]
+  },
+  "counts": {
+    "visibleButtons": 20,
+    "actionBarCopyButtons": 4,
+    "codeCopyLikeButtons": 5,
+    "pre": 1,
+    "code": 1,
+    "table": 1,
+    "tableRows": 3,
+    "tableCells": 6,
+    "svg": 7,
+    "mermaidCandidates": 1,
+    "languageMermaidBlocks": 0,
+    "languageTsBlocks": 1,
+    "transcriptLikeNodes": 21
+  },
+  "blocks": {
+    "mermaidSvg": {
+      "tag": "svg",
+      "classTokenCount": 1,
+      "rect": {
+        "x": 623,
+        "y": 248,
+        "width": 442,
+        "height": 169
+      },
+      "style": {
+        "display": "block",
+        "color": "rgb(11, 11, 11)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "fontFamily": "Anthropic Sans",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "26.4px",
+        "overflowX": "hidden"
+      },
+      "textLengthShape": "number"
+    },
+    "codeBlock": {
+      "tag": "pre",
+      "classTokenCount": 6,
+      "rect": {
+        "x": 484,
+        "y": 476,
+        "width": 719,
+        "height": 96
+      },
+      "style": {
+        "display": "block",
+        "color": "rgb(20, 24, 31)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+        "borderRadius": "8px",
+        "fontFamily": "Anthropic Mono",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "22.75px",
+        "whiteSpace": "pre"
+      },
+      "codeChild": {
+        "tag": "code",
+        "fontFamily": "Anthropic Mono",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "textLengthShape": "number"
+      }
+    },
+    "table": {
+      "tag": "table",
+      "classTokenCount": 5,
+      "rect": {
+        "x": 492,
+        "y": 585,
+        "width": 704,
+        "height": 121
+      },
+      "style": {
+        "display": "table",
+        "color": "rgb(11, 11, 11)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+        "fontFamily": "Anthropic Serif",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "23.8px"
+      },
+      "rows": 3,
+      "cells": 6
+    }
+  },
+  "controls": [
+    {
+      "testid": "user-message",
+      "tag": "div",
+      "role": null,
+      "ariaShape": null,
+      "disabled": false,
+      "rect": {
+        "x": 608,
+        "y": 110,
+        "width": 580,
+        "height": 71
+      }
+    },
+    {
+      "testid": "action-bar-edit",
+      "tag": "button",
+      "role": null,
+      "ariaShape": "Edit",
+      "disabled": false,
+      "rect": {
+        "x": 1140,
+        "y": 195,
+        "width": 32,
+        "height": 32
+      }
+    },
+    {
+      "testid": "action-bar-copy",
+      "tag": "button",
+      "role": null,
+      "ariaShape": "Copy",
+      "disabled": false,
+      "rect": {
+        "x": 1172,
+        "y": 195,
+        "width": 32,
+        "height": 32
+      }
+    },
+    {
+      "testid": null,
+      "tag": "button",
+      "role": null,
+      "ariaShape": "Copy to clipboard",
+      "disabled": false,
+      "rect": {
+        "x": 1163,
+        "y": 454,
+        "width": 32,
+        "height": 32
+      }
+    },
+    {
+      "testid": "action-bar-copy",
+      "tag": "button",
+      "role": null,
+      "ariaShape": "Copy",
+      "disabled": false,
+      "rect": {
+        "x": 484,
+        "y": 743,
+        "width": 32,
+        "height": 32
+      }
+    },
+    {
+      "testid": "action-bar-read-aloud",
+      "tag": "button",
+      "role": null,
+      "ariaShape": "Read aloud",
+      "disabled": false,
+      "rect": {
+        "x": 516,
+        "y": 743,
+        "width": 32,
+        "height": 32
+      }
+    },
+    {
+      "testid": "action-bar-retry",
+      "tag": "button",
+      "role": null,
+      "ariaShape": "Retry",
+      "disabled": false,
+      "rect": {
+        "x": 548,
+        "y": 743,
+        "width": 32,
+        "height": 32
+      }
+    },
+    {
+      "testid": "chat-input",
+      "tag": "div",
+      "role": "textbox",
+      "ariaShape": "Write your prompt to Claude",
+      "disabled": false,
+      "rect": {
+        "x": 488,
+        "y": 811,
+        "width": 717,
+        "height": 22
+      }
+    },
+    {
+      "testid": "model-selector-dropdown",
+      "tag": "button",
+      "role": null,
+      "ariaShape": "Model: Opus 4.8 Max",
+      "disabled": false,
+      "rect": {
+        "x": 997,
+        "y": 845,
+        "width": 128,
+        "height": 32
+      }
+    }
+  ]
+}

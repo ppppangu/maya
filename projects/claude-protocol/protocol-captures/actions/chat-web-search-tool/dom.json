@@ -1,0 +1,25 @@
+{
+  "expectedTranscript": {
+    "scenario": "web_search_tool",
+    "messageStatus": "complete",
+    "contentText": "I checked the controlled search tool path. The mock stream preserves text deltas, citations, and message limit metadata.",
+    "toolCards": 1,
+    "artifactCards": 0,
+    "choiceCard": false,
+    "markdownBlocks": {
+      "mermaidFence": false,
+      "codeFence": false,
+      "table": false
+    },
+    "messageLimit": true,
+    "stopReason": "end_turn"
+  },
+  "officialBlocksObserved": [
+    "text",
+    "tool_use",
+    "tool_result",
+    "text",
+    "message_delta",
+    "message_limit"
+  ]
+}

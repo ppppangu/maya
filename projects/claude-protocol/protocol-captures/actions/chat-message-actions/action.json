@@ -1,0 +1,45 @@
+{
+  "id": "chat-message-actions",
+  "surface": "chat",
+  "route": "/chat/:id",
+  "action": "copy read aloud feedback edit retry and version message actions",
+  "createdAt": "2026-06-23T09:42:01.921Z",
+  "source": "local-controlled-message-actions",
+  "viewportMatrix": [
+    {
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "width": 900,
+      "height": 1100
+    },
+    {
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "safety": {
+    "credentialValuesPersisted": false,
+    "browserProfileDataPersisted": false,
+    "controlledPromptOrResponseMayBePersisted": true,
+    "omittedCredentialHeaderNames": []
+  },
+  "screenshot": {
+    "path": "projects/claude-protocol/protocol-captures/actions/chat-message-actions/screenshot.png",
+    "route": "/chat/:id",
+    "source": "local-controlled-message-actions",
+    "origin": "local-localhost-controlled",
+    "officialClaudeAi": false,
+    "imageFormat": "png",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    }
+  },
+  "notes": "Controlled local message action capture for copy/read aloud/feedback/edit/retry/version state."
+}

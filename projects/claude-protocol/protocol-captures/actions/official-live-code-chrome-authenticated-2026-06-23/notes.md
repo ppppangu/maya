@@ -1,0 +1,1 @@
+Google Chrome authenticated Claude /code route shape-only capture. No request or response bodies, browser storage, cookies, or credential values are persisted. Person names, session titles, PR labels, and dynamic sidebar text are redacted at capture time.

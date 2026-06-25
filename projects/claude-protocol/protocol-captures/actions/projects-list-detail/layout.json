@@ -1,0 +1,37 @@
+{
+  "source": "local-controlled-projects-lifecycle",
+  "viewportMatrix": [
+    {
+      "width": 1440,
+      "height": 900,
+      "listMaxWidth": 1050,
+      "rowMinHeight": 92,
+      "detailSidePanelWidth": 336,
+      "composerCardMinHeight": 132
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "listMaxWidth": 980,
+      "rowMinHeight": 92,
+      "detailSidePanelWidth": 320,
+      "composerCardMinHeight": 132
+    },
+    {
+      "width": 900,
+      "height": 1100,
+      "listMaxWidth": 760,
+      "rowMinHeight": 92,
+      "detailSidePanelWidth": 300,
+      "composerCardMinHeight": 132
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "listMaxWidth": 342,
+      "rowMinHeight": 92,
+      "detailSidePanelWidth": 342,
+      "composerCardMinHeight": 132
+    }
+  ]
+}

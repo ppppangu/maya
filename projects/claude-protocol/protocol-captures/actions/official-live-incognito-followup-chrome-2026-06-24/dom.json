@@ -1,0 +1,46 @@
+{
+  "source": "official-live-shape-only",
+  "browser": "google-chrome-extension",
+  "scenario": "incognito_followup",
+  "state": "official_incognito_followup_complete_shape",
+  "route": "/new?incognito=",
+  "title": "New chat - Claude",
+  "urlPath": "/new?incognito=",
+  "incognito": {
+    "followupRequest": {
+      "rawPromptPersisted": false,
+      "rawAssistantTextPersisted": false,
+      "rawTitlePersisted": false,
+      "requestShape": "parent_message_uuid without create_conversation_params",
+      "streamShape": "message_start without conversation_ready"
+    },
+    "controls": {
+      "chatInput": {
+        "ariaLabel": "Write your prompt to Claude",
+        "disabledAfterResponse": false
+      },
+      "modelButton": {
+        "ariaLabel": "Model: Opus 4.8 Max",
+        "labelShape": "Opus 4.8 Max"
+      },
+      "sendButton": {
+        "ariaLabel": "Send message",
+        "disabledAfterResponse": true
+      },
+      "exitIncognitoButton": {
+        "ariaLabel": "Exit incognito",
+        "disabled": false
+      }
+    },
+    "transcript": {
+      "existingTemporaryConversationVisible": true,
+      "followupUserMessageVisible": true,
+      "followupAssistantMessageVisible": true,
+      "rawPromptPersisted": false,
+      "rawAssistantTextPersisted": false,
+      "rawTitlePersisted": false,
+      "promptShape": "OMITTED_OFFICIAL_CONTENT",
+      "assistantShape": "OMITTED_OFFICIAL_CONTENT"
+    }
+  }
+}

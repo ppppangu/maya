@@ -1,0 +1,3853 @@
+{
+  "id": "071-official-project-add-context-deep-actions",
+  "route": "/project/:projectId",
+  "surface": "Project detail add-context deep actions",
+  "capturedAt": "2026-06-20",
+  "privacyBoundary": {
+    "officialCredentialsPersisted": false,
+    "officialCookieOrStorageCopied": false,
+    "officialHeaderValuesCopied": false,
+    "officialRequestBodiesPersisted": false,
+    "officialResponseBodiesPersisted": false,
+    "projectIdentifiersPersisted": false,
+    "projectNamesOrDescriptionsPersisted": false
+  },
+  "viewport": {
+    "devicePixelRatio": 1.5,
+    "height": 876,
+    "width": 1707
+  },
+  "firstLevel": {
+    "dialogs": [],
+    "href": "https://claude.ai/project/[uuid]",
+    "label": "first-level",
+    "menus": [
+      {
+        "aria": "",
+        "checked": null,
+        "children": [
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": null,
+            "rect": {
+              "height": 32,
+              "width": 237.39,
+              "x": 286,
+              "y": 312
+            },
+            "role": "menuitem",
+            "tag": "div",
+            "text": "Add files or photosCtrl+U"
+          },
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": null,
+            "rect": {
+              "height": 32,
+              "width": 237.39,
+              "x": 286,
+              "y": 344
+            },
+            "role": "menuitem",
+            "tag": "div",
+            "text": "Take a screenshot"
+          },
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": null,
+            "rect": {
+              "height": 32,
+              "width": 237.39,
+              "x": 286,
+              "y": 376
+            },
+            "role": "menuitem",
+            "tag": "div",
+            "text": "Add from GitHub"
+          },
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": "false",
+            "rect": {
+              "height": 32,
+              "width": 237.39,
+              "x": 286,
+              "y": 417
+            },
+            "role": "menuitem",
+            "tag": "div",
+            "text": "Skills"
+          },
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": "false",
+            "rect": {
+              "height": 32,
+              "width": 237.39,
+              "x": 286,
+              "y": 449
+            },
+            "role": "menuitem",
+            "tag": "div",
+            "text": "Add connector"
+          },
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": null,
+            "rect": {
+              "height": 32,
+              "width": 237.39,
+              "x": 286,
+              "y": 481
+            },
+            "role": "menuitem",
+            "tag": "div",
+            "text": "Add plugins..."
+          },
+          {
+            "aria": "",
+            "checked": "false",
+            "expanded": null,
+            "rect": {
+              "height": 32,
+              "width": 237.39,
+              "x": 286,
+              "y": 522
+            },
+            "role": "menuitemcheckbox",
+            "tag": "div",
+            "text": "Research"
+          },
+          {
+            "aria": "",
+            "checked": "true",
+            "expanded": null,
+            "rect": {
+              "height": 32,
+              "width": 237.39,
+              "x": 286,
+              "y": 554
+            },
+            "role": "menuitemcheckbox",
+            "tag": "div",
+            "text": "Web search"
+          }
+        ],
+        "expanded": null,
+        "rect": {
+          "height": 282,
+          "width": 245.39,
+          "x": 282,
+          "y": 308
+        },
+        "role": "menu",
+        "tag": "div",
+        "text": "Add files or photosCtrl+UTake a screenshotAdd from GitHubSkillsAdd connectorAdd plugins...ResearchWeb search"
+      }
+    ],
+    "visibleInputs": [
+      {
+        "aria": "",
+        "checked": null,
+        "expanded": null,
+        "rect": {
+          "height": 1,
+          "width": 1,
+          "x": 1140.5,
+          "y": 417.79
+        },
+        "role": "",
+        "tag": "input",
+        "text": ""
+      },
+      {
+        "aria": "",
+        "checked": null,
+        "expanded": null,
+        "rect": {
+          "height": 1,
+          "width": 1,
+          "x": 1276.95,
+          "y": 417.79
+        },
+        "role": "",
+        "tag": "input",
+        "text": ""
+      },
+      {
+        "aria": "",
+        "checked": null,
+        "expanded": null,
+        "rect": {
+          "height": 1,
+          "width": 1,
+          "x": 1413.4,
+          "y": 417.79
+        },
+        "role": "",
+        "tag": "input",
+        "text": ""
+      },
+      {
+        "aria": "",
+        "checked": null,
+        "expanded": null,
+        "rect": {
+          "height": 1,
+          "width": 1,
+          "x": 1140.5,
+          "y": 549.79
+        },
+        "role": "",
+        "tag": "input",
+        "text": ""
+      },
+      {
+        "aria": "",
+        "checked": null,
+        "expanded": null,
+        "rect": {
+          "height": 1,
+          "width": 1,
+          "x": 1276.95,
+          "y": 549.79
+        },
+        "role": "",
+        "tag": "input",
+        "text": ""
+      },
+      {
+        "aria": "",
+        "checked": null,
+        "expanded": null,
+        "rect": {
+          "height": 1,
+          "width": 1,
+          "x": 1413.4,
+          "y": 549.79
+        },
+        "role": "",
+        "tag": "input",
+        "text": ""
+      },
+      {
+        "aria": "",
+        "checked": null,
+        "expanded": null,
+        "rect": {
+          "height": 1,
+          "width": 1,
+          "x": 1140.5,
+          "y": 681.79
+        },
+        "role": "",
+        "tag": "input",
+        "text": ""
+      },
+      {
+        "aria": "",
+        "checked": null,
+        "expanded": null,
+        "rect": {
+          "height": 1,
+          "width": 1,
+          "x": 1276.95,
+          "y": 681.79
+        },
+        "role": "",
+        "tag": "input",
+        "text": ""
+      },
+      {
+        "aria": "",
+        "checked": null,
+        "expanded": null,
+        "rect": {
+          "height": 1,
+          "width": 1,
+          "x": 1413.4,
+          "y": 681.79
+        },
+        "role": "",
+        "tag": "input",
+        "text": ""
+      },
+      {
+        "aria": "",
+        "checked": null,
+        "expanded": null,
+        "rect": {
+          "height": 1,
+          "width": 1,
+          "x": 1140.5,
+          "y": 813.79
+        },
+        "role": "",
+        "tag": "input",
+        "text": ""
+      },
+      {
+        "aria": "",
+        "checked": null,
+        "expanded": null,
+        "rect": {
+          "height": 1,
+          "width": 1,
+          "x": 1276.95,
+          "y": 813.79
+        },
+        "role": "",
+        "tag": "input",
+        "text": ""
+      },
+      {
+        "aria": "",
+        "checked": null,
+        "expanded": null,
+        "rect": {
+          "height": 1,
+          "width": 1,
+          "x": 1413.4,
+          "y": 813.79
+        },
+        "role": "",
+        "tag": "input",
+        "text": ""
+      },
+      {
+        "aria": "",
+        "checked": null,
+        "expanded": null,
+        "rect": {
+          "height": 1,
+          "width": 1,
+          "x": 1140.5,
+          "y": 945.79
+        },
+        "role": "",
+        "tag": "input",
+        "text": ""
+      },
+      {
+        "aria": "",
+        "checked": null,
+        "expanded": null,
+        "rect": {
+          "height": 1,
+          "width": 1,
+          "x": 1276.95,
+          "y": 945.79
+        },
+        "role": "",
+        "tag": "input",
+        "text": ""
+      },
+      {
+        "aria": "",
+        "checked": null,
+        "expanded": null,
+        "rect": {
+          "height": 1,
+          "width": 1,
+          "x": 1413.4,
+          "y": 945.79
+        },
+        "role": "",
+        "tag": "input",
+        "text": ""
+      },
+      {
+        "aria": "",
+        "checked": null,
+        "expanded": null,
+        "rect": {
+          "height": 1,
+          "width": 1,
+          "x": 1140.5,
+          "y": 1077.79
+        },
+        "role": "",
+        "tag": "input",
+        "text": ""
+      }
+    ]
+  },
+  "actions": {
+    "github": {
+      "targetRect": {
+        "aria": "",
+        "height": 32,
+        "text": "Add from GitHub",
+        "width": 237.3854217529297,
+        "x": 286,
+        "y": 376
+      },
+      "snapshot": {
+        "dialogs": [
+          {
+            "aria": "",
+            "checked": null,
+            "controls": [
+              {
+                "aria": "Close",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 30.4,
+                  "width": 30.4,
+                  "x": 1172.23,
+                  "y": 120.7
+                },
+                "role": "",
+                "tag": "button",
+                "text": ""
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": "false",
+                "rect": {
+                  "height": 27.48,
+                  "width": 155.57,
+                  "x": 552.83,
+                  "y": 198.47
+                },
+                "role": "combobox",
+                "tag": "button",
+                "text": "Select a repository"
+              },
+              {
+                "aria": "Paste GitHub URL",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 30.4,
+                  "width": 30.4,
+                  "x": 717.91,
+                  "y": 197.02
+                },
+                "role": "",
+                "tag": "button",
+                "text": ""
+              }
+            ],
+            "expanded": null,
+            "rect": {
+              "height": 681.47,
+              "width": 729.6,
+              "x": 488.87,
+              "y": 97.27
+            },
+            "role": "dialog",
+            "tag": "div",
+            "text": "Add content from GitHubSelect the files you would like to add to this projectSelect a repositorySelect a repository or paste a URL above to get startedRemove some files to stay within size limits184% of capacity used"
+          }
+        ],
+        "href": "https://claude.ai/project/[uuid]",
+        "label": "Add from GitHub click",
+        "menus": [],
+        "visibleInputs": [
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": null,
+            "rect": {
+              "height": 1,
+              "width": 1,
+              "x": 1140.5,
+              "y": 417.79
+            },
+            "role": "",
+            "tag": "input",
+            "text": ""
+          },
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": null,
+            "rect": {
+              "height": 1,
+              "width": 1,
+              "x": 1276.95,
+              "y": 417.79
+            },
+            "role": "",
+            "tag": "input",
+            "text": ""
+          },
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": null,
+            "rect": {
+              "height": 1,
+              "width": 1,
+              "x": 1413.4,
+              "y": 417.79
+            },
+            "role": "",
+            "tag": "input",
+            "text": ""
+          },
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": null,
+            "rect": {
+              "height": 1,
+              "width": 1,
+              "x": 1140.5,
+              "y": 549.79
+            },
+            "role": "",
+            "tag": "input",
+            "text": ""
+          },
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": null,
+            "rect": {
+              "height": 1,
+              "width": 1,
+              "x": 1276.95,
+              "y": 549.79
+            },
+            "role": "",
+            "tag": "input",
+            "text": ""
+          },
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": null,
+            "rect": {
+              "height": 1,
+              "width": 1,
+              "x": 1413.4,
+              "y": 549.79
+            },
+            "role": "",
+            "tag": "input",
+            "text": ""
+          },
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": null,
+            "rect": {
+              "height": 1,
+              "width": 1,
+              "x": 1140.5,
+              "y": 681.79
+            },
+            "role": "",
+            "tag": "input",
+            "text": ""
+          },
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": null,
+            "rect": {
+              "height": 1,
+              "width": 1,
+              "x": 1276.95,
+              "y": 681.79
+            },
+            "role": "",
+            "tag": "input",
+            "text": ""
+          },
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": null,
+            "rect": {
+              "height": 1,
+              "width": 1,
+              "x": 1413.4,
+              "y": 681.79
+            },
+            "role": "",
+            "tag": "input",
+            "text": ""
+          },
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": null,
+            "rect": {
+              "height": 1,
+              "width": 1,
+              "x": 1140.5,
+              "y": 813.79
+            },
+            "role": "",
+            "tag": "input",
+            "text": ""
+          },
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": null,
+            "rect": {
+              "height": 1,
+              "width": 1,
+              "x": 1276.95,
+              "y": 813.79
+            },
+            "role": "",
+            "tag": "input",
+            "text": ""
+          },
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": null,
+            "rect": {
+              "height": 1,
+              "width": 1,
+              "x": 1413.4,
+              "y": 813.79
+            },
+            "role": "",
+            "tag": "input",
+            "text": ""
+          },
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": null,
+            "rect": {
+              "height": 1,
+              "width": 1,
+              "x": 1140.5,
+              "y": 945.79
+            },
+            "role": "",
+            "tag": "input",
+            "text": ""
+          },
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": null,
+            "rect": {
+              "height": 1,
+              "width": 1,
+              "x": 1276.95,
+              "y": 945.79
+            },
+            "role": "",
+            "tag": "input",
+            "text": ""
+          },
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": null,
+            "rect": {
+              "height": 1,
+              "width": 1,
+              "x": 1413.4,
+              "y": 945.79
+            },
+            "role": "",
+            "tag": "input",
+            "text": ""
+          },
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": null,
+            "rect": {
+              "height": 1,
+              "width": 1,
+              "x": 1140.5,
+              "y": 1077.79
+            },
+            "role": "",
+            "tag": "input",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "skills": {
+      "targetRect": {
+        "aria": "",
+        "height": 32,
+        "text": "Skills",
+        "width": 237.3854217529297,
+        "x": 286,
+        "y": 417
+      },
+      "snapshot": {
+        "dialogs": [],
+        "href": "https://claude.ai/project/[uuid]",
+        "label": "Skills hover",
+        "menus": [
+          {
+            "aria": "",
+            "checked": null,
+            "children": [
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 237.39,
+                  "x": 286,
+                  "y": 312
+                },
+                "role": "menuitem",
+                "tag": "div",
+                "text": "Add files or photosCtrl+U"
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 237.39,
+                  "x": 286,
+                  "y": 344
+                },
+                "role": "menuitem",
+                "tag": "div",
+                "text": "Take a screenshot"
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 237.39,
+                  "x": 286,
+                  "y": 376
+                },
+                "role": "menuitem",
+                "tag": "div",
+                "text": "Add from GitHub"
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": "true",
+                "rect": {
+                  "height": 32,
+                  "width": 237.39,
+                  "x": 286,
+                  "y": 417
+                },
+                "role": "menuitem",
+                "tag": "div",
+                "text": "Skills"
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": "false",
+                "rect": {
+                  "height": 32,
+                  "width": 237.39,
+                  "x": 286,
+                  "y": 449
+                },
+                "role": "menuitem",
+                "tag": "div",
+                "text": "Add connector"
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 237.39,
+                  "x": 286,
+                  "y": 481
+                },
+                "role": "menuitem",
+                "tag": "div",
+                "text": "Add plugins..."
+              },
+              {
+                "aria": "",
+                "checked": "false",
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 237.39,
+                  "x": 286,
+                  "y": 522
+                },
+                "role": "menuitemcheckbox",
+                "tag": "div",
+                "text": "Research"
+              },
+              {
+                "aria": "",
+                "checked": "true",
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 237.39,
+                  "x": 286,
+                  "y": 554
+                },
+                "role": "menuitemcheckbox",
+                "tag": "div",
+                "text": "Web search"
+              }
+            ],
+            "expanded": null,
+            "rect": {
+              "height": 282,
+              "width": 245.39,
+              "x": 282,
+              "y": 308
+            },
+            "role": "menu",
+            "tag": "div",
+            "text": "Add files or photosCtrl+UTake a screenshotAdd from GitHubSkillsAdd connectorAdd plugins...ResearchWeb search"
+          },
+          {
+            "aria": "",
+            "checked": null,
+            "children": [
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 136.55,
+                  "x": 533.33,
+                  "y": 340
+                },
+                "role": "menuitem",
+                "tag": "div",
+                "text": "skill-creator"
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 136.55,
+                  "x": 533.33,
+                  "y": 381
+                },
+                "role": "menuitem",
+                "tag": "div",
+                "text": "Manage skills"
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 136.55,
+                  "x": 533.33,
+                  "y": 413
+                },
+                "role": "menuitem",
+                "tag": "div",
+                "text": "Add skill"
+              }
+            ],
+            "expanded": null,
+            "rect": {
+              "height": 113,
+              "width": 144.55,
+              "x": 529.33,
+              "y": 336
+            },
+            "role": "menu",
+            "tag": "div",
+            "text": "skill-creatorManage skillsAdd skill"
+          }
+        ],
+        "visibleInputs": [
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": null,
+            "rect": {
+              "height": 1,
+              "width": 1,
+              "x": 1140.5,
+              "y": 417.79
+            },
+            "role": "",
+            "tag": "input",
+            "text": ""
+          },
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": null,
+            "rect": {
+              "height": 1,
+              "width": 1,
+              "x": 1276.95,
+              "y": 417.79
+            },
+            "role": "",
+            "tag": "input",
+            "text": ""
+          },
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": null,
+            "rect": {
+              "height": 1,
+              "width": 1,
+              "x": 1413.4,
+              "y": 417.79
+            },
+            "role": "",
+            "tag": "input",
+            "text": ""
+          },
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": null,
+            "rect": {
+              "height": 1,
+              "width": 1,
+              "x": 1140.5,
+              "y": 549.79
+            },
+            "role": "",
+            "tag": "input",
+            "text": ""
+          },
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": null,
+            "rect": {
+              "height": 1,
+              "width": 1,
+              "x": 1276.95,
+              "y": 549.79
+            },
+            "role": "",
+            "tag": "input",
+            "text": ""
+          },
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": null,
+            "rect": {
+              "height": 1,
+              "width": 1,
+              "x": 1413.4,
+              "y": 549.79
+            },
+            "role": "",
+            "tag": "input",
+            "text": ""
+          },
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": null,
+            "rect": {
+              "height": 1,
+              "width": 1,
+              "x": 1140.5,
+              "y": 681.79
+            },
+            "role": "",
+            "tag": "input",
+            "text": ""
+          },
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": null,
+            "rect": {
+              "height": 1,
+              "width": 1,
+              "x": 1276.95,
+              "y": 681.79
+            },
+            "role": "",
+            "tag": "input",
+            "text": ""
+          },
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": null,
+            "rect": {
+              "height": 1,
+              "width": 1,
+              "x": 1413.4,
+              "y": 681.79
+            },
+            "role": "",
+            "tag": "input",
+            "text": ""
+          },
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": null,
+            "rect": {
+              "height": 1,
+              "width": 1,
+              "x": 1140.5,
+              "y": 813.79
+            },
+            "role": "",
+            "tag": "input",
+            "text": ""
+          },
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": null,
+            "rect": {
+              "height": 1,
+              "width": 1,
+              "x": 1276.95,
+              "y": 813.79
+            },
+            "role": "",
+            "tag": "input",
+            "text": ""
+          },
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": null,
+            "rect": {
+              "height": 1,
+              "width": 1,
+              "x": 1413.4,
+              "y": 813.79
+            },
+            "role": "",
+            "tag": "input",
+            "text": ""
+          },
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": null,
+            "rect": {
+              "height": 1,
+              "width": 1,
+              "x": 1140.5,
+              "y": 945.79
+            },
+            "role": "",
+            "tag": "input",
+            "text": ""
+          },
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": null,
+            "rect": {
+              "height": 1,
+              "width": 1,
+              "x": 1276.95,
+              "y": 945.79
+            },
+            "role": "",
+            "tag": "input",
+            "text": ""
+          },
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": null,
+            "rect": {
+              "height": 1,
+              "width": 1,
+              "x": 1413.4,
+              "y": 945.79
+            },
+            "role": "",
+            "tag": "input",
+            "text": ""
+          },
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": null,
+            "rect": {
+              "height": 1,
+              "width": 1,
+              "x": 1140.5,
+              "y": 1077.79
+            },
+            "role": "",
+            "tag": "input",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "connector": {
+      "targetRect": {
+        "aria": "",
+        "checked": null,
+        "expanded": "false",
+        "rect": {
+          "height": 32,
+          "width": 237.39,
+          "x": 286,
+          "y": 449
+        },
+        "role": "menuitem",
+        "tag": "div",
+        "text": "Add connector"
+      },
+      "snapshot": {
+        "dialogs": [],
+        "href": "https://claude.ai/project/[uuid]",
+        "label": "Add connector hover",
+        "menus": [
+          {
+            "aria": "",
+            "checked": null,
+            "children": [
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 237.39,
+                  "x": 286,
+                  "y": 312
+                },
+                "role": "menuitem",
+                "tag": "div",
+                "text": "Add files or photosCtrl+U"
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 237.39,
+                  "x": 286,
+                  "y": 344
+                },
+                "role": "menuitem",
+                "tag": "div",
+                "text": "Take a screenshot"
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 237.39,
+                  "x": 286,
+                  "y": 376
+                },
+                "role": "menuitem",
+                "tag": "div",
+                "text": "Add from GitHub"
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": "false",
+                "rect": {
+                  "height": 32,
+                  "width": 237.39,
+                  "x": 286,
+                  "y": 417
+                },
+                "role": "menuitem",
+                "tag": "div",
+                "text": "Skills"
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": "true",
+                "rect": {
+                  "height": 32,
+                  "width": 237.39,
+                  "x": 286,
+                  "y": 449
+                },
+                "role": "menuitem",
+                "tag": "div",
+                "text": "Add connector"
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 237.39,
+                  "x": 286,
+                  "y": 481
+                },
+                "role": "menuitem",
+                "tag": "div",
+                "text": "Add plugins..."
+              },
+              {
+                "aria": "",
+                "checked": "false",
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 237.39,
+                  "x": 286,
+                  "y": 522
+                },
+                "role": "menuitemcheckbox",
+                "tag": "div",
+                "text": "Research"
+              },
+              {
+                "aria": "",
+                "checked": "true",
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 237.39,
+                  "x": 286,
+                  "y": 554
+                },
+                "role": "menuitemcheckbox",
+                "tag": "div",
+                "text": "Web search"
+              }
+            ],
+            "expanded": null,
+            "rect": {
+              "height": 282,
+              "width": 245.39,
+              "x": 282,
+              "y": 308
+            },
+            "role": "menu",
+            "tag": "div",
+            "text": "Add files or photosCtrl+UTake a screenshotAdd from GitHubSkillsAdd connectorAdd plugins...ResearchWeb search"
+          },
+          {
+            "aria": "",
+            "checked": null,
+            "children": [
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 197.91,
+                  "x": 533.33,
+                  "y": 413.33
+                },
+                "role": "menuitem",
+                "tag": "div",
+                "text": "Browse connectors"
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 197.91,
+                  "x": 533.33,
+                  "y": 445.33
+                },
+                "role": "menuitem",
+                "tag": "div",
+                "text": "Add custom connector"
+              }
+            ],
+            "expanded": null,
+            "rect": {
+              "height": 72,
+              "width": 205.91,
+              "x": 529.33,
+              "y": 409.33
+            },
+            "role": "menu",
+            "tag": "div",
+            "text": "Browse connectorsAdd custom connector"
+          }
+        ],
+        "visibleInputs": [
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": null,
+            "rect": {
+              "height": 1,
+              "width": 1,
+              "x": 1140.5,
+              "y": 417.79
+            },
+            "role": "",
+            "tag": "input",
+            "text": ""
+          },
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": null,
+            "rect": {
+              "height": 1,
+              "width": 1,
+              "x": 1276.95,
+              "y": 417.79
+            },
+            "role": "",
+            "tag": "input",
+            "text": ""
+          },
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": null,
+            "rect": {
+              "height": 1,
+              "width": 1,
+              "x": 1413.4,
+              "y": 417.79
+            },
+            "role": "",
+            "tag": "input",
+            "text": ""
+          },
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": null,
+            "rect": {
+              "height": 1,
+              "width": 1,
+              "x": 1140.5,
+              "y": 549.79
+            },
+            "role": "",
+            "tag": "input",
+            "text": ""
+          },
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": null,
+            "rect": {
+              "height": 1,
+              "width": 1,
+              "x": 1276.95,
+              "y": 549.79
+            },
+            "role": "",
+            "tag": "input",
+            "text": ""
+          },
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": null,
+            "rect": {
+              "height": 1,
+              "width": 1,
+              "x": 1413.4,
+              "y": 549.79
+            },
+            "role": "",
+            "tag": "input",
+            "text": ""
+          },
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": null,
+            "rect": {
+              "height": 1,
+              "width": 1,
+              "x": 1140.5,
+              "y": 681.79
+            },
+            "role": "",
+            "tag": "input",
+            "text": ""
+          },
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": null,
+            "rect": {
+              "height": 1,
+              "width": 1,
+              "x": 1276.95,
+              "y": 681.79
+            },
+            "role": "",
+            "tag": "input",
+            "text": ""
+          },
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": null,
+            "rect": {
+              "height": 1,
+              "width": 1,
+              "x": 1413.4,
+              "y": 681.79
+            },
+            "role": "",
+            "tag": "input",
+            "text": ""
+          },
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": null,
+            "rect": {
+              "height": 1,
+              "width": 1,
+              "x": 1140.5,
+              "y": 813.79
+            },
+            "role": "",
+            "tag": "input",
+            "text": ""
+          },
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": null,
+            "rect": {
+              "height": 1,
+              "width": 1,
+              "x": 1276.95,
+              "y": 813.79
+            },
+            "role": "",
+            "tag": "input",
+            "text": ""
+          },
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": null,
+            "rect": {
+              "height": 1,
+              "width": 1,
+              "x": 1413.4,
+              "y": 813.79
+            },
+            "role": "",
+            "tag": "input",
+            "text": ""
+          },
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": null,
+            "rect": {
+              "height": 1,
+              "width": 1,
+              "x": 1140.5,
+              "y": 945.79
+            },
+            "role": "",
+            "tag": "input",
+            "text": ""
+          },
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": null,
+            "rect": {
+              "height": 1,
+              "width": 1,
+              "x": 1276.95,
+              "y": 945.79
+            },
+            "role": "",
+            "tag": "input",
+            "text": ""
+          },
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": null,
+            "rect": {
+              "height": 1,
+              "width": 1,
+              "x": 1413.4,
+              "y": 945.79
+            },
+            "role": "",
+            "tag": "input",
+            "text": ""
+          },
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": null,
+            "rect": {
+              "height": 1,
+              "width": 1,
+              "x": 1140.5,
+              "y": 1077.79
+            },
+            "role": "",
+            "tag": "input",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "plugins": {
+      "targetRect": {
+        "aria": "",
+        "height": 32,
+        "text": "Add plugins...",
+        "width": 237.3854217529297,
+        "x": 286,
+        "y": 481
+      },
+      "snapshot": {
+        "dialogs": [
+          {
+            "aria": "",
+            "checked": null,
+            "controls": [
+              {
+                "aria": "Close",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 32,
+                  "x": 1317.67,
+                  "y": 56
+                },
+                "role": "",
+                "tag": "button",
+                "text": ""
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 200,
+                  "x": 365.67,
+                  "y": 112
+                },
+                "role": "",
+                "tag": "button",
+                "text": "Skills"
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 200,
+                  "x": 365.67,
+                  "y": 148
+                },
+                "role": "",
+                "tag": "button",
+                "text": "Connectors"
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 200,
+                  "x": 365.67,
+                  "y": 184
+                },
+                "role": "",
+                "tag": "button",
+                "text": "Plugins"
+              },
+              {
+                "aria": "Search directory",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 696,
+                  "x": 633.67,
+                  "y": 110
+                },
+                "role": "",
+                "tag": "input",
+                "text": ""
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 165.07,
+                  "x": 597.67,
+                  "y": 158
+                },
+                "role": "tab",
+                "tag": "button",
+                "text": "Anthropic & Partners"
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": "false",
+                "rect": {
+                  "height": 32,
+                  "width": 120,
+                  "x": 1089.67,
+                  "y": 158
+                },
+                "role": "",
+                "tag": "button",
+                "text": "Filter by"
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": "false",
+                "rect": {
+                  "height": 32,
+                  "width": 120,
+                  "x": 1221.67,
+                  "y": 158
+                },
+                "role": "",
+                "tag": "button",
+                "text": "Sort by"
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 117.33,
+                  "width": 359,
+                  "x": 597.67,
+                  "y": 206
+                },
+                "role": "button",
+                "tag": "div",
+                "text": "LushaLushaProspect, enrich, and build call-ready lead lists using Lusha's B2B intelligence platform — verified phone numbers, company signals, and lookalike targeting."
+              },
+              {
+                "aria": "Install",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 32,
+                  "x": 908,
+                  "y": 222.67
+                },
+                "role": "",
+                "tag": "button",
+                "text": ""
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 117.33,
+                  "width": 359,
+                  "x": 972.67,
+                  "y": 206
+                },
+                "role": "button",
+                "tag": "div",
+                "text": "Carta investorsCartaCarta Investors plugin — skills for querying investors data, performance benchmarks, regulatory reporting, AGM deck generation, brand extraction, and more via the Carta MCP server"
+              },
+              {
+                "aria": "Install",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 32,
+                  "x": 1283,
+                  "y": 222.67
+                },
+                "role": "",
+                "tag": "button",
+                "text": ""
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 117.33,
+                  "width": 359,
+                  "x": 597.67,
+                  "y": 339.33
+                },
+                "role": "button",
+                "tag": "div",
+                "text": "DatadogDatadogUse Datadog directly in Claude Code through a preconfigured Datadog MCP server. Query logs, metrics, traces, dashboards, and more through natural conversation. This plugin is in preview."
+              },
+              {
+                "aria": "Install",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 32,
+                  "x": 908,
+                  "y": 356
+                },
+                "role": "",
+                "tag": "button",
+                "text": ""
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 117.33,
+                  "width": 359,
+                  "x": 972.67,
+                  "y": 339.33
+                },
+                "role": "button",
+                "tag": "div",
+                "text": "Qodo skillsQodo.aiShift-left code review skills that bring Qodo's quality standards and code review capabilities into your local development workflow. Catch issues before commit, enforce organizational standards, and resolve PR feedback directly in your agent."
+              },
+              {
+                "aria": "Install",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 32,
+                  "x": 1283,
+                  "y": 356
+                },
+                "role": "",
+                "tag": "button",
+                "text": ""
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 117.33,
+                  "width": 359,
+                  "x": 597.67,
+                  "y": 472.67
+                },
+                "role": "button",
+                "tag": "div",
+                "text": "Base44base44Build and deploy Base44 full-stack apps with CLI project management and JavaScript/TypeScript SDK development skills"
+              },
+              {
+                "aria": "Install",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 32,
+                  "x": 908,
+                  "y": 489.33
+                },
+                "role": "",
+                "tag": "button",
+                "text": ""
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 117.33,
+                  "width": 359,
+                  "x": 972.67,
+                  "y": 472.67
+                },
+                "role": "button",
+                "tag": "div",
+                "text": "monday CRMmonday.comRun your monday CRM in plain language. Build a pipeline from scratch, start the day with a ranked deal briefing, spin up a forecast dashboard, audit board health, clean up messy data in bulk, and turn meeting notes into deal updates. Every skill writes back into monday as a real update, doc, or dashboard. Built on the official monday MCP connector."
+              },
+              {
+                "aria": "Install",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 32,
+                  "x": 1283,
+                  "y": 489.33
+                },
+                "role": "",
+                "tag": "button",
+                "text": ""
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 117.33,
+                  "width": 359,
+                  "x": 597.67,
+                  "y": 606
+                },
+                "role": "button",
+                "tag": "div",
+                "text": "Carta cap tableCartaCarta Cap Table plugin — skills and hooks for querying cap tables, grants, SAFEs, 409A valuations, waterfall scenarios, and more"
+              },
+              {
+                "aria": "Install",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 32,
+                  "x": 908,
+                  "y": 622.67
+                },
+                "role": "",
+                "tag": "button",
+                "text": ""
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 117.33,
+                  "width": 359,
+                  "x": 972.67,
+                  "y": 606
+                },
+                "role": "button",
+                "tag": "div",
+                "text": "WixWixBuild, manage, and deploy Wix sites and apps. Includes CLI development skills and Wix MCP server for site management, eCommerce, CMS, dashboard extensions, and more."
+              },
+              {
+                "aria": "Install",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 32,
+                  "x": 1283,
+                  "y": 622.67
+                },
+                "role": "",
+                "tag": "button",
+                "text": ""
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 117.33,
+                  "width": 359,
+                  "x": 597.67,
+                  "y": 739.33
+                },
+                "role": "button",
+                "tag": "div",
+                "text": "Adobe for CreativityAdobeBrings together Adobe Creative Cloud tools for images, vectors, design, and video. Edit multiple assets at once, adapt for different platforms, and complete multi-step creative workflows for polished results."
+              },
+              {
+                "aria": "Install",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 32,
+                  "x": 908,
+                  "y": 756
+                },
+                "role": "",
+                "tag": "button",
+                "text": ""
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 117.33,
+                  "width": 359,
+                  "x": 972.67,
+                  "y": 739.33
+                },
+                "role": "button",
+                "tag": "div",
+                "text": "Carta crmCartaManage the Carta CRM conversationally — search, add, update, and enrich investors, companies, contacts, deals, notes, and fundraisings via the Carta CRM MCP Server"
+              },
+              {
+                "aria": "Install",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 32,
+                  "x": 1283,
+                  "y": 756
+                },
+                "role": "",
+                "tag": "button",
+                "text": ""
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 117.33,
+                  "width": 359,
+                  "x": 597.67,
+                  "y": 872.67
+                },
+                "role": "button",
+                "tag": "div",
+                "text": "monday.commonday.comThe official monday.com plugin for Claude Cowork. Manage boards, items, docs, and forms across work management, CRM, dev, service, and campaigns. Full read and write access via OAuth."
+              },
+              {
+                "aria": "Install",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 32,
+                  "x": 908,
+                  "y": 889.33
+                },
+                "role": "",
+                "tag": "button",
+                "text": ""
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 117.33,
+                  "width": 359,
+                  "x": 972.67,
+                  "y": 872.67
+                },
+                "role": "button",
+                "tag": "div",
+                "text": "SanitySanitySanity content platform integration with MCP server, agent skills, and slash commands. Query and author content, build and optimize GROQ queries, design schemas, and set up Visual Editing."
+              },
+              {
+                "aria": "Install",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 32,
+                  "x": 1283,
+                  "y": 889.33
+                },
+                "role": "",
+                "tag": "button",
+                "text": ""
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 117.33,
+                  "width": 359,
+                  "x": 597.67,
+                  "y": 1006
+                },
+                "role": "button",
+                "tag": "div",
+                "text": "Learn with CourseraTurn any learning intent into a personalized Coursera experience. Asks three quick questions (topic, familiarity, preferred format), searches Coursera's catalog, and delivers the right next step — a course, hands-on project, short video, or live roleplay — then maps a path forward. Requires the Coursera connector for catalog tools."
+              },
+              {
+                "aria": "Install",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 32,
+                  "x": 908,
+                  "y": 1022.67
+                },
+                "role": "",
+                "tag": "button",
+                "text": ""
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 117.33,
+                  "width": 359,
+                  "x": 972.67,
+                  "y": 1006
+                },
+                "role": "button",
+                "tag": "div",
+                "text": "MiroMiroSecure access to Miro boards. Enables AI to read board context, create diagrams, and generate code with enterprise-grade security."
+              },
+              {
+                "aria": "Install",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 32,
+                  "x": 1283,
+                  "y": 1022.67
+                },
+                "role": "",
+                "tag": "button",
+                "text": ""
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 117.33,
+                  "width": 359,
+                  "x": 597.67,
+                  "y": 1139.33
+                },
+                "role": "button",
+                "tag": "div",
+                "text": "LangfuseLangfuseSkills for working with Langfuse, the open-source LLM engineering platform for tracing, prompt management, and evaluation."
+              },
+              {
+                "aria": "Install",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 32,
+                  "x": 908,
+                  "y": 1156
+                },
+                "role": "",
+                "tag": "button",
+                "text": ""
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 117.33,
+                  "width": 359,
+                  "x": 972.67,
+                  "y": 1139.33
+                },
+                "role": "button",
+                "tag": "div",
+                "text": "Val TownVal TownBuild and deploy on Val Town. Bundles the Val Town MCP server and platform skills (HTTP vals, cron/intervals, SQLite, email, OAuth, React UI, third-party integrations, templates)."
+              },
+              {
+                "aria": "Install",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 32,
+                  "x": 1283,
+                  "y": 1156
+                },
+                "role": "",
+                "tag": "button",
+                "text": ""
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 117.33,
+                  "width": 359,
+                  "x": 597.67,
+                  "y": 1272.67
+                },
+                "role": "button",
+                "tag": "div",
+                "text": "Airwallex AgentOSAirwallexBring Airwallex's global financial infrastructure to Claude. Orchestrate actions across your account in plain language, e.g., set up invoices from a PO, onboard suppliers from invoices, and check current cash position across currencies. AgentOS bundles pre-built finance Skills with MCP servers. A public CLI connects your agent to Airwallex's capabilities."
+              },
+              {
+                "aria": "Install",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 32,
+                  "x": 908,
+                  "y": 1289.33
+                },
+                "role": "",
+                "tag": "button",
+                "text": ""
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 117.33,
+                  "width": 359,
+                  "x": 972.67,
+                  "y": 1272.67
+                },
+                "role": "button",
+                "tag": "div",
+                "text": "ZapierZapierConnect 8,000+ apps to your AI workflow. Discover, enable, and execute Zapier actions directly from your client."
+              },
+              {
+                "aria": "Install",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 32,
+                  "x": 1283,
+                  "y": 1289.33
+                },
+                "role": "",
+                "tag": "button",
+                "text": ""
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 117.33,
+                  "width": 359,
+                  "x": 597.67,
+                  "y": 1406
+                },
+                "role": "button",
+                "tag": "div",
+                "text": "NimbleNimbleNimble web data toolkit — search, extract, map, crawl the web and work with structured data agents"
+              },
+              {
+                "aria": "Install",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 32,
+                  "x": 908,
+                  "y": 1422.67
+                },
+                "role": "",
+                "tag": "button",
+                "text": ""
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 117.33,
+                  "width": 359,
+                  "x": 972.67,
+                  "y": 1406
+                },
+                "role": "button",
+                "tag": "div",
+                "text": "Vibe prospectingvibeprospecting.aiVibe Prospecting connects Claude to live B2B company and contact data so users can search, match, enrich, filter, and export prospects at scale. It turns natural-language requests into structured GTM workflows for lead generation, CRM enrichment, company research, executive discovery, and multi-step prospecting automation inside Claude Cowork and Claude Code."
+              },
+              {
+                "aria": "Install",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 32,
+                  "x": 1283,
+                  "y": 1422.67
+                },
+                "role": "",
+                "tag": "button",
+                "text": ""
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 117.33,
+                  "width": 359,
+                  "x": 597.67,
+                  "y": 1539.33
+                },
+                "role": "button",
+                "tag": "div",
+                "text": "AI-FirstifyTechWolfAI-first project auditor and re-engineer based on the 9 design principles and 7 design patterns from the TechWolf AI-First Bootcamp"
+              },
+              {
+                "aria": "Install",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 32,
+                  "x": 908,
+                  "y": 1556
+                },
+                "role": "",
+                "tag": "button",
+                "text": ""
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 117.33,
+                  "width": 359,
+                  "x": 972.67,
+                  "y": 1539.33
+                },
+                "role": "button",
+                "tag": "div",
+                "text": "Bigdata.comRavenPackOfficial Bigdata.com plugin providing financial research, analytics, and intelligence tools powered by Bigdata MCP."
+              },
+              {
+                "aria": "Install",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 32,
+                  "x": 1283,
+                  "y": 1556
+                },
+                "role": "",
+                "tag": "button",
+                "text": ""
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 117.33,
+                  "width": 359,
+                  "x": 597.67,
+                  "y": 1672.67
+                },
+                "role": "button",
+                "tag": "div",
+                "text": "Bright DataBright DataWeb scraping, Google search, structured data extraction, and MCP server integration powered by Bright Data. Includes 7 skills: scrape any webpage as markdown (with bot detection/CAPTCHA bypass), search Google with structured JSON results, extract data from 40+ websites (Amazon, LinkedIn, Instagram, TikTok, YouTube, and more), orchestrate Bright Data's 60+ MCP tools, built-in best practices for Web Unlocker, SERP API, Web Scraper API, and Browser API, Python SDK best practices for the brightda..."
+              },
+              {
+                "aria": "Install",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 32,
+                  "x": 908,
+                  "y": 1689.33
+                },
+                "role": "",
+                "tag": "button",
+                "text": ""
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 117.33,
+                  "width": 359,
+                  "x": 972.67,
+                  "y": 1672.67
+                },
+                "role": "button",
+                "tag": "div",
+                "text": "AtlanAtlanAtlan data catalog plugin for Claude Code. Search, explore, govern, and manage your data assets through natural language. Powered by the Atlan MCP server with semantic search, lineage traversal, glossary management, data quality rules, and more."
+              },
+              {
+                "aria": "Install",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 32,
+                  "x": 1283,
+                  "y": 1689.33
+                },
+                "role": "",
+                "tag": "button",
+                "text": ""
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 117.33,
+                  "width": 359,
+                  "x": 597.67,
+                  "y": 1806
+                },
+                "role": "button",
+                "tag": "div",
+                "text": "FigmaFigmaFigma design platform integration. Access design files, extract component information, read design tokens, and translate designs into code. Bridge the gap between design and development workflows."
+              },
+              {
+                "aria": "Install",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 32,
+                  "x": 908,
+                  "y": 1822.67
+                },
+                "role": "",
+                "tag": "button",
+                "text": ""
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 117.33,
+                  "width": 359,
+                  "x": 972.67,
+                  "y": 1806
+                },
+                "role": "button",
+                "tag": "div",
+                "text": "AirtableAirtableAirtable is the database and operations layer for your agents — whether running product, marketing, sales, ops, HR, or a custom business app. It combines structured data with multiplayer visual surfaces (grid, kanban, calendar, gallery, timeline) humans and agents share — plus sync integrations to Jira, Salesforce, Zendesk, Google Drive, and Databricks. Makes Claude fluent in Airtable: bases and schema, records, and collaboration UI. Bundles the official Airtable MCP server."
+              },
+              {
+                "aria": "Install",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 32,
+                  "x": 1283,
+                  "y": 1822.67
+                },
+                "role": "",
+                "tag": "button",
+                "text": ""
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 117.33,
+                  "width": 359,
+                  "x": 597.67,
+                  "y": 1939.33
+                },
+                "role": "button",
+                "tag": "div",
+                "text": "FastlyFastlyFastly development tools and platform skills"
+              },
+              {
+                "aria": "Install",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 32,
+                  "x": 908,
+                  "y": 1956
+                },
+                "role": "",
+                "tag": "button",
+                "text": ""
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 117.33,
+                  "width": 359,
+                  "x": 972.67,
+                  "y": 1939.33
+                },
+                "role": "button",
+                "tag": "div",
+                "text": "Twilio developer kitTwilioTwilio Skills provide procedural knowledge for AI coding agents — which APIs to use, in what order, and what to avoid. Covers SMS, Voice, WhatsApp, Verify, SendGrid, Compliance, and 30+ products."
+              },
+              {
+                "aria": "Install",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 32,
+                  "x": 1283,
+                  "y": 1956
+                },
+                "role": "",
+                "tag": "button",
+                "text": ""
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 117.33,
+                  "width": 359,
+                  "x": 597.67,
+                  "y": 2072.67
+                },
+                "role": "button",
+                "tag": "div",
+                "text": "Servicenow sdkServiceNowCreate, edit, and deploy ServiceNow applications with the Fluent SDK effortlessly through Claude. Helps developers build, extend, and manage ServiceNow applications, workflows, and agents using the ServiceNow SDK."
+              },
+              {
+                "aria": "Install",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 32,
+                  "x": 908,
+                  "y": 2089.33
+                },
+                "role": "",
+                "tag": "button",
+                "text": ""
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 117.33,
+                  "width": 359,
+                  "x": 972.67,
+                  "y": 2072.67
+                },
+                "role": "button",
+                "tag": "div",
+                "text": "Desktop CommanderDesktop CommanderMCP server for terminal commands, process management, and file operations across text, code, PDF, DOCX, Excel, images, and structured data."
+              },
+              {
+                "aria": "Install",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 32,
+                  "x": 1283,
+                  "y": 2089.33
+                },
+                "role": "",
+                "tag": "button",
+                "text": ""
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 117.33,
+                  "width": 359,
+                  "x": 597.67,
+                  "y": 2206
+                },
+                "role": "button",
+                "tag": "div",
+                "text": "S&P GlobalKensho TechnologiesS&P Global - Financial data and analytics skills including company tearsheets, earnings previews, and transaction summaries"
+              },
+              {
+                "aria": "Install",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 32,
+                  "x": 908,
+                  "y": 2222.67
+                },
+                "role": "",
+                "tag": "button",
+                "text": ""
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 117.33,
+                  "width": 359,
+                  "x": 972.67,
+                  "y": 2206
+                },
+                "role": "button",
+                "tag": "div",
+                "text": "LSEGLSEGPrice bonds, analyze yield curves, evaluate FX carry trades, value options, and build macro dashboards using LSEG financial data and analytics."
+              },
+              {
+                "aria": "Install",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 32,
+                  "x": 1283,
+                  "y": 2222.67
+                },
+                "role": "",
+                "tag": "button",
+                "text": ""
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 117.33,
+                  "width": 359,
+                  "x": 597.67,
+                  "y": 2339.33
+                },
+                "role": "button",
+                "tag": "div",
+                "text": "BoxBoxWork with your Box content directly from Claude Code — search files, organize folders, collaborate with your team, and use Box AI to answer questions, summarize documents, and extract data without leaving your workflow."
+              },
+              {
+                "aria": "Install",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 32,
+                  "x": 908,
+                  "y": 2356
+                },
+                "role": "",
+                "tag": "button",
+                "text": ""
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 117.33,
+                  "width": 359,
+                  "x": 972.67,
+                  "y": 2339.33
+                },
+                "role": "button",
+                "tag": "div",
+                "text": "PDF ViewerAnthropicView, annotate, and sign PDFs in a live interactive viewer. Mark up contracts, fill forms with visual feedback, stamp approvals, and place signatures — then download the annotated copy."
+              },
+              {
+                "aria": "Install",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 32,
+                  "x": 1283,
+                  "y": 2356
+                },
+                "role": "",
+                "tag": "button",
+                "text": ""
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 117.33,
+                  "width": 359,
+                  "x": 597.67,
+                  "y": 2472.67
+                },
+                "role": "button",
+                "tag": "div",
+                "text": "Product TrackingAccoilAI agent skills that make SaaS products data-ready for product analytics — from codebase scan to tracking plan to working instrumentation code."
+              },
+              {
+                "aria": "Install",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 32,
+                  "x": 908,
+                  "y": 2489.33
+                },
+                "role": "",
+                "tag": "button",
+                "text": ""
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 117.33,
+                  "width": 359,
+                  "x": 972.67,
+                  "y": 2472.67
+                },
+                "role": "button",
+                "tag": "div",
+                "text": "SearchFit SEOSearchFit.aiFree AI-powered SEO toolkit — audit websites, plan content strategy, optimize pages, generate schema markup, cluster keywords, and track AI visibility. Works with any website or codebase."
+              },
+              {
+                "aria": "Install",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 32,
+                  "x": 1283,
+                  "y": 2489.33
+                },
+                "role": "",
+                "tag": "button",
+                "text": ""
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 117.33,
+                  "width": 359,
+                  "x": 597.67,
+                  "y": 2606
+                },
+                "role": "button",
+                "tag": "div",
+                "text": "CloudinaryCloudinaryUse Cloudinary directly in Claude. Manage assets, apply transformations, optimize media, and more through natural conversation."
+              },
+              {
+                "aria": "Install",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 32,
+                  "x": 908,
+                  "y": 2622.67
+                },
+                "role": "",
+                "tag": "button",
+                "text": ""
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 117.33,
+                  "width": 359,
+                  "x": 972.67,
+                  "y": 2606
+                },
+                "role": "button",
+                "tag": "div",
+                "text": "PrismaPrismaPrisma MCP integration for Postgres database management, schema migrations, SQL queries, and connection string management. Provision Prisma Postgres databases, run migrations, and interact with your data directly."
+              },
+              {
+                "aria": "Install",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 32,
+                  "x": 1283,
+                  "y": 2622.67
+                },
+                "role": "",
+                "tag": "button",
+                "text": ""
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 117.33,
+                  "width": 359,
+                  "x": 597.67,
+                  "y": 2739.33
+                },
+                "role": "button",
+                "tag": "div",
+                "text": "CockroachdbCockroach LabsCockroachDB plugin for Claude Code — explore schemas, write optimized SQL, debug queries, and manage distributed database clusters directly from your AI coding agent."
+              },
+              {
+                "aria": "Install",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 32,
+                  "x": 908,
+                  "y": 2756
+                },
+                "role": "",
+                "tag": "button",
+                "text": ""
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 117.33,
+                  "width": 359,
+                  "x": 972.67,
+                  "y": 2739.33
+                },
+                "role": "button",
+                "tag": "div",
+                "text": "IntercomIntercomIntercom integration for Claude Code. Search conversations, analyze customer support patterns, look up contacts and companies, and install the Intercom Messenger. Connect your Intercom workspace to get real-time insights from customer data."
+              },
+              {
+                "aria": "Install",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 32,
+                  "x": 1283,
+                  "y": 2756
+                },
+                "role": "",
+                "tag": "button",
+                "text": ""
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 117.33,
+                  "width": 359,
+                  "x": 597.67,
+                  "y": 2872.67
+                },
+                "role": "button",
+                "tag": "div",
+                "text": "ZoomZoomPlan, build, and debug Zoom integrations across REST APIs, Meeting SDK, Video SDK, webhooks, bots, and MCP workflows. Search meetings, retrieve recordings, access transcripts, and design AI-powered Zoom experiences."
+              },
+              {
+                "aria": "Install",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 32,
+                  "x": 908,
+                  "y": 2889.33
+                },
+                "role": "",
+                "tag": "button",
+                "text": ""
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 117.33,
+                  "width": 359,
+                  "x": 972.67,
+                  "y": 2872.67
+                },
+                "role": "button",
+                "tag": "div",
+                "text": "DaloopaDaloopaFinancial analysis skills powered by Daloopa's institutional-grade data"
+              },
+              {
+                "aria": "Install",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 32,
+                  "x": 1283,
+                  "y": 2889.33
+                },
+                "role": "",
+                "tag": "button",
+                "text": ""
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 117.33,
+                  "width": 359,
+                  "x": 597.67,
+                  "y": 3006
+                },
+                "role": "button",
+                "tag": "div",
+                "text": "ZoomInfoZoomInfoSearch companies and contacts, enrich leads, find lookalikes, and get AI-ranked contact recommendations. Pre-built skills chain multiple ZoomInfo tools into complete B2B sales workflows."
+              },
+              {
+                "aria": "Install",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 32,
+                  "x": 908,
+                  "y": 3022.67
+                },
+                "role": "",
+                "tag": "button",
+                "text": ""
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 117.33,
+                  "width": 359,
+                  "x": 972.67,
+                  "y": 3006
+                },
+                "role": "button",
+                "tag": "div",
+                "text": "AdspirerAdspirerCross-platform ad management for Google Ads, Meta Ads, TikTok Ads, and LinkedIn Ads. 91 tools for keyword research, campaign creation, performance analysis, and budget optimization."
+              },
+              {
+                "aria": "Install",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 32,
+                  "x": 1283,
+                  "y": 3022.67
+                },
+                "role": "",
+                "tag": "button",
+                "text": ""
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 117.33,
+                  "width": 359,
+                  "x": 597.67,
+                  "y": 3139.33
+                },
+                "role": "button",
+                "tag": "div",
+                "text": "PlanetScalePlanetScaleAn authenticated hosted MCP server that accesses your PlanetScale organizations, databases, branches, schema, and Insights data. Query against your data, surface slow queries, and get organizational and account information."
+              },
+              {
+                "aria": "Install",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 32,
+                  "x": 908,
+                  "y": 3156
+                },
+                "role": "",
+                "tag": "button",
+                "text": ""
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 117.33,
+                  "width": 359,
+                  "x": 972.67,
+                  "y": 3139.33
+                },
+                "role": "button",
+                "tag": "div",
+                "text": "VantaVantaThe Vanta plugin connects Claude to Vanta's security and compliance platform through the Vanta MCP server. List failing compliance tests, get test-specific remediation context, and fix failing tests with code changes — directly from your Claude session."
+              },
+              {
+                "aria": "Install",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 32,
+                  "x": 1283,
+                  "y": 3156
+                },
+                "role": "",
+                "tag": "button",
+                "text": ""
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 117.33,
+                  "width": 359,
+                  "x": 597.67,
+                  "y": 3272.67
+                },
+                "role": "button",
+                "tag": "div",
+                "text": "Small BusinessAnthropicPre-built small business workflows (including payroll planning, month-end close, weekly briefs, and growth campaigns) using your QuickBooks, PayPal, HubSpot, Docusign, Gsuite, O365, Canva, and other connected tools. You approve every step that touches money or customers."
+              },
+              {
+                "aria": "Install",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 32,
+                  "x": 908,
+                  "y": 3289.33
+                },
+                "role": "",
+                "tag": "button",
+                "text": ""
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 117.33,
+                  "width": 359,
+                  "x": 972.67,
+                  "y": 3272.67
+                },
+                "role": "button",
+                "tag": "div",
+                "text": "Bio ResearchAnthropicConnect to preclinical research tools and databases (literature search, genomics analysis, target prioritization) to accelerate early-stage life sciences R&D"
+              },
+              {
+                "aria": "Install",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 32,
+                  "x": 1283,
+                  "y": 3289.33
+                },
+                "role": "",
+                "tag": "button",
+                "text": ""
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 117.33,
+                  "width": 359,
+                  "x": 597.67,
+                  "y": 3406
+                },
+                "role": "button",
+                "tag": "div",
+                "text": "DesignAnthropicAccelerate design workflows — critique, design system management, UX writing, accessibility audits, research synthesis, and dev handoff. From exploration to pixel-perfect specs."
+              },
+              {
+                "aria": "Install",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 32,
+                  "x": 908,
+                  "y": 3422.67
+                },
+                "role": "",
+                "tag": "button",
+                "text": ""
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 117.33,
+                  "width": 359,
+                  "x": 972.67,
+                  "y": 3406
+                },
+                "role": "button",
+                "tag": "div",
+                "text": "Brand VoiceTribe AIDiscover your brand voice from existing documents and conversations, generate enforceable guidelines, and validate AI-generated content against your established tone and positioning."
+              },
+              {
+                "aria": "Install",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 32,
+                  "x": 1283,
+                  "y": 3422.67
+                },
+                "role": "",
+                "tag": "button",
+                "text": ""
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 117.33,
+                  "width": 359,
+                  "x": 597.67,
+                  "y": 3539.33
+                },
+                "role": "button",
+                "tag": "div",
+                "text": "Human ResourcesAnthropicStreamline people operations — recruiting, onboarding, performance reviews, compensation analysis, and policy guidance. Maintain compliance and keep your team running smoothly."
+              },
+              {
+                "aria": "Install",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 32,
+                  "x": 908,
+                  "y": 3556
+                },
+                "role": "",
+                "tag": "button",
+                "text": ""
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 117.33,
+                  "width": 359,
+                  "x": 972.67,
+                  "y": 3539.33
+                },
+                "role": "button",
+                "tag": "div",
+                "text": "OperationsAnthropicOptimize business operations — vendor management, process documentation, change management, capacity planning, and compliance tracking. Keep your organization running efficiently."
+              },
+              {
+                "aria": "Install",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 32,
+                  "x": 1283,
+                  "y": 3556
+                },
+                "role": "",
+                "tag": "button",
+                "text": ""
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 117.33,
+                  "width": 359,
+                  "x": 597.67,
+                  "y": 3672.67
+                },
+                "role": "button",
+                "tag": "div",
+                "text": "Common RoomCommon RoomTurn Common Room into your GTM copilot. Research accounts and contacts, prep for calls with attendee profiles and talking points, and draft personalized outreach across email, LinkedIn, and phone."
+              },
+              {
+                "aria": "Install",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 32,
+                  "x": 908,
+                  "y": 3689.33
+                },
+                "role": "",
+                "tag": "button",
+                "text": ""
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 117.33,
+                  "width": 359,
+                  "x": 972.67,
+                  "y": 3672.67
+                },
+                "role": "button",
+                "tag": "div",
+                "text": "EngineeringAnthropicStreamline engineering workflows — standups, code review, architecture decisions, incident response, and technical documentation. Works with your existing tools or standalone."
+              },
+              {
+                "aria": "Install",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 32,
+                  "x": 1283,
+                  "y": 3689.33
+                },
+                "role": "",
+                "tag": "button",
+                "text": ""
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 117.33,
+                  "width": 359,
+                  "x": 597.67,
+                  "y": 3806
+                },
+                "role": "button",
+                "tag": "div",
+                "text": "SlackSalesforceSlack integration for searching messages, sending communications, managing canvases, and more"
+              },
+              {
+                "aria": "Install",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 32,
+                  "x": 908,
+                  "y": 3822.67
+                },
+                "role": "",
+                "tag": "button",
+                "text": ""
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 117.33,
+                  "width": 359,
+                  "x": 972.67,
+                  "y": 3806
+                },
+                "role": "button",
+                "tag": "div",
+                "text": "Apollo.ioApollo.ioProspect, enrich leads, and load outreach sequences with Apollo.io — one-click MCP server integration for Claude Code and Cowork."
+              },
+              {
+                "aria": "Install",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 32,
+                  "x": 1283,
+                  "y": 3822.67
+                },
+                "role": "",
+                "tag": "button",
+                "text": ""
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 117.33,
+                  "width": 359,
+                  "x": 597.67,
+                  "y": 3939.33
+                },
+                "role": "button",
+                "tag": "div",
+                "text": "ProductivityAnthropicManage tasks, plan your day, and build up memory of important context about your work. Syncs with your calendar, email, and chat to keep everything organized and on track."
+              },
+              {
+                "aria": "Install",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 32,
+                  "x": 908,
+                  "y": 3956
+                },
+                "role": "",
+                "tag": "button",
+                "text": ""
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 117.33,
+                  "width": 359,
+                  "x": 972.67,
+                  "y": 3939.33
+                },
+                "role": "button",
+                "tag": "div",
+                "text": "LegalAnthropicSpeed up contract review, NDA triage, and compliance workflows for in-house legal teams. Draft legal briefs, organize precedent research, and manage institutional knowledge."
+              },
+              {
+                "aria": "Install",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 32,
+                  "x": 1283,
+                  "y": 3956
+                },
+                "role": "",
+                "tag": "button",
+                "text": ""
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 117.33,
+                  "width": 359,
+                  "x": 597.67,
+                  "y": 4072.67
+                },
+                "role": "button",
+                "tag": "div",
+                "text": "SalesAnthropicProspect, craft outreach, and build deal strategy faster. Prep for calls, manage your pipeline, and write personalized messaging that moves deals forward."
+              },
+              {
+                "aria": "Install",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 32,
+                  "x": 908,
+                  "y": 4089.33
+                },
+                "role": "",
+                "tag": "button",
+                "text": ""
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 117.33,
+                  "width": 359,
+                  "x": 972.67,
+                  "y": 4072.67
+                },
+                "role": "button",
+                "tag": "div",
+                "text": "DataAnthropicWrite SQL, explore datasets, and generate insights faster. Build visualizations and dashboards, and turn raw data into clear stories for stakeholders."
+              },
+              {
+                "aria": "Install",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 32,
+                  "x": 1283,
+                  "y": 4089.33
+                },
+                "role": "",
+                "tag": "button",
+                "text": ""
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 117.33,
+                  "width": 359,
+                  "x": 597.67,
+                  "y": 4206
+                },
+                "role": "button",
+                "tag": "div",
+                "text": "Customer SupportAnthropicTriage tickets, draft responses, escalate issues, and build your knowledge base. Research customer context and turn resolved issues into self-service content."
+              },
+              {
+                "aria": "Install",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 32,
+                  "x": 908,
+                  "y": 4222.67
+                },
+                "role": "",
+                "tag": "button",
+                "text": ""
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 117.33,
+                  "width": 359,
+                  "x": 972.67,
+                  "y": 4206
+                },
+                "role": "button",
+                "tag": "div",
+                "text": "FinanceAnthropicStreamline finance and accounting workflows, from journal entries and reconciliation to financial statements and variance analysis. Speed up audit prep, month-end close, and keeping your books clean."
+              },
+              {
+                "aria": "Install",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 32,
+                  "x": 1283,
+                  "y": 4222.67
+                },
+                "role": "",
+                "tag": "button",
+                "text": ""
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 117.33,
+                  "width": 359,
+                  "x": 597.67,
+                  "y": 4339.33
+                },
+                "role": "button",
+                "tag": "div",
+                "text": "Enterprise SearchAnthropicSearch across all of your company's tools in one place. Find anything across email, chat, documents, and wikis without switching between apps."
+              },
+              {
+                "aria": "Install",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 32,
+                  "x": 908,
+                  "y": 4356
+                },
+                "role": "",
+                "tag": "button",
+                "text": ""
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 117.33,
+                  "width": 359,
+                  "x": 972.67,
+                  "y": 4339.33
+                },
+                "role": "button",
+                "tag": "div",
+                "text": "MarketingAnthropicCreate content, plan campaigns, and analyze performance across marketing channels. Maintain brand voice consistency, track competitors, and report on what's working."
+              },
+              {
+                "aria": "Install",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 32,
+                  "x": 1283,
+                  "y": 4356
+                },
+                "role": "",
+                "tag": "button",
+                "text": ""
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 117.33,
+                  "width": 359,
+                  "x": 597.67,
+                  "y": 4472.67
+                },
+                "role": "button",
+                "tag": "div",
+                "text": "Product ManagementAnthropicWrite feature specs, plan roadmaps, and synthesize user research faster. Keep stakeholders updated and stay ahead of the competitive landscape."
+              },
+              {
+                "aria": "Install",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 32,
+                  "x": 908,
+                  "y": 4489.33
+                },
+                "role": "",
+                "tag": "button",
+                "text": ""
+              },
+              {
+                "aria": "",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 117.33,
+                  "width": 359,
+                  "x": 972.67,
+                  "y": 4472.67
+                },
+                "role": "button",
+                "tag": "div",
+                "text": "PostizNevo DavidSocial media automation CLI for scheduling posts, managing integrations, uploading media, and tracking analytics across 28+ platforms including X, LinkedIn, Reddit, YouTube, TikTok, Instagram, and more"
+              },
+              {
+                "aria": "Install",
+                "checked": null,
+                "expanded": null,
+                "rect": {
+                  "height": 32,
+                  "width": 32,
+                  "x": 1283,
+                  "y": 4489.33
+                },
+                "role": "",
+                "tag": "button",
+                "text": ""
+              }
+            ],
+            "expanded": null,
+            "rect": {
+              "height": 796,
+              "width": 1024,
+              "x": 341.67,
+              "y": 40
+            },
+            "role": "dialog",
+            "tag": "div",
+            "text": "DirectorySkillsConnectorsPluginsAnthropic & PartnersFilter bySort byLushaLushaProspect, enrich, and build call-ready lead lists using Lusha's B2B intelligence platform — verified phone numbers, company signals, and lookalike targeting.Carta investorsCartaCarta Investors plugin — skills for querying investors data, performance benchmarks, regulatory reporting, AGM deck generation, brand extraction, and more via the Carta MCP serverDatadogDatadogUse Datadog directly in Claude Code through a preconfigured Datadog MCP server. Query logs, metrics, traces, dashboards, and more through natural conversation. This plugin is in preview.Qodo skillsQodo.aiShift-left code review skills that bring Qodo's quality standards and code review capabilities into your local development workflow. Catch issues before commit, enforce organizational standards, and resolve PR feedback directly in your agent.Base44base44Build and deploy Base44 full-stack apps with CLI project management and JavaScript/TypeScript SDK development skillsmonday CRMmonday.comRun your monday CRM in plain language. Build a pipeline from scratch, start the day with a ranked deal briefing, spin up a forecast dashboard, audit board health, clean up messy data in bulk, and turn meeting notes into deal updates. Every skill writes back into monday as a real update, doc, or dashboard. Built on the official monday MCP connector.Carta cap tableCartaCarta Cap Table plugin — skills and hooks for querying cap tables, grants, SAFEs, 409A valuations, waterfall scenarios, and moreWixWixBuild, manage, and deploy Wix sites and apps. Includes CLI development skills and Wix MCP server for site management, eCommerce, CMS, dashboard extensions, and more.Adobe for CreativityAdobeBrings together Adobe Creative Cloud tools for images, vectors, design, and video. Edit multiple assets at once, adapt for different platforms, and complete multi-step creative workflows for polished results.Carta crmCartaManage the Carta CRM conversationally — search, add, update, and enrich investors, companies, contacts, deals, notes, and fundraisings via the Carta CRM MCP Servermonday.commonday.comThe official monday.com plugin for Claude Cowork. Manage boards, items, docs, and forms across work management, CRM, dev, service, and campaigns. Full read and write access via OAuth.SanitySanitySanity content platform integration with MCP server, agent skills, and slash commands. Query and author content, build and optimize GROQ queries, design schemas, and set up Visual Editing.Learn with CourseraTurn any learning intent into a personalized Coursera experience. Asks three quick questions (topic, familiarity, preferred format), searches Coursera's catalog, and delivers the right next step — a course, hands-on project, short video, or live roleplay — then maps a path forward. Requires the Coursera connector for catalog tools.MiroMiroSecure access to Miro boards. Enables AI to read board context, create diagrams, and generate code with enterprise-grade security.LangfuseLangfuseSkills for working with Langfuse, the open-source LLM engineering platform for tracing, prompt management, and evaluation.Val TownVal TownBuild and deploy on Val Town. Bundles the Val Town MCP server and platform skills (HTTP vals, cron/intervals, SQLite, email, OAuth, React UI, third-party integrations, templates).Airwallex AgentOSAirwallexBring Airwallex's global financial infrastructure to Claude. Orchestrate actions across your account in plain language, e.g., set up invoices from a PO, onboard suppliers from invoices, and check current cash position across currencies. AgentOS bundles pre-built finance Skills with MCP servers. A public CLI connects your agent to Airwallex's capabilities.ZapierZapierConnect 8,000+ apps to your AI workflow. Discover, enable, and execute Zapier actions directly from your client.NimbleNimbleNimble web data toolkit — search, extract, map, crawl the web and work with structured data agentsVibe prospectingvibeprospecting.aiVibe Prospecting connects Claude to live B2B company and contact data so users can search, match, enrich, filter, and export prospects at scale. It turns natural-language requests into structured GTM workflows for lead generation, CRM enrichment, company research, executive discovery, and multi-step prospecting automation inside Claude Cowork and Claude Code.AI-FirstifyTechWolfAI-first project auditor and re-engineer based on the 9 design principles and 7 design patterns from the TechWolf AI-First BootcampBigdata.comRavenPackOfficial Bigdata.com plugin providing financial research, analytics, and intelligence tools powered by Bigdata MCP.Bright DataBright DataWeb scraping, Google search, structured data extraction, and MCP server integration powered by Bright Data. Includes 7 skills: scrape any webpage as markdown (with bot detection/CAPTCHA bypass), search Google with structured JSON results, extract data from 40+ websites (Amazon, LinkedIn, Instagram, TikTok, YouTube, and more), orchestrate Bright Data's 60+ MCP tools, built-in best practices for Web Unlocker, SERP API, Web Scraper API, and Browser API, Python SDK best practices for the brightda...AtlanAtlanAtlan data catalog plugin for Claude Code. Search, explore, govern, and manage your data assets through natural language. Powered by the Atlan MCP server with semantic search, lineage traversal, glossary management, data quality rules, and more.FigmaFigmaFigma design platform integration. Access design files, extract component information, read design tokens, and translate designs into code. Bridge the gap between design and development workflows.AirtableAirtableAirtable is the database and operations layer for your agents — whether running product, marketing, sales, ops, HR, or a custom business app. It combines structured data with multiplayer visual surfaces (grid, kanban, calendar, gallery, timeline) humans and agents share — plus sync integrations to Jira, Salesforce, Zendesk, Google Drive, and Databricks. Makes Claude fluent in Airtable: bases and schema, records, and collaboration UI. Bundles the official Airtable MCP server.FastlyFastlyFastly development tools and platform skillsTwilio developer kitTwilioTwilio Skills provide procedural knowledge for AI coding agents — which APIs to use, in what order, and what to avoid. Covers SMS, Voice, WhatsApp, Verify, SendGrid, Compliance, and 30+ products.Servicenow sdkServiceNowCreate, edit, and deploy ServiceNow applications with the Fluent SDK effortlessly through Claude. Helps developers build, extend, and manage ServiceNow applications, workflows, and agents using the ServiceNow SDK.Desktop CommanderDesktop CommanderMCP server for terminal commands, process management, and file operations across text, code, PDF, DOCX, Excel, images, and structured data.S&P GlobalKensho TechnologiesS&P Global - Financial data and analytics skills including company tearsheets, earnings previews, and transaction summariesLSEGLSEGPrice bonds, analyze yield curves, evaluate FX carry trades, value options, and build macro dashboards using LSEG financial data and analytics.BoxBoxWork with your Box content directly from Claude Code — search files, organize folders, collaborate with your team, and use Box AI to answer questions, summarize documents, and extract data without leaving your workflow.PDF ViewerAnthropicView, annotate, and sign PDFs in a live interactive viewer. Mark up contracts, fill forms with visual feedback, stamp approvals, and place signatures — then download the annotated copy.Product TrackingAccoilAI agent skills that make SaaS products data-ready for product analytics — from codebase scan to tracking plan to working instrumentation code.SearchFit SEOSearchFit.aiFree AI-powered SEO toolkit — audit websites, plan content strategy, optimize pages, generate schema markup, cluster keywords, and track AI visibility. Works with any website or codebase.CloudinaryCloudinaryUse Cloudinary directly in Claude. Manage assets, apply transformations, optimize media, and more through natural conversation.PrismaPrismaPrisma MCP integration for Postgres database management, schema migrations, SQL queries, and connection string management. Provision Prisma Postgres databases, run migrations, and interact with your data directly.CockroachdbCockroach LabsCockroachDB plugin for Claude Code — explore schemas, write optimized SQL, debug queries, and manage distributed database clusters directly from your AI coding agent.IntercomIntercomIntercom integration for Claude Code. Search conversations, analyze customer support patterns, look up contacts and companies, and install the Intercom Messenger. Connect your Intercom workspace to get real-time insights from customer data.ZoomZoomPlan, build, and debug Zoom integrations across REST APIs, Meeting SDK, Video SDK, webhooks, bots, and MCP workflows. Search meetings, retrieve recordings, access transcripts, and design AI-powered Zoom experiences.DaloopaDaloopaFinancial analysis skills powered by Daloopa's institutional-grade dataZoomInfoZoomInfoSearch companies and contacts, enrich leads, find lookalikes, and get AI-ranked contact recommendations. Pre-built skills chain multiple ZoomInfo tools into complete B2B sales workflows.AdspirerAdspirerCross-platform ad management for Google Ads, Meta Ads, TikTok Ads, and LinkedIn Ads. 91 tools for keyword research, campaign creation, performance analysis, and budget optimization.PlanetScalePlanetScaleAn authenticated hosted MCP server that accesses your PlanetScale organizations, databases, branches, schema, and Insights data. Query against your data, surface slow queries, and get organizational and account information.VantaVantaThe Vanta plugin connects Claude to Vanta's security and compliance platform through the Vanta MCP server. List failing compliance tests, get test-specific remediation context, and fix failing tests with code changes — directly from your Claude session.Small BusinessAnthropicPre-built small business workflows (including payroll planning, month-end close, weekly briefs, and growth campaigns) using your QuickBooks, PayPal, HubSpot, Docusign, Gsuite, O365, Canva, and other connected tools. You approve every step that touches money or customers.Bio ResearchAnthropicConnect to preclinical research tools and databases (literature search, genomics analysis, target prioritization) to accelerate early-stage life sciences R&DDesignAnthropicAccelerate design workflows — critique, design system management, UX writing, accessibility audits, research synthesis, and dev handoff. From exploration to pixel-perfect specs.Brand VoiceTribe AIDiscover your brand voice from existing documents and conversations, generate enforceable guidelines, and validate AI-generated content against your established tone and positioning.Human ResourcesAnthropicStreamline people operations — recruiting, onboarding, performance reviews, compensation analysis, and policy guidance. Maintain compliance and keep your team running smoothly.OperationsAnthropicOptimize business operations — vendor management, process documentation, change management, capacity planning, and compliance tracking. Keep your organization running efficiently.Common RoomCommon RoomTurn Common Room into your GTM copilot. Research accounts and contacts, prep for calls with attendee profiles and talking points, and draft personalized outreach across email, LinkedIn, and phone.EngineeringAnthropicStreamline engineering workflows — standups, code review, architecture decisions, incident response, and technical documentation. Works with your existing tools or standalone.SlackSalesforceSlack integration for searching messages, sending communications, managing canvases, and moreApollo.ioApollo.ioProspect, enrich leads, and load outreach sequences with Apollo.io — one-click MCP server integration for Claude Code and Cowork.ProductivityAnthropicManage tasks, plan your day, and build up memory of important context about your work. Syncs with your calendar, email, and chat to keep everything organized and on track.LegalAnthropicSpeed up contract review, NDA triage, and compliance workflows for in-house legal teams. Draft legal briefs, organize precedent research, and manage institutional knowledge.SalesAnthropicProspect, craft outreach, and build deal strategy faster. Prep for calls, manage your pipeline, and write personalized messaging that moves deals forward.DataAnthropicWrite SQL, explore datasets, and generate insights faster. Build visualizations and dashboards, and turn raw data into clear stories for stakeholders.Customer SupportAnthropicTriage tickets, draft responses, escalate issues, and build your knowledge base. Research customer context and turn resolved issues into self-service content.FinanceAnthropicStreamline finance and accounting workflows, from journal entries and reconciliation to financial statements and variance analysis. Speed up audit prep, month-end close, and keeping your books clean.Enterprise SearchAnthropicSearch across all of your company's tools in one place. Find anything across email, chat, documents, and wikis without switching between apps.MarketingAnthropicCreate content, plan campaigns, and analyze performance across marketing channels. Maintain brand voice consistency, track competitors, and report on what's working.Product ManagementAnthropicWrite feature specs, plan roadmaps, and synthesize user research faster. Keep stakeholders updated and stay ahead of the competitive landscape.PostizNevo DavidSocial media automation CLI for scheduling posts, managing integrations, uploading media, and tracking analytics across 28+ platforms including X, LinkedIn, Reddit, YouTube, TikTok, Instagram, and more"
+          }
+        ],
+        "href": "https://claude.ai/project/[uuid]",
+        "label": "Add plugins click",
+        "menus": [],
+        "visibleInputs": [
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": null,
+            "rect": {
+              "height": 1,
+              "width": 1,
+              "x": 1140.5,
+              "y": 417.79
+            },
+            "role": "",
+            "tag": "input",
+            "text": ""
+          },
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": null,
+            "rect": {
+              "height": 1,
+              "width": 1,
+              "x": 1276.95,
+              "y": 417.79
+            },
+            "role": "",
+            "tag": "input",
+            "text": ""
+          },
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": null,
+            "rect": {
+              "height": 1,
+              "width": 1,
+              "x": 1413.4,
+              "y": 417.79
+            },
+            "role": "",
+            "tag": "input",
+            "text": ""
+          },
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": null,
+            "rect": {
+              "height": 1,
+              "width": 1,
+              "x": 1140.5,
+              "y": 549.79
+            },
+            "role": "",
+            "tag": "input",
+            "text": ""
+          },
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": null,
+            "rect": {
+              "height": 1,
+              "width": 1,
+              "x": 1276.95,
+              "y": 549.79
+            },
+            "role": "",
+            "tag": "input",
+            "text": ""
+          },
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": null,
+            "rect": {
+              "height": 1,
+              "width": 1,
+              "x": 1413.4,
+              "y": 549.79
+            },
+            "role": "",
+            "tag": "input",
+            "text": ""
+          },
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": null,
+            "rect": {
+              "height": 1,
+              "width": 1,
+              "x": 1140.5,
+              "y": 681.79
+            },
+            "role": "",
+            "tag": "input",
+            "text": ""
+          },
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": null,
+            "rect": {
+              "height": 1,
+              "width": 1,
+              "x": 1276.95,
+              "y": 681.79
+            },
+            "role": "",
+            "tag": "input",
+            "text": ""
+          },
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": null,
+            "rect": {
+              "height": 1,
+              "width": 1,
+              "x": 1413.4,
+              "y": 681.79
+            },
+            "role": "",
+            "tag": "input",
+            "text": ""
+          },
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": null,
+            "rect": {
+              "height": 1,
+              "width": 1,
+              "x": 1140.5,
+              "y": 813.79
+            },
+            "role": "",
+            "tag": "input",
+            "text": ""
+          },
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": null,
+            "rect": {
+              "height": 1,
+              "width": 1,
+              "x": 1276.95,
+              "y": 813.79
+            },
+            "role": "",
+            "tag": "input",
+            "text": ""
+          },
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": null,
+            "rect": {
+              "height": 1,
+              "width": 1,
+              "x": 1413.4,
+              "y": 813.79
+            },
+            "role": "",
+            "tag": "input",
+            "text": ""
+          },
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": null,
+            "rect": {
+              "height": 1,
+              "width": 1,
+              "x": 1140.5,
+              "y": 945.79
+            },
+            "role": "",
+            "tag": "input",
+            "text": ""
+          },
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": null,
+            "rect": {
+              "height": 1,
+              "width": 1,
+              "x": 1276.95,
+              "y": 945.79
+            },
+            "role": "",
+            "tag": "input",
+            "text": ""
+          },
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": null,
+            "rect": {
+              "height": 1,
+              "width": 1,
+              "x": 1413.4,
+              "y": 945.79
+            },
+            "role": "",
+            "tag": "input",
+            "text": ""
+          },
+          {
+            "aria": "",
+            "checked": null,
+            "expanded": null,
+            "rect": {
+              "height": 1,
+              "width": 1,
+              "x": 1140.5,
+              "y": 1077.79
+            },
+            "role": "",
+            "tag": "input",
+            "text": ""
+          },
+          {
+            "aria": "Search directory",
+            "checked": null,
+            "expanded": null,
+            "rect": {
+              "height": 32,
+              "width": 696,
+              "x": 633.67,
+              "y": 110
+            },
+            "role": "",
+            "tag": "input",
+            "text": ""
+          }
+        ]
+      }
+    }
+  },
+  "networkRequests": [
+    {
+      "method": "GET",
+      "urlPattern": "https://claude.ai/api/organizations/[uuid]/memory/settings",
+      "type": "Fetch",
+      "status": 200,
+      "headerNames": [
+        "Referer",
+        "User-Agent",
+        "anthropic-anonymous-id",
+        "anthropic-client-platform",
+        "anthropic-client-sha",
+        "anthropic-client-version",
+        "anthropic-device-id",
+        "content-type",
+        "sec-ch-ua",
+        "sec-ch-ua-arch",
+        "sec-ch-ua-bitness",
+        "sec-ch-ua-full-version",
+        "sec-ch-ua-full-version-list",
+        "sec-ch-ua-mobile",
+        "sec-ch-ua-model",
+        "sec-ch-ua-platform",
+        "sec-ch-ua-platform-version",
+        "x-activity-session-id"
+      ]
+    },
+    {
+      "method": "GET",
+      "urlPattern": "https://claude.ai/api/organizations/[uuid]/projects/[uuid]",
+      "type": "Fetch",
+      "status": 200,
+      "headerNames": [
+        "Referer",
+        "User-Agent",
+        "anthropic-anonymous-id",
+        "anthropic-client-platform",
+        "anthropic-client-sha",
+        "anthropic-client-version",
+        "anthropic-device-id",
+        "content-type",
+        "sec-ch-ua",
+        "sec-ch-ua-arch",
+        "sec-ch-ua-bitness",
+        "sec-ch-ua-full-version",
+        "sec-ch-ua-full-version-list",
+        "sec-ch-ua-mobile",
+        "sec-ch-ua-model",
+        "sec-ch-ua-platform",
+        "sec-ch-ua-platform-version",
+        "x-activity-session-id"
+      ]
+    },
+    {
+      "method": "GET",
+      "urlPattern": "https://claude.ai/api/organizations/[uuid]/sync/github/repos",
+      "type": "Fetch",
+      "status": 200,
+      "headerNames": [
+        "Referer",
+        "User-Agent",
+        "anthropic-anonymous-id",
+        "anthropic-client-platform",
+        "anthropic-client-sha",
+        "anthropic-client-version",
+        "anthropic-device-id",
+        "content-type",
+        "sec-ch-ua",
+        "sec-ch-ua-arch",
+        "sec-ch-ua-bitness",
+        "sec-ch-ua-full-version",
+        "sec-ch-ua-full-version-list",
+        "sec-ch-ua-mobile",
+        "sec-ch-ua-model",
+        "sec-ch-ua-platform",
+        "sec-ch-ua-platform-version",
+        "x-activity-session-id"
+      ]
+    }
+  ],
+  "notes": [
+    "Actions were limited to opening menus/dialogs/popovers. No archive/delete/save/OAuth authorization/installation action was submitted.",
+    "Header values, request bodies, response bodies, project ids, project title, and account identifiers are not persisted.",
+    "Focused patch added plugins Directory dialog after the initial capture missed this overlay state.",
+    "Focused patch added connector submenu after the initial capture missed this overlay state."
+  ]
+}

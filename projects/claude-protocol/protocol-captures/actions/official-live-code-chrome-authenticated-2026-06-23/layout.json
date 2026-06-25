@@ -1,0 +1,603 @@
+{
+  "source": "official-live-shape-only",
+  "viewport": {
+    "width": 1707,
+    "height": 876,
+    "devicePixelRatio": 1.5
+  },
+  "body": {
+    "w": 1707,
+    "h": 876
+  },
+  "headingRects": [
+    {
+      "text": "Welcome back, [redacted-name]",
+      "rect": {
+        "x": 550,
+        "y": 53,
+        "w": 237,
+        "h": 24
+      }
+    },
+    {
+      "text": "Sessions",
+      "rect": {
+        "x": 532,
+        "y": 125,
+        "w": 54,
+        "h": 18
+      }
+    },
+    {
+      "text": "Pull requests",
+      "rect": {
+        "x": 532,
+        "y": 231,
+        "w": 79,
+        "h": 18
+      }
+    }
+  ],
+  "controlRects": [
+    {
+      "tag": "a",
+      "text": "Claude Code",
+      "aria": "Claude Code",
+      "rect": {
+        "x": 20,
+        "y": 23,
+        "w": 108,
+        "h": 14
+      },
+      "style": {
+        "color": "rgb(11, 11, 11)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "fontSize": "13px",
+        "fontWeight": "400",
+        "borderRadius": "0px"
+      }
+    },
+    {
+      "tag": "button",
+      "text": "Collapse sidebar",
+      "aria": "Collapse sidebar",
+      "rect": {
+        "x": 241,
+        "y": 17,
+        "w": 24,
+        "h": 24
+      },
+      "style": {
+        "color": "rgb(123, 121, 116)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+        "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "borderRadius": "4px"
+      }
+    },
+    {
+      "tag": "button",
+      "text": "Search",
+      "aria": "Search",
+      "rect": {
+        "x": 265,
+        "y": 17,
+        "w": 24,
+        "h": 24
+      },
+      "style": {
+        "color": "rgb(123, 121, 116)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+        "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "borderRadius": "4px"
+      }
+    },
+    {
+      "tag": "button",
+      "text": "Filter",
+      "aria": "Filter",
+      "rect": {
+        "x": 263,
+        "y": 193,
+        "w": 24,
+        "h": 24
+      },
+      "style": {
+        "color": "rgb(123, 121, 116)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+        "fontFamily": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "borderRadius": "4px"
+      }
+    },
+    {
+      "tag": "button",
+      "text": "More options for [redacted]",
+      "aria": "More options for [redacted]",
+      "rect": {
+        "x": 267,
+        "y": 223,
+        "w": 18,
+        "h": 18
+      },
+      "style": {
+        "color": "rgb(55, 55, 52)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "fontSize": "13px",
+        "fontWeight": "400",
+        "borderRadius": "6px"
+      }
+    },
+    {
+      "tag": "button",
+      "text": "More options for [redacted]",
+      "aria": "More options for [redacted]",
+      "rect": {
+        "x": 267,
+        "y": 250,
+        "w": 18,
+        "h": 18
+      },
+      "style": {
+        "color": "rgb(55, 55, 52)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "fontSize": "13px",
+        "fontWeight": "400",
+        "borderRadius": "6px"
+      }
+    },
+    {
+      "tag": "button",
+      "text": "Open session [redacted]",
+      "aria": "Open session [redacted]",
+      "rect": {
+        "x": 537,
+        "y": 161,
+        "w": 898,
+        "h": 20
+      },
+      "style": {
+        "color": "rgb(10, 10, 10)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "fontSize": "13px",
+        "fontWeight": "400",
+        "borderRadius": "4px"
+      }
+    },
+    {
+      "tag": "button",
+      "text": "Archive session",
+      "aria": "Archive session",
+      "rect": {
+        "x": 1443,
+        "y": 159,
+        "w": 24,
+        "h": 24
+      },
+      "style": {
+        "color": "rgba(10, 10, 10, 0.5)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "fontSize": "13px",
+        "fontWeight": "400",
+        "borderRadius": "5px"
+      }
+    },
+    {
+      "tag": "button",
+      "text": "Open session [redacted]",
+      "aria": "Open session [redacted]",
+      "rect": {
+        "x": 537,
+        "y": 265,
+        "w": 930,
+        "h": 20
+      },
+      "style": {
+        "color": "rgb(10, 10, 10)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "fontSize": "13px",
+        "fontWeight": "400",
+        "borderRadius": "4px"
+      }
+    },
+    {
+      "tag": "button",
+      "text": "Scroll to bottom",
+      "aria": "Scroll to bottom",
+      "rect": {
+        "x": 996,
+        "y": 723,
+        "w": 20,
+        "h": 24
+      },
+      "style": {
+        "color": "rgba(10, 10, 10, 0.8)",
+        "backgroundColor": "rgb(255, 255, 255)",
+        "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "fontSize": "13px",
+        "fontWeight": "400",
+        "borderRadius": "6px"
+      }
+    },
+    {
+      "tag": "button",
+      "text": "Default",
+      "aria": "Default",
+      "rect": {
+        "x": 522,
+        "y": 755,
+        "w": 75,
+        "h": 24
+      },
+      "style": {
+        "color": "rgba(10, 10, 10, 0.8)",
+        "backgroundColor": "rgb(255, 255, 255)",
+        "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "fontSize": "13px",
+        "fontWeight": "400",
+        "borderRadius": "6px"
+      }
+    },
+    {
+      "tag": "button",
+      "text": "pretext-TUI",
+      "aria": "pretext-TUI",
+      "rect": {
+        "x": 604,
+        "y": 755,
+        "w": 99,
+        "h": 24
+      },
+      "style": {
+        "color": "rgba(10, 10, 10, 0.8)",
+        "backgroundColor": "rgb(255, 255, 255)",
+        "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "fontSize": "13px",
+        "fontWeight": "400",
+        "borderRadius": "6px"
+      }
+    },
+    {
+      "tag": "input",
+      "text": "",
+      "aria": null,
+      "rect": {
+        "x": 489,
+        "y": 754,
+        "w": 1,
+        "h": 1
+      },
+      "style": {
+        "color": "rgb(10, 10, 10)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "rgb(10, 10, 10)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "fontSize": "13px",
+        "fontWeight": "400",
+        "borderRadius": "0px"
+      }
+    },
+    {
+      "tag": "button",
+      "text": "main",
+      "aria": "main",
+      "rect": {
+        "x": 707,
+        "y": 755,
+        "w": 59,
+        "h": 24
+      },
+      "style": {
+        "color": "rgba(10, 10, 10, 0.8)",
+        "backgroundColor": "rgb(255, 255, 255)",
+        "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "fontSize": "13px",
+        "fontWeight": "400",
+        "borderRadius": "6px"
+      }
+    },
+    {
+      "tag": "input",
+      "text": "",
+      "aria": null,
+      "rect": {
+        "x": 489,
+        "y": 754,
+        "w": 1,
+        "h": 1
+      },
+      "style": {
+        "color": "rgb(10, 10, 10)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "rgb(10, 10, 10)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "fontSize": "13px",
+        "fontWeight": "400",
+        "borderRadius": "0px"
+      }
+    },
+    {
+      "tag": "button",
+      "text": "Add repository",
+      "aria": "Add repository",
+      "rect": {
+        "x": 772,
+        "y": 755,
+        "w": 24,
+        "h": 24
+      },
+      "style": {
+        "color": "rgba(10, 10, 10, 0.8)",
+        "backgroundColor": "rgb(255, 255, 255)",
+        "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "fontSize": "13px",
+        "fontWeight": "400",
+        "borderRadius": "6px"
+      }
+    },
+    {
+      "tag": "input",
+      "text": "",
+      "aria": null,
+      "rect": {
+        "x": 489,
+        "y": 754,
+        "w": 1,
+        "h": 1
+      },
+      "style": {
+        "color": "rgb(10, 10, 10)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "rgb(10, 10, 10)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "fontSize": "13px",
+        "fontWeight": "400",
+        "borderRadius": "0px"
+      }
+    },
+    {
+      "tag": "button",
+      "text": "",
+      "aria": null,
+      "rect": {
+        "x": 1398,
+        "y": 722,
+        "w": 100,
+        "h": 67
+      },
+      "style": {
+        "color": "rgb(10, 10, 10)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "fontSize": "13px",
+        "fontWeight": "400",
+        "borderRadius": "0px"
+      }
+    },
+    {
+      "tag": "button",
+      "text": "Send",
+      "aria": "Send",
+      "rect": {
+        "x": 1448,
+        "y": 799,
+        "w": 24,
+        "h": 24
+      },
+      "style": {
+        "color": "rgba(10, 10, 10, 0.25)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "fontSize": "13px",
+        "fontWeight": "400",
+        "borderRadius": "6px"
+      }
+    },
+    {
+      "tag": "button",
+      "text": "Accept edits",
+      "aria": "Accept edits",
+      "rect": {
+        "x": 522,
+        "y": 843,
+        "w": 84,
+        "h": 20
+      },
+      "style": {
+        "color": "rgba(10, 10, 10, 0.8)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "fontSize": "12px",
+        "fontWeight": "400",
+        "borderRadius": "5px"
+      }
+    },
+    {
+      "tag": "button",
+      "text": "Add",
+      "aria": "Add",
+      "rect": {
+        "x": 612,
+        "y": 843,
+        "w": 20,
+        "h": 20
+      },
+      "style": {
+        "color": "rgba(10, 10, 10, 0.8)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "fontSize": "12px",
+        "fontWeight": "400",
+        "borderRadius": "5px"
+      }
+    },
+    {
+      "tag": "button",
+      "text": "Press and hold to record",
+      "aria": "Press and hold to record",
+      "rect": {
+        "x": 638,
+        "y": 843,
+        "w": 19,
+        "h": 20
+      },
+      "style": {
+        "color": "rgba(10, 10, 10, 0.8)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "fontSize": "13px",
+        "fontWeight": "400",
+        "borderRadius": "5px"
+      }
+    },
+    {
+      "tag": "button",
+      "text": "Dictation settings",
+      "aria": "Dictation settings",
+      "rect": {
+        "x": 657,
+        "y": 843,
+        "w": 17,
+        "h": 20
+      },
+      "style": {
+        "color": "rgba(10, 10, 10, 0.8)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "fontSize": "13px",
+        "fontWeight": "400",
+        "borderRadius": "5px"
+      }
+    },
+    {
+      "tag": "button",
+      "text": "Opus 4.8",
+      "aria": "Opus 4.8",
+      "rect": {
+        "x": 1354,
+        "y": 843,
+        "w": 62,
+        "h": 20
+      },
+      "style": {
+        "color": "rgba(10, 10, 10, 0.8)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "fontSize": "12px",
+        "fontWeight": "400",
+        "borderRadius": "5px"
+      }
+    },
+    {
+      "tag": "button",
+      "text": "Effort: Max",
+      "aria": "Effort: Max",
+      "rect": {
+        "x": 1420,
+        "y": 843,
+        "w": 37,
+        "h": 20
+      },
+      "style": {
+        "color": "rgba(10, 10, 10, 0.8)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "fontSize": "12px",
+        "fontWeight": "400",
+        "borderRadius": "5px"
+      }
+    },
+    {
+      "tag": "button",
+      "text": "Usage: plan [redacted-percent]",
+      "aria": "Usage: plan [redacted-percent]",
+      "rect": {
+        "x": 1462,
+        "y": 843,
+        "w": 20,
+        "h": 20
+      },
+      "style": {
+        "color": "rgba(10, 10, 10, 0.8)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "fontSize": "12px",
+        "fontWeight": "400",
+        "borderRadius": "5px"
+      }
+    },
+    {
+      "tag": "button",
+      "text": "Close side chat",
+      "aria": "Close side chat",
+      "rect": {
+        "x": 292,
+        "y": 4,
+        "w": 24,
+        "h": 24
+      },
+      "style": {
+        "color": "rgba(10, 10, 10, 0.5)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "rgb(31, 31, 30)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "fontSize": "13px",
+        "fontWeight": "400",
+        "borderRadius": "6px"
+      }
+    },
+    {
+      "tag": "button",
+      "text": "Send",
+      "aria": "Send",
+      "rect": {
+        "x": 282,
+        "y": 302,
+        "w": 24,
+        "h": 24
+      },
+      "style": {
+        "color": "rgba(10, 10, 10, 0.25)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "rgb(31, 31, 30)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "fontSize": "13px",
+        "fontWeight": "400",
+        "borderRadius": "6px"
+      }
+    }
+  ]
+}

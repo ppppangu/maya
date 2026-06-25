@@ -1,0 +1,228 @@
+{
+  "id": "074-official-project-custom-connector-field-validation",
+  "capturedAt": "2026-06-20T07:32:42.553Z",
+  "source": "official-web",
+  "route": "project-detail",
+  "action": "Add custom connector field validation: invalid URL and valid https URL states",
+  "browser": "Chrome extension logged-in official claude.ai tab",
+  "officialUrl": "https://claude.ai/project/[projectId]",
+  "viewport": {
+    "width": 1707,
+    "height": 876
+  },
+  "privacy": {
+    "cookiesPersisted": false,
+    "browserStoragePersisted": false,
+    "credentialValuesPersisted": false,
+    "requestBodiesPersisted": false,
+    "responseBodiesPersisted": false,
+    "rawProjectIdPersisted": false
+  },
+  "steps": [
+    "Open project detail Add connector -> Add custom connector modal.",
+    "Fill Name with a safe protocol-capture test label.",
+    "Fill Remote MCP server URL with not-a-url.",
+    "Observe disabled Add button, URL aria-invalid=true, red inset, and URL must start with https error row.",
+    "Replace URL with https://example.invalid/mcp.",
+    "Observe error removal, Add enabled, and modal return to the default 512px layout."
+  ],
+  "invalidUrlState": {
+    "addButton": {
+      "disabled": true,
+      "rect": {
+        "height": 32,
+        "width": 51.6,
+        "x": 1046.06,
+        "y": 646.94
+      },
+      "text": "Add"
+    },
+    "advancedButton": {
+      "rect": {
+        "height": 20,
+        "width": 142.7,
+        "x": 609.67,
+        "y": 406.94
+      },
+      "text": "Advanced settings"
+    },
+    "cancelButton": {
+      "rect": {
+        "height": 32,
+        "width": 70.95,
+        "x": 967.11,
+        "y": 646.94
+      },
+      "text": "Cancel"
+    },
+    "error": {
+      "color": "rgb(142, 38, 38)",
+      "fontSize": "13px",
+      "lineHeight": "17.875px",
+      "rect": {
+        "height": 17.88,
+        "width": 163.07,
+        "x": 629.67,
+        "y": 373.06
+      },
+      "text": "URL must start with 'https'"
+    },
+    "inputs": [
+      {
+        "ariaInvalid": null,
+        "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, color(srgb 0.0431373 0.0431373 0.0431373 / 0.1) 0px 0px 0px 1px inset",
+        "placeholder": "Name",
+        "rect": {
+          "height": 32,
+          "width": 488,
+          "x": 609.67,
+          "y": 285.06
+        },
+        "value": "Protocol capture invalid connector"
+      },
+      {
+        "ariaInvalid": "true",
+        "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(208, 59, 59) 0px 0px 0px 1px inset",
+        "placeholder": "Remote MCP server URL",
+        "rect": {
+          "height": 32,
+          "width": 488,
+          "x": 609.67,
+          "y": 333.06
+        },
+        "value": "not-a-url"
+      },
+      {
+        "ariaInvalid": null,
+        "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, color(srgb 0.0431373 0.0431373 0.0431373 / 0.2) 0px 0px 0px 1px inset",
+        "placeholder": "OAuth Client ID (optional)",
+        "rect": {
+          "height": 32,
+          "width": 488,
+          "x": 609.67,
+          "y": 434.94
+        },
+        "value": ""
+      },
+      {
+        "ariaInvalid": null,
+        "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, color(srgb 0.0431373 0.0431373 0.0431373 / 0.1) 0px 0px 0px 1px inset",
+        "placeholder": "OAuth Client Secret (optional)",
+        "rect": {
+          "height": 32,
+          "width": 488,
+          "x": 609.67,
+          "y": 482.94
+        },
+        "value": ""
+      }
+    ],
+    "modalRect": {
+      "height": 529.88,
+      "width": 536,
+      "x": 585.67,
+      "y": 173.06
+    },
+    "text": "Add custom connectorBETAConnect Claude to your data and tools. Learn more about connectors or get started with pre-built ones.URL must start with 'https'Advanced settingsOnly use connectors from developers you trust. Anthropic does not control which tools developers make available and cannot verify that they will work as intended or that they won't change.Building an MCP server? Report issues and subscribe to updates hereCancelAdd"
+  },
+  "validHttpsState": {
+    "addButton": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "boxShadow": "none",
+      "color": "rgb(255, 255, 255)",
+      "disabled": false,
+      "rect": {
+        "height": 32,
+        "width": 51.6,
+        "x": 1046.06,
+        "y": 638
+      },
+      "text": "Add"
+    },
+    "advancedButton": {
+      "rect": {
+        "height": 20,
+        "width": 142.7,
+        "x": 609.67,
+        "y": 398
+      },
+      "text": "Advanced settings"
+    },
+    "cancelButton": {
+      "rect": {
+        "height": 32,
+        "width": 70.95,
+        "x": 967.11,
+        "y": 638
+      },
+      "text": "Cancel"
+    },
+    "errorPresent": false,
+    "inputs": [
+      {
+        "ariaInvalid": null,
+        "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, color(srgb 0.0431373 0.0431373 0.0431373 / 0.1) 0px 0px 0px 1px inset",
+        "placeholder": "Name",
+        "rect": {
+          "height": 32,
+          "width": 488,
+          "x": 609.67,
+          "y": 294
+        },
+        "value": "Protocol capture invalid connector"
+      },
+      {
+        "ariaInvalid": null,
+        "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(249, 249, 247) 0px 0px 0px 1px inset, rgb(42, 120, 214) 0px 0px 0px 1px, rgb(205, 226, 251) 0px 0px 6px 1px",
+        "placeholder": "Remote MCP server URL",
+        "rect": {
+          "height": 32,
+          "width": 488,
+          "x": 609.67,
+          "y": 342
+        },
+        "value": "https://example.invalid/mcp"
+      },
+      {
+        "ariaInvalid": null,
+        "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, color(srgb 0.0431373 0.0431373 0.0431373 / 0.2) 0px 0px 0px 1px inset",
+        "placeholder": "OAuth Client ID (optional)",
+        "rect": {
+          "height": 32,
+          "width": 488,
+          "x": 609.67,
+          "y": 426
+        },
+        "value": ""
+      },
+      {
+        "ariaInvalid": null,
+        "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, color(srgb 0.0431373 0.0431373 0.0431373 / 0.1) 0px 0px 0px 1px inset",
+        "placeholder": "OAuth Client Secret (optional)",
+        "rect": {
+          "height": 32,
+          "width": 488,
+          "x": 609.67,
+          "y": 474
+        },
+        "value": ""
+      }
+    ],
+    "modalRect": {
+      "height": 512,
+      "width": 536,
+      "x": 585.67,
+      "y": 182
+    },
+    "text": "Add custom connectorBETAConnect Claude to your data and tools. Learn more about connectors or get started with pre-built ones.Advanced settingsOnly use connectors from developers you trust. Anthropic does not control which tools developers make available and cannot verify that they will work as intended or that they won't change.Building an MCP server? Report issues and subscribe to updates hereCancelAdd"
+  },
+  "protocol": {
+    "invalidUrlNetworkRequests": [],
+    "invalidUrlRequestCount": 0,
+    "invalidUrlClickedAdd": false,
+    "invalidUrlNoActionRequest": true,
+    "validHttpsSubmitNotClicked": true,
+    "connectorCreateNotCaptured": true,
+    "oauthHandshakeNotCaptured": true
+  }
+}

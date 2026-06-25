@@ -1,0 +1,33 @@
+{
+  "id": "chat-stop-retry-version",
+  "surface": "chat",
+  "route": "/new",
+  "action": "chat-stop-retry-version",
+  "createdAt": "2026-06-23T10:02:59.050Z",
+  "source": "local-controlled-mock",
+  "viewportMatrix": [
+    {
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "width": 900,
+      "height": 1100
+    },
+    {
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "safety": {
+    "credentialValuesPersisted": false,
+    "browserProfileDataPersisted": false,
+    "controlledPromptOrResponseMayBePersisted": true,
+    "omittedCredentialHeaderNames": []
+  },
+  "notes": "Controlled local mock capture for retry_version."
+}

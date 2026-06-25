@@ -1,0 +1,112 @@
+{
+  "id": "082-official-project-syncs-lifecycle-schema",
+  "source": "official-web-public-js-asset",
+  "route": "https://claude.ai/project/:projectId",
+  "capturedAt": "2026-06-20T15:26:58.203Z",
+  "action": "projects-syncs-lifecycle-schema",
+  "privacy": {
+    "credentialValuesPersisted": false,
+    "rawCookiesPersisted": false,
+    "rawAuthHeadersPersisted": false,
+    "browserStoragePersisted": false,
+    "projectIdentifiersPersisted": false,
+    "projectNamesOrDescriptionsPersisted": false,
+    "note": "This record stores field-use evidence from a public Claude web JS asset only. No logged-in request bodies, auth headers, cookies, or browser storage values are persisted."
+  },
+  "evidence": {
+    "asset": {
+      "url": "https://assets-proxy.anthropic.com/claude-ai/v2/assets/v1/ccc72bfa9-DlCv3JG0.js",
+      "method": "public asset text search",
+      "symbolsObserved": {
+        "list": "swe",
+        "create": "twe",
+        "update": "nwe",
+        "deleteOne": "rwe",
+        "deleteMany": "owe",
+        "syncSourceTypes": "tie",
+        "statusStates": "rie",
+        "inProgressPredicate": "Mbe",
+        "failurePredicate": "Abe"
+      }
+    },
+    "routes": {
+      "list": "GET /api/organizations/:organizationId/projects/:projectId/syncs?calculate_size=false",
+      "create": "POST /api/organizations/:organizationId/projects/:projectId/syncs",
+      "update": "PUT /api/organizations/:organizationId/projects/:projectId/syncs",
+      "deleteOne": "DELETE /api/organizations/:organizationId/projects/:projectId/syncs/:syncSourceUuid",
+      "deleteMany": "POST /api/organizations/:organizationId/projects/:projectId/syncs/delete_many"
+    },
+    "requestShapes": {
+      "create": {
+        "sync_source_type": "github|gdrive|outlin|sfdc|gmail|gcal|slack|asana|canvas|fiddlehead|cuttlefish|mcpres",
+        "sync_source_config": "object"
+      },
+      "githubCreateExampleFromAssetLogic": {
+        "sync_source_type": "github",
+        "sync_source_config": "config object supplied by GitHub picker"
+      },
+      "gdriveCreateExampleFromAssetLogic": {
+        "sync_source_type": "gdrive",
+        "sync_source_config": "config object supplied by Google Drive picker"
+      },
+      "mcpResourceCreateExampleFromAssetLogic": {
+        "sync_source_type": "mcpres",
+        "sync_source_config": {
+          "server_uuid": "remote server uuid",
+          "resource": "selected MCP resource object"
+        }
+      },
+      "deleteMany": {
+        "sync_source_uuids": "string[]"
+      }
+    },
+    "responseFieldsConsumed": [
+      "uuid",
+      "type",
+      "config.uri",
+      "config.repo",
+      "status.state",
+      "status.extra",
+      "status.current_size_bytes"
+    ],
+    "enums": {
+      "sync_source_type": [
+        "github",
+        "gdrive",
+        "outlin",
+        "sfdc",
+        "gmail",
+        "gcal",
+        "slack",
+        "asana",
+        "canvas",
+        "fiddlehead",
+        "cuttlefish",
+        "mcpres"
+      ],
+      "status.state": [
+        "created",
+        "pending",
+        "failed",
+        "updating",
+        "update_failed",
+        "ready",
+        "unauthenticated",
+        "access_denied",
+        "disabled"
+      ]
+    },
+    "clientBehavior": {
+      "polling": "The official client refetches syncs every 5s while any source is created, pending, or updating; otherwise it uses a long 300000ms interval.",
+      "failureStates": ["failed", "update_failed"],
+      "successTracking": "Create success tracks claudeai.sync_source.created and reads the returned source type.",
+      "sizeCalculation": "Project knowledge size UI consumes status.current_size_bytes, with GitHub and non-GitHub sources grouped separately by type."
+    }
+  },
+  "localImplementation": {
+    "protocol": ["projects/claude-protocol/src/index.ts"],
+    "backend": ["projects/claude-webbackend/src/server.ts", "projects/claude-webbackend/src/store.ts"],
+    "contract": ["tools/verify-api-contracts.mjs"],
+    "controlledEvidence": ["projects/claude-protocol/protocol-captures/actions/projects-list-detail/"]
+  }
+}

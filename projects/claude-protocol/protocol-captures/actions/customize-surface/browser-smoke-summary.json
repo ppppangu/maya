@@ -1,0 +1,3467 @@
+{
+  "ok": true,
+  "runId": "customize-mqthg1v7-edb38aa0",
+  "source": "local-controlled-customize-surface",
+  "generatedAt": "2026-06-25T12:34:07.279Z",
+  "routes": [
+    "/customize",
+    "/customize/connectors",
+    "/customize/skills"
+  ],
+  "excludedRoutes": [
+    "/code",
+    "/design",
+    "/customize/plugins"
+  ],
+  "derivedFrom": {
+    "actionId": "projects-list-detail",
+    "source": "local-controlled-projects-browser-smoke",
+    "runId": "mqthg1v7-edb38aa0",
+    "summaryPath": "projects/claude-protocol/protocol-captures/actions/projects-list-detail/browser-smoke-summary.json",
+    "reuseMode": "existing-projects-smoke-summary",
+    "reason": "Customize interactions are walked once by smoke-projects-browser.mjs and extracted here to avoid duplicate browser-interaction truth sources."
+  },
+  "protocolSource": {
+    "package": "@maya/assistant-protocol",
+    "connectorCreateKeys": "officialConnectorCreateKeys",
+    "connectorUpdateKeys": "officialConnectorUpdateKeys",
+    "skillCreateKeys": "officialSkillCreateKeys",
+    "skillUpdateKeys": "officialSkillUpdateKeys",
+    "pluginCreateKeys": "officialPluginCreateKeys",
+    "pluginUpdateKeys": "officialPluginUpdateKeys",
+    "remoteServerCreateKeys": "officialRemoteServerCreateKeys",
+    "mcpBootstrapStreamEventTypes": "officialMcpBootstrapStreamEventTypes",
+    "responsiveViewportMatrix": "officialResponsiveViewportMatrix"
+  },
+  "viewportMatrix": [
+    {
+      "name": "desktop-1440x900",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "name": "compact-1280x720",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "portrait-900x1100",
+      "width": 900,
+      "height": 1100
+    },
+    {
+      "name": "mobile-390x844",
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "projectViewportMatrixNames": [
+    "desktop-1440x900",
+    "compact-1280x720",
+    "portrait-900x1100",
+    "mobile-390x844"
+  ],
+  "interactions": {
+    "customizeOverview": {
+      "location": "/customize",
+      "initial": {
+        "location": "/customize",
+        "shell": {
+          "present": true,
+          "text": "CustomizeSkillsConnectorsPersonal pluginsGive Claude role-level expertise with pluginsBrowse pluginsConnect your appsLet Claude read and write to the tools you already use.Create new skillsTeach Claude your processes, team norms, and expertise.Browse pluginsAdd pre-built knowledge for your field.",
+          "ariaLabel": "Customize",
+          "ariaCurrent": null,
+          "ariaSelected": null,
+          "disabled": false
+        },
+        "panelHeading": "Customize",
+        "panelLinks": [
+          {
+            "text": "Skills",
+            "href": "/customize/skills",
+            "ariaCurrent": null
+          },
+          {
+            "text": "Connectors",
+            "href": "/customize/connectors",
+            "ariaCurrent": null
+          }
+        ],
+        "personalPlugins": {
+          "text": "Personal pluginsGive Claude role-level expertise with pluginsBrowse plugins",
+          "addButton": {
+            "present": true,
+            "text": "",
+            "ariaLabel": "Add plugin",
+            "ariaCurrent": null,
+            "ariaSelected": null,
+            "disabled": false
+          },
+          "browseButton": {
+            "present": true,
+            "text": "Browse plugins",
+            "ariaLabel": null,
+            "ariaCurrent": null,
+            "ariaSelected": null,
+            "disabled": false
+          }
+        },
+        "actionRows": [
+          {
+            "present": true,
+            "text": "Connect your appsLet Claude read and write to the tools you already use.",
+            "ariaLabel": null,
+            "ariaCurrent": null,
+            "ariaSelected": null,
+            "disabled": false
+          },
+          {
+            "present": true,
+            "text": "Create new skillsTeach Claude your processes, team norms, and expertise.",
+            "ariaLabel": null,
+            "ariaCurrent": null,
+            "ariaSelected": null,
+            "disabled": false
+          },
+          {
+            "present": true,
+            "text": "Browse pluginsAdd pre-built knowledge for your field.",
+            "ariaLabel": null,
+            "ariaCurrent": null,
+            "ariaSelected": null,
+            "disabled": false
+          }
+        ]
+      },
+      "connectAppsNavigation": {
+        "location": "/customize/connectors",
+        "heading": "Connectors",
+        "activeCustomizeLink": {
+          "present": true,
+          "text": "Connectors",
+          "ariaLabel": null,
+          "ariaCurrent": "page",
+          "ariaSelected": null,
+          "disabled": false
+        }
+      },
+      "createSkillsNavigation": {
+        "location": "/customize/skills",
+        "heading": "Skills",
+        "activeCustomizeLink": {
+          "present": true,
+          "text": "Skills",
+          "ariaLabel": null,
+          "ariaCurrent": "page",
+          "ariaSelected": null,
+          "disabled": false
+        }
+      },
+      "mainBrowsePlugins": {
+        "opener": {
+          "present": true,
+          "text": "Browse pluginsAdd pre-built knowledge for your field.",
+          "ariaLabel": null,
+          "ariaCurrent": null,
+          "ariaSelected": null,
+          "disabled": false
+        },
+        "opened": {
+          "present": true,
+          "title": "Directory",
+          "selectedSection": "Plugins",
+          "selectedCategoryTab": "Anthropic & Partners",
+          "sections": [
+            "Skills",
+            "Connectors",
+            "Plugins"
+          ],
+          "cards": [
+            {
+              "title": "Lusha",
+              "provider": "Lusha",
+              "button": {
+                "present": true,
+                "text": "",
+                "ariaLabel": "Install Lusha",
+                "ariaCurrent": null,
+                "ariaSelected": null,
+                "disabled": false
+              }
+            },
+            {
+              "title": "Carta investors",
+              "provider": "Carta",
+              "button": {
+                "present": true,
+                "text": "",
+                "ariaLabel": "Install Carta investors",
+                "ariaCurrent": null,
+                "ariaSelected": null,
+                "disabled": false
+              }
+            },
+            {
+              "title": "Datadog",
+              "provider": "Datadog",
+              "button": {
+                "present": true,
+                "text": "",
+                "ariaLabel": "Install Datadog",
+                "ariaCurrent": null,
+                "ariaSelected": null,
+                "disabled": false
+              }
+            },
+            {
+              "title": "Qodo skills",
+              "provider": "Qodo.ai",
+              "button": {
+                "present": true,
+                "text": "",
+                "ariaLabel": "Install Qodo skills",
+                "ariaCurrent": null,
+                "ariaSelected": null,
+                "disabled": false
+              }
+            }
+          ]
+        },
+        "closed": true
+      },
+      "sideBrowsePlugins": {
+        "opener": {
+          "present": true,
+          "text": "Browse plugins",
+          "ariaLabel": null,
+          "ariaCurrent": null,
+          "ariaSelected": null,
+          "disabled": false
+        },
+        "opened": {
+          "present": true,
+          "title": "Directory",
+          "selectedSection": "Plugins",
+          "selectedCategoryTab": "Anthropic & Partners",
+          "sections": [
+            "Skills",
+            "Connectors",
+            "Plugins"
+          ],
+          "cards": [
+            {
+              "title": "Lusha",
+              "provider": "Lusha",
+              "button": {
+                "present": true,
+                "text": "",
+                "ariaLabel": "Install Lusha",
+                "ariaCurrent": null,
+                "ariaSelected": null,
+                "disabled": false
+              }
+            },
+            {
+              "title": "Carta investors",
+              "provider": "Carta",
+              "button": {
+                "present": true,
+                "text": "",
+                "ariaLabel": "Install Carta investors",
+                "ariaCurrent": null,
+                "ariaSelected": null,
+                "disabled": false
+              }
+            },
+            {
+              "title": "Datadog",
+              "provider": "Datadog",
+              "button": {
+                "present": true,
+                "text": "",
+                "ariaLabel": "Install Datadog",
+                "ariaCurrent": null,
+                "ariaSelected": null,
+                "disabled": false
+              }
+            },
+            {
+              "title": "Qodo skills",
+              "provider": "Qodo.ai",
+              "button": {
+                "present": true,
+                "text": "",
+                "ariaLabel": "Install Qodo skills",
+                "ariaCurrent": null,
+                "ariaSelected": null,
+                "disabled": false
+              }
+            }
+          ]
+        },
+        "closed": true
+      },
+      "addPlugin": {
+        "opener": {
+          "present": true,
+          "text": "",
+          "ariaLabel": "Add plugin",
+          "ariaCurrent": null,
+          "ariaSelected": null,
+          "disabled": false
+        },
+        "opened": {
+          "present": true,
+          "title": "Directory",
+          "selectedSection": "Plugins",
+          "selectedCategoryTab": "Anthropic & Partners",
+          "sections": [
+            "Skills",
+            "Connectors",
+            "Plugins"
+          ],
+          "cards": [
+            {
+              "title": "Lusha",
+              "provider": "Lusha",
+              "button": {
+                "present": true,
+                "text": "",
+                "ariaLabel": "Install Lusha",
+                "ariaCurrent": null,
+                "ariaSelected": null,
+                "disabled": false
+              }
+            },
+            {
+              "title": "Carta investors",
+              "provider": "Carta",
+              "button": {
+                "present": true,
+                "text": "",
+                "ariaLabel": "Install Carta investors",
+                "ariaCurrent": null,
+                "ariaSelected": null,
+                "disabled": false
+              }
+            },
+            {
+              "title": "Datadog",
+              "provider": "Datadog",
+              "button": {
+                "present": true,
+                "text": "",
+                "ariaLabel": "Install Datadog",
+                "ariaCurrent": null,
+                "ariaSelected": null,
+                "disabled": false
+              }
+            },
+            {
+              "title": "Qodo skills",
+              "provider": "Qodo.ai",
+              "button": {
+                "present": true,
+                "text": "",
+                "ariaLabel": "Install Qodo skills",
+                "ariaCurrent": null,
+                "ariaSelected": null,
+                "disabled": false
+              }
+            }
+          ]
+        },
+        "closed": true
+      }
+    },
+    "customizePluginsLifecycle": {
+      "location": "/customize",
+      "sourceInteractionPath": "projects-list-detail.interactions.customizePluginsLifecycle",
+      "opener": {
+        "present": true,
+        "text": "Browse pluginsAdd pre-built knowledge for your field.",
+        "ariaLabel": null,
+        "ariaPressed": null,
+        "ariaBusy": null,
+        "disabled": false
+      },
+      "dialogTitle": "Directory",
+      "selectedSection": "Plugins",
+      "selectedCategoryTab": "Anthropic & Partners",
+      "sections": [
+        "Skills",
+        "Connectors",
+        "Plugins"
+      ],
+      "cardTitle": "Carta investors",
+      "provider": "Carta",
+      "beforeButton": {
+        "present": true,
+        "text": "",
+        "ariaLabel": "Install Carta investors",
+        "ariaPressed": "false",
+        "ariaBusy": null,
+        "disabled": false
+      },
+      "afterInstallButton": {
+        "present": true,
+        "text": "✓",
+        "ariaLabel": "Remove Carta investors",
+        "ariaPressed": "true",
+        "ariaBusy": null,
+        "disabled": false
+      },
+      "afterRemoveButton": {
+        "present": true,
+        "text": "",
+        "ariaLabel": "Install Carta investors",
+        "ariaPressed": "false",
+        "ariaBusy": null,
+        "disabled": false
+      },
+      "afterReinstallButton": {
+        "present": true,
+        "text": "✓",
+        "ariaLabel": "Remove Carta investors",
+        "ariaPressed": "true",
+        "ariaBusy": null,
+        "disabled": false
+      },
+      "afterCleanupButton": {
+        "present": true,
+        "text": "",
+        "ariaLabel": "Install Carta investors",
+        "ariaPressed": "false",
+        "ariaBusy": null,
+        "disabled": false
+      },
+      "closed": true,
+      "createObserved": true,
+      "disableObserved": true,
+      "enableObserved": true,
+      "cleanupDisableObserved": true,
+      "createRequestKeys": [
+        "category",
+        "description",
+        "directoryUrl",
+        "name",
+        "prompt",
+        "provider",
+        "triggerExamples"
+      ],
+      "disableRequestKeys": [
+        "status"
+      ],
+      "enableRequestKeys": [
+        "status"
+      ],
+      "cleanupDisableRequestKeys": [
+        "status"
+      ],
+      "fetchEvents": [
+        {
+          "method": "POST",
+          "path": "/api/organizations/00000000-0000-4000-8000-000000000000/plugins",
+          "status": 201,
+          "requestBody": {
+            "name": "Carta investors",
+            "description": "Carta Investors plugin — skills for querying investors data, performance benchmarks, regulatory reporting, AGM deck generation, brand extraction, and more via the Carta MCP server",
+            "category": "Finance",
+            "provider": "Carta",
+            "prompt": "Use Carta investor workflows for fund data, benchmarks, regulatory reporting, and investor-ready summaries.",
+            "triggerExamples": [
+              "query investors",
+              "benchmark performance",
+              "generate agm deck"
+            ],
+            "directoryUrl": "https://claude.ai/directory/carta-investors"
+          },
+          "requestBodyShape": {
+            "type": "object",
+            "keys": [
+              "category",
+              "description",
+              "directoryUrl",
+              "name",
+              "prompt",
+              "provider",
+              "triggerExamples"
+            ]
+          },
+          "responseBody": {
+            "plugin": {
+              "id": "plugin-mqthgv4q-vpd9w6",
+              "name": "Carta investors",
+              "description": "Carta Investors plugin — skills for querying investors data, performance benchmarks, regulatory reporting, AGM deck generation, brand extraction, and more via the Carta MCP server",
+              "category": "Finance",
+              "status": "enabled",
+              "provider": "Carta",
+              "prompt": "Use Carta investor workflows for fund data, benchmarks, regulatory reporting, and investor-ready summaries.",
+              "triggerExamples": [
+                "query investors",
+                "benchmark performance",
+                "generate agm deck"
+              ],
+              "updatedAt": "2026-06-25T12:33:30.266Z",
+              "featured": false,
+              "directoryUrl": "https://claude.ai/directory/carta-investors"
+            }
+          },
+          "responseBodyShape": {
+            "type": "object",
+            "keys": [
+              "plugin"
+            ]
+          }
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/organizations/00000000-0000-4000-8000-000000000000/plugins/plugin-mqthgv4q-vpd9w6",
+          "status": 200,
+          "requestBody": {
+            "status": "disabled"
+          },
+          "requestBodyShape": {
+            "type": "object",
+            "keys": [
+              "status"
+            ]
+          },
+          "responseBody": {
+            "plugin": {
+              "id": "plugin-mqthgv4q-vpd9w6",
+              "name": "Carta investors",
+              "description": "Carta Investors plugin — skills for querying investors data, performance benchmarks, regulatory reporting, AGM deck generation, brand extraction, and more via the Carta MCP server",
+              "category": "Finance",
+              "status": "disabled",
+              "provider": "Carta",
+              "prompt": "Use Carta investor workflows for fund data, benchmarks, regulatory reporting, and investor-ready summaries.",
+              "triggerExamples": [
+                "query investors",
+                "benchmark performance",
+                "generate agm deck"
+              ],
+              "updatedAt": "2026-06-25T12:33:30.326Z",
+              "featured": false,
+              "directoryUrl": "https://claude.ai/directory/carta-investors"
+            }
+          },
+          "responseBodyShape": {
+            "type": "object",
+            "keys": [
+              "plugin"
+            ]
+          }
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/organizations/00000000-0000-4000-8000-000000000000/plugins/plugin-mqthgv4q-vpd9w6",
+          "status": 200,
+          "requestBody": {
+            "status": "enabled"
+          },
+          "requestBodyShape": {
+            "type": "object",
+            "keys": [
+              "status"
+            ]
+          },
+          "responseBody": {
+            "plugin": {
+              "id": "plugin-mqthgv4q-vpd9w6",
+              "name": "Carta investors",
+              "description": "Carta Investors plugin — skills for querying investors data, performance benchmarks, regulatory reporting, AGM deck generation, brand extraction, and more via the Carta MCP server",
+              "category": "Finance",
+              "status": "enabled",
+              "provider": "Carta",
+              "prompt": "Use Carta investor workflows for fund data, benchmarks, regulatory reporting, and investor-ready summaries.",
+              "triggerExamples": [
+                "query investors",
+                "benchmark performance",
+                "generate agm deck"
+              ],
+              "updatedAt": "2026-06-25T12:33:30.388Z",
+              "featured": false,
+              "directoryUrl": "https://claude.ai/directory/carta-investors"
+            }
+          },
+          "responseBodyShape": {
+            "type": "object",
+            "keys": [
+              "plugin"
+            ]
+          }
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/organizations/00000000-0000-4000-8000-000000000000/plugins/plugin-mqthgv4q-vpd9w6",
+          "status": 200,
+          "requestBody": {
+            "status": "disabled"
+          },
+          "requestBodyShape": {
+            "type": "object",
+            "keys": [
+              "status"
+            ]
+          },
+          "responseBody": {
+            "plugin": {
+              "id": "plugin-mqthgv4q-vpd9w6",
+              "name": "Carta investors",
+              "description": "Carta Investors plugin — skills for querying investors data, performance benchmarks, regulatory reporting, AGM deck generation, brand extraction, and more via the Carta MCP server",
+              "category": "Finance",
+              "status": "disabled",
+              "provider": "Carta",
+              "prompt": "Use Carta investor workflows for fund data, benchmarks, regulatory reporting, and investor-ready summaries.",
+              "triggerExamples": [
+                "query investors",
+                "benchmark performance",
+                "generate agm deck"
+              ],
+              "updatedAt": "2026-06-25T12:33:30.440Z",
+              "featured": false,
+              "directoryUrl": "https://claude.ai/directory/carta-investors"
+            }
+          },
+          "responseBodyShape": {
+            "type": "object",
+            "keys": [
+              "plugin"
+            ]
+          }
+        }
+      ]
+    },
+    "customizeSidePanelPlugins": {
+      "connectors": {
+        "location": "/customize/connectors",
+        "heading": "Connectors",
+        "activeCustomizeLink": {
+          "present": true,
+          "text": "Connectors",
+          "ariaLabel": null,
+          "ariaExpanded": null,
+          "ariaCurrent": "page",
+          "disabled": false
+        },
+        "personalPlugins": {
+          "present": true,
+          "text": "Personal pluginsGive Claude role-level expertise with pluginsBrowse plugins",
+          "ariaLabel": null,
+          "ariaExpanded": null,
+          "ariaCurrent": null,
+          "disabled": false
+        },
+        "browsePlugins": {
+          "opener": {
+            "present": true,
+            "text": "Browse plugins",
+            "ariaLabel": null,
+            "ariaExpanded": null,
+            "ariaCurrent": null,
+            "disabled": false
+          },
+          "opened": {
+            "present": true,
+            "title": "Directory",
+            "selectedSection": "Plugins",
+            "selectedCategoryTab": "Anthropic & Partners",
+            "sections": [
+              "Skills",
+              "Connectors",
+              "Plugins"
+            ],
+            "cards": [
+              {
+                "title": "Lusha",
+                "provider": "Lusha",
+                "button": {
+                  "present": true,
+                  "text": "",
+                  "ariaLabel": "Install Lusha",
+                  "ariaExpanded": null,
+                  "ariaCurrent": null,
+                  "disabled": false
+                }
+              },
+              {
+                "title": "Carta investors",
+                "provider": "Carta",
+                "button": {
+                  "present": true,
+                  "text": "",
+                  "ariaLabel": "Install Carta investors",
+                  "ariaExpanded": null,
+                  "ariaCurrent": null,
+                  "disabled": false
+                }
+              },
+              {
+                "title": "Datadog",
+                "provider": "Datadog",
+                "button": {
+                  "present": true,
+                  "text": "",
+                  "ariaLabel": "Install Datadog",
+                  "ariaExpanded": null,
+                  "ariaCurrent": null,
+                  "disabled": false
+                }
+              },
+              {
+                "title": "Qodo skills",
+                "provider": "Qodo.ai",
+                "button": {
+                  "present": true,
+                  "text": "",
+                  "ariaLabel": "Install Qodo skills",
+                  "ariaExpanded": null,
+                  "ariaCurrent": null,
+                  "disabled": false
+                }
+              }
+            ]
+          },
+          "closed": true
+        },
+        "addPlugin": {
+          "opener": {
+            "present": true,
+            "text": "",
+            "ariaLabel": "Add plugin",
+            "ariaExpanded": null,
+            "ariaCurrent": null,
+            "disabled": false
+          },
+          "opened": {
+            "present": true,
+            "title": "Directory",
+            "selectedSection": "Plugins",
+            "selectedCategoryTab": "Anthropic & Partners",
+            "sections": [
+              "Skills",
+              "Connectors",
+              "Plugins"
+            ],
+            "cards": [
+              {
+                "title": "Lusha",
+                "provider": "Lusha",
+                "button": {
+                  "present": true,
+                  "text": "",
+                  "ariaLabel": "Install Lusha",
+                  "ariaExpanded": null,
+                  "ariaCurrent": null,
+                  "disabled": false
+                }
+              },
+              {
+                "title": "Carta investors",
+                "provider": "Carta",
+                "button": {
+                  "present": true,
+                  "text": "",
+                  "ariaLabel": "Install Carta investors",
+                  "ariaExpanded": null,
+                  "ariaCurrent": null,
+                  "disabled": false
+                }
+              },
+              {
+                "title": "Datadog",
+                "provider": "Datadog",
+                "button": {
+                  "present": true,
+                  "text": "",
+                  "ariaLabel": "Install Datadog",
+                  "ariaExpanded": null,
+                  "ariaCurrent": null,
+                  "disabled": false
+                }
+              },
+              {
+                "title": "Qodo skills",
+                "provider": "Qodo.ai",
+                "button": {
+                  "present": true,
+                  "text": "",
+                  "ariaLabel": "Install Qodo skills",
+                  "ariaExpanded": null,
+                  "ariaCurrent": null,
+                  "disabled": false
+                }
+              }
+            ]
+          },
+          "closed": true
+        }
+      },
+      "skills": {
+        "location": "/customize/skills",
+        "heading": "Skills",
+        "activeCustomizeLink": {
+          "present": true,
+          "text": "Skills",
+          "ariaLabel": null,
+          "ariaExpanded": null,
+          "ariaCurrent": "page",
+          "disabled": false
+        },
+        "personalPlugins": {
+          "present": true,
+          "text": "Personal pluginsGive Claude role-level expertise with pluginsBrowse plugins",
+          "ariaLabel": null,
+          "ariaExpanded": null,
+          "ariaCurrent": null,
+          "disabled": false
+        },
+        "browsePlugins": {
+          "opener": {
+            "present": true,
+            "text": "Browse plugins",
+            "ariaLabel": null,
+            "ariaExpanded": null,
+            "ariaCurrent": null,
+            "disabled": false
+          },
+          "opened": {
+            "present": true,
+            "title": "Directory",
+            "selectedSection": "Plugins",
+            "selectedCategoryTab": "Anthropic & Partners",
+            "sections": [
+              "Skills",
+              "Connectors",
+              "Plugins"
+            ],
+            "cards": [
+              {
+                "title": "Lusha",
+                "provider": "Lusha",
+                "button": {
+                  "present": true,
+                  "text": "",
+                  "ariaLabel": "Install Lusha",
+                  "ariaExpanded": null,
+                  "ariaCurrent": null,
+                  "disabled": false
+                }
+              },
+              {
+                "title": "Carta investors",
+                "provider": "Carta",
+                "button": {
+                  "present": true,
+                  "text": "",
+                  "ariaLabel": "Install Carta investors",
+                  "ariaExpanded": null,
+                  "ariaCurrent": null,
+                  "disabled": false
+                }
+              },
+              {
+                "title": "Datadog",
+                "provider": "Datadog",
+                "button": {
+                  "present": true,
+                  "text": "",
+                  "ariaLabel": "Install Datadog",
+                  "ariaExpanded": null,
+                  "ariaCurrent": null,
+                  "disabled": false
+                }
+              },
+              {
+                "title": "Qodo skills",
+                "provider": "Qodo.ai",
+                "button": {
+                  "present": true,
+                  "text": "",
+                  "ariaLabel": "Install Qodo skills",
+                  "ariaExpanded": null,
+                  "ariaCurrent": null,
+                  "disabled": false
+                }
+              }
+            ]
+          },
+          "closed": true
+        },
+        "addPlugin": {
+          "opener": {
+            "present": true,
+            "text": "",
+            "ariaLabel": "Add plugin",
+            "ariaExpanded": null,
+            "ariaCurrent": null,
+            "disabled": false
+          },
+          "opened": {
+            "present": true,
+            "title": "Directory",
+            "selectedSection": "Plugins",
+            "selectedCategoryTab": "Anthropic & Partners",
+            "sections": [
+              "Skills",
+              "Connectors",
+              "Plugins"
+            ],
+            "cards": [
+              {
+                "title": "Lusha",
+                "provider": "Lusha",
+                "button": {
+                  "present": true,
+                  "text": "",
+                  "ariaLabel": "Install Lusha",
+                  "ariaExpanded": null,
+                  "ariaCurrent": null,
+                  "disabled": false
+                }
+              },
+              {
+                "title": "Carta investors",
+                "provider": "Carta",
+                "button": {
+                  "present": true,
+                  "text": "",
+                  "ariaLabel": "Install Carta investors",
+                  "ariaExpanded": null,
+                  "ariaCurrent": null,
+                  "disabled": false
+                }
+              },
+              {
+                "title": "Datadog",
+                "provider": "Datadog",
+                "button": {
+                  "present": true,
+                  "text": "",
+                  "ariaLabel": "Install Datadog",
+                  "ariaExpanded": null,
+                  "ariaCurrent": null,
+                  "disabled": false
+                }
+              },
+              {
+                "title": "Qodo skills",
+                "provider": "Qodo.ai",
+                "button": {
+                  "present": true,
+                  "text": "",
+                  "ariaLabel": "Install Qodo skills",
+                  "ariaExpanded": null,
+                  "ariaCurrent": null,
+                  "disabled": false
+                }
+              }
+            ]
+          },
+          "closed": true
+        }
+      }
+    },
+    "customizeConnectorsDirectoryConnector": {
+      "location": "/customize/connectors",
+      "addButton": {
+        "present": true,
+        "text": "",
+        "ariaLabel": "Add connector",
+        "ariaExpanded": null,
+        "ariaPressed": null,
+        "ariaBusy": null,
+        "disabled": false
+      },
+      "addMenuItems": [
+        {
+          "present": true,
+          "text": "Browse connectors",
+          "ariaLabel": null,
+          "ariaExpanded": null,
+          "ariaPressed": null,
+          "ariaBusy": null,
+          "disabled": false
+        },
+        {
+          "present": true,
+          "text": "Add custom connector",
+          "ariaLabel": null,
+          "ariaExpanded": null,
+          "ariaPressed": null,
+          "ariaBusy": null,
+          "disabled": false
+        }
+      ],
+      "dialogTitle": "Directory",
+      "initialGridLabel": "Connectors",
+      "sections": [
+        "Skills",
+        "Connectors",
+        "Plugins"
+      ],
+      "cardTitle": "Slack",
+      "provider": "Slack",
+      "beforeButton": {
+        "present": true,
+        "text": "",
+        "ariaLabel": "Install Slack",
+        "ariaExpanded": null,
+        "ariaPressed": "false",
+        "ariaBusy": null,
+        "disabled": false
+      },
+      "afterInstallButton": {
+        "present": true,
+        "text": "✓",
+        "ariaLabel": "Remove Slack",
+        "ariaExpanded": null,
+        "ariaPressed": "true",
+        "ariaBusy": null,
+        "disabled": false
+      },
+      "afterRemoveButton": {
+        "present": true,
+        "text": "",
+        "ariaLabel": "Install Slack",
+        "ariaExpanded": null,
+        "ariaPressed": "false",
+        "ariaBusy": null,
+        "disabled": false
+      },
+      "rowVisible": true,
+      "rowText": "SlackNot connected",
+      "detailText": "SlackConnectSearch messages, summarize channels, and bring team context into Claude.Chat - Attach connector context without sending external account credentials.Projects - Reference this source as project knowledge when an integration is added.Settings - Manage connection state from this workspace.StatusNot connectedAuth modeOAuthScopesProject context, Slack messages",
+      "detailAction": {
+        "present": true,
+        "text": "Connect",
+        "ariaLabel": null,
+        "ariaExpanded": null,
+        "ariaPressed": null,
+        "ariaBusy": null,
+        "disabled": false
+      },
+      "createObserved": true,
+      "connectObserved": true,
+      "removeObserved": true,
+      "listObserved": true,
+      "bootstrapObserved": true,
+      "createRequestKeys": [
+        "category",
+        "description",
+        "name",
+        "provider",
+        "scopes"
+      ],
+      "connectRequestKeys": [
+        "status"
+      ],
+      "removeRequestKeys": [
+        "status"
+      ],
+      "createResponseKeys": [
+        "authMode",
+        "category",
+        "description",
+        "detailBullets",
+        "featured",
+        "id",
+        "name",
+        "provider",
+        "scopes",
+        "status",
+        "updatedAt"
+      ],
+      "listResponseShape": {
+        "type": "object",
+        "keys": [
+          "connectors"
+        ]
+      },
+      "bootstrapResponseShape": {
+        "type": "object",
+        "keys": [
+          "connectors",
+          "skills"
+        ]
+      },
+      "fetchEvents": [
+        {
+          "method": "GET",
+          "path": "/api/organizations/00000000-0000-4000-8000-000000000000/marketplaces/list-account-marketplaces",
+          "status": 200,
+          "requestBody": null,
+          "requestBodyShape": null,
+          "responseBody": {
+            "marketplaces": []
+          },
+          "responseBodyShape": {
+            "type": "object",
+            "keys": [
+              "marketplaces"
+            ]
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/organizations/00000000-0000-4000-8000-000000000000/marketplaces/list-default-marketplaces",
+          "status": 200,
+          "requestBody": null,
+          "requestBodyShape": null,
+          "responseBody": {
+            "marketplaces": [
+              {
+                "id": "github",
+                "name": "github",
+                "display_name": "GitHub",
+                "description": "Repository-backed connectors and tools.",
+                "source": "github",
+                "source_url": "https://github.com",
+                "sync_status": "idle",
+                "is_default": true,
+                "created_at": "2026-06-25T12:33:34.477Z",
+                "updated_at": "2026-06-25T12:33:34.477Z",
+                "sync_started_at": null,
+                "sync_ended_at": null,
+                "last_synced_sha": null,
+                "sync_errors": null,
+                "auto_sync_on_push": false,
+                "has_webhook_secret": "[redacted-credential]",
+                "default_plugin_installation_preference": null,
+                "supports_per_org_default_preference": true,
+                "is_visible_for_org": true
+              }
+            ]
+          },
+          "responseBodyShape": {
+            "type": "object",
+            "keys": [
+              "marketplaces"
+            ]
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/organizations/00000000-0000-4000-8000-000000000000/mcp/v2/connectors",
+          "status": 200,
+          "requestBody": null,
+          "requestBodyShape": null,
+          "responseBody": {
+            "connectors": [
+              {
+                "id": "github-integration",
+                "name": "GitHub Integration",
+                "provider": "GitHub",
+                "category": "Web",
+                "description": "Connect your GitHub account to give Claude access to your repositories across Claude's products.",
+                "status": "connected",
+                "authMode": "oauth",
+                "scopes": [
+                  "Repository picker",
+                  "Branches",
+                  "Pull requests"
+                ],
+                "detailBullets": [
+                  "Chat - Attach files directly from a repo when asking Claude a question.",
+                  "Projects - Sync repository files into a Project so Claude always has your codebase as context.",
+                  "Claude Code - Select repositories, browse branches, and track pull requests in remote sessions.",
+                  "And more - Power repository selection across code review, admin settings, and other GitHub-backed features."
+                ],
+                "updatedAt": "2026-06-25T12:32:54.411Z",
+                "featured": true
+              },
+              {
+                "id": "connector-mqthgng1-4d2tb8",
+                "name": "Google Drive",
+                "provider": "Google",
+                "category": "Web",
+                "description": "Search, read, and reference project files stored in Google Drive.",
+                "status": "available",
+                "authMode": "oauth",
+                "scopes": [
+                  "Project context",
+                  "Drive files"
+                ],
+                "detailBullets": [
+                  "Chat - Attach connector context without sending external account credentials.",
+                  "Projects - Reference this source as project knowledge when an integration is added.",
+                  "Settings - Manage connection state from this workspace."
+                ],
+                "updatedAt": "2026-06-25T12:33:20.366Z",
+                "featured": false
+              }
+            ]
+          },
+          "responseBodyShape": {
+            "type": "object",
+            "keys": [
+              "connectors"
+            ]
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/organizations/00000000-0000-4000-8000-000000000000/plugins/list-plugins?enabled_only=true",
+          "status": 200,
+          "requestBody": null,
+          "requestBodyShape": null,
+          "responseBody": {
+            "plugins": [
+              {
+                "id": "plugin-code-review",
+                "name": "Code review",
+                "description": "Give Claude review context for regressions, protocol drift, and missing tests.",
+                "category": "Development",
+                "status": "enabled",
+                "provider": "Anthropic",
+                "prompt": "Review changes for behavioral regressions, protocol mismatches, and missing verification.",
+                "triggerExamples": [
+                  "review this diff",
+                  "check protocol parity",
+                  "find missing tests"
+                ],
+                "updatedAt": "2026-06-25T12:32:54.411Z",
+                "featured": true
+              },
+              {
+                "id": "plugin-writing",
+                "name": "Writing style",
+                "description": "Keep long-form responses concise, structured, and consistent with the workspace voice.",
+                "category": "Writing",
+                "status": "enabled",
+                "provider": "Anthropic",
+                "prompt": "Keep copy clear, grounded, and ready to use.",
+                "triggerExamples": [
+                  "polish this",
+                  "make it clearer",
+                  "draft a response"
+                ],
+                "updatedAt": "2026-06-25T12:32:54.411Z",
+                "featured": true
+              }
+            ],
+            "has_more": false,
+            "next_page": null
+          },
+          "responseBodyShape": {
+            "type": "object",
+            "keys": [
+              "has_more",
+              "next_page",
+              "plugins"
+            ]
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/organizations/00000000-0000-4000-8000-000000000000/mcp/v2/bootstrap",
+          "status": 200,
+          "requestBody": null,
+          "requestBodyShape": null,
+          "responseBody": {
+            "connectors": [
+              {
+                "id": "github-integration",
+                "name": "GitHub Integration",
+                "provider": "GitHub",
+                "category": "Web",
+                "description": "Connect your GitHub account to give Claude access to your repositories across Claude's products.",
+                "status": "connected",
+                "authMode": "oauth",
+                "scopes": [
+                  "Repository picker",
+                  "Branches",
+                  "Pull requests"
+                ],
+                "detailBullets": [
+                  "Chat - Attach files directly from a repo when asking Claude a question.",
+                  "Projects - Sync repository files into a Project so Claude always has your codebase as context.",
+                  "Claude Code - Select repositories, browse branches, and track pull requests in remote sessions.",
+                  "And more - Power repository selection across code review, admin settings, and other GitHub-backed features."
+                ],
+                "updatedAt": "2026-06-25T12:32:54.411Z",
+                "featured": true
+              },
+              {
+                "id": "connector-mqthgng1-4d2tb8",
+                "name": "Google Drive",
+                "provider": "Google",
+                "category": "Web",
+                "description": "Search, read, and reference project files stored in Google Drive.",
+                "status": "available",
+                "authMode": "oauth",
+                "scopes": [
+                  "Project context",
+                  "Drive files"
+                ],
+                "detailBullets": [
+                  "Chat - Attach connector context without sending external account credentials.",
+                  "Projects - Reference this source as project knowledge when an integration is added.",
+                  "Settings - Manage connection state from this workspace."
+                ],
+                "updatedAt": "2026-06-25T12:33:20.366Z",
+                "featured": false
+              },
+              {
+                "id": "directory-slack",
+                "name": "Slack",
+                "provider": "Slack",
+                "category": "Web",
+                "description": "Search messages, summarize channels, and bring team context into Claude.",
+                "status": "available",
+                "authMode": "oauth",
+                "scopes": [
+                  "Project context",
+                  "Slack messages"
+                ],
+                "detailBullets": [
+                  "Chat - Attach connector context without sending external account credentials.",
+                  "Projects - Reference this source as project knowledge when an integration is added.",
+                  "Settings - Manage connection state from this workspace."
+                ],
+                "updatedAt": "2026-06-25T12:33:34.479Z",
+                "featured": false
+              }
+            ],
+            "skills": [
+              {
+                "id": "skill-code-review",
+                "name": "Code review",
+                "description": "Prioritize behavioral regressions, missing tests, and protocol mismatches.",
+                "category": "Development",
+                "status": "enabled",
+                "prompt": "When reviewing code, lead with concrete findings, severity, and file references.",
+                "triggerExamples": [
+                  "Review this change",
+                  "Find regressions",
+                  "Check the protocol path"
+                ],
+                "updatedAt": "2026-06-25T12:32:54.411Z",
+                "featured": true
+              },
+              {
+                "id": "skill-writing",
+                "name": "Writing style",
+                "description": "Keep drafts concise, source-faithful, and ready to paste into a working document.",
+                "category": "Writing",
+                "status": "enabled",
+                "prompt": "When writing, keep structure clear, preserve uncertainty, and avoid inventing evidence.",
+                "triggerExamples": [
+                  "Draft a response",
+                  "Rewrite this note",
+                  "Make this clearer"
+                ],
+                "updatedAt": "2026-06-25T12:32:54.411Z",
+                "featured": true
+              },
+              {
+                "id": "skill-mqthgnab-2esr6n",
+                "name": "skill-creator",
+                "description": "Create reusable Claude skills with instructions, scripts, and assets for repeated workflows.",
+                "category": "Development",
+                "status": "enabled",
+                "prompt": "Help create reusable Claude skills with clear instructions, scripts, and assets.",
+                "triggerExamples": [
+                  "Create a skill",
+                  "Package this workflow as a skill"
+                ],
+                "updatedAt": "2026-06-25T12:33:20.202Z",
+                "featured": false
+              }
+            ]
+          },
+          "responseBodyShape": {
+            "type": "object",
+            "keys": [
+              "connectors",
+              "skills"
+            ]
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/organizations/00000000-0000-4000-8000-000000000000/mcp/v2/connectors",
+          "status": 201,
+          "requestBody": {
+            "name": "Slack",
+            "provider": "Slack",
+            "category": "Web",
+            "description": "Search messages, summarize channels, and bring team context into Claude.",
+            "scopes": [
+              "Project context",
+              "Slack messages"
+            ]
+          },
+          "requestBodyShape": {
+            "type": "object",
+            "keys": [
+              "category",
+              "description",
+              "name",
+              "provider",
+              "scopes"
+            ]
+          },
+          "responseBody": {
+            "connector": {
+              "id": "connector-mqthgyf6-2h1fh9",
+              "name": "Slack",
+              "provider": "Slack",
+              "category": "Web",
+              "description": "Search messages, summarize channels, and bring team context into Claude.",
+              "status": "available",
+              "authMode": "oauth",
+              "scopes": [
+                "Project context",
+                "Slack messages"
+              ],
+              "detailBullets": [
+                "Chat - Attach connector context without sending external account credentials.",
+                "Projects - Reference this source as project knowledge when an integration is added.",
+                "Settings - Manage connection state from this workspace."
+              ],
+              "updatedAt": "2026-06-25T12:33:34.530Z",
+              "featured": false
+            }
+          },
+          "responseBodyShape": {
+            "type": "object",
+            "keys": [
+              "connector"
+            ]
+          }
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/organizations/00000000-0000-4000-8000-000000000000/mcp/v2/connectors/connector-mqthgyf6-2h1fh9",
+          "status": 200,
+          "requestBody": {
+            "status": "connected"
+          },
+          "requestBodyShape": {
+            "type": "object",
+            "keys": [
+              "status"
+            ]
+          },
+          "responseBody": {
+            "connector": {
+              "id": "connector-mqthgyf6-2h1fh9",
+              "name": "Slack",
+              "provider": "Slack",
+              "category": "Web",
+              "description": "Search messages, summarize channels, and bring team context into Claude.",
+              "status": "connected",
+              "authMode": "oauth",
+              "scopes": [
+                "Project context",
+                "Slack messages"
+              ],
+              "detailBullets": [
+                "Chat - Attach connector context without sending external account credentials.",
+                "Projects - Reference this source as project knowledge when an integration is added.",
+                "Settings - Manage connection state from this workspace."
+              ],
+              "updatedAt": "2026-06-25T12:33:34.534Z",
+              "featured": false
+            }
+          },
+          "responseBodyShape": {
+            "type": "object",
+            "keys": [
+              "connector"
+            ]
+          }
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/organizations/00000000-0000-4000-8000-000000000000/mcp/v2/connectors/connector-mqthgyf6-2h1fh9",
+          "status": 200,
+          "requestBody": {
+            "status": "available"
+          },
+          "requestBodyShape": {
+            "type": "object",
+            "keys": [
+              "status"
+            ]
+          },
+          "responseBody": {
+            "connector": {
+              "id": "connector-mqthgyf6-2h1fh9",
+              "name": "Slack",
+              "provider": "Slack",
+              "category": "Web",
+              "description": "Search messages, summarize channels, and bring team context into Claude.",
+              "status": "available",
+              "authMode": "oauth",
+              "scopes": [
+                "Project context",
+                "Slack messages"
+              ],
+              "detailBullets": [
+                "Chat - Attach connector context without sending external account credentials.",
+                "Projects - Reference this source as project knowledge when an integration is added.",
+                "Settings - Manage connection state from this workspace."
+              ],
+              "updatedAt": "2026-06-25T12:33:34.582Z",
+              "featured": false
+            }
+          },
+          "responseBodyShape": {
+            "type": "object",
+            "keys": [
+              "connector"
+            ]
+          }
+        }
+      ]
+    },
+    "customizeConnectorsCustomConnector": {
+      "location": "/customize/connectors",
+      "addButton": {
+        "present": true,
+        "ariaLabel": "Add connector",
+        "ariaExpanded": null,
+        "ariaInvalid": null,
+        "placeholder": null,
+        "type": "button",
+        "disabled": false,
+        "text": ""
+      },
+      "addMenuItems": [
+        {
+          "present": true,
+          "ariaLabel": null,
+          "ariaExpanded": null,
+          "ariaInvalid": null,
+          "placeholder": null,
+          "type": "button",
+          "disabled": false,
+          "text": "Browse connectors"
+        },
+        {
+          "present": true,
+          "ariaLabel": null,
+          "ariaExpanded": null,
+          "ariaInvalid": null,
+          "placeholder": null,
+          "type": "button",
+          "disabled": false,
+          "text": "Add custom connector"
+        }
+      ],
+      "initialDialog": {
+        "present": true,
+        "title": "Add custom connectorBETA",
+        "placeholders": [
+          "Name",
+          "Remote MCP server URL",
+          "OAuth Client ID (optional)",
+          "OAuth Client Secret (optional)"
+        ],
+        "submitDisabled": true,
+        "urlInvalid": null,
+        "advancedButton": {
+          "present": true,
+          "ariaLabel": null,
+          "ariaExpanded": null,
+          "ariaInvalid": null,
+          "placeholder": null,
+          "type": "button",
+          "disabled": false,
+          "text": "Advanced settings"
+        },
+        "cancelButton": {
+          "present": true,
+          "ariaLabel": null,
+          "ariaExpanded": null,
+          "ariaInvalid": null,
+          "placeholder": null,
+          "type": "button",
+          "disabled": false,
+          "text": "Cancel"
+        },
+        "addButton": {
+          "present": true,
+          "ariaLabel": null,
+          "ariaExpanded": null,
+          "ariaInvalid": null,
+          "placeholder": null,
+          "type": "submit",
+          "disabled": true,
+          "text": "Add"
+        },
+        "closeButton": {
+          "present": true,
+          "ariaLabel": "Close",
+          "ariaExpanded": null,
+          "ariaInvalid": null,
+          "placeholder": null,
+          "type": "button",
+          "disabled": false,
+          "text": ""
+        },
+        "errorPresent": false,
+        "errorText": "",
+        "advanced": {
+          "present": true,
+          "open": true,
+          "collapsed": false,
+          "opacity": "1",
+          "maxHeight": "80px",
+          "pointerEvents": "auto",
+          "inputPlaceholders": [
+            "OAuth Client ID (optional)",
+            "OAuth Client Secret (optional)"
+          ],
+          "visibleInputCount": 2
+        }
+      },
+      "collapsedDialog": {
+        "present": true,
+        "title": "Add custom connectorBETA",
+        "placeholders": [
+          "Name",
+          "Remote MCP server URL",
+          "OAuth Client ID (optional)",
+          "OAuth Client Secret (optional)"
+        ],
+        "submitDisabled": true,
+        "urlInvalid": null,
+        "advancedButton": {
+          "present": true,
+          "ariaLabel": null,
+          "ariaExpanded": null,
+          "ariaInvalid": null,
+          "placeholder": null,
+          "type": "button",
+          "disabled": false,
+          "text": "Advanced settings"
+        },
+        "cancelButton": {
+          "present": true,
+          "ariaLabel": null,
+          "ariaExpanded": null,
+          "ariaInvalid": null,
+          "placeholder": null,
+          "type": "button",
+          "disabled": false,
+          "text": "Cancel"
+        },
+        "addButton": {
+          "present": true,
+          "ariaLabel": null,
+          "ariaExpanded": null,
+          "ariaInvalid": null,
+          "placeholder": null,
+          "type": "submit",
+          "disabled": true,
+          "text": "Add"
+        },
+        "closeButton": {
+          "present": true,
+          "ariaLabel": "Close",
+          "ariaExpanded": null,
+          "ariaInvalid": null,
+          "placeholder": null,
+          "type": "button",
+          "disabled": false,
+          "text": ""
+        },
+        "errorPresent": false,
+        "errorText": "",
+        "advanced": {
+          "present": true,
+          "open": false,
+          "collapsed": true,
+          "opacity": "0",
+          "maxHeight": "0px",
+          "pointerEvents": "none",
+          "inputPlaceholders": [
+            "OAuth Client ID (optional)",
+            "OAuth Client Secret (optional)"
+          ],
+          "visibleInputCount": 0
+        }
+      },
+      "reexpandedDialog": {
+        "present": true,
+        "title": "Add custom connectorBETA",
+        "placeholders": [
+          "Name",
+          "Remote MCP server URL",
+          "OAuth Client ID (optional)",
+          "OAuth Client Secret (optional)"
+        ],
+        "submitDisabled": true,
+        "urlInvalid": null,
+        "advancedButton": {
+          "present": true,
+          "ariaLabel": null,
+          "ariaExpanded": null,
+          "ariaInvalid": null,
+          "placeholder": null,
+          "type": "button",
+          "disabled": false,
+          "text": "Advanced settings"
+        },
+        "cancelButton": {
+          "present": true,
+          "ariaLabel": null,
+          "ariaExpanded": null,
+          "ariaInvalid": null,
+          "placeholder": null,
+          "type": "button",
+          "disabled": false,
+          "text": "Cancel"
+        },
+        "addButton": {
+          "present": true,
+          "ariaLabel": null,
+          "ariaExpanded": null,
+          "ariaInvalid": null,
+          "placeholder": null,
+          "type": "submit",
+          "disabled": true,
+          "text": "Add"
+        },
+        "closeButton": {
+          "present": true,
+          "ariaLabel": "Close",
+          "ariaExpanded": null,
+          "ariaInvalid": null,
+          "placeholder": null,
+          "type": "button",
+          "disabled": false,
+          "text": ""
+        },
+        "errorPresent": false,
+        "errorText": "",
+        "advanced": {
+          "present": true,
+          "open": true,
+          "collapsed": false,
+          "opacity": "1",
+          "maxHeight": "80px",
+          "pointerEvents": "auto",
+          "inputPlaceholders": [
+            "OAuth Client ID (optional)",
+            "OAuth Client Secret (optional)"
+          ],
+          "visibleInputCount": 2
+        }
+      },
+      "invalidUrlState": {
+        "present": true,
+        "title": "Add custom connectorBETA",
+        "placeholders": [
+          "Name",
+          "Remote MCP server URL",
+          "OAuth Client ID (optional)",
+          "OAuth Client Secret (optional)"
+        ],
+        "submitDisabled": true,
+        "urlInvalid": "true",
+        "advancedButton": {
+          "present": true,
+          "ariaLabel": null,
+          "ariaExpanded": null,
+          "ariaInvalid": null,
+          "placeholder": null,
+          "type": "button",
+          "disabled": false,
+          "text": "Advanced settings"
+        },
+        "cancelButton": {
+          "present": true,
+          "ariaLabel": null,
+          "ariaExpanded": null,
+          "ariaInvalid": null,
+          "placeholder": null,
+          "type": "button",
+          "disabled": false,
+          "text": "Cancel"
+        },
+        "addButton": {
+          "present": true,
+          "ariaLabel": null,
+          "ariaExpanded": null,
+          "ariaInvalid": null,
+          "placeholder": null,
+          "type": "submit",
+          "disabled": true,
+          "text": "Add"
+        },
+        "closeButton": {
+          "present": true,
+          "ariaLabel": "Close",
+          "ariaExpanded": null,
+          "ariaInvalid": null,
+          "placeholder": null,
+          "type": "button",
+          "disabled": false,
+          "text": ""
+        },
+        "errorPresent": true,
+        "errorText": "URL must start with 'https'",
+        "advanced": {
+          "present": true,
+          "open": true,
+          "collapsed": false,
+          "opacity": "1",
+          "maxHeight": "80px",
+          "pointerEvents": "auto",
+          "inputPlaceholders": [
+            "OAuth Client ID (optional)",
+            "OAuth Client Secret (optional)"
+          ],
+          "visibleInputCount": 2
+        }
+      },
+      "validHttpsState": {
+        "present": true,
+        "title": "Add custom connectorBETA",
+        "placeholders": [
+          "Name",
+          "Remote MCP server URL",
+          "OAuth Client ID (optional)",
+          "OAuth Client Secret (optional)"
+        ],
+        "submitDisabled": false,
+        "urlInvalid": null,
+        "advancedButton": {
+          "present": true,
+          "ariaLabel": null,
+          "ariaExpanded": null,
+          "ariaInvalid": null,
+          "placeholder": null,
+          "type": "button",
+          "disabled": false,
+          "text": "Advanced settings"
+        },
+        "cancelButton": {
+          "present": true,
+          "ariaLabel": null,
+          "ariaExpanded": null,
+          "ariaInvalid": null,
+          "placeholder": null,
+          "type": "button",
+          "disabled": false,
+          "text": "Cancel"
+        },
+        "addButton": {
+          "present": true,
+          "ariaLabel": null,
+          "ariaExpanded": null,
+          "ariaInvalid": null,
+          "placeholder": null,
+          "type": "submit",
+          "disabled": false,
+          "text": "Add"
+        },
+        "closeButton": {
+          "present": true,
+          "ariaLabel": "Close",
+          "ariaExpanded": null,
+          "ariaInvalid": null,
+          "placeholder": null,
+          "type": "button",
+          "disabled": false,
+          "text": ""
+        },
+        "errorPresent": false,
+        "errorText": "",
+        "advanced": {
+          "present": true,
+          "open": true,
+          "collapsed": false,
+          "opacity": "1",
+          "maxHeight": "80px",
+          "pointerEvents": "auto",
+          "inputPlaceholders": [
+            "OAuth Client ID (optional)",
+            "OAuth Client Secret (optional)"
+          ],
+          "visibleInputCount": 2
+        }
+      },
+      "validDialog": {
+        "submitDisabled": false,
+        "urlInvalid": null
+      },
+      "validationState": {
+        "text": "URL must start with 'https'",
+        "invalidUrlSubmitDisabled": true,
+        "invalidUrlAriaInvalid": "true",
+        "validHttpsSubmitDisabled": false,
+        "validHttpsAriaInvalid": null,
+        "validHttpsErrorPresent": false
+      },
+      "advancedStates": {
+        "initial": {
+          "present": true,
+          "open": true,
+          "collapsed": false,
+          "opacity": "1",
+          "maxHeight": "80px",
+          "pointerEvents": "auto",
+          "inputPlaceholders": [
+            "OAuth Client ID (optional)",
+            "OAuth Client Secret (optional)"
+          ],
+          "visibleInputCount": 2
+        },
+        "collapsed": {
+          "present": true,
+          "open": false,
+          "collapsed": true,
+          "opacity": "0",
+          "maxHeight": "0px",
+          "pointerEvents": "none",
+          "inputPlaceholders": [
+            "OAuth Client ID (optional)",
+            "OAuth Client Secret (optional)"
+          ],
+          "visibleInputCount": 0
+        },
+        "reexpanded": {
+          "present": true,
+          "open": true,
+          "collapsed": false,
+          "opacity": "1",
+          "maxHeight": "80px",
+          "pointerEvents": "auto",
+          "inputPlaceholders": [
+            "OAuth Client ID (optional)",
+            "OAuth Client Secret (optional)"
+          ],
+          "visibleInputCount": 2
+        }
+      },
+      "cancelState": {
+        "closed": true,
+        "preMutationCount": 0,
+        "afterMutationCount": 0,
+        "mutationDelta": 0
+      },
+      "escapeState": {
+        "before": {
+          "present": true,
+          "title": "Add custom connectorBETA",
+          "placeholders": [
+            "Name",
+            "Remote MCP server URL",
+            "OAuth Client ID (optional)",
+            "OAuth Client Secret (optional)"
+          ],
+          "submitDisabled": true,
+          "urlInvalid": null,
+          "advancedButton": {
+            "present": true,
+            "ariaLabel": null,
+            "ariaExpanded": null,
+            "ariaInvalid": null,
+            "placeholder": null,
+            "type": "button",
+            "disabled": false,
+            "text": "Advanced settings"
+          },
+          "cancelButton": {
+            "present": true,
+            "ariaLabel": null,
+            "ariaExpanded": null,
+            "ariaInvalid": null,
+            "placeholder": null,
+            "type": "button",
+            "disabled": false,
+            "text": "Cancel"
+          },
+          "addButton": {
+            "present": true,
+            "ariaLabel": null,
+            "ariaExpanded": null,
+            "ariaInvalid": null,
+            "placeholder": null,
+            "type": "submit",
+            "disabled": true,
+            "text": "Add"
+          },
+          "closeButton": {
+            "present": true,
+            "ariaLabel": "Close",
+            "ariaExpanded": null,
+            "ariaInvalid": null,
+            "placeholder": null,
+            "type": "button",
+            "disabled": false,
+            "text": ""
+          },
+          "errorPresent": false,
+          "errorText": "",
+          "advanced": {
+            "present": true,
+            "open": true,
+            "collapsed": false,
+            "opacity": "1",
+            "maxHeight": "80px",
+            "pointerEvents": "auto",
+            "inputPlaceholders": [
+              "OAuth Client ID (optional)",
+              "OAuth Client Secret (optional)"
+            ],
+            "visibleInputCount": 2
+          }
+        },
+        "closed": true,
+        "preMutationCount": 0,
+        "afterMutationCount": 0,
+        "mutationDelta": 0
+      },
+      "connectorName": "Customize smoke connector",
+      "connectorUrl": "https://example.invalid/customize-mcp",
+      "rowVisible": true,
+      "rowText": "Customize smoke connectorNeeds attention",
+      "detailText": "Customize smoke connectorReviewRemote MCP server at https://example.invalid/customize-mcp.Chat - Load tools exposed by this remote MCP server after it connects.Projects - Use the same custom connector created from Project context.Remote URL - https://example.invalid/customize-mcpStatusNeeds attentionAuth modeOAuthScopesRemote MCP serverRemote MCP serverhttps://example.invalid/customize-mcp",
+      "detailAction": {
+        "present": true,
+        "ariaLabel": null,
+        "ariaExpanded": null,
+        "ariaInvalid": null,
+        "placeholder": null,
+        "type": "button",
+        "disabled": true,
+        "text": "Review"
+      },
+      "postObserved": true,
+      "listObserved": true,
+      "bootstrapObserved": true,
+      "postRequestKeys": [
+        "attestations",
+        "id_jag_config",
+        "name",
+        "url"
+      ],
+      "postResponseKeys": [
+        "created_at",
+        "custom_oauth_client_id",
+        "custom_oauth_client_secret_mask",
+        "has_custom_oauth_credentials",
+        "id_jag_config",
+        "install_inputs",
+        "install_summary",
+        "mcp_directory_server_uuid",
+        "name",
+        "sensitive_data_types",
+        "updated_at",
+        "url",
+        "uuid",
+        "warnings"
+      ],
+      "listResponseShape": {
+        "type": "array",
+        "length": 1,
+        "itemKeys": [
+          "created_at",
+          "custom_oauth_client_id",
+          "custom_oauth_client_secret_mask",
+          "has_custom_oauth_credentials",
+          "id_jag_config",
+          "install_inputs",
+          "install_summary",
+          "mcp_directory_server_uuid",
+          "name",
+          "sensitive_data_types",
+          "updated_at",
+          "url",
+          "uuid",
+          "warnings"
+        ]
+      },
+      "bootstrapEventNames": [
+        "server_list",
+        "server_base",
+        "first_pass_complete",
+        "completed"
+      ],
+      "cleanupStatus": 204,
+      "standardSubmit": {
+        "name": "Customize smoke connector",
+        "url": "https://example.invalid/customize-mcp",
+        "oauth": false,
+        "eventStartIndex": 0,
+        "eventCount": 7,
+        "eventMethods": [
+          "POST /api/organizations/00000000-0000-4000-8000-000000000000/mcp/remote_servers",
+          "GET /api/organizations/00000000-0000-4000-8000-000000000000/mcp/remote_servers",
+          "GET /api/organizations/00000000-0000-4000-8000-000000000000/mcp/v2/bootstrap",
+          "GET /api/organizations/00000000-0000-4000-8000-000000000000/mcp/remote_servers",
+          "GET /api/organizations/00000000-0000-4000-8000-000000000000/mcp/v2/connectors",
+          "DELETE /api/organizations/00000000-0000-4000-8000-000000000000/mcp/remote_servers/91500056-4767-4dd5-9265-156a29a473be",
+          "GET /api/organizations/00000000-0000-4000-8000-000000000000/mcp/remote_servers"
+        ],
+        "dialogBeforeSubmit": {
+          "present": true,
+          "title": "Add custom connectorBETA",
+          "placeholders": [
+            "Name",
+            "Remote MCP server URL",
+            "OAuth Client ID (optional)",
+            "OAuth Client Secret (optional)"
+          ],
+          "submitDisabled": false,
+          "urlInvalid": null,
+          "advancedButton": {
+            "present": true,
+            "ariaLabel": null,
+            "ariaExpanded": null,
+            "ariaInvalid": null,
+            "placeholder": null,
+            "type": "button",
+            "disabled": false,
+            "text": "Advanced settings"
+          },
+          "cancelButton": {
+            "present": true,
+            "ariaLabel": null,
+            "ariaExpanded": null,
+            "ariaInvalid": null,
+            "placeholder": null,
+            "type": "button",
+            "disabled": false,
+            "text": "Cancel"
+          },
+          "addButton": {
+            "present": true,
+            "ariaLabel": null,
+            "ariaExpanded": null,
+            "ariaInvalid": null,
+            "placeholder": null,
+            "type": "submit",
+            "disabled": false,
+            "text": "Add"
+          },
+          "closeButton": {
+            "present": true,
+            "ariaLabel": "Close",
+            "ariaExpanded": null,
+            "ariaInvalid": null,
+            "placeholder": null,
+            "type": "button",
+            "disabled": false,
+            "text": ""
+          },
+          "errorPresent": false,
+          "errorText": "",
+          "advanced": {
+            "present": true,
+            "open": true,
+            "collapsed": false,
+            "opacity": "1",
+            "maxHeight": "80px",
+            "pointerEvents": "auto",
+            "inputPlaceholders": [
+              "OAuth Client ID (optional)",
+              "OAuth Client Secret (optional)"
+            ],
+            "visibleInputCount": 2
+          }
+        },
+        "dialogClosed": true,
+        "rowVisible": true,
+        "rowText": "Customize smoke connectorNeeds attention",
+        "detailText": "Customize smoke connectorReviewRemote MCP server at https://example.invalid/customize-mcp.Chat - Load tools exposed by this remote MCP server after it connects.Projects - Use the same custom connector created from Project context.Remote URL - https://example.invalid/customize-mcpStatusNeeds attentionAuth modeOAuthScopesRemote MCP serverRemote MCP serverhttps://example.invalid/customize-mcp",
+        "detailAction": {
+          "present": true,
+          "ariaLabel": null,
+          "ariaExpanded": null,
+          "ariaInvalid": null,
+          "placeholder": null,
+          "type": "button",
+          "disabled": true,
+          "text": "Review"
+        },
+        "postObserved": true,
+        "listObserved": true,
+        "bootstrapObserved": true,
+        "connectorsListObserved": true,
+        "postStatus": 201,
+        "listStatus": 200,
+        "bootstrapStatus": 200,
+        "connectorsListStatus": 200,
+        "remoteServerId": "91500056-4767-4dd5-9265-156a29a473be",
+        "postRequestKeys": [
+          "attestations",
+          "id_jag_config",
+          "name",
+          "url"
+        ],
+        "postResponseKeys": [
+          "created_at",
+          "custom_oauth_client_id",
+          "custom_oauth_client_secret_mask",
+          "has_custom_oauth_credentials",
+          "id_jag_config",
+          "install_inputs",
+          "install_summary",
+          "mcp_directory_server_uuid",
+          "name",
+          "sensitive_data_types",
+          "updated_at",
+          "url",
+          "uuid",
+          "warnings"
+        ],
+        "postRequestBody": {
+          "name": "Customize smoke connector",
+          "url": "https://example.invalid/customize-mcp",
+          "id_jag_config": null,
+          "attestations": []
+        },
+        "postResponseBody": {
+          "uuid": "91500056-4767-4dd5-9265-156a29a473be",
+          "name": "Customize smoke connector",
+          "url": "https://example.invalid/customize-mcp",
+          "created_at": "2026-06-25T12:33:36.918Z",
+          "updated_at": "2026-06-25T12:33:36.918Z",
+          "mcp_directory_server_uuid": null,
+          "custom_oauth_client_id": null,
+          "has_custom_oauth_credentials": false,
+          "custom_oauth_client_secret_mask": null,
+          "sensitive_data_types": null,
+          "id_jag_config": null,
+          "install_summary": null,
+          "install_inputs": null,
+          "warnings": []
+        },
+        "listResponseShape": {
+          "type": "array",
+          "length": 1,
+          "itemKeys": [
+            "created_at",
+            "custom_oauth_client_id",
+            "custom_oauth_client_secret_mask",
+            "has_custom_oauth_credentials",
+            "id_jag_config",
+            "install_inputs",
+            "install_summary",
+            "mcp_directory_server_uuid",
+            "name",
+            "sensitive_data_types",
+            "updated_at",
+            "url",
+            "uuid",
+            "warnings"
+          ]
+        },
+        "listItem": {
+          "uuid": "91500056-4767-4dd5-9265-156a29a473be",
+          "name": "Customize smoke connector",
+          "url": "https://example.invalid/customize-mcp",
+          "created_at": "2026-06-25T12:33:36.918Z",
+          "updated_at": "2026-06-25T12:33:36.918Z",
+          "mcp_directory_server_uuid": null,
+          "custom_oauth_client_id": null,
+          "has_custom_oauth_credentials": false,
+          "custom_oauth_client_secret_mask": null,
+          "sensitive_data_types": null,
+          "id_jag_config": null,
+          "install_summary": null,
+          "install_inputs": null,
+          "warnings": []
+        },
+        "bootstrapEventNames": [
+          "server_list",
+          "server_base",
+          "first_pass_complete",
+          "completed"
+        ],
+        "bootstrapServerListItem": {
+          "uuid": "91500056-4767-4dd5-9265-156a29a473be",
+          "name": "Customize smoke connector",
+          "url": "https://example.invalid/customize-mcp",
+          "custom_oauth_client_id": null,
+          "hasCustomOauthMaskKey": false,
+          "keys": [
+            "cai_flags",
+            "id_jag_config",
+            "name",
+            "url",
+            "uuid"
+          ]
+        },
+        "bootstrapServerBase": {
+          "uuid": "91500056-4767-4dd5-9265-156a29a473be",
+          "name": "Customize smoke connector",
+          "url": "https://example.invalid/customize-mcp",
+          "custom_oauth_client_id": null,
+          "hasCustomOauthMaskKey": false,
+          "keys": [
+            "allow_indexing",
+            "allowed_link_domains",
+            "authErrorSubtype",
+            "authErrorType",
+            "authProvenance",
+            "authStatus",
+            "cai_flags",
+            "connected",
+            "connectionError",
+            "custom_oauth_client_id",
+            "hasDesignImport",
+            "iconUrl",
+            "id_jag_config",
+            "instructions",
+            "isDirectoryServer",
+            "name",
+            "url",
+            "usedAuthentication",
+            "uuid"
+          ]
+        },
+        "cleanupStatus": 204,
+        "cleanupObserved": true,
+        "cleanupListStatus": 200,
+        "cleanupListContainsCreatedConnector": false
+      },
+      "oauthSubmit": {
+        "name": "Customize OAuth smoke connector",
+        "url": "https://example.invalid/customize-oauth-mcp",
+        "oauth": true,
+        "eventStartIndex": 7,
+        "eventCount": 7,
+        "eventMethods": [
+          "POST /api/organizations/00000000-0000-4000-8000-000000000000/mcp/remote_servers",
+          "GET /api/organizations/00000000-0000-4000-8000-000000000000/mcp/remote_servers",
+          "GET /api/organizations/00000000-0000-4000-8000-000000000000/mcp/v2/bootstrap",
+          "GET /api/organizations/00000000-0000-4000-8000-000000000000/mcp/v2/connectors",
+          "GET /api/organizations/00000000-0000-4000-8000-000000000000/mcp/remote_servers",
+          "DELETE /api/organizations/00000000-0000-4000-8000-000000000000/mcp/remote_servers/ab348437-3a11-419e-9a0a-03dc8f6771aa",
+          "GET /api/organizations/00000000-0000-4000-8000-000000000000/mcp/remote_servers"
+        ],
+        "dialogBeforeSubmit": {
+          "present": true,
+          "title": "Add custom connectorBETA",
+          "placeholders": [
+            "Name",
+            "Remote MCP server URL",
+            "OAuth Client ID (optional)",
+            "OAuth Client Secret (optional)"
+          ],
+          "submitDisabled": false,
+          "urlInvalid": null,
+          "advancedButton": {
+            "present": true,
+            "ariaLabel": null,
+            "ariaExpanded": null,
+            "ariaInvalid": null,
+            "placeholder": null,
+            "type": "button",
+            "disabled": false,
+            "text": "Advanced settings"
+          },
+          "cancelButton": {
+            "present": true,
+            "ariaLabel": null,
+            "ariaExpanded": null,
+            "ariaInvalid": null,
+            "placeholder": null,
+            "type": "button",
+            "disabled": false,
+            "text": "Cancel"
+          },
+          "addButton": {
+            "present": true,
+            "ariaLabel": null,
+            "ariaExpanded": null,
+            "ariaInvalid": null,
+            "placeholder": null,
+            "type": "submit",
+            "disabled": false,
+            "text": "Add"
+          },
+          "closeButton": {
+            "present": true,
+            "ariaLabel": "Close",
+            "ariaExpanded": null,
+            "ariaInvalid": null,
+            "placeholder": null,
+            "type": "button",
+            "disabled": false,
+            "text": ""
+          },
+          "errorPresent": false,
+          "errorText": "",
+          "advanced": {
+            "present": true,
+            "open": true,
+            "collapsed": false,
+            "opacity": "1",
+            "maxHeight": "80px",
+            "pointerEvents": "auto",
+            "inputPlaceholders": [
+              "OAuth Client ID (optional)",
+              "OAuth Client Secret (optional)"
+            ],
+            "visibleInputCount": 2
+          }
+        },
+        "dialogClosed": true,
+        "rowVisible": true,
+        "rowText": "Customize OAuth smoke connectorNeeds attention",
+        "detailText": "Customize OAuth smoke connectorReviewRemote MCP server at https://example.invalid/customize-oauth-mcp.Chat - Load tools exposed by this remote MCP server after it connects.Projects - Use the same custom connector created from Project context.Remote URL - https://example.invalid/customize-oauth-mcpStatusNeeds attentionAuth modeOAuthScopesRemote MCP server, Custom OAuth credentialsRemote MCP serverhttps://example.invalid/customize-oauth-mcp",
+        "detailAction": {
+          "present": true,
+          "ariaLabel": null,
+          "ariaExpanded": null,
+          "ariaInvalid": null,
+          "placeholder": null,
+          "type": "button",
+          "disabled": true,
+          "text": "Review"
+        },
+        "postObserved": true,
+        "listObserved": true,
+        "bootstrapObserved": true,
+        "connectorsListObserved": true,
+        "postStatus": 201,
+        "listStatus": 200,
+        "bootstrapStatus": 200,
+        "connectorsListStatus": 200,
+        "remoteServerId": "ab348437-3a11-419e-9a0a-03dc8f6771aa",
+        "postRequestKeys": [
+          "attestations",
+          "custom_oauth_client_id",
+          "custom_oauth_client_secret",
+          "id_jag_config",
+          "name",
+          "url"
+        ],
+        "postResponseKeys": [
+          "created_at",
+          "custom_oauth_client_id",
+          "custom_oauth_client_secret_mask",
+          "has_custom_oauth_credentials",
+          "id_jag_config",
+          "install_inputs",
+          "install_summary",
+          "mcp_directory_server_uuid",
+          "name",
+          "sensitive_data_types",
+          "updated_at",
+          "url",
+          "uuid",
+          "warnings"
+        ],
+        "postRequestBody": {
+          "name": "Customize OAuth smoke connector",
+          "url": "https://example.invalid/customize-oauth-mcp",
+          "custom_oauth_client_id": ":testClientId",
+          "custom_oauth_client_secret": "[redacted-credential]",
+          "id_jag_config": null,
+          "attestations": []
+        },
+        "postResponseBody": {
+          "uuid": "ab348437-3a11-419e-9a0a-03dc8f6771aa",
+          "name": "Customize OAuth smoke connector",
+          "url": "https://example.invalid/customize-oauth-mcp",
+          "created_at": "2026-06-25T12:33:37.098Z",
+          "updated_at": "2026-06-25T12:33:37.098Z",
+          "mcp_directory_server_uuid": null,
+          "custom_oauth_client_id": ":testClientId",
+          "has_custom_oauth_credentials": true,
+          "custom_oauth_client_secret_mask": "[redacted-credential]",
+          "sensitive_data_types": null,
+          "id_jag_config": null,
+          "install_summary": null,
+          "install_inputs": null,
+          "warnings": []
+        },
+        "listResponseShape": {
+          "type": "array",
+          "length": 1,
+          "itemKeys": [
+            "created_at",
+            "custom_oauth_client_id",
+            "custom_oauth_client_secret_mask",
+            "has_custom_oauth_credentials",
+            "id_jag_config",
+            "install_inputs",
+            "install_summary",
+            "mcp_directory_server_uuid",
+            "name",
+            "sensitive_data_types",
+            "updated_at",
+            "url",
+            "uuid",
+            "warnings"
+          ]
+        },
+        "listItem": {
+          "uuid": "ab348437-3a11-419e-9a0a-03dc8f6771aa",
+          "name": "Customize OAuth smoke connector",
+          "url": "https://example.invalid/customize-oauth-mcp",
+          "created_at": "2026-06-25T12:33:37.098Z",
+          "updated_at": "2026-06-25T12:33:37.098Z",
+          "mcp_directory_server_uuid": null,
+          "custom_oauth_client_id": null,
+          "has_custom_oauth_credentials": true,
+          "custom_oauth_client_secret_mask": null,
+          "sensitive_data_types": null,
+          "id_jag_config": null,
+          "install_summary": null,
+          "install_inputs": null,
+          "warnings": []
+        },
+        "bootstrapEventNames": [
+          "server_list",
+          "server_base",
+          "first_pass_complete",
+          "completed"
+        ],
+        "bootstrapServerListItem": {
+          "uuid": "ab348437-3a11-419e-9a0a-03dc8f6771aa",
+          "name": "Customize OAuth smoke connector",
+          "url": "https://example.invalid/customize-oauth-mcp",
+          "custom_oauth_client_id": null,
+          "hasCustomOauthMaskKey": false,
+          "keys": [
+            "cai_flags",
+            "id_jag_config",
+            "name",
+            "url",
+            "uuid"
+          ]
+        },
+        "bootstrapServerBase": {
+          "uuid": "ab348437-3a11-419e-9a0a-03dc8f6771aa",
+          "name": "Customize OAuth smoke connector",
+          "url": "https://example.invalid/customize-oauth-mcp",
+          "custom_oauth_client_id": null,
+          "hasCustomOauthMaskKey": false,
+          "keys": [
+            "allow_indexing",
+            "allowed_link_domains",
+            "authErrorSubtype",
+            "authErrorType",
+            "authProvenance",
+            "authStatus",
+            "cai_flags",
+            "connected",
+            "connectionError",
+            "custom_oauth_client_id",
+            "hasDesignImport",
+            "iconUrl",
+            "id_jag_config",
+            "instructions",
+            "isDirectoryServer",
+            "name",
+            "url",
+            "usedAuthentication",
+            "uuid"
+          ]
+        },
+        "cleanupStatus": 204,
+        "cleanupObserved": true,
+        "cleanupListStatus": 200,
+        "cleanupListContainsCreatedConnector": false
+      },
+      "fetchEvents": [
+        {
+          "method": "POST",
+          "url": "http://127.0.0.1:8997/api/organizations/00000000-0000-4000-8000-000000000000/mcp/remote_servers",
+          "path": "/api/organizations/00000000-0000-4000-8000-000000000000/mcp/remote_servers",
+          "status": 201,
+          "contentType": "application/json; charset=utf-8",
+          "requestBody": {
+            "name": "Customize smoke connector",
+            "url": "https://example.invalid/customize-mcp",
+            "id_jag_config": null,
+            "attestations": []
+          },
+          "requestBodyShape": {
+            "type": "object",
+            "keys": [
+              "attestations",
+              "id_jag_config",
+              "name",
+              "url"
+            ]
+          },
+          "responseBodyShape": {
+            "type": "object",
+            "keys": [
+              "created_at",
+              "custom_oauth_client_id",
+              "custom_oauth_client_secret_mask",
+              "has_custom_oauth_credentials",
+              "id_jag_config",
+              "install_inputs",
+              "install_summary",
+              "mcp_directory_server_uuid",
+              "name",
+              "sensitive_data_types",
+              "updated_at",
+              "url",
+              "uuid",
+              "warnings"
+            ]
+          },
+          "responseBody": {
+            "uuid": "91500056-4767-4dd5-9265-156a29a473be",
+            "name": "Customize smoke connector",
+            "url": "https://example.invalid/customize-mcp",
+            "created_at": "2026-06-25T12:33:36.918Z",
+            "updated_at": "2026-06-25T12:33:36.918Z",
+            "mcp_directory_server_uuid": null,
+            "custom_oauth_client_id": null,
+            "has_custom_oauth_credentials": false,
+            "custom_oauth_client_secret_mask": null,
+            "sensitive_data_types": null,
+            "id_jag_config": null,
+            "install_summary": null,
+            "install_inputs": null,
+            "warnings": []
+          }
+        },
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:8997/api/organizations/00000000-0000-4000-8000-000000000000/mcp/remote_servers",
+          "path": "/api/organizations/00000000-0000-4000-8000-000000000000/mcp/remote_servers",
+          "status": 200,
+          "contentType": "application/json; charset=utf-8",
+          "requestBody": null,
+          "requestBodyShape": null,
+          "responseBodyShape": {
+            "type": "array",
+            "length": 1,
+            "itemKeys": [
+              "created_at",
+              "custom_oauth_client_id",
+              "custom_oauth_client_secret_mask",
+              "has_custom_oauth_credentials",
+              "id_jag_config",
+              "install_inputs",
+              "install_summary",
+              "mcp_directory_server_uuid",
+              "name",
+              "sensitive_data_types",
+              "updated_at",
+              "url",
+              "uuid",
+              "warnings"
+            ]
+          },
+          "responseBody": [
+            {
+              "uuid": "91500056-4767-4dd5-9265-156a29a473be",
+              "name": "Customize smoke connector",
+              "url": "https://example.invalid/customize-mcp",
+              "created_at": "2026-06-25T12:33:36.918Z",
+              "updated_at": "2026-06-25T12:33:36.918Z",
+              "mcp_directory_server_uuid": null,
+              "custom_oauth_client_id": null,
+              "has_custom_oauth_credentials": false,
+              "custom_oauth_client_secret_mask": null,
+              "sensitive_data_types": null,
+              "id_jag_config": null,
+              "install_summary": null,
+              "install_inputs": null,
+              "warnings": []
+            }
+          ]
+        },
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:8997/api/organizations/00000000-0000-4000-8000-000000000000/mcp/v2/bootstrap",
+          "path": "/api/organizations/00000000-0000-4000-8000-000000000000/mcp/v2/bootstrap",
+          "status": 200,
+          "contentType": "text/event-stream; charset=utf-8",
+          "requestBody": null,
+          "requestBodyShape": null,
+          "responseBodyShape": null,
+          "responseBody": null,
+          "eventNames": [
+            "server_list",
+            "server_base",
+            "first_pass_complete",
+            "completed"
+          ],
+          "sseSummary": {
+            "eventNames": [
+              "server_list",
+              "server_base",
+              "first_pass_complete",
+              "completed"
+            ],
+            "serverListCount": 1,
+            "serverListNames": [
+              "Customize smoke connector"
+            ],
+            "serverListServers": [
+              {
+                "uuid": "91500056-4767-4dd5-9265-156a29a473be",
+                "name": "Customize smoke connector",
+                "url": "https://example.invalid/customize-mcp",
+                "custom_oauth_client_id": null,
+                "hasCustomOauthMaskKey": false,
+                "keys": [
+                  "cai_flags",
+                  "id_jag_config",
+                  "name",
+                  "url",
+                  "uuid"
+                ]
+              }
+            ],
+            "serverBases": [
+              {
+                "uuid": "91500056-4767-4dd5-9265-156a29a473be",
+                "name": "Customize smoke connector",
+                "url": "https://example.invalid/customize-mcp",
+                "custom_oauth_client_id": null,
+                "hasCustomOauthMaskKey": false,
+                "keys": [
+                  "allow_indexing",
+                  "allowed_link_domains",
+                  "authErrorSubtype",
+                  "authErrorType",
+                  "authProvenance",
+                  "authStatus",
+                  "cai_flags",
+                  "connected",
+                  "connectionError",
+                  "custom_oauth_client_id",
+                  "hasDesignImport",
+                  "iconUrl",
+                  "id_jag_config",
+                  "instructions",
+                  "isDirectoryServer",
+                  "name",
+                  "url",
+                  "usedAuthentication",
+                  "uuid"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:8997/api/organizations/00000000-0000-4000-8000-000000000000/mcp/remote_servers",
+          "path": "/api/organizations/00000000-0000-4000-8000-000000000000/mcp/remote_servers",
+          "status": 200,
+          "contentType": "application/json; charset=utf-8",
+          "requestBody": null,
+          "requestBodyShape": null,
+          "responseBodyShape": {
+            "type": "array",
+            "length": 1,
+            "itemKeys": [
+              "created_at",
+              "custom_oauth_client_id",
+              "custom_oauth_client_secret_mask",
+              "has_custom_oauth_credentials",
+              "id_jag_config",
+              "install_inputs",
+              "install_summary",
+              "mcp_directory_server_uuid",
+              "name",
+              "sensitive_data_types",
+              "updated_at",
+              "url",
+              "uuid",
+              "warnings"
+            ]
+          },
+          "responseBody": [
+            {
+              "uuid": "91500056-4767-4dd5-9265-156a29a473be",
+              "name": "Customize smoke connector",
+              "url": "https://example.invalid/customize-mcp",
+              "created_at": "2026-06-25T12:33:36.918Z",
+              "updated_at": "2026-06-25T12:33:36.918Z",
+              "mcp_directory_server_uuid": null,
+              "custom_oauth_client_id": null,
+              "has_custom_oauth_credentials": false,
+              "custom_oauth_client_secret_mask": null,
+              "sensitive_data_types": null,
+              "id_jag_config": null,
+              "install_summary": null,
+              "install_inputs": null,
+              "warnings": []
+            }
+          ]
+        },
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:8997/api/organizations/00000000-0000-4000-8000-000000000000/mcp/v2/connectors",
+          "path": "/api/organizations/00000000-0000-4000-8000-000000000000/mcp/v2/connectors",
+          "status": 200,
+          "contentType": "application/json; charset=utf-8",
+          "requestBody": null,
+          "requestBodyShape": null,
+          "responseBodyShape": {
+            "type": "object",
+            "keys": [
+              "connectors"
+            ]
+          },
+          "responseBody": {
+            "connectors": [
+              {
+                "id": "github-integration",
+                "name": "GitHub Integration",
+                "provider": "GitHub",
+                "category": "Web",
+                "description": "Connect your GitHub account to give Claude access to your repositories across Claude's products.",
+                "status": "connected",
+                "authMode": "oauth",
+                "scopes": [
+                  "Repository picker",
+                  "Branches",
+                  "Pull requests"
+                ],
+                "detailBullets": [
+                  "Chat - Attach files directly from a repo when asking Claude a question.",
+                  "Projects - Sync repository files into a Project so Claude always has your codebase as context.",
+                  "Claude Code - Select repositories, browse branches, and track pull requests in remote sessions.",
+                  "And more - Power repository selection across code review, admin settings, and other GitHub-backed features."
+                ],
+                "updatedAt": "2026-06-25T12:32:54.411Z",
+                "featured": true
+              },
+              {
+                "id": "connector-mqthgng1-4d2tb8",
+                "name": "Google Drive",
+                "provider": "Google",
+                "category": "Web",
+                "description": "Search, read, and reference project files stored in Google Drive.",
+                "status": "available",
+                "authMode": "oauth",
+                "scopes": [
+                  "Project context",
+                  "Drive files"
+                ],
+                "detailBullets": [
+                  "Chat - Attach connector context without sending external account credentials.",
+                  "Projects - Reference this source as project knowledge when an integration is added.",
+                  "Settings - Manage connection state from this workspace."
+                ],
+                "updatedAt": "2026-06-25T12:33:20.366Z",
+                "featured": false
+              },
+              {
+                "id": "connector-mqthgyf6-2h1fh9",
+                "name": "Slack",
+                "provider": "Slack",
+                "category": "Web",
+                "description": "Search messages, summarize channels, and bring team context into Claude.",
+                "status": "available",
+                "authMode": "oauth",
+                "scopes": [
+                  "Project context",
+                  "Slack messages"
+                ],
+                "detailBullets": [
+                  "Chat - Attach connector context without sending external account credentials.",
+                  "Projects - Reference this source as project knowledge when an integration is added.",
+                  "Settings - Manage connection state from this workspace."
+                ],
+                "updatedAt": "2026-06-25T12:33:34.582Z",
+                "featured": false
+              }
+            ]
+          }
+        },
+        {
+          "method": "DELETE",
+          "url": "http://127.0.0.1:8997/api/organizations/00000000-0000-4000-8000-000000000000/mcp/remote_servers/91500056-4767-4dd5-9265-156a29a473be",
+          "path": "/api/organizations/00000000-0000-4000-8000-000000000000/mcp/remote_servers/91500056-4767-4dd5-9265-156a29a473be",
+          "status": 204,
+          "contentType": "",
+          "requestBody": null,
+          "requestBodyShape": null,
+          "responseBodyShape": null,
+          "responseBody": null
+        },
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:8997/api/organizations/00000000-0000-4000-8000-000000000000/mcp/remote_servers",
+          "path": "/api/organizations/00000000-0000-4000-8000-000000000000/mcp/remote_servers",
+          "status": 200,
+          "contentType": "application/json; charset=utf-8",
+          "requestBody": null,
+          "requestBodyShape": null,
+          "responseBodyShape": {
+            "type": "array",
+            "length": 0,
+            "itemKeys": []
+          },
+          "responseBody": []
+        },
+        {
+          "method": "POST",
+          "url": "http://127.0.0.1:8997/api/organizations/00000000-0000-4000-8000-000000000000/mcp/remote_servers",
+          "path": "/api/organizations/00000000-0000-4000-8000-000000000000/mcp/remote_servers",
+          "status": 201,
+          "contentType": "application/json; charset=utf-8",
+          "requestBody": {
+            "name": "Customize OAuth smoke connector",
+            "url": "https://example.invalid/customize-oauth-mcp",
+            "custom_oauth_client_id": ":testClientId",
+            "custom_oauth_client_secret": "[redacted-credential]",
+            "id_jag_config": null,
+            "attestations": []
+          },
+          "requestBodyShape": {
+            "type": "object",
+            "keys": [
+              "attestations",
+              "custom_oauth_client_id",
+              "custom_oauth_client_secret",
+              "id_jag_config",
+              "name",
+              "url"
+            ]
+          },
+          "responseBodyShape": {
+            "type": "object",
+            "keys": [
+              "created_at",
+              "custom_oauth_client_id",
+              "custom_oauth_client_secret_mask",
+              "has_custom_oauth_credentials",
+              "id_jag_config",
+              "install_inputs",
+              "install_summary",
+              "mcp_directory_server_uuid",
+              "name",
+              "sensitive_data_types",
+              "updated_at",
+              "url",
+              "uuid",
+              "warnings"
+            ]
+          },
+          "responseBody": {
+            "uuid": "ab348437-3a11-419e-9a0a-03dc8f6771aa",
+            "name": "Customize OAuth smoke connector",
+            "url": "https://example.invalid/customize-oauth-mcp",
+            "created_at": "2026-06-25T12:33:37.098Z",
+            "updated_at": "2026-06-25T12:33:37.098Z",
+            "mcp_directory_server_uuid": null,
+            "custom_oauth_client_id": ":testClientId",
+            "has_custom_oauth_credentials": true,
+            "custom_oauth_client_secret_mask": "[redacted-credential]",
+            "sensitive_data_types": null,
+            "id_jag_config": null,
+            "install_summary": null,
+            "install_inputs": null,
+            "warnings": []
+          }
+        },
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:8997/api/organizations/00000000-0000-4000-8000-000000000000/mcp/remote_servers",
+          "path": "/api/organizations/00000000-0000-4000-8000-000000000000/mcp/remote_servers",
+          "status": 200,
+          "contentType": "application/json; charset=utf-8",
+          "requestBody": null,
+          "requestBodyShape": null,
+          "responseBodyShape": {
+            "type": "array",
+            "length": 1,
+            "itemKeys": [
+              "created_at",
+              "custom_oauth_client_id",
+              "custom_oauth_client_secret_mask",
+              "has_custom_oauth_credentials",
+              "id_jag_config",
+              "install_inputs",
+              "install_summary",
+              "mcp_directory_server_uuid",
+              "name",
+              "sensitive_data_types",
+              "updated_at",
+              "url",
+              "uuid",
+              "warnings"
+            ]
+          },
+          "responseBody": [
+            {
+              "uuid": "ab348437-3a11-419e-9a0a-03dc8f6771aa",
+              "name": "Customize OAuth smoke connector",
+              "url": "https://example.invalid/customize-oauth-mcp",
+              "created_at": "2026-06-25T12:33:37.098Z",
+              "updated_at": "2026-06-25T12:33:37.098Z",
+              "mcp_directory_server_uuid": null,
+              "custom_oauth_client_id": null,
+              "has_custom_oauth_credentials": true,
+              "custom_oauth_client_secret_mask": null,
+              "sensitive_data_types": null,
+              "id_jag_config": null,
+              "install_summary": null,
+              "install_inputs": null,
+              "warnings": []
+            }
+          ]
+        },
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:8997/api/organizations/00000000-0000-4000-8000-000000000000/mcp/v2/bootstrap",
+          "path": "/api/organizations/00000000-0000-4000-8000-000000000000/mcp/v2/bootstrap",
+          "status": 200,
+          "contentType": "text/event-stream; charset=utf-8",
+          "requestBody": null,
+          "requestBodyShape": null,
+          "responseBodyShape": null,
+          "responseBody": null,
+          "eventNames": [
+            "server_list",
+            "server_base",
+            "first_pass_complete",
+            "completed"
+          ],
+          "sseSummary": {
+            "eventNames": [
+              "server_list",
+              "server_base",
+              "first_pass_complete",
+              "completed"
+            ],
+            "serverListCount": 1,
+            "serverListNames": [
+              "Customize OAuth smoke connector"
+            ],
+            "serverListServers": [
+              {
+                "uuid": "ab348437-3a11-419e-9a0a-03dc8f6771aa",
+                "name": "Customize OAuth smoke connector",
+                "url": "https://example.invalid/customize-oauth-mcp",
+                "custom_oauth_client_id": null,
+                "hasCustomOauthMaskKey": false,
+                "keys": [
+                  "cai_flags",
+                  "id_jag_config",
+                  "name",
+                  "url",
+                  "uuid"
+                ]
+              }
+            ],
+            "serverBases": [
+              {
+                "uuid": "ab348437-3a11-419e-9a0a-03dc8f6771aa",
+                "name": "Customize OAuth smoke connector",
+                "url": "https://example.invalid/customize-oauth-mcp",
+                "custom_oauth_client_id": null,
+                "hasCustomOauthMaskKey": false,
+                "keys": [
+                  "allow_indexing",
+                  "allowed_link_domains",
+                  "authErrorSubtype",
+                  "authErrorType",
+                  "authProvenance",
+                  "authStatus",
+                  "cai_flags",
+                  "connected",
+                  "connectionError",
+                  "custom_oauth_client_id",
+                  "hasDesignImport",
+                  "iconUrl",
+                  "id_jag_config",
+                  "instructions",
+                  "isDirectoryServer",
+                  "name",
+                  "url",
+                  "usedAuthentication",
+                  "uuid"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:8997/api/organizations/00000000-0000-4000-8000-000000000000/mcp/v2/connectors",
+          "path": "/api/organizations/00000000-0000-4000-8000-000000000000/mcp/v2/connectors",
+          "status": 200,
+          "contentType": "application/json; charset=utf-8",
+          "requestBody": null,
+          "requestBodyShape": null,
+          "responseBodyShape": {
+            "type": "object",
+            "keys": [
+              "connectors"
+            ]
+          },
+          "responseBody": {
+            "connectors": [
+              {
+                "id": "github-integration",
+                "name": "GitHub Integration",
+                "provider": "GitHub",
+                "category": "Web",
+                "description": "Connect your GitHub account to give Claude access to your repositories across Claude's products.",
+                "status": "connected",
+                "authMode": "oauth",
+                "scopes": [
+                  "Repository picker",
+                  "Branches",
+                  "Pull requests"
+                ],
+                "detailBullets": [
+                  "Chat - Attach files directly from a repo when asking Claude a question.",
+                  "Projects - Sync repository files into a Project so Claude always has your codebase as context.",
+                  "Claude Code - Select repositories, browse branches, and track pull requests in remote sessions.",
+                  "And more - Power repository selection across code review, admin settings, and other GitHub-backed features."
+                ],
+                "updatedAt": "2026-06-25T12:32:54.411Z",
+                "featured": true
+              },
+              {
+                "id": "connector-mqthgng1-4d2tb8",
+                "name": "Google Drive",
+                "provider": "Google",
+                "category": "Web",
+                "description": "Search, read, and reference project files stored in Google Drive.",
+                "status": "available",
+                "authMode": "oauth",
+                "scopes": [
+                  "Project context",
+                  "Drive files"
+                ],
+                "detailBullets": [
+                  "Chat - Attach connector context without sending external account credentials.",
+                  "Projects - Reference this source as project knowledge when an integration is added.",
+                  "Settings - Manage connection state from this workspace."
+                ],
+                "updatedAt": "2026-06-25T12:33:20.366Z",
+                "featured": false
+              },
+              {
+                "id": "connector-mqthgyf6-2h1fh9",
+                "name": "Slack",
+                "provider": "Slack",
+                "category": "Web",
+                "description": "Search messages, summarize channels, and bring team context into Claude.",
+                "status": "available",
+                "authMode": "oauth",
+                "scopes": [
+                  "Project context",
+                  "Slack messages"
+                ],
+                "detailBullets": [
+                  "Chat - Attach connector context without sending external account credentials.",
+                  "Projects - Reference this source as project knowledge when an integration is added.",
+                  "Settings - Manage connection state from this workspace."
+                ],
+                "updatedAt": "2026-06-25T12:33:34.582Z",
+                "featured": false
+              }
+            ]
+          }
+        },
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:8997/api/organizations/00000000-0000-4000-8000-000000000000/mcp/remote_servers",
+          "path": "/api/organizations/00000000-0000-4000-8000-000000000000/mcp/remote_servers",
+          "status": 200,
+          "contentType": "application/json; charset=utf-8",
+          "requestBody": null,
+          "requestBodyShape": null,
+          "responseBodyShape": {
+            "type": "array",
+            "length": 1,
+            "itemKeys": [
+              "created_at",
+              "custom_oauth_client_id",
+              "custom_oauth_client_secret_mask",
+              "has_custom_oauth_credentials",
+              "id_jag_config",
+              "install_inputs",
+              "install_summary",
+              "mcp_directory_server_uuid",
+              "name",
+              "sensitive_data_types",
+              "updated_at",
+              "url",
+              "uuid",
+              "warnings"
+            ]
+          },
+          "responseBody": [
+            {
+              "uuid": "ab348437-3a11-419e-9a0a-03dc8f6771aa",
+              "name": "Customize OAuth smoke connector",
+              "url": "https://example.invalid/customize-oauth-mcp",
+              "created_at": "2026-06-25T12:33:37.098Z",
+              "updated_at": "2026-06-25T12:33:37.098Z",
+              "mcp_directory_server_uuid": null,
+              "custom_oauth_client_id": null,
+              "has_custom_oauth_credentials": true,
+              "custom_oauth_client_secret_mask": null,
+              "sensitive_data_types": null,
+              "id_jag_config": null,
+              "install_summary": null,
+              "install_inputs": null,
+              "warnings": []
+            }
+          ]
+        },
+        {
+          "method": "DELETE",
+          "url": "http://127.0.0.1:8997/api/organizations/00000000-0000-4000-8000-000000000000/mcp/remote_servers/ab348437-3a11-419e-9a0a-03dc8f6771aa",
+          "path": "/api/organizations/00000000-0000-4000-8000-000000000000/mcp/remote_servers/ab348437-3a11-419e-9a0a-03dc8f6771aa",
+          "status": 204,
+          "contentType": "",
+          "requestBody": null,
+          "requestBodyShape": null,
+          "responseBodyShape": null,
+          "responseBody": null
+        },
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:8997/api/organizations/00000000-0000-4000-8000-000000000000/mcp/remote_servers",
+          "path": "/api/organizations/00000000-0000-4000-8000-000000000000/mcp/remote_servers",
+          "status": 200,
+          "contentType": "application/json; charset=utf-8",
+          "requestBody": null,
+          "requestBodyShape": null,
+          "responseBodyShape": {
+            "type": "array",
+            "length": 0,
+            "itemKeys": []
+          },
+          "responseBody": []
+        }
+      ]
+    },
+    "customizeSkills": {
+      "location": "/customize/skills",
+      "heading": "Skills",
+      "activeCustomizeLink": "page",
+      "initialCategories": [
+        {
+          "present": true,
+          "text": "All",
+          "ariaLabel": null,
+          "ariaPressed": "true",
+          "disabled": false
+        },
+        {
+          "present": true,
+          "text": "Development",
+          "ariaLabel": null,
+          "ariaPressed": "false",
+          "disabled": false
+        },
+        {
+          "present": true,
+          "text": "Writing",
+          "ariaLabel": null,
+          "ariaPressed": "false",
+          "disabled": false
+        }
+      ],
+      "searchState": {
+        "query": "Code review",
+        "rowText": "Code reviewEnabled",
+        "visibleRows": [
+          "Code reviewEnabled"
+        ]
+      },
+      "dialogBeforeSubmit": {
+        "title": "Create skill",
+        "submit": {
+          "present": true,
+          "text": "Create skill",
+          "ariaLabel": null,
+          "ariaPressed": null,
+          "disabled": false
+        },
+        "placeholders": [
+          "Research notes",
+          "Describe when Claude should use this skill",
+          "Give Claude concrete rules to follow",
+          "Summarize a paper, Draft a PRD"
+        ]
+      },
+      "skillName": "Smoke research synthesis",
+      "skillCategory": "Research",
+      "rowVisible": true,
+      "rowText": "Smoke research synthesisEnabled",
+      "detailText": "Smoke research synthesisDisableCondense project interviews into sourced findings and open questions.InstructionsPreserve source boundaries, call out uncertainty, and separate findings from recommendations.Synthesize interviewsDraft findingsStatusEnabledCategoryResearchUpdatedJun 25",
+      "afterDisableButton": {
+        "present": true,
+        "text": "Enable",
+        "ariaLabel": null,
+        "ariaPressed": null,
+        "disabled": false
+      },
+      "afterEnableButton": {
+        "present": true,
+        "text": "Disable",
+        "ariaLabel": null,
+        "ariaPressed": null,
+        "disabled": false
+      },
+      "createObserved": true,
+      "disableObserved": true,
+      "enableObserved": true,
+      "createRequestKeys": [
+        "category",
+        "description",
+        "name",
+        "prompt",
+        "triggerExamples"
+      ],
+      "disableRequestKeys": [
+        "status"
+      ],
+      "enableRequestKeys": [
+        "status"
+      ],
+      "createResponseKeys": [
+        "category",
+        "description",
+        "featured",
+        "id",
+        "name",
+        "prompt",
+        "status",
+        "triggerExamples",
+        "updatedAt"
+      ],
+      "fetchEvents": [
+        {
+          "method": "POST",
+          "path": "/api/organizations/00000000-0000-4000-8000-000000000000/skills",
+          "status": 201,
+          "requestBody": {
+            "name": "Smoke research synthesis",
+            "category": "Research",
+            "description": "Condense project interviews into sourced findings and open questions.",
+            "prompt": "Preserve source boundaries, call out uncertainty, and separate findings from recommendations.",
+            "triggerExamples": [
+              "Synthesize interviews",
+              "Draft findings"
+            ]
+          },
+          "requestBodyShape": {
+            "type": "object",
+            "keys": [
+              "category",
+              "description",
+              "name",
+              "prompt",
+              "triggerExamples"
+            ]
+          },
+          "responseBody": {
+            "skill": {
+              "id": "skill-mqthh1gs-m0gy9f",
+              "name": "Smoke research synthesis",
+              "description": "Condense project interviews into sourced findings and open questions.",
+              "category": "Research",
+              "status": "enabled",
+              "prompt": "Preserve source boundaries, call out uncertainty, and separate findings from recommendations.",
+              "triggerExamples": [
+                "Synthesize interviews",
+                "Draft findings"
+              ],
+              "updatedAt": "2026-06-25T12:33:38.476Z",
+              "featured": false
+            }
+          },
+          "responseBodyShape": {
+            "type": "object",
+            "keys": [
+              "skill"
+            ]
+          }
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/organizations/00000000-0000-4000-8000-000000000000/skills/skill-mqthh1gs-m0gy9f",
+          "status": 200,
+          "requestBody": {
+            "status": "disabled"
+          },
+          "requestBodyShape": {
+            "type": "object",
+            "keys": [
+              "status"
+            ]
+          },
+          "responseBody": {
+            "skill": {
+              "id": "skill-mqthh1gs-m0gy9f",
+              "name": "Smoke research synthesis",
+              "description": "Condense project interviews into sourced findings and open questions.",
+              "category": "Research",
+              "status": "disabled",
+              "prompt": "Preserve source boundaries, call out uncertainty, and separate findings from recommendations.",
+              "triggerExamples": [
+                "Synthesize interviews",
+                "Draft findings"
+              ],
+              "updatedAt": "2026-06-25T12:33:38.537Z",
+              "featured": false
+            }
+          },
+          "responseBodyShape": {
+            "type": "object",
+            "keys": [
+              "skill"
+            ]
+          }
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/organizations/00000000-0000-4000-8000-000000000000/skills/skill-mqthh1gs-m0gy9f",
+          "status": 200,
+          "requestBody": {
+            "status": "enabled"
+          },
+          "requestBodyShape": {
+            "type": "object",
+            "keys": [
+              "status"
+            ]
+          },
+          "responseBody": {
+            "skill": {
+              "id": "skill-mqthh1gs-m0gy9f",
+              "name": "Smoke research synthesis",
+              "description": "Condense project interviews into sourced findings and open questions.",
+              "category": "Research",
+              "status": "enabled",
+              "prompt": "Preserve source boundaries, call out uncertainty, and separate findings from recommendations.",
+              "triggerExamples": [
+                "Synthesize interviews",
+                "Draft findings"
+              ],
+              "updatedAt": "2026-06-25T12:33:38.596Z",
+              "featured": false
+            }
+          },
+          "responseBodyShape": {
+            "type": "object",
+            "keys": [
+              "skill"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "safety": {
+    "credentialValuesPersisted": false,
+    "browserProfileDataPersisted": false,
+    "controlledPromptOrResponseMayBePersisted": true,
+    "omittedCredentialHeaderNames": []
+  }
+}

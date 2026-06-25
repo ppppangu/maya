@@ -1,0 +1,397 @@
+{
+  "source": "official-live-shape-only",
+  "title": "New chat - Claude",
+  "urlPath": "/new",
+  "headings": [
+    {
+      "tag": "h2",
+      "text": "Settings",
+      "rect": {
+        "x": 385,
+        "y": 89,
+        "w": 1,
+        "h": 1
+      },
+      "style": {
+        "color": "rgb(11, 11, 11)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "fontSize": "22px",
+        "fontWeight": "580",
+        "borderRadius": "0px"
+      }
+    },
+    {
+      "tag": "h3",
+      "text": "Memory",
+      "rect": {
+        "x": 590,
+        "y": 138,
+        "w": 61,
+        "h": 20
+      },
+      "style": {
+        "color": "rgb(11, 11, 11)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "fontSize": "15px",
+        "fontWeight": "600",
+        "borderRadius": "0px"
+      }
+    },
+    {
+      "tag": "h3",
+      "text": "Visuals",
+      "rect": {
+        "x": 590,
+        "y": 800,
+        "w": 53,
+        "h": 20
+      },
+      "style": {
+        "color": "rgb(11, 11, 11)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "fontSize": "15px",
+        "fontWeight": "600",
+        "borderRadius": "0px"
+      }
+    },
+    {
+      "tag": "h3",
+      "text": "Code execution and file creation",
+      "rect": {
+        "x": 590,
+        "y": 1101,
+        "w": 235,
+        "h": 20
+      },
+      "style": {
+        "color": "rgb(11, 11, 11)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "fontSize": "15px",
+        "fontWeight": "600",
+        "borderRadius": "0px"
+      }
+    }
+  ],
+  "controls": [
+    {
+      "tag": "button",
+      "role": null,
+      "aria": null,
+      "href": null,
+      "type": "button",
+      "placeholder": null,
+      "text": "General",
+      "rect": {
+        "x": 386,
+        "y": 172,
+        "w": 167,
+        "h": 32
+      },
+      "style": {
+        "color": "rgb(82, 81, 78)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "borderRadius": "8px"
+      }
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "aria": null,
+      "href": null,
+      "type": "button",
+      "placeholder": null,
+      "text": "Account",
+      "rect": {
+        "x": 386,
+        "y": 205,
+        "w": 167,
+        "h": 32
+      },
+      "style": {
+        "color": "rgb(82, 81, 78)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "borderRadius": "8px"
+      }
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "aria": null,
+      "href": null,
+      "type": "button",
+      "placeholder": null,
+      "text": "Privacy",
+      "rect": {
+        "x": 386,
+        "y": 238,
+        "w": 167,
+        "h": 32
+      },
+      "style": {
+        "color": "rgb(82, 81, 78)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "borderRadius": "8px"
+      }
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "aria": null,
+      "href": null,
+      "type": "button",
+      "placeholder": null,
+      "text": "Billing",
+      "rect": {
+        "x": 386,
+        "y": 271,
+        "w": 167,
+        "h": 32
+      },
+      "style": {
+        "color": "rgb(82, 81, 78)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "borderRadius": "8px"
+      }
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "aria": null,
+      "href": null,
+      "type": "button",
+      "placeholder": null,
+      "text": "Usage",
+      "rect": {
+        "x": 386,
+        "y": 304,
+        "w": 167,
+        "h": 32
+      },
+      "style": {
+        "color": "rgb(82, 81, 78)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "borderRadius": "8px"
+      }
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "aria": null,
+      "href": null,
+      "type": "button",
+      "placeholder": null,
+      "text": "Capabilities",
+      "rect": {
+        "x": 386,
+        "y": 337,
+        "w": 167,
+        "h": 32
+      },
+      "style": {
+        "color": "rgb(11, 11, 11)",
+        "backgroundColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+        "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "550",
+        "borderRadius": "8px"
+      }
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "aria": null,
+      "href": null,
+      "type": "button",
+      "placeholder": null,
+      "text": "Claude Code",
+      "rect": {
+        "x": 386,
+        "y": 370,
+        "w": 167,
+        "h": 32
+      },
+      "style": {
+        "color": "rgb(82, 81, 78)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "borderRadius": "8px"
+      }
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "aria": null,
+      "href": null,
+      "type": "button",
+      "placeholder": null,
+      "text": "Claude in Chrome",
+      "rect": {
+        "x": 386,
+        "y": 403,
+        "w": 167,
+        "h": 32
+      },
+      "style": {
+        "color": "rgb(82, 81, 78)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "borderRadius": "8px"
+      }
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "aria": null,
+      "href": null,
+      "type": "button",
+      "placeholder": null,
+      "text": "Skills",
+      "rect": {
+        "x": 386,
+        "y": 485,
+        "w": 167,
+        "h": 32
+      },
+      "style": {
+        "color": "rgb(82, 81, 78)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "borderRadius": "8px"
+      }
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "aria": null,
+      "href": null,
+      "type": "button",
+      "placeholder": null,
+      "text": "Connectors",
+      "rect": {
+        "x": 386,
+        "y": 518,
+        "w": 167,
+        "h": 32
+      },
+      "style": {
+        "color": "rgb(82, 81, 78)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "borderRadius": "8px"
+      }
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "aria": null,
+      "href": null,
+      "type": "button",
+      "placeholder": null,
+      "text": "Plugins",
+      "rect": {
+        "x": 386,
+        "y": 551,
+        "w": 167,
+        "h": 32
+      },
+      "style": {
+        "color": "rgb(82, 81, 78)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "borderRadius": "8px"
+      }
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null,
+      "text": "Customize",
+      "rect": {
+        "x": 386,
+        "y": 447,
+        "w": 167,
+        "h": 26
+      },
+      "style": {
+        "color": "rgb(137, 135, 129)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "fontSize": "12px",
+        "fontWeight": "400",
+        "borderRadius": "0px"
+      }
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "aria": null,
+      "href": "/customize/skills",
+      "type": null,
+      "placeholder": null,
+      "text": "Customize",
+      "rect": {
+        "x": 715,
+        "y": 1751,
+        "w": 65,
+        "h": 16
+      },
+      "style": {
+        "color": "rgb(24, 79, 149)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)",
+        "fontFamily": "\"Anthropic Sans\", system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "fontSize": "13px",
+        "fontWeight": "400",
+        "borderRadius": "2px"
+      }
+    }
+  ]
+}

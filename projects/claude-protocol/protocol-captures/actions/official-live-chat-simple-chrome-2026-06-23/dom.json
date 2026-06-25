@@ -1,0 +1,243 @@
+{
+  "source": "official-chrome-controlled-shape",
+  "scenario": "simple",
+  "state": "chat_simple_complete_dom_request_shape_sse_partial",
+  "route": "/new -> /chat/:conversationId",
+  "urlPathBeforeChat": "/new",
+  "urlPathAfterChat": "/chat/:conversationId",
+  "titleShape": "generated-title-omitted",
+  "transcript": {
+    "actionButtons": [
+      "action-bar-edit",
+      "action-bar-copy",
+      "action-bar-copy",
+      "action-bar-read-aloud",
+      "action-bar-retry"
+    ],
+    "assistantActionButtons": [
+      "action-bar-copy",
+      "action-bar-read-aloud",
+      "action-bar-retry"
+    ],
+    "messageLimitVisibleInDom": false,
+    "rawAssistantTextPersisted": false,
+    "rawPromptPersisted": false,
+    "rawToolInputOrResultPersisted": false,
+    "responseVisible": true,
+    "userActionButtons": [
+      "action-bar-edit",
+      "action-bar-copy"
+    ],
+    "userMessageVisible": true
+  },
+  "controls": [
+    {
+      "testid": "pin-sidebar-toggle",
+      "tag": "button",
+      "role": null,
+      "ariaShape": "Open sidebar",
+      "disabled": false,
+      "rect": {
+        "height": 24,
+        "width": 24,
+        "x": 14.13,
+        "y": 8
+      }
+    },
+    {
+      "testid": "chat-stale-nav-frame",
+      "tag": "div",
+      "role": null,
+      "ariaShape": null,
+      "disabled": false,
+      "rect": {
+        "height": 876,
+        "width": 1648.54,
+        "x": 48.79,
+        "y": 0
+      }
+    },
+    {
+      "testid": "chat-stale-nav-inert",
+      "tag": "div",
+      "role": null,
+      "ariaShape": null,
+      "disabled": false,
+      "rect": {
+        "height": 876,
+        "width": 1648.54,
+        "x": 48.79,
+        "y": 0
+      }
+    },
+    {
+      "testid": "page-header",
+      "tag": "header",
+      "role": null,
+      "ariaShape": null,
+      "disabled": false,
+      "rect": {
+        "height": 48,
+        "width": 1648.54,
+        "x": 48.79,
+        "y": 0
+      }
+    },
+    {
+      "testid": "chat-title-split",
+      "tag": "div",
+      "role": null,
+      "ariaShape": null,
+      "disabled": false,
+      "rect": {
+        "height": 28,
+        "width": 166,
+        "x": 60.79,
+        "y": 10
+      }
+    },
+    {
+      "testid": "user-message",
+      "tag": "div",
+      "role": null,
+      "ariaShape": null,
+      "disabled": false,
+      "rect": {
+        "height": 48.79,
+        "width": 580,
+        "x": 632.06,
+        "y": 98
+      }
+    },
+    {
+      "testid": null,
+      "tag": "button",
+      "role": null,
+      "ariaShape": "Retry",
+      "disabled": false,
+      "rect": {
+        "height": 32,
+        "width": 32,
+        "x": 1132.06,
+        "y": 160.79
+      }
+    },
+    {
+      "testid": "action-bar-edit",
+      "tag": "button",
+      "role": null,
+      "ariaShape": "Edit",
+      "disabled": false,
+      "rect": {
+        "height": 32,
+        "width": 32,
+        "x": 1164.06,
+        "y": 160.79
+      }
+    },
+    {
+      "testid": "action-bar-copy",
+      "tag": "button",
+      "role": null,
+      "ariaShape": "Copy",
+      "disabled": false,
+      "rect": {
+        "height": 32,
+        "width": 32,
+        "x": 1196.06,
+        "y": 160.79
+      }
+    },
+    {
+      "testid": "action-bar-copy",
+      "tag": "button",
+      "role": null,
+      "ariaShape": "Copy",
+      "disabled": false,
+      "rect": {
+        "height": 32,
+        "width": 32,
+        "x": 508.06,
+        "y": 316.79
+      }
+    },
+    {
+      "testid": "action-bar-read-aloud",
+      "tag": "button",
+      "role": null,
+      "ariaShape": "Read aloud",
+      "disabled": false,
+      "rect": {
+        "height": 32,
+        "width": 32,
+        "x": 540.06,
+        "y": 316.79
+      }
+    },
+    {
+      "testid": "action-bar-retry",
+      "tag": "button",
+      "role": null,
+      "ariaShape": "Retry",
+      "disabled": false,
+      "rect": {
+        "height": 32,
+        "width": 32,
+        "x": 636.06,
+        "y": 316.79
+      }
+    },
+    {
+      "testid": "chat-input",
+      "tag": "div",
+      "role": "textbox",
+      "ariaShape": "Write your prompt to Claude",
+      "disabled": false,
+      "rect": {
+        "height": 22.4,
+        "width": 716.67,
+        "x": 512.73,
+        "y": 762.94
+      }
+    },
+    {
+      "testid": "model-selector-dropdown",
+      "tag": "button",
+      "role": null,
+      "ariaShape": "Model: Opus 4.8 Max",
+      "disabled": false,
+      "rect": {
+        "height": 32,
+        "width": 128.32,
+        "x": 1021.07,
+        "y": 797.33
+      }
+    },
+    {
+      "testid": "wiggle-controls-actions",
+      "tag": "div",
+      "role": null,
+      "ariaShape": null,
+      "disabled": false,
+      "rect": {
+        "height": 48,
+        "width": 70.93,
+        "x": 1626.41,
+        "y": 0
+      }
+    },
+    {
+      "testid": "wiggle-controls-actions-share",
+      "tag": "button",
+      "role": null,
+      "ariaShape": null,
+      "disabled": false,
+      "rect": {
+        "height": 28,
+        "width": 58.93,
+        "x": 1626.41,
+        "y": 10
+      }
+    }
+  ]
+}

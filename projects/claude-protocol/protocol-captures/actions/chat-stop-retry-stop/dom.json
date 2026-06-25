@@ -1,0 +1,23 @@
+{
+  "expectedTranscript": {
+    "scenario": "stop",
+    "messageStatus": "complete",
+    "contentText": "This controlled stream stops early after a partial answer.",
+    "toolCards": 0,
+    "artifactCards": 0,
+    "choiceCard": false,
+    "markdownBlocks": {
+      "mermaidFence": false,
+      "codeFence": false,
+      "table": false
+    },
+    "messageLimit": true,
+    "stopReason": "max_tokens"
+  },
+  "officialBlocksObserved": [
+    "text",
+    "text",
+    "message_delta",
+    "message_limit"
+  ]
+}

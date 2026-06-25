@@ -1,0 +1,676 @@
+{
+  "id": "070-official-project-detail-actions-protocol",
+  "route": "/project/:projectId",
+  "surface": "Project detail actions and dialogs",
+  "capturedAt": "2026-06-20",
+  "privacyBoundary": {
+    "officialCredentialsPersisted": false,
+    "officialCookieOrStorageCopied": false,
+    "officialHeaderValuesCopied": false,
+    "officialRequestBodiesPersisted": false,
+    "officialResponseBodiesPersisted": false,
+    "projectIdentifiersPersisted": false,
+    "projectNamesOrDescriptionsPersisted": false,
+    "fileNamesPersisted": false
+  },
+  "viewport": {
+    "width": 1707,
+    "height": 876
+  },
+  "projectTopMenu": {
+    "rect": {
+      "height": 113,
+      "width": 129.8,
+      "x": 812.67,
+      "y": 154
+    },
+    "items": [
+      {
+        "text": "Edit details",
+        "rect": {
+          "height": 32,
+          "width": 121.8,
+          "x": 816.67,
+          "y": 158
+        }
+      },
+      {
+        "text": "Archive",
+        "rect": {
+          "height": 32,
+          "width": 121.8,
+          "x": 816.67,
+          "y": 199
+        }
+      },
+      {
+        "text": "Delete",
+        "rect": {
+          "height": 32,
+          "width": 121.8,
+          "x": 816.67,
+          "y": 231
+        }
+      }
+    ],
+    "networkRequests": []
+  },
+  "addContextMenu": {
+    "triggerAria": "Add files, connectors, and more",
+    "menus": [
+      {
+        "rect": {
+          "height": 282,
+          "width": 245.39,
+          "x": 282,
+          "y": 308
+        },
+        "items": [
+          {
+            "text": "Add files or photosCtrl+U",
+            "aria": "",
+            "rect": {
+              "height": 32,
+              "width": 237.39,
+              "x": 286,
+              "y": 312
+            }
+          },
+          {
+            "text": "Take a screenshot",
+            "aria": "",
+            "rect": {
+              "height": 32,
+              "width": 237.39,
+              "x": 286,
+              "y": 344
+            }
+          },
+          {
+            "text": "Add from GitHub",
+            "aria": "",
+            "rect": {
+              "height": 32,
+              "width": 237.39,
+              "x": 286,
+              "y": 376
+            }
+          },
+          {
+            "text": "Skills",
+            "aria": "",
+            "rect": {
+              "height": 32,
+              "width": 237.39,
+              "x": 286,
+              "y": 417
+            }
+          },
+          {
+            "text": "Add connector",
+            "aria": "",
+            "rect": {
+              "height": 32,
+              "width": 237.39,
+              "x": 286,
+              "y": 449
+            }
+          },
+          {
+            "text": "Add plugins...",
+            "aria": "",
+            "rect": {
+              "height": 32,
+              "width": 237.39,
+              "x": 286,
+              "y": 481
+            }
+          }
+        ]
+      }
+    ],
+    "allChildren": [
+      {
+        "role": "menuitem",
+        "text": "Add files or photosCtrl+U",
+        "rect": {
+          "height": 32,
+          "width": 237.39,
+          "x": 286,
+          "y": 312
+        }
+      },
+      {
+        "role": "menuitem",
+        "text": "Take a screenshot",
+        "rect": {
+          "height": 32,
+          "width": 237.39,
+          "x": 286,
+          "y": 344
+        }
+      },
+      {
+        "role": "menuitem",
+        "text": "Add from GitHub",
+        "rect": {
+          "height": 32,
+          "width": 237.39,
+          "x": 286,
+          "y": 376
+        }
+      },
+      {
+        "role": "menuitem",
+        "text": "Skills",
+        "rect": {
+          "height": 32,
+          "width": 237.39,
+          "x": 286,
+          "y": 417
+        }
+      },
+      {
+        "role": "menuitem",
+        "text": "Add connector",
+        "rect": {
+          "height": 32,
+          "width": 237.39,
+          "x": 286,
+          "y": 449
+        }
+      },
+      {
+        "role": "menuitem",
+        "text": "Add plugins...",
+        "rect": {
+          "height": 32,
+          "width": 237.39,
+          "x": 286,
+          "y": 481
+        }
+      },
+      {
+        "role": "menuitemcheckbox",
+        "text": "Research",
+        "rect": {
+          "height": 32,
+          "width": 237.39,
+          "x": 286,
+          "y": 522
+        }
+      },
+      {
+        "role": "menuitemcheckbox",
+        "text": "Web search",
+        "rect": {
+          "height": 32,
+          "width": 237.39,
+          "x": 286,
+          "y": 554
+        }
+      }
+    ],
+    "networkRequests": [
+      {
+        "method": "GET",
+        "url": "https://claude.ai/api/organizations/[uuid]/skills/list-skills",
+        "type": "Fetch"
+      },
+      {
+        "method": "GET",
+        "url": "https://claude.ai/api/organizations/[uuid]/projects/[uuid]",
+        "type": "Fetch"
+      },
+      {
+        "method": "GET",
+        "url": "https://claude.ai/api/organizations/[uuid]/mcp/v2/bootstrap",
+        "type": "EventSource"
+      }
+    ]
+  },
+  "editDetailsDialog": {
+    "dialog": {
+      "rect": {
+        "height": 352.8,
+        "width": 509.6,
+        "x": 598.87,
+        "y": 261.6
+      }
+    },
+    "controls": [
+      {
+        "tag": "h2",
+        "text": "Edit details",
+        "aria": "",
+        "placeholder": "",
+        "valuePresent": false,
+        "rect": {
+          "height": 25.48,
+          "width": 431.2,
+          "x": 622.39,
+          "y": 281.2
+        }
+      },
+      {
+        "tag": "button",
+        "text": "",
+        "aria": "Close",
+        "placeholder": "",
+        "valuePresent": false,
+        "rect": {
+          "height": 31.36,
+          "width": 31.36,
+          "x": 1061.43,
+          "y": 277.28
+        }
+      },
+      {
+        "tag": "label",
+        "text": "Name",
+        "aria": "",
+        "placeholder": "",
+        "valuePresent": false,
+        "rect": {
+          "height": 13.72,
+          "width": 462.56,
+          "x": 622.39,
+          "y": 320.4
+        }
+      },
+      {
+        "tag": "input",
+        "text": "",
+        "aria": "",
+        "placeholder": "",
+        "valuePresent": true,
+        "rect": {
+          "height": 31.36,
+          "width": 462.56,
+          "x": 622.39,
+          "y": 341.96
+        }
+      },
+      {
+        "tag": "label",
+        "text": "Description",
+        "aria": "",
+        "placeholder": "",
+        "valuePresent": false,
+        "rect": {
+          "height": 13.72,
+          "width": 462.56,
+          "x": 622.39,
+          "y": 389
+        }
+      },
+      {
+        "tag": "textarea",
+        "text": "",
+        "aria": "",
+        "placeholder": "",
+        "valuePresent": true,
+        "rect": {
+          "height": 133.28,
+          "width": 462.56,
+          "x": 622.39,
+          "y": 410.56
+        }
+      },
+      {
+        "tag": "button",
+        "text": "Cancel",
+        "aria": "",
+        "placeholder": "",
+        "valuePresent": false,
+        "rect": {
+          "height": 31.36,
+          "width": 69.53,
+          "x": 952.89,
+          "y": 559.52
+        }
+      },
+      {
+        "tag": "button",
+        "text": "Save",
+        "aria": "",
+        "placeholder": "",
+        "valuePresent": false,
+        "rect": {
+          "height": 31.36,
+          "width": 54.69,
+          "x": 1030.26,
+          "y": 559.52
+        }
+      }
+    ],
+    "notes": "Official Edit details edits only project name and description; instructions are separate."
+  },
+  "instructionsDialog": {
+    "dialog": {
+      "rect": {
+        "height": 499.8,
+        "width": 705.6,
+        "x": 500.87,
+        "y": 188.1
+      }
+    },
+    "labels": [
+      {
+        "aria": "",
+        "placeholder": "",
+        "tag": "h2",
+        "text": "Set project instructions"
+      },
+      {
+        "aria": "",
+        "placeholder": "",
+        "tag": "p",
+        "text": "Provide Claude with relevant instructions and information for chats within [project]. This will work alongside your profile instructions and the selected style in a chat."
+      },
+      {
+        "aria": "Set project instructions",
+        "placeholder": "Think step by step and show reasoning for complex problems. Use specific examples.",
+        "tag": "textarea",
+        "text": ""
+      },
+      {
+        "aria": "",
+        "placeholder": "",
+        "tag": "button",
+        "text": "Cancel"
+      },
+      {
+        "aria": "",
+        "placeholder": "",
+        "tag": "button",
+        "text": "Save instructions"
+      }
+    ],
+    "controls": [
+      {
+        "tag": "h2",
+        "text": "Set project instructions",
+        "aria": "",
+        "placeholder": "",
+        "valuePresent": false,
+        "rect": {
+          "height": 25.48,
+          "width": 658.56,
+          "x": 524.39,
+          "y": 207.7
+        }
+      },
+      {
+        "tag": "p",
+        "text": "Provide Claude with relevant instructions and information for chats within [project]. This will work alongside your profile instructions and the selected style in a chat.",
+        "aria": "",
+        "placeholder": "",
+        "valuePresent": false,
+        "rect": {
+          "height": 39.2,
+          "width": 658.56,
+          "x": 524.39,
+          "y": 237.1
+        }
+      },
+      {
+        "tag": "textarea",
+        "text": "Think step by step and show reasoning for complex problems. Use specific examples.",
+        "aria": "Set project instructions",
+        "placeholder": "Think step by step and show reasoning for complex problems. Use specific examples.",
+        "valuePresent": true,
+        "rect": {
+          "height": 313.6,
+          "width": 658.56,
+          "x": 524.39,
+          "y": 288.06
+        }
+      },
+      {
+        "tag": "button",
+        "text": "Cancel",
+        "aria": "",
+        "placeholder": "",
+        "valuePresent": false,
+        "rect": {
+          "height": 31.36,
+          "width": 69.53,
+          "x": 968.48,
+          "y": 633.02
+        }
+      },
+      {
+        "tag": "button",
+        "text": "Save instructions",
+        "aria": "",
+        "placeholder": "",
+        "valuePresent": false,
+        "rect": {
+          "height": 31.36,
+          "width": 137.1,
+          "x": 1045.85,
+          "y": 633.02
+        }
+      }
+    ]
+  },
+  "detailClickNetworkRequests": [
+    {
+      "method": "GET",
+      "urlPattern": "/api/organizations/[uuid]/projects/[uuid]",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "method": "GET",
+      "urlPattern": "/api/organizations/[uuid]/projects/[uuid]/accounts",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "method": "GET",
+      "urlPattern": "/api/account/raven_eligible",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "method": "GET",
+      "urlPattern": "/api/organizations/[uuid]/projects?include_harmony_projects=true&limit=200&creator_filter=is_creator",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "method": "GET",
+      "urlPattern": "/api/organizations/[uuid]/projects?include_harmony_projects=true&limit=200&creator_filter=is_not_creator",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "method": "GET",
+      "urlPattern": "/api/organizations/[uuid]/notification/preferences",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "method": "GET",
+      "urlPattern": "/api/organizations/[uuid]/projects_v2?limit=1&offset=0",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "method": "GET",
+      "urlPattern": "/api/organizations/[uuid]/mcp/remote_servers",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "method": "GET",
+      "urlPattern": "/api/organizations/[uuid]/projects/[uuid]/conversations_v2?limit=30&offset=0",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "method": "GET",
+      "urlPattern": "/api/organizations/[uuid]/shares",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "method": "GET",
+      "urlPattern": "/api/organizations/[uuid]/sync/github/auth",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "method": "GET",
+      "urlPattern": "/api/oauth/organizations/[uuid]/oauth_tokens?application_slug=xcode",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "method": "GET",
+      "urlPattern": "/api/organizations/[uuid]/projects/[uuid]/kb/stats",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "method": "GET",
+      "urlPattern": "/api/organizations/[uuid]/projects/[uuid]/docs",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "method": "GET",
+      "urlPattern": "/api/organizations/[uuid]/projects/[uuid]/syncs?calculate_size=false",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "method": "GET",
+      "urlPattern": "/api/organizations/[uuid]/projects/[uuid]/files",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "method": "GET",
+      "urlPattern": "/api/organizations/[uuid]/memory/settings",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "method": "GET",
+      "urlPattern": "/api/organizations/[uuid]/plugins/list-plugins?enabled_only=true",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "method": "POST",
+      "urlPattern": "/api/organizations/[uuid]/projects/[uuid]/sync",
+      "status": 202,
+      "type": "Fetch"
+    },
+    {
+      "method": "GET",
+      "urlPattern": "/api/organizations/[uuid]/projects/[uuid]",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "method": "GET",
+      "urlPattern": "/api/[uuid]/files/[uuid]/thumbnail",
+      "status": 200,
+      "type": "Image"
+    },
+    {
+      "method": "GET",
+      "urlPattern": "/api/[uuid]/files/[uuid]/thumbnail",
+      "status": 200,
+      "type": "Image"
+    },
+    {
+      "method": "GET",
+      "urlPattern": "/api/[uuid]/files/[uuid]/thumbnail",
+      "status": 200,
+      "type": "Image"
+    },
+    {
+      "method": "GET",
+      "urlPattern": "/api/[uuid]/files/[uuid]/thumbnail",
+      "status": 200,
+      "type": "Image"
+    },
+    {
+      "method": "GET",
+      "urlPattern": "/api/[uuid]/files/[uuid]/thumbnail",
+      "status": 200,
+      "type": "Image"
+    },
+    {
+      "method": "GET",
+      "urlPattern": "/api/[uuid]/files/[uuid]/thumbnail",
+      "status": 200,
+      "type": "Image"
+    },
+    {
+      "method": "GET",
+      "urlPattern": "/api/[uuid]/files/[uuid]/thumbnail",
+      "status": 200,
+      "type": "Image"
+    },
+    {
+      "method": "GET",
+      "urlPattern": "/api/[uuid]/files/[uuid]/thumbnail",
+      "status": 200,
+      "type": "Image"
+    },
+    {
+      "method": "GET",
+      "urlPattern": "/api/[uuid]/files/[uuid]/thumbnail",
+      "status": 200,
+      "type": "Image"
+    },
+    {
+      "method": "GET",
+      "urlPattern": "/api/[uuid]/files/[uuid]/thumbnail",
+      "status": 200,
+      "type": "Image"
+    },
+    {
+      "method": "GET",
+      "urlPattern": "/api/[uuid]/files/[uuid]/thumbnail",
+      "status": 200,
+      "type": "Image"
+    },
+    {
+      "method": "GET",
+      "urlPattern": "/api/[uuid]/files/[uuid]/thumbnail",
+      "status": 200,
+      "type": "Image"
+    },
+    {
+      "method": "GET",
+      "urlPattern": "/api/[uuid]/files/[uuid]/thumbnail",
+      "status": 200,
+      "type": "Image"
+    },
+    {
+      "method": "GET",
+      "urlPattern": "/api/[uuid]/files/[uuid]/thumbnail",
+      "status": 200,
+      "type": "Image"
+    },
+    {
+      "method": "GET",
+      "urlPattern": "/api/[uuid]/files/[uuid]/thumbnail",
+      "status": 200,
+      "type": "Image"
+    },
+    {
+      "method": "GET",
+      "urlPattern": "/api/[uuid]/files/[uuid]/thumbnail",
+      "status": 200,
+      "type": "Image"
+    }
+  ]
+}

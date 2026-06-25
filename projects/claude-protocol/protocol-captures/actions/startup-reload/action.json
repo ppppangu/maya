@@ -1,0 +1,45 @@
+{
+  "id": "startup-reload",
+  "surface": "workspace",
+  "route": "/new,/chats,/projects,/artifacts,/customize",
+  "action": "reload workspace startup fan-out",
+  "createdAt": "2026-06-22T22:51:03.885Z",
+  "source": "local-controlled-startup-reload",
+  "viewportMatrix": [
+    {
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "width": 900,
+      "height": 1100
+    },
+    {
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "safety": {
+    "credentialValuesPersisted": false,
+    "browserProfileDataPersisted": false,
+    "controlledPromptOrResponseMayBePersisted": true,
+    "omittedCredentialHeaderNames": []
+  },
+  "screenshot": {
+    "path": "projects/claude-protocol/protocol-captures/actions/startup-reload/screenshot.png",
+    "route": "/new,/chats,/projects,/artifacts,/customize",
+    "viewport": {
+      "width": 743,
+      "height": 569
+    },
+    "imageFormat": "png",
+    "source": "local-controlled-startup-reload",
+    "origin": "local-localhost-controlled",
+    "officialClaudeAi": false
+  },
+  "notes": "Controlled local reload/startup fan-out capture."
+}

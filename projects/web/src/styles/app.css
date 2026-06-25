@@ -1,0 +1,139 @@
+#root {
+  min-height: 100vh;
+}
+
+.maya-route-loading {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 14px;
+  padding: 24px;
+  color: rgb(55, 55, 52);
+  background: rgb(250, 247, 239);
+  font-family: "Anthropic Sans", system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.maya-route-loading p {
+  margin: 0;
+  color: rgb(92, 90, 84);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.maya-root-error-copy {
+  width: min(420px, calc(100vw - 48px));
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.maya-root-error-copy h1 {
+  margin: 0;
+  color: rgb(55, 55, 52);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 32px;
+}
+
+.maya-root-error-copy button {
+  min-width: 96px;
+  height: 36px;
+  border: 0;
+  border-radius: 8px;
+  padding: 0 16px;
+  color: rgb(255, 255, 255);
+  background: rgb(55, 55, 52);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  cursor: pointer;
+}
+
+.maya-root-error-copy button:hover {
+  background: rgb(35, 35, 33);
+}
+
+.maya-root-error-copy button:focus-visible {
+  outline: 2px solid rgb(55, 55, 52);
+  outline-offset: 3px;
+}
+
+.maya-route-loading-mark {
+  width: 34px;
+  height: 34px;
+  border: 2px solid rgba(55, 55, 52, 0.18);
+  border-top-color: rgb(55, 55, 52);
+  border-radius: 999px;
+  animation: maya-route-loading-spin 900ms linear infinite;
+}
+
+@keyframes maya-route-loading-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maya-route-loading-mark {
+    animation: none;
+  }
+}
+
+.maya-not-found-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  color: rgb(55, 55, 52);
+  background: rgb(250, 247, 239);
+  font-family: "Anthropic Sans", system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.maya-not-found-copy {
+  width: min(548px, calc(100vw - 48px));
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.maya-not-found-copy h2 {
+  margin: 0;
+  color: rgb(55, 55, 52);
+  font-family: "Anthropic Serif", Georgia, "Times New Roman", Times, serif;
+  font-size: 36px;
+  font-weight: 400;
+  line-height: 40px;
+}
+
+.maya-not-found-copy h3 {
+  margin: 0 0 8px;
+  color: rgb(123, 121, 116);
+  font-size: 16px;
+  font-weight: 430;
+  line-height: 22.4px;
+}
+
+.maya-not-found-copy a {
+  min-width: 126px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  padding: 0 18px;
+  color: rgb(255, 255, 255);
+  background: rgb(55, 55, 52);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 19.6px;
+  text-decoration: none;
+}
+
+.maya-not-found-copy a:hover {
+  background: rgb(35, 35, 33);
+}

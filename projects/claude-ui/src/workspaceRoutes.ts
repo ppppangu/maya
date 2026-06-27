@@ -85,6 +85,7 @@ export const workspaceCustomizeViewMeta: Record<WorkspaceCustomizeView, { href: 
   skills: { href: '/customize/skills', label: 'Skills' },
   connectors: { href: '/customize/connectors', label: 'Connectors' },
 };
+export const workspaceCustomizeViews = Object.keys(workspaceCustomizeViewMeta) as WorkspaceCustomizeView[];
 
 export const workspaceSettingsSectionHashes = {
   general: 'general',

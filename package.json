@@ -74,6 +74,7 @@
     "verify:ui-render-budget": "node tools/verify-ui-render-budget.mjs",
     "verify:ui-stories": "node tools/verify-ui-stories.mjs",
     "verify:ui-storybook-build": "pnpm --filter @maya/assistant-ui storybook:build",
+    "verify:ui-token-platform": "node tools/verify-ui-token-platform.mjs",
     "verify:ui-unit": "node tools/verify-ui-unit.mjs",
     "verify:ui-visual": "node tools/verify-ui-visual.mjs",
     "verify:workspace-boundaries": "node tools/verify-workspace-boundaries.mjs",

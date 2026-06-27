@@ -6,4 +6,7 @@ export default defineMain({
   core: {
     builder: '@storybook/builder-vite',
   },
+  docs: {
+    defaultName: 'Docs',
+  },
 });

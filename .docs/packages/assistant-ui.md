@@ -61,7 +61,7 @@ Prefer the lightest subentry that fits the use case. Public imports are exact; p
 | `@maya/assistant-ui` | Application shell wants the main public surface. | `AssistantSharedChatPage`, `AssistantSharedChatPageProps`, `AssistantWorkspace`, `AssistantWorkspaceArtifactsController`, `AssistantWorkspaceChatController`, `AssistantWorkspaceDirectoryController`, `AssistantWorkspaceGroupedProps`, `AssistantWorkspaceProjectsController`, `AssistantWorkspaceSettingsController`, `AssistantWorkspaceShellController`, `AuthEntry`, `AuthEntryProps` |
 | `@maya/assistant-ui/auth` | Render the auth entry screen. | `AuthEntry`, `AuthEntryProps` |
 | `@maya/assistant-ui/workspace` | Render the workspace shell or type grouped workspace controllers. | `AssistantWorkspace`, `AssistantWorkspaceArtifactsController`, `AssistantWorkspaceChatController`, `AssistantWorkspaceDirectoryController`, `AssistantWorkspaceGroupedProps`, `AssistantWorkspaceProjectsController`, `AssistantWorkspaceSettingsController`, `AssistantWorkspaceShellController`, `MaybePromise`, `Nullable`, `WorkspaceAccountSession`, `WorkspaceArtifactUpdateInput`, `WorkspaceArtifactVersion`, `WorkspaceAttachment`, `WorkspaceAttachmentEncoding`, `WorkspaceAttachmentUpload`, `WorkspaceCapabilities`, `WorkspaceChatPrivacySnapshot`, `WorkspaceCodeBranch`, `WorkspaceCodeRepository`, `WorkspaceConnector`, `WorkspaceConnectorCreateInput`, `WorkspaceDataExportReceipt`, `WorkspaceListItem`, `WorkspaceMessage`, `WorkspaceMessageErrorCode`, `WorkspaceMessageVersion`, `WorkspaceModel`, `WorkspacePlugin`, `WorkspacePluginCreateInput`, `WorkspaceProjectAccess`, `WorkspaceProjectAccessEntity`, `WorkspaceProjectAccessEntityKind`, `WorkspaceProjectCreateInput`, `WorkspaceProjectCustomConnectorCreateInput`, `WorkspaceProjectDirectoryCard`, `WorkspaceProjectDirectoryCardsBySection`, `WorkspaceProjectDirectoryConnectorCreateInput`, `WorkspaceProjectDirectorySection`, `WorkspaceProjectKnowledge`, `WorkspaceProjectKnowledgeCreateInput`, `WorkspaceProjectKnowledgeStats`, `WorkspaceProjectSortMode`, `WorkspaceProjectSyncSource`, `WorkspaceProjectSyncSourceType`, `WorkspaceProjectUpdateInput`, `WorkspaceSettingsActionId`, `WorkspaceSettingsActionReceipt`, `WorkspaceSettingsSection`, `WorkspaceSettingsSummary`, `WorkspaceSettingsUpdateInput`, `WorkspaceSharedChat`, `WorkspaceSkill`, `WorkspaceSkillCreateInput`, `WorkspaceStreamArtifact`, `WorkspaceStreamCitation`, `WorkspaceStreamCitationDetail`, `WorkspaceStreamCitationSource`, `WorkspaceStreamInteraction`, `WorkspaceStreamMessageLimit`, `WorkspaceStreamStopReason`, `WorkspaceStreamToolResult`, `WorkspaceStreamToolUse` |
-| `@maya/assistant-ui/routes` | Build workspace links, labels, route guards, and sidebar behavior outside the full workspace. | `WorkspaceCustomizeView`, `WorkspaceRoute`, `WorkspaceRouteCapabilities`, `WorkspaceRouteCapabilityKey`, `WorkspaceRouteMeta`, `WorkspaceSettingsRouteSection`, `WorkspaceSidebarPolicyContext`, `WorkspaceSidebarPreference`, `WorkspaceSidebarResolutionInput`, `WorkspaceSidebarSection`, `workspaceCustomizeViewFromPath`, `workspaceDesktopSidebarMinWidth`, `workspaceHasSettingsSectionLocation`, `workspaceHrefForCustomizeView`, `workspaceHrefForRoute`, `workspaceLabelForCustomizeView`, `workspaceLabelForRoute`, `workspaceMobileSidebarMaxWidth`, `workspaceMobileSidebarMediaQuery`, `workspacePrimaryRoutes`, `workspaceProductRoutes`, `workspaceResolveSidebarOpen`, `workspaceRouteEnabledByCapabilities`, `workspaceRouteFromPath`, `workspaceRouteMeta`, `workspaceRoutesForSidebarSection`, `workspaceSettingsPathForSection`, `workspaceSettingsRouteFromLocation`, `workspaceSettingsSectionFromLocation`, `workspaceSettingsSectionHashes`, `workspaceSettingsSectionRoutes`, `workspaceShouldCollapseSidebar`, `workspaceShouldForceClosedSidebar`, `workspaceSidebarCanPersistPreference`, `workspaceSidebarDefaultOpen`, `workspaceSidebarPreferenceFromBoolean`, `workspaceSidebarPreferenceStorageKey`, `workspaceSidebarPreferenceToBoolean` |
+| `@maya/assistant-ui/routes` | Build workspace links, labels, route guards, and sidebar behavior outside the full workspace. | `WorkspaceCustomizeView`, `WorkspaceRoute`, `WorkspaceRouteCapabilities`, `WorkspaceRouteCapabilityKey`, `WorkspaceRouteMeta`, `WorkspaceSettingsRouteSection`, `WorkspaceSidebarPolicyContext`, `WorkspaceSidebarPreference`, `WorkspaceSidebarResolutionInput`, `WorkspaceSidebarSection`, `workspaceCustomizeViewFromPath`, `workspaceCustomizeViews`, `workspaceDesktopSidebarMinWidth`, `workspaceHasSettingsSectionLocation`, `workspaceHrefForCustomizeView`, `workspaceHrefForRoute`, `workspaceLabelForCustomizeView`, `workspaceLabelForRoute`, `workspaceMobileSidebarMaxWidth`, `workspaceMobileSidebarMediaQuery`, `workspacePrimaryRoutes`, `workspaceProductRoutes`, `workspaceResolveSidebarOpen`, `workspaceRouteEnabledByCapabilities`, `workspaceRouteFromPath`, `workspaceRouteMeta`, `workspaceRoutesForSidebarSection`, `workspaceSettingsPathForSection`, `workspaceSettingsRouteFromLocation`, `workspaceSettingsSectionFromLocation`, `workspaceSettingsSectionHashes`, `workspaceSettingsSectionRoutes`, `workspaceShouldCollapseSidebar`, `workspaceShouldForceClosedSidebar`, `workspaceSidebarCanPersistPreference`, `workspaceSidebarDefaultOpen`, `workspaceSidebarPreferenceFromBoolean`, `workspaceSidebarPreferenceStorageKey`, `workspaceSidebarPreferenceToBoolean` |
 | `@maya/assistant-ui/share` | Render a shared-chat page or type shared-chat data. | `AssistantSharedChatPage`, `AssistantSharedChatPageProps`, `WorkspaceMessage`, `WorkspaceSharedChat` |
 | `@maya/assistant-ui/tokens` | Read JavaScript token data or a generated token manifest. | `AssistantUiTokenCategory`, `AssistantUiTokenManifestEntry`, `AssistantUiTokenMetadata`, `AssistantUiTokenVisibility`, `AssistantUiTokens`, `tokenManifest`, `tokenMetadata`, `tokens` |
 | `@maya/assistant-ui/composer` | Use the standalone message composer. | `Composer`, `ComposerProps` |
@@ -74,6 +74,22 @@ Prefer the lightest subentry that fits the use case. Public imports are exact; p
 | `@maya/assistant-ui/global.css` | Opt into font faces and document reset. | CSS asset |
 | `@maya/assistant-ui/tokens.css` | Import generated CSS variables. | CSS asset |
 | `@maya/assistant-ui/package.json` | Let tooling inspect package metadata. | Metadata asset |
+
+## Storybook Product Documentation
+
+Storybook is the package's product documentation and verification surface for visible states. It is not a second install guide or API matrix. The canonical package consumption guide remains this file, while Storybook shows how the public components behave across states, themes, keyboard paths, and host-owned data.
+
+The Storybook coverage matrix is machine-readable in `projects/claude-ui/stories/storyMetadata.ts` and is checked by `pnpm verify:ui-stories`. Every public package entry maps to a story contract:
+
+| Public surface | Storybook responsibility |
+| --- | --- |
+| Components such as `Composer`, `Transcript`, `Dialog`, `Menu`, `RouteList`, `SettingsDialog`, `AuthEntry`, and `AssistantSharedChatPage` | Show default, empty, loading, error, long-content, disabled, mobile, theme, and interaction states where they apply. |
+| `AssistantWorkspace` | Show grouped-controller compositions for route, shell, project, settings, artifact, long-list, contrast, and reduced-motion states. |
+| `@maya/assistant-ui/routes` | Show route labels and href helpers without exposing private route tables. |
+| `@maya/assistant-ui/tokens` | Render the token catalog and theme axes from `tokenManifest`, with motion and forced-colors listed as style behavior contracts. |
+| CSS entries | Explain scoped component CSS, generated token CSS, and global opt-in CSS behavior. |
+
+Storybook stories can use controls, `play` checks, visual scenarios, axe checks, and render budgets. Long-form installation, peer dependency, controller ownership, and package governance text should stay here so there is not a second prose source to keep in sync.
 
 ## Grouped Controllers
 
@@ -107,6 +123,22 @@ The UI package receives view models and emits callbacks. It does not fetch, pers
 
 Use public CSS variables as semantic `--aui-*` values. Component-private exact values may exist inside package CSS, but host themes should target public semantic variables only.
 
+The package also builds `dist/token-manifest.json` for tooling inside the published tarball. The public JavaScript entry is still `@maya/assistant-ui/tokens`; the JSON file mirrors the generated manifest so smoke tests and documentation gates can verify package contents.
+
+## Token Layers
+
+Token metadata is part of the package contract. Every manifest entry includes `name`, `cssVar`, `category`, `layer`, `role`, `usage`, `doNotUseFor`, `cssProperty`, `cssProperties`, `guidanceSource`, `themeAxis`, `changeLevel`, `status`, `introducedIn`, `fallback`, `owner`, `path`, `public`, `visibility`, selector, theme, and value fields.
+
+| Layer | Visibility | Use |
+| --- | --- | --- |
+| `semantic` | Public | App-wide semantic roles such as canvas, surface, text, border, focus, primary action, status, code, radius, font, and elevation. |
+| `component` | Public but scoped by role | Stable component-region tokens such as sidebar colors. These are public only for the named component region. |
+| `theme` | Internal | Raw appearance/color/contrast objects used to generate public variables. Hosts should not depend on internal object paths. |
+
+Public token names use `--aui-*` and are scoped to `.aui-root` or `.aui-root[...]` theme selectors. Host applications may override public semantic variables under their own `.aui-root` boundary, but should not override private selectors or create alternate unscoped `:root` definitions.
+
+Component CSS can keep exact private values for layout details that are not product theme API. Promote a value into `tokens/theme.ts` only when host applications are expected to theme it or when multiple public components need the same semantic role.
+
 Theme attributes:
 
 | Attribute | Meaning |
@@ -116,7 +148,24 @@ Theme attributes:
 | `data-resolved-theme` | Runtime result after resolving system preference. |
 | `data-color-theme` | Optional named product color theme. |
 | `data-high-contrast-dark` | Enables high-contrast dark adjustments. |
-| `data-motion` | Motion preference such as `default` or `reduced`. |
+| `data-motion` | Motion preference such as `system` or `reduced`; this affects interaction styling, not token value generation. |
+
+## Token Change Policy
+
+Token changes follow package API rules:
+
+| Change | Level |
+| --- | --- |
+| Value tuning for an existing public token without changing its semantic role | `patch` |
+| Adding a new public semantic or component token | `minor` |
+| Removing, renaming, or repurposing a public token role | `major` |
+| Marking a token as deprecated while keeping its value and documenting a replacement | `minor` |
+
+Initial public tokens are marked `minor` because they create stable theme API. Later value tuning for an existing public token is `patch`; adding a new public semantic or component token is `minor`; removing, renaming, or repurposing a public token is `major`.
+
+`changeLevel` describes the expected release impact for the current token entry. `themeAxis` identifies whether a value belongs to base variables, appearance, color theme, or contrast. `doNotUseFor` is required so consumers do not turn a narrow semantic token into a broad brand or layout escape hatch.
+
+Required gates verify `tokens.css`, `styles.css`, `token-manifest.json`, Storybook token catalog stories, and this documentation against `src/tokens/theme.ts`.
 
 ## SSR, Vite, And Next
 

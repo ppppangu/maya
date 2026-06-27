@@ -271,42 +271,16 @@ function normalizeRelativePath(filePath) {
 }
 
 async function generateTokenCss() {
-  const { tokens } = await loadTokenModule();
-  const light = tokens.theme?.light ?? tokens;
-  const dark = tokens.theme?.dark;
-  const colorThemes = tokens.colorTheme ?? {};
-  const rootTokens = {
-    color: light.color ?? tokens.color,
-    font: tokens.font,
-    radius: tokens.radius,
-    shadow: tokens.shadow,
-    sidebar: light.sidebar,
-  };
-  const lightVars = flattenTokens(rootTokens);
-  const darkVars = dark
-    ? flattenTokens({
-        color: dark.color,
-        font: tokens.font,
-        radius: tokens.radius,
-        shadow: dark.shadow,
-        sidebar: dark.sidebar,
-      })
-    : [];
-  const blocks = [cssBlock('.aui-root', lightVars)];
+  const { tokenManifest } = await loadTokenModule();
+  const groups = new Map();
 
-  if (darkVars.length) {
-    blocks.push(cssBlock('.aui-root[data-theme="dark"],\n.aui-root[data-theme="system"][data-resolved-theme="dark"]', darkVars));
+  for (const entry of tokenManifest) {
+    const vars = groups.get(entry.selector) ?? [];
+    vars.push([entry.name, entry.value]);
+    groups.set(entry.selector, vars);
   }
 
-  for (const [themeName, themeTokens] of Object.entries(colorThemes)) {
-    blocks.push(cssBlock(`.aui-root[data-color-theme="${themeName}"]`, flattenTokens({ color: themeTokens })));
-  }
-
-  if (tokens.highContrastDark) {
-    blocks.push(cssBlock('.aui-root[data-high-contrast-dark="true"][data-resolved-theme="dark"]', flattenTokens(tokens.highContrastDark)));
-  }
-
-  return `${blocks.join('\n\n')}\n`;
+  return `${[...groups.entries()].map(([selector, vars]) => cssBlock(selector, vars)).join('\n\n')}\n`;
 }
 
 async function generateTokenManifestJson() {
@@ -338,18 +312,6 @@ async function loadTokenModuleFromSource() {
   } finally {
     await rm(tempModulePath, { force: true });
   }
-}
-
-function flattenTokens(value, path = []) {
-  if (!value || typeof value !== 'object' || Array.isArray(value)) {
-    return [[`--aui-${path.map(kebabCase).join('-')}`, String(value)]];
-  }
-
-  return Object.entries(value).flatMap(([key, child]) => flattenTokens(child, [...path, key]));
-}
-
-function kebabCase(value) {
-  return value.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`).replace(/^-/, '');
 }
 
 function cssBlock(selector, vars) {

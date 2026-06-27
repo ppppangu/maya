@@ -1179,14 +1179,14 @@ function checkStyleTokens(styles, tokenSource) {
     true,
     styles.includes('Official Claude Web sidebar evidence, 2026-06-23') && styles.includes('collapsed 48.7917px') && styles.includes('authenticated sample 287.33px'),
   );
-  compareEquals('styles.sidebar.openWidth', '288px', cssVariable(styles, '--aui-sidebar-open-width'));
-  compareApprox('styles.sidebar.collapsedWidth', 49, cssNumber(cssVariable(styles, '--aui-sidebar-collapsed-width')), 0.25);
+  compareEquals('styles.sidebar.openWidth', '288px', cssVariable(styles, '--_aui-sidebar-open-width'));
+  compareApprox('styles.sidebar.collapsedWidth', 49, cssNumber(cssVariable(styles, '--_aui-sidebar-collapsed-width')), 0.25);
   compareEquals('tokens.sidebar.background', true, tokenSource.includes("bg: '#f8f8f6'"));
   compareEquals('tokens.sidebar.border', true, tokenSource.includes("border: 'rgba(31, 31, 30, 0.15)'"));
   compareEquals('tokens.sidebar.control', true, tokenSource.includes("control: '#52514e'"));
-  compareEquals('styles.sidebar.mobileOpenerLayer', '45', cssVariable(styles, '--aui-sidebar-mobile-opener-layer'));
-  compareEquals('styles.sidebar.mobileScrimLayer', '110', cssVariable(styles, '--aui-sidebar-mobile-scrim-layer'));
-  compareEquals('styles.sidebar.mobileDrawerLayer', '111', cssVariable(styles, '--aui-sidebar-mobile-drawer-layer'));
+  compareEquals('styles.sidebar.mobileOpenerLayer', '45', cssVariable(styles, '--_aui-sidebar-mobile-opener-layer'));
+  compareEquals('styles.sidebar.mobileScrimLayer', '110', cssVariable(styles, '--_aui-sidebar-mobile-scrim-layer'));
+  compareEquals('styles.sidebar.mobileDrawerLayer', '111', cssVariable(styles, '--_aui-sidebar-mobile-drawer-layer'));
   compareEquals('styles.sidebar.mobileCoveredMainPointerEvents', 'none', cssPropertyForSelector(styles, '.aui-workspace-main[data-mobile-drawer-covered="true"]', 'pointer-events'));
   compareEquals('styles.sidebar.groupByButtonWidth', '24px', cssPropertyForSelector(styles, '.aui-side-recent-header button', 'width'));
   compareEquals('styles.sidebar.groupByButtonHeight', '24px', cssPropertyForSelector(styles, '.aui-side-recent-header button', 'height'));
@@ -1197,8 +1197,8 @@ function checkStyleTokens(styles, tokenSource) {
   compareEquals(
     'styles.sidebar.mobileDrawerCoversChatTopbar',
     true,
-    cssNumber(cssVariable(styles, '--aui-sidebar-mobile-scrim-layer')) > cssZIndexForSelector(styles, '.aui-chat-detail-topbar') &&
-      cssNumber(cssVariable(styles, '--aui-sidebar-mobile-drawer-layer')) > cssNumber(cssVariable(styles, '--aui-sidebar-mobile-scrim-layer')),
+    cssNumber(cssVariable(styles, '--_aui-sidebar-mobile-scrim-layer')) > cssZIndexForSelector(styles, '.aui-chat-detail-topbar') &&
+      cssNumber(cssVariable(styles, '--_aui-sidebar-mobile-drawer-layer')) > cssNumber(cssVariable(styles, '--_aui-sidebar-mobile-scrim-layer')),
   );
   compareEquals(
     'styles.sidebar.anthropiconsFontFace',
@@ -1334,7 +1334,7 @@ function checkSidebarImplementation(assistantWorkspace, workspacePage, styles, p
       !assistantWorkspace.includes('`/customize/${'),
   );
   compareEquals('implementation.mobile.drawerOpener', true, assistantWorkspace.includes('aui-mobile-sidebar-opener'));
-  compareEquals('implementation.mobile.scrimStartsAfterDrawer', true, styles.includes('left: min(var(--aui-sidebar-open-width), 86vw)'));
+  compareEquals('implementation.mobile.scrimStartsAfterDrawer', true, styles.includes('left: min(var(--_aui-sidebar-open-width), 86vw)'));
   compareEquals(
     'implementation.mobile.drawerModeSingleSource',
     true,
@@ -1384,8 +1384,8 @@ function checkSidebarImplementation(assistantWorkspace, workspacePage, styles, p
   compareEquals(
     'implementation.mobile.drawerLayersUseTokens',
     true,
-    styles.includes('z-index: var(--aui-sidebar-mobile-scrim-layer)') &&
-      styles.includes('z-index: var(--aui-sidebar-mobile-drawer-layer)') &&
+    styles.includes('z-index: var(--_aui-sidebar-mobile-scrim-layer)') &&
+      styles.includes('z-index: var(--_aui-sidebar-mobile-drawer-layer)') &&
       styles.includes('.aui-side-nav[data-mobile-hidden="true"]'),
   );
 }

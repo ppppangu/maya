@@ -2,6 +2,8 @@ import type { ComposerProps } from '../src/composer';
 import type { DialogProps } from '../src/dialog';
 import type { MenuProps } from '../src/menu';
 import type { RouteListItem, RouteListProps } from '../src/route-list';
+import type { AuthEntryProps } from '../src/auth';
+import type { AssistantSharedChatPageProps } from '../src/share';
 import type {
   SettingsAccountSession,
   SettingsActionId,
@@ -42,6 +44,15 @@ export const storyAction = <Arguments extends unknown[] = unknown[]>(label: stri
   (...args: Arguments) => {
     console.info(`[assistant-ui story] ${label}`, ...args);
   };
+
+export const authEntryProps: AuthEntryProps = {
+  email: 'maya@example.com',
+  onContinueEmail: storyAction('auth:continue-email'),
+  onContinueGoogle: storyAction('auth:continue-google'),
+  onContinueSso: storyAction('auth:continue-sso'),
+  onDownloadDesktop: storyAction('auth:download-desktop'),
+  onEmailChange: storyAction<[string]>('auth:email-change'),
+};
 
 export const settingsSummary: SettingsSummary = {
   aiPoweredArtifactsEnabled: true,
@@ -211,6 +222,42 @@ export const baseMessages: TranscriptMessage[] = [
     activeVersionIndex: 1,
   },
 ];
+
+export const sharedChatPageProps: AssistantSharedChatPageProps = {
+  loading: false,
+  messages: baseMessages,
+  onNewChat: storyAction('shared:new-chat'),
+  onOpenOriginal: storyAction('shared:open-original'),
+  sharedChat: {
+    createdAt: storyTimestamp,
+    id: 'shared-story',
+    title: 'Component-library release audit',
+    updatedAt: storyTimestamp,
+    url: 'https://example.test/share/shared-story',
+  },
+};
+
+export const revokedSharedChatPageProps: AssistantSharedChatPageProps = {
+  ...sharedChatPageProps,
+  messages: [],
+  sharedChat: {
+    ...sharedChatPageProps.sharedChat!,
+    revokedAt: storyTimestamp,
+  },
+};
+
+export const loadingSharedChatPageProps: AssistantSharedChatPageProps = {
+  loading: true,
+  messages: [],
+  onNewChat: storyAction('shared:new-chat'),
+};
+
+export const errorSharedChatPageProps: AssistantSharedChatPageProps = {
+  error: 'This link is unavailable or the shared chat was deleted.',
+  loading: false,
+  messages: [],
+  onNewChat: storyAction('shared:new-chat'),
+};
 
 export const messageStateMessages: TranscriptMessage[] = [
   ...baseMessages,

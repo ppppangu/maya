@@ -100,7 +100,7 @@
     position: fixed;
     top: 8px;
     left: 14px;
-    z-index: var(--aui-sidebar-mobile-opener-layer);
+    z-index: var(--_aui-sidebar-mobile-opener-layer);
     width: 24px;
     height: 24px;
     border: 0;
@@ -120,8 +120,8 @@
     top: 0;
     right: 0;
     bottom: 0;
-    left: min(var(--aui-sidebar-open-width), 86vw);
-    z-index: var(--aui-sidebar-mobile-scrim-layer);
+    left: min(var(--_aui-sidebar-open-width), 86vw);
+    z-index: var(--_aui-sidebar-mobile-scrim-layer);
     border: 0;
     display: block;
     padding: 0;
@@ -131,8 +131,8 @@
   .aui-side-nav {
     position: fixed;
     inset: 0 auto 0 0;
-    z-index: var(--aui-sidebar-mobile-drawer-layer);
-    width: min(var(--aui-sidebar-open-width), 86vw);
+    z-index: var(--_aui-sidebar-mobile-drawer-layer);
+    width: min(var(--_aui-sidebar-open-width), 86vw);
     box-shadow: var(--aui-shadow-popover-soft);
     transform: translateX(-100%);
     transition: transform 0.18s ease;
@@ -143,16 +143,16 @@
   }
 
   .aui-workspace.is-sidebar-open .aui-side-nav {
-    width: min(var(--aui-sidebar-open-width), 86vw);
+    width: min(var(--_aui-sidebar-open-width), 86vw);
     transform: translateX(0);
   }
 
   .aui-workspace.is-sidebar-open .aui-side-list > .aui-side-link:first-child {
-    width: min(271.333px, calc(min(var(--aui-sidebar-open-width), 86vw) - 17px));
+    width: min(271.333px, calc(min(var(--_aui-sidebar-open-width), 86vw) - 17px));
   }
 
   .aui-workspace.is-sidebar-open .aui-side-list > .aui-side-link:not(:first-child) {
-    width: min(261.333px, calc(min(var(--aui-sidebar-open-width), 86vw) - 27px));
+    width: min(261.333px, calc(min(var(--_aui-sidebar-open-width), 86vw) - 27px));
   }
 
   .aui-workspace-main {

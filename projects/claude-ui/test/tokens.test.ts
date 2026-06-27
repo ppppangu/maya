@@ -8,11 +8,22 @@ describe('assistant UI tokens', () => {
     const keys = new Set<string>();
     for (const entry of tokenManifest) {
       expect(entry.name).toMatch(/^--aui-[a-z0-9-]+$/);
+      expect(entry.cssVar).toBe(entry.name);
       expect(entry.selector).toContain('.aui-root');
-      expect(entry.description).toContain('token');
+      expect(entry.cssProperties).toContain(entry.cssProperty);
+      expect(entry.description.length).toBeGreaterThan(20);
+      expect(entry.doNotUseFor.length).toBeGreaterThan(16);
       expect(entry.fallback).not.toHaveLength(0);
+      expect(entry.guidanceSource).toBe('explicit');
+      expect(entry.introducedIn).toMatch(/^\d+\.\d+\.\d+/);
+      expect(entry.role.length).toBeGreaterThan(8);
+      expect(entry.usage.length).toBeGreaterThan(16);
       expect(entry.value).not.toHaveLength(0);
       expect(['color', 'font', 'radius', 'shadow', 'sidebar']).toContain(entry.category);
+      expect(['patch', 'minor', 'major']).toContain(entry.changeLevel);
+      expect(['semantic', 'component', 'theme']).toContain(entry.layer);
+      expect(['stable', 'internal', 'deprecated']).toContain(entry.status);
+      expect(['none', 'appearance', 'colorTheme', 'contrast']).toContain(entry.themeAxis);
       expect(['public', 'internal']).toContain(entry.visibility);
 
       const key = `${entry.selector}:${entry.theme}:${entry.name}`;
@@ -31,25 +42,32 @@ describe('assistant UI tokens', () => {
     expect(manifestNames).toContain('--aui-shadow-panel');
     expect(manifestNames).toContain('--aui-sidebar-bg');
 
-    expect(tokens.theme.light.color.canvas).toBe(tokens.color.canvas);
-    expect((tokenMetadata as { color: { canvas: { public: boolean; fallback: string } } }).color.canvas).toMatchObject({
+    expect(tokens.sidebar.bg).toBe('#f8f8f6');
+    expect(tokenMetadata.color.canvas).toMatchObject({
       fallback: tokens.color.canvas,
       public: true,
+      role: 'Application canvas',
     });
   });
 
-  it('marks nested raw theme tokens as internal while exposing theme overrides through semantic variables', () => {
-    const internalThemeEntry = tokenManifest.find((entry) => entry.path.join('.') === 'color.border' && entry.theme === 'dark');
+  it('represents theme overrides through manifest entries without exporting raw theme objects', () => {
+    const darkThemeEntry = tokenManifest.find((entry) => entry.path.join('.') === 'color.border' && entry.theme === 'dark');
     const highContrastEntry = tokenManifest.find((entry) => entry.theme === 'high-contrast-dark' && entry.name === '--aui-color-border');
 
-    expect(internalThemeEntry).toMatchObject({
+    expect('theme' in tokens).toBe(false);
+    expect('colorTheme' in tokens).toBe(false);
+    expect('highContrastDark' in tokens).toBe(false);
+    expect(darkThemeEntry).toMatchObject({
       name: '--aui-color-border',
       public: true,
+      status: 'stable',
+      themeAxis: 'appearance',
       visibility: 'public',
     });
     expect(highContrastEntry).toMatchObject({
       selector: '.aui-root[data-high-contrast-dark="true"][data-resolved-theme="dark"]',
       theme: 'high-contrast-dark',
+      themeAxis: 'contrast',
     });
   });
 });

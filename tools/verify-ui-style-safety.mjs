@@ -116,8 +116,8 @@ function collectCustomProperties(file) {
     const propertyName = match[2];
     const index = match.index + match[1].length;
 
-    if (!propertyName.startsWith('--aui-')) {
-      failures.push(`${formatLocation(file, index)} declares non-aui custom property ${propertyName}`);
+    if (!isAssistantUiCustomProperty(propertyName)) {
+      failures.push(`${formatLocation(file, index)} declares non-assistant-ui custom property ${propertyName}`);
       continue;
     }
 
@@ -131,8 +131,8 @@ function collectCustomProperties(file) {
     const propertyName = match[1];
     const index = match.index + match[0].indexOf(propertyName);
 
-    if (!propertyName.startsWith('--aui-')) {
-      failures.push(`${formatLocation(file, index)} references non-aui custom property ${propertyName}`);
+    if (!isAssistantUiCustomProperty(propertyName)) {
+      failures.push(`${formatLocation(file, index)} references non-assistant-ui custom property ${propertyName}`);
       continue;
     }
 
@@ -469,6 +469,10 @@ function findDeclarationName(css, index) {
 
 function normalizeColor(value) {
   return value.toLowerCase().replace(/\s+/g, ' ').trim();
+}
+
+function isAssistantUiCustomProperty(propertyName) {
+  return propertyName.startsWith('--aui-') || propertyName.startsWith('--_aui-');
 }
 
 function stripCommentsPreserveLines(css) {

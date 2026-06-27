@@ -1,37 +1,32 @@
 #!/usr/bin/env node
 
 import fs from 'node:fs';
+import { mkdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import ts from 'typescript';
 
 const workspaceRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const packageRoot = path.join(workspaceRoot, 'projects', 'claude-ui');
 const reportPath = path.join(workspaceRoot, '.tmp', 'reports', 'ui-stories.json');
+const packageJson = JSON.parse(fs.readFileSync(path.join(packageRoot, 'package.json'), 'utf8'));
+const metadataPath = path.join(packageRoot, 'stories', 'storyMetadata.ts');
 const requiredFixtureExports = [
+  'authEntryProps',
   'composerProps',
   'dialogProps',
+  'errorSharedChatPageProps',
+  'loadingSharedChatPageProps',
   'menuProps',
   'models',
+  'revokedSharedChatPageProps',
   'routeListProps',
   'settingsDialogProps',
   'settingsSummary',
+  'sharedChatPageProps',
   'transcriptProps',
   'createWorkspaceProps',
 ];
-const requiredStoryTargets = [
-  'Composer',
-  'Transcript',
-  'Dialog',
-  'Menu',
-  'RouteList',
-  'SettingsDialog',
-  'AssistantWorkspace',
-  'empty',
-  'loading',
-  'error',
-  'long',
-];
-
 const checks = [];
 const storyFiles = listFiles(path.join(packageRoot, 'stories'), (filePath) => /\.stories\.(?:ts|tsx)$/.test(filePath));
 const storyDataPath = firstExistingPath(
@@ -45,30 +40,175 @@ const previewSource = readOptional(previewPath);
 const storyDataSource = readOptional(storyDataPath);
 const storySources = storyFiles.map((filePath) => ({ filePath, source: fs.readFileSync(filePath, 'utf8') }));
 const combinedStoryText = storySources.map((story) => story.source).join('\n');
-const coverageText = `${storyDataSource}\n${combinedStoryText}`;
+const metadata = await loadTypeScriptModule(metadataPath);
+const publicStoryCoverage = metadata.publicStoryCoverage ?? [];
+const storyExports = collectStoryExports(storySources);
+const storyIds = collectStoryIds(storySources);
+const packageSpecifiers = Object.keys(packageJson.exports ?? {}).map((exportKey) => packageSpecifier(packageJson.name, exportKey));
+const metadataSpecifiers = publicStoryCoverage.map((entry) => entry.specifier);
 
 check('storybook.react-vite-configured', mainSource.includes("@storybook/react-vite") && mainSource.includes("stories"));
+check('storybook.autodocs-configured', previewSource.includes("tags: ['autodocs']") && previewSource.includes('toc: true'));
+check('storybook.stable-story-sort', previewSource.includes('storySort') && previewSource.includes('Product Docs') && previewSource.includes('Token Platform'));
 check('storybook.dist-css-imports', ['../dist/global.css', '../dist/styles.css', '../dist/tokens.css'].every((needle) => previewSource.includes(needle)));
 check('storybook.theme-globals', ['light', 'dark', 'system', 'highContrastDark', 'reducedMotion'].every((needle) => previewSource.includes(needle)));
 check('storybook.aui-root-decorator', previewSource.includes('className="aui-root"') && previewSource.includes('data-theme') && previewSource.includes('data-resolved-theme'));
+check('storybook.product-doc-files', ['ProductDocs.stories.tsx', 'TokenPlatform.stories.tsx', 'storyMetadata.ts'].every((fileName) => fileExists(path.join(packageRoot, 'stories', fileName))));
+check('storybook.public-specifier-coverage', sameMembers(packageSpecifiers, metadataSpecifiers), {
+  actual: metadataSpecifiers,
+  expected: packageSpecifiers,
+});
+
 for (const exportName of requiredFixtureExports) {
   check(`story-data.exports.${exportName}`, new RegExp(`export\\s+(?:const|function)\\s+${exportName}\\b`).test(storyDataSource));
 }
-for (const target of requiredStoryTargets) {
-  check(`story-coverage.${target}`, new RegExp(target, 'i').test(coverageText));
+
+for (const entry of publicStoryCoverage) {
+  const entryPrefix = `story-metadata.${slug(entry.specifier)}`;
+  const storyFilePath = path.join(packageRoot, 'stories', entry.storyFile);
+  const source = readOptional(storyFilePath);
+
+  check(`${entryPrefix}.story-file-exists`, Boolean(source), { storyFile: entry.storyFile });
+  check(`${entryPrefix}.owner`, typeof entry.owner === 'string' && entry.owner.length > 0);
+  check(`${entryPrefix}.usage`, typeof entry.usage === 'string' && entry.usage.length > 16);
+  check(`${entryPrefix}.host-responsibilities`, Array.isArray(entry.hostResponsibilities) && entry.hostResponsibilities.length > 0);
+  check(`${entryPrefix}.states`, Array.isArray(entry.states) && entry.states.length >= minimumStateCount(entry.kind), {
+    states: entry.states,
+  });
+  check(`${entryPrefix}.gates`, Array.isArray(entry.gates) && entry.gates.includes('docs'), { gates: entry.gates });
+  check(`${entryPrefix}.docs-story-id-present`, storyIds.has(entry.docsStory), { docsStory: entry.docsStory });
+
+  for (const storyName of entry.stories ?? []) {
+    check(`${entryPrefix}.story.${storyName}`, storyExports.get(entry.storyFile)?.has(storyName), {
+      storyFile: entry.storyFile,
+      storyName,
+    });
+  }
+  if (entry.kind === 'component') {
+    check(`${entryPrefix}.controls`, (entry.stories ?? []).some((storyName) => storyHasControls(source, storyName)), {
+      storyFile: entry.storyFile,
+      stories: entry.stories,
+    });
+  }
+  if (entry.gates?.includes('interaction')) {
+    const storiesWithPlay = (entry.stories ?? []).filter((storyName) => storyHasPlay(source, storyName));
+    check(`${entryPrefix}.interaction-play`, storiesWithPlay.length > 0, {
+      storyFile: entry.storyFile,
+      storiesWithPlay,
+    });
+  }
+
+  for (const state of entry.states ?? []) {
+    check(`${entryPrefix}.state.${slug(state.label)}.shape`, typeof state.label === 'string' && typeof state.story === 'string', { state });
+    check(`${entryPrefix}.state.${slug(state.label)}.story`, storyExports.get(entry.storyFile)?.has(state.story), {
+      storyFile: entry.storyFile,
+      state,
+    });
+    if (/(?:escape close|focus restore|keyboard roving)/i.test(state.label)) {
+      check(`${entryPrefix}.state.${slug(state.label)}.has-play`, storyHasPlay(source, state.story), {
+        storyFile: entry.storyFile,
+        state,
+      });
+    }
+  }
 }
 
+for (const group of metadata.scenarioGroups ?? []) {
+  const groupPrefix = `scenario-group.${slug(group.id)}`;
+  check(`${groupPrefix}.purpose`, typeof group.purpose === 'string' && group.purpose.length > 24);
+  check(`${groupPrefix}.gates`, Array.isArray(group.gates) && group.gates.includes('docs'), { gates: group.gates });
+  for (const storyName of group.stories ?? []) {
+    check(`${groupPrefix}.story.${storyName}`, [...storyExports.values()].some((exportsForFile) => exportsForFile.has(storyName)), {
+      storyName,
+    });
+  }
+}
+
+check(
+  'storybook.product-docs.describe-single-source',
+  combinedStoryText.includes('Long-form') &&
+    combinedStoryText.includes('canonicalAssistantUiDocsPath') &&
+    metadata.canonicalAssistantUiDocsPath === '.docs/packages/assistant-ui.md',
+);
+check('storybook.token-platform.uses-manifest', readOptional(path.join(packageRoot, 'stories', 'TokenPlatform.stories.tsx')).includes('tokenManifest'));
+check('storybook.no-forbidden-legacy-docs', !/\b(public-types|components\/public|AssistantWorkspaceProps|facade|compat(?:ibility)?)\b/i.test(combinedStoryText));
+
 writeAndExit({
-  schemaVersion: 1,
+  schemaVersion: 2,
   ok: checks.every((item) => item.ok),
   storyFiles: storyFiles.map(relativeToRoot),
+  publicSpecifiers: packageSpecifiers,
+  metadataSpecifiers,
   requiredFixtureExports,
-  requiredStoryTargets,
   checks,
 });
 
-function check(name, ok, details = {}) {
-  checks.push({ name, ok: Boolean(ok), ...details });
+async function loadTypeScriptModule(filePath) {
+  const outDir = path.join(workspaceRoot, '.tmp', 'reports', 'tool-modules');
+  await mkdir(outDir, { recursive: true });
+  const tempPath = path.join(outDir, `story-metadata-${process.pid}-${Date.now()}.mjs`);
+  const source = fs.readFileSync(filePath, 'utf8');
+  const transpiled = ts.transpileModule(source, {
+    compilerOptions: {
+      module: ts.ModuleKind.ES2022,
+      target: ts.ScriptTarget.ES2022,
+    },
+    fileName: filePath,
+  });
+
+  await writeFile(tempPath, transpiled.outputText);
+  try {
+    return await import(`${pathToFileURL(tempPath).href}?loaded=${Date.now()}`);
+  } finally {
+    await rm(tempPath, { force: true });
+  }
+}
+
+function collectStoryExports(stories) {
+  const result = new Map();
+  for (const story of stories) {
+    const names = new Set();
+    for (const match of story.source.matchAll(/export\s+const\s+([A-Z][A-Za-z0-9_]*)\s*:/g)) {
+      names.add(match[1]);
+    }
+    result.set(path.basename(story.filePath), names);
+  }
+  return result;
+}
+
+function collectStoryIds(stories) {
+  const result = new Set();
+  for (const story of stories) {
+    const title = story.source.match(/title:\s*['"]([^'"]+)['"]/)?.[1];
+    if (!title) continue;
+    for (const match of story.source.matchAll(/export\s+const\s+([A-Z][A-Za-z0-9_]*)\s*:/g)) {
+      result.add(`${toStorybookIdPart(title)}--${toStorybookIdPart(match[1])}`);
+    }
+  }
+  return result;
+}
+
+function storyHasControls(source, storyName) {
+  const block = storyExportBlock(source, storyName);
+  return /\bargTypes\s*:/.test(block) && /\bargs\s*:/.test(block);
+}
+
+function storyHasPlay(source, storyName) {
+  return /\bplay\s*:/.test(storyExportBlock(source, storyName));
+}
+
+function storyExportBlock(source, storyName) {
+  const start = source.indexOf(`export const ${storyName}:`);
+  if (start < 0) return '';
+  const next = source.indexOf('\nexport const ', start + 1);
+  return source.slice(start, next < 0 ? source.length : next);
+}
+
+function minimumStateCount(kind) {
+  if (kind === 'component') return 4;
+  if (kind === 'composition') return 3;
+  if (kind === 'token') return 3;
+  return 1;
 }
 
 function readOptional(filePath) {
@@ -88,6 +228,27 @@ function listFiles(directory, predicate) {
   });
 }
 
+function fileExists(filePath) {
+  return fs.existsSync(filePath);
+}
+
+function packageSpecifier(packageName, exportKey) {
+  if (exportKey === '.') return packageName;
+  return `${packageName}/${exportKey.slice(2)}`;
+}
+
+function sameMembers(actual, expected) {
+  return sameArray([...actual].sort(), [...expected].sort());
+}
+
+function sameArray(actual, expected) {
+  return actual.length === expected.length && actual.every((value, index) => value === expected[index]);
+}
+
+function check(name, ok, details = {}) {
+  checks.push({ name, ok: Boolean(ok), ...details });
+}
+
 function writeAndExit(report) {
   fs.mkdirSync(path.dirname(reportPath), { recursive: true });
   fs.writeFileSync(reportPath, `${JSON.stringify(report, null, 2)}\n`);
@@ -97,4 +258,16 @@ function writeAndExit(report) {
 
 function relativeToRoot(filePath) {
   return path.relative(workspaceRoot, filePath).replaceAll(path.sep, '/');
+}
+
+function slug(value) {
+  return value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+function toStorybookIdPart(value) {
+  return value
+    .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
+    .replace(/[^A-Za-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+    .toLowerCase();
 }

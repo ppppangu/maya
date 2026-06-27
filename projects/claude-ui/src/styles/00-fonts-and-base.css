@@ -56,6 +56,20 @@
   }
 }
 
+@media (forced-colors: active) {
+  .aui-root {
+    forced-color-adjust: auto;
+  }
+
+  .aui-root :where(button, a, input, textarea, select, [tabindex]:not([tabindex="-1"])):focus-visible {
+    outline-color: Highlight;
+  }
+
+  .aui-root :where(.aui-popover, .aui-dialog, .aui-route-item, .aui-composer, .aui-settings-dialog) {
+    border-color: CanvasText;
+  }
+}
+
 .aui-visually-hidden {
   position: absolute;
   width: 1px;

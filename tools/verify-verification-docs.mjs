@@ -85,6 +85,7 @@ function checkPackageScripts() {
   compareEquals('package.verifyUiUnit.command', 'node tools/verify-ui-unit.mjs', packageJson.scripts?.['verify:ui-unit']);
   compareEquals('package.verifyUiStories.command', 'node tools/verify-ui-stories.mjs', packageJson.scripts?.['verify:ui-stories']);
   compareEquals('package.verifyUiStorybookBuild.command', 'pnpm --filter @maya/assistant-ui storybook:build', packageJson.scripts?.['verify:ui-storybook-build']);
+  compareEquals('package.verifyUiTokenPlatform.command', 'node tools/verify-ui-token-platform.mjs', packageJson.scripts?.['verify:ui-token-platform']);
   compareEquals('package.verifyUiVisual.command', 'node tools/verify-ui-visual.mjs', packageJson.scripts?.['verify:ui-visual']);
   compareEquals('package.verifyUiA11y.command', 'node tools/verify-ui-a11y.mjs', packageJson.scripts?.['verify:ui-a11y']);
   compareEquals('package.verifyUiBundleBudget.command', 'node tools/verify-ui-bundle-budget.mjs', packageJson.scripts?.['verify:ui-bundle-budget']);
@@ -138,6 +139,7 @@ function checkGateSequences() {
   compareIncludes('gate.packageBoundaryBuilt.copyAssetsCheck', gateSequences['package-boundary-built'] ?? [], 'node projects/claude-ui/scripts/copy-assets.mjs --check');
   compareIncludes('gate.packageBoundaryBuilt.stripOutputMarkers', gateSequences['package-boundary-built'] ?? [], 'node projects/claude-ui/scripts/strip-output-markers.mjs --check');
   compareIncludes('gate.packageBoundaryBuilt.styleSafety', gateSequences['package-boundary-built'] ?? [], 'node tools/verify-ui-style-safety.mjs');
+  compareIncludes('gate.packageBoundaryBuilt.tokenPlatform', gateSequences['package-boundary-built'] ?? [], 'node tools/verify-ui-token-platform.mjs');
   compareIncludes('gate.docsDx.docsStructure', gateSequences['docs-dx'] ?? [], 'node tools/verify-docs-structure.mjs');
   compareIncludes('gate.docsDx.docsApiParity', gateSequences['docs-dx'] ?? [], 'node tools/verify-docs-api-parity.mjs');
   compareIncludes('gate.docsDx.capabilityMap', gateSequences['docs-dx'] ?? [], 'node tools/verify-agent-capability-map.mjs');
@@ -211,7 +213,7 @@ function checkVerificationGuide() {
     '`pnpm build` builds the protocol, UI, web, and backend packages',
     '`pnpm verify` builds the publishable packages and then runs `pnpm verify:built`',
     '`pnpm verify:full` runs `pnpm build`, web/UI bundle budgets, UI render budgets, and then `pnpm verify:built`',
-    '`pnpm verify:built` includes UI unit, story coverage, Storybook build, visual matrix, a11y, bundle, and render gates',
+    '`pnpm verify:built` includes UI unit, story coverage, token platform, Storybook build, visual matrix, a11y, bundle, and render gates',
     '`pnpm release:gate` runs a frozen install, early clean/source-boundary gates, package build and boundary checks',
     'It intentionally does not run `evidence:*` capture scripts or visual evidence refresh smokes',
     '`pnpm evidence:visual` refreshes the Chat, Projects, Customize, and Settings browser visual smoke evidence',

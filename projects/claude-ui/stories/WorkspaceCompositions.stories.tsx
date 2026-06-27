@@ -10,7 +10,14 @@ import {
 
 const meta = {
   title: 'Assistant UI/Workspace Compositions',
+  tags: ['autodocs', 'docs', 'visual-critical', 'a11y-critical', 'render-critical'],
   parameters: {
+    docs: {
+      description: {
+        component:
+          'Workspace composition stories exercise grouped controllers across route, shell, project, settings, artifact, loading, error, long-list, contrast, and reduced-motion states.',
+      },
+    },
     layout: 'fullscreen',
   },
 } satisfies Meta;
@@ -190,6 +197,12 @@ export const ReducedMotionCodeWorkspace: Story = {
         },
         shell: {
           route: 'code',
+        },
+        settings: {
+          settings: {
+            ...settingsSummary,
+            motion: 'reduced',
+          },
         },
       })}
     />

@@ -1,21 +1,21 @@
 .aui-workspace {
   /* Official Claude Web sidebar evidence, 2026-06-23: `/new` expanded 288px, collapsed 48.7917px; `/projects` authenticated sample 287.33px; bg #f8f8f6, border rgba(31,31,30,.15). */
-  --aui-sidebar-open-width: 288px;
-  --aui-sidebar-collapsed-width: 48.7917px;
-  --aui-sidebar-section-header-height: 21.6667px;
-  --aui-sidebar-section-bottom-compensation: 6.3333px;
-  --aui-sidebar-mobile-opener-layer: 45;
-  --aui-sidebar-mobile-scrim-layer: 110;
-  --aui-sidebar-mobile-drawer-layer: 111;
+  --_aui-sidebar-open-width: 288px;
+  --_aui-sidebar-collapsed-width: 48.7917px;
+  --_aui-sidebar-section-header-height: 21.6667px;
+  --_aui-sidebar-section-bottom-compensation: 6.3333px;
+  --_aui-sidebar-mobile-opener-layer: 45;
+  --_aui-sidebar-mobile-scrim-layer: 110;
+  --_aui-sidebar-mobile-drawer-layer: 111;
   min-height: 100vh;
   display: grid;
-  grid-template-columns: var(--aui-sidebar-collapsed-width) minmax(0, 1fr);
+  grid-template-columns: var(--_aui-sidebar-collapsed-width) minmax(0, 1fr);
   background: var(--aui-color-canvas);
   color: var(--aui-color-ink);
 }
 
 .aui-workspace.is-sidebar-open {
-  grid-template-columns: var(--aui-sidebar-open-width) minmax(0, 1fr);
+  grid-template-columns: var(--_aui-sidebar-open-width) minmax(0, 1fr);
 }
 
 .aui-workspace.is-incognito {
@@ -52,7 +52,7 @@
   left: 0;
   top: 0;
   z-index: 10;
-  width: var(--aui-sidebar-collapsed-width);
+  width: var(--_aui-sidebar-collapsed-width);
   min-height: 100vh;
   height: 100vh;
   display: flex;
@@ -67,7 +67,7 @@
 }
 
 .aui-workspace.is-sidebar-open .aui-side-nav {
-  width: var(--aui-sidebar-open-width);
+  width: var(--_aui-sidebar-open-width);
 }
 
 .aui-side-top {
@@ -541,7 +541,7 @@
 
 .aui-side-section {
   padding-top: 14px;
-  padding-bottom: var(--aui-sidebar-section-bottom-compensation);
+  padding-bottom: var(--_aui-sidebar-section-bottom-compensation);
 }
 
 .aui-side-section p {
@@ -558,7 +558,7 @@
 .aui-side-section-heading button,
 .aui-side-section-toggle {
   width: 100%;
-  min-height: var(--aui-sidebar-section-header-height);
+  min-height: var(--_aui-sidebar-section-header-height);
   border: 0;
   border-radius: 8px;
   display: flex;
@@ -589,7 +589,7 @@
 
 .aui-side-section-toggle.is-collapsed {
   width: 32px;
-  min-height: var(--aui-sidebar-section-header-height);
+  min-height: var(--_aui-sidebar-section-header-height);
   margin: 0 auto;
   padding: 0;
   opacity: 0;

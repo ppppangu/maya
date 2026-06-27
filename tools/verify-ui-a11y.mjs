@@ -92,7 +92,7 @@ async function runStaticA11yGuards() {
   check('menu.items-owned-by-current-composite', sources.interaction.includes('owningComposite === menu'));
   check('keyboard-menu.call-sites-own-escape', await allKeyboardMenusOwnEscape());
   check('focus-visible-styles-present', sources.styles.includes(':focus-visible'));
-  check('forced-colors-or-high-contrast-present', sources.styles.includes('forced-colors') || sources.tokens.includes('high-contrast-dark'));
+  check('forced-colors-present', sources.styles.includes('@media (forced-colors: active)'));
   check('reduced-motion-present', sources.styles.includes('prefers-reduced-motion') || sources.styles.includes('[data-motion="reduced"]'));
 }
 

@@ -277,9 +277,9 @@ const projectCustomConnectorDialogSource = await readFile(projectCustomConnector
 const sharedComposerSource = await readFile(sharedComposerPath, 'utf8');
 const modelMenuSource = await readFile(modelMenuPath, 'utf8');
 const stylesSource = await readCssWithImports(stylesPath);
-const sidebarOpenWidth = cssPixelVariable(stylesSource, '--aui-sidebar-open-width');
-const sidebarMobileScrimLayer = cssVariable(stylesSource, '--aui-sidebar-mobile-scrim-layer');
-const sidebarMobileDrawerLayer = cssVariable(stylesSource, '--aui-sidebar-mobile-drawer-layer');
+const sidebarOpenWidth = cssPixelVariable(stylesSource, '--_aui-sidebar-open-width');
+const sidebarMobileScrimLayer = cssVariable(stylesSource, '--_aui-sidebar-mobile-scrim-layer');
+const sidebarMobileDrawerLayer = cssVariable(stylesSource, '--_aui-sidebar-mobile-drawer-layer');
 const projectId = 'proj-evidence-review';
 
 const localMetrics = localSummary.interactions?.projectDetailVisualMetrics;

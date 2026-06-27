@@ -1,5 +1,6 @@
 export {
   workspaceCustomizeViewFromPath,
+  workspaceCustomizeViews,
   workspaceDesktopSidebarMinWidth,
   workspaceHrefForCustomizeView,
   workspaceHrefForRoute,

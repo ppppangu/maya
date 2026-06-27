@@ -45,7 +45,7 @@ const requiredDocs = [
     h1: '# Maya Verification Guide',
     includes: [
       '`pnpm build` builds the protocol, UI, web, and backend packages',
-      '`pnpm verify:full` runs `pnpm build`, `pnpm verify:web-bundle-budget`, UI bundle budgets, UI render budgets, and then `pnpm verify:built`',
+        '`pnpm verify:full` runs `pnpm build`, web/UI bundle budgets, UI render budgets, and then `pnpm verify:built`',
       '`pnpm release:gate` runs a frozen install, early clean/source-boundary gates, package build and boundary checks',
       'docs/DX checks, supply-chain checks, and the final git diff plus untracked-file clean check',
       '`pnpm evidence:visual` refreshes the Chat, Projects, Customize, and Settings browser visual smoke evidence',

@@ -5,15 +5,31 @@ import { baseMessages, messageStateMessages, transcriptArtifacts, transcriptProp
 
 const meta = {
   title: 'Assistant UI/Message States',
+  tags: ['autodocs', 'docs', 'visual-critical', 'render-critical'],
   parameters: {
+    docs: {
+      description: {
+        component:
+          'Transcript stories document AI-visible states: artifacts, citations, streaming tools, recoverable errors, limits, read-only sharing, and long-history durability.',
+      },
+    },
     layout: 'fullscreen',
   },
 } satisfies Meta;
 
 export default meta;
 
-type Story = StoryObj<typeof meta>;
+type Story<TArgs = Record<string, never>> = StoryObj<TArgs>;
 type TranscriptMessage = TranscriptProps['messages'][number];
+type TranscriptStoryArgs = {
+  readOnly: boolean;
+  showArtifacts: boolean;
+};
+
+const transcriptArgTypes = {
+  readOnly: { control: 'boolean' },
+  showArtifacts: { control: 'boolean' },
+} as const;
 
 function TranscriptStage({ children }: { children: ReactNode }) {
   return (
@@ -68,13 +84,31 @@ const longMessages: TranscriptMessage[] = Array.from({ length: 80 }, (_, index) 
   content:
     index % 2 === 0
       ? `Audit item ${index + 1}: verify component owner boundaries.`
-      : `Result ${index + 1}: owner boundary holds and no duplicate implementation was introduced.`,
+    : `Result ${index + 1}: owner boundary holds and no duplicate implementation was introduced.`,
 }));
 
-export const CompleteWithArtifacts: Story = {
+export const EmptyTranscript: Story = {
   render: () => (
     <TranscriptStage>
-      <Transcript {...transcriptProps} messages={baseMessages} artifacts={transcriptArtifacts} />
+      <Transcript messages={[]} readOnly />
+    </TranscriptStage>
+  ),
+};
+
+export const CompleteWithArtifacts: Story<TranscriptStoryArgs> = {
+  argTypes: transcriptArgTypes,
+  args: {
+    readOnly: false,
+    showArtifacts: true,
+  },
+  render: (args) => (
+    <TranscriptStage>
+      <Transcript
+        {...transcriptProps}
+        artifacts={args.showArtifacts ? transcriptArtifacts : []}
+        messages={baseMessages}
+        readOnly={args.readOnly}
+      />
     </TranscriptStage>
   ),
 };

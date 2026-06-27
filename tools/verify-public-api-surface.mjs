@@ -125,6 +125,7 @@ const packages = [
         'WorkspaceSidebarResolutionInput',
         'WorkspaceSidebarSection',
         'workspaceCustomizeViewFromPath',
+        'workspaceCustomizeViews',
         'workspaceDesktopSidebarMinWidth',
         'workspaceHasSettingsSectionLocation',
         'workspaceHrefForCustomizeView',
@@ -290,6 +291,7 @@ const packages = [
       './transcript': [/@maya\/assistant-protocol/, /types\/workspace/, /workspaceRoutes/],
       './settings-dialog': [/@maya\/assistant-protocol/, /types\/workspace/, /workspaceRoutes/],
     },
+    verifyTokenApiShape: true,
     requiredExportNames: {
       '.': [
         'AssistantSharedChatPage',
@@ -319,6 +321,7 @@ const packages = [
         'workspacePrimaryRoutes',
         'workspaceRouteFromPath',
         'workspaceRouteMeta',
+        'workspaceCustomizeViews',
         'workspaceSettingsPathForSection',
         'workspaceSettingsSectionRoutes',
       ],
@@ -584,6 +587,9 @@ async function verifyPackage(packageConfig) {
     cssExportKeys,
     sideEffects: packageJson.sideEffects,
   });
+  if (packageConfig.verifyTokenApiShape) {
+    await verifyAssistantUiTokenApiShape(packageConfig);
+  }
 
   return {
     name: packageConfig.name,
@@ -592,6 +598,182 @@ async function verifyPackage(packageConfig) {
     declarationFiles: declarationFiles.map(relativePath).sort(),
     publicEntries,
   };
+}
+
+async function verifyAssistantUiTokenApiShape(packageConfig) {
+  const declarationPath = path.join(packageConfig.root, 'dist', 'tokens.d.ts');
+  const manifestPath = path.join(packageConfig.root, 'dist', 'token-manifest.json');
+  const runtimePath = path.join(packageConfig.root, 'dist', 'tokens.js');
+  const declarationSource = await tryReadFile(declarationPath);
+  const metadataMembers = declarationSource ? interfaceMemberNames(declarationSource, declarationPath, 'AssistantUiTokenMetadata') : [];
+  const manifestMembers = declarationSource ? interfaceMemberNames(declarationSource, declarationPath, 'AssistantUiTokenManifestEntry') : [];
+  const expectedMetadataMembers = [
+    'category',
+    'changeLevel',
+    'cssProperties',
+    'cssProperty',
+    'cssVar',
+    'deprecatedReason',
+    'description',
+    'doNotUseFor',
+    'fallback',
+    'guidanceSource',
+    'introducedIn',
+    'layer',
+    'owner',
+    'public',
+    'replacement',
+    'role',
+    'status',
+    'themeAxis',
+    'usage',
+    'visibility',
+  ];
+  const expectedManifestOwnMembers = ['name', 'path', 'selector', 'theme', 'value'];
+
+  check(`${packageConfig.name}.tokens.declaration-source-exists`, Boolean(declarationSource), {
+    declaration: relativePath(declarationPath),
+  });
+  check(`${packageConfig.name}.tokens.metadata-interface-shape`, sameArray(metadataMembers.sort(), expectedMetadataMembers.sort()), {
+    actual: metadataMembers.sort(),
+    expected: expectedMetadataMembers.sort(),
+  });
+  check(`${packageConfig.name}.tokens.manifest-entry-interface-shape`, sameArray(manifestMembers.sort(), expectedManifestOwnMembers.sort()), {
+    actual: manifestMembers.sort(),
+    expected: expectedManifestOwnMembers.sort(),
+  });
+  check(`${packageConfig.name}.tokens.metadata-declaration-not-unknown`, !/\btokenMetadata:\s*unknown\b/.test(declarationSource ?? ''), {
+    declaration: relativePath(declarationPath),
+  });
+
+  let runtimeModule;
+  try {
+    runtimeModule = await import(`${pathToFileURL(runtimePath).href}?verify=${Date.now()}`);
+    check(`${packageConfig.name}.tokens.runtime-import`, true, { runtime: relativePath(runtimePath) });
+  } catch (error) {
+    check(`${packageConfig.name}.tokens.runtime-import`, false, {
+      error: error instanceof Error ? error.message : String(error),
+      runtime: relativePath(runtimePath),
+    });
+  }
+
+  if (runtimeModule) {
+    const expectedRootKeys = ['color', 'font', 'radius', 'shadow', 'sidebar'];
+    const tokenRootKeys = objectKeys(runtimeModule.tokens);
+    const tokenMetadataRootKeys = objectKeys(runtimeModule.tokenMetadata);
+    check(`${packageConfig.name}.tokens.root-keys`, sameArray(tokenRootKeys, expectedRootKeys), {
+      actual: tokenRootKeys,
+      expected: expectedRootKeys,
+    });
+    check(`${packageConfig.name}.tokens.no-raw-theme-roots`, ['theme', 'colorTheme', 'highContrastDark'].every((key) => !(key in (runtimeModule.tokens ?? {}))), {
+      actual: tokenRootKeys,
+    });
+    check(`${packageConfig.name}.tokens.metadata-root-keys`, sameArray(tokenMetadataRootKeys, expectedRootKeys), {
+      actual: tokenMetadataRootKeys,
+      expected: expectedRootKeys,
+    });
+  }
+
+  const manifestSource = await tryReadFile(manifestPath);
+  let manifest = [];
+  let manifestParseError;
+  if (manifestSource) {
+    try {
+      const parsed = JSON.parse(manifestSource);
+      manifest = Array.isArray(parsed) ? parsed : [];
+      if (!Array.isArray(parsed)) manifestParseError = `Expected array, received ${typeof parsed}`;
+    } catch (error) {
+      manifestParseError = error instanceof Error ? error.message : String(error);
+    }
+  }
+  check(`${packageConfig.name}.tokens.manifest-json`, Boolean(manifestSource) && !manifestParseError, {
+    error: manifestParseError,
+    manifest: relativePath(manifestPath),
+  });
+
+  const requiredManifestKeys = [
+    'category',
+    'changeLevel',
+    'cssProperties',
+    'cssProperty',
+    'cssVar',
+    'description',
+    'doNotUseFor',
+    'fallback',
+    'guidanceSource',
+    'introducedIn',
+    'layer',
+    'name',
+    'owner',
+    'path',
+    'public',
+    'role',
+    'selector',
+    'status',
+    'theme',
+    'themeAxis',
+    'usage',
+    'value',
+    'visibility',
+  ];
+  const allowedManifestKeys = new Set([...requiredManifestKeys, 'deprecatedReason', 'replacement']);
+  const manifestShapeIssues = [];
+  for (const [index, entry] of manifest.entries()) {
+    if (!isRecord(entry)) {
+      manifestShapeIssues.push({ index, reason: 'entry is not an object' });
+      continue;
+    }
+
+    const keys = Object.keys(entry);
+    const missing = requiredManifestKeys.filter((key) => !(key in entry));
+    const extra = keys.filter((key) => !allowedManifestKeys.has(key));
+    const publicShape = entry.public === true && entry.visibility === 'public' && /^--aui-[a-z0-9-]+$/.test(String(entry.name));
+    if (missing.length || extra.length || !publicShape) {
+      manifestShapeIssues.push({
+        extra,
+        index,
+        missing,
+        name: entry.name,
+        public: entry.public,
+        visibility: entry.visibility,
+      });
+    }
+  }
+  check(`${packageConfig.name}.tokens.manifest-entry-runtime-shape`, manifest.length > 0 && manifestShapeIssues.length === 0, {
+    count: manifest.length,
+    manifestShapeIssues: previewNames(manifestShapeIssues),
+  });
+}
+
+async function tryReadFile(filePath) {
+  try {
+    return await readFile(filePath, 'utf8');
+  } catch {
+    return undefined;
+  }
+}
+
+function interfaceMemberNames(source, filePath, interfaceName) {
+  const sourceFile = ts.createSourceFile(filePath, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
+  const members = [];
+
+  for (const statement of sourceFile.statements) {
+    if (!ts.isInterfaceDeclaration(statement) || statement.name.text !== interfaceName) continue;
+    for (const member of statement.members) {
+      const name = member.name;
+      if (ts.isIdentifier(name) || ts.isStringLiteral(name)) members.push(name.text);
+    }
+  }
+
+  return members.sort();
+}
+
+function objectKeys(value) {
+  return isRecord(value) ? Object.keys(value).sort() : [];
+}
+
+function isRecord(value) {
+  return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
 }
 
 async function collectWildcardDeclarationExports(filePath, seen = new Set()) {

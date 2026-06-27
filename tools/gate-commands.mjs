@@ -98,6 +98,7 @@ export const gateSequences = {
     'node projects/claude-ui/scripts/copy-assets.mjs --check',
     'node projects/claude-ui/scripts/strip-output-markers.mjs --check',
     'node tools/verify-ui-style-safety.mjs',
+    'node tools/verify-ui-token-platform.mjs',
   ],
   'docs-dx': [
     'node tools/verify-docs-structure.mjs',

@@ -5,6 +5,7 @@ import '../dist/styles.css';
 import '../dist/tokens.css';
 
 const preview: Preview = {
+  tags: ['autodocs'],
   decorators: [
     (Story, context) => {
       const theme = String(context.globals.theme ?? 'light');
@@ -69,7 +70,18 @@ const preview: Preview = {
   },
   parameters: {
     controls: { expanded: true },
+    docs: {
+      toc: true,
+    },
     layout: 'fullscreen',
+    options: {
+      storySort: {
+        order: [
+          'Assistant UI',
+          ['Product Docs', 'Token Platform', 'Public Components', 'Message States', 'Workspace Compositions'],
+        ],
+      },
+    },
   },
 };
 

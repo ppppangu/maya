@@ -63,9 +63,10 @@ export function SkillsSurface({
     prompt: '',
     triggerExamples: '',
   });
-  const [createState, setCreateState] = useState<{ status: 'idle' | 'saving' | 'error'; message?: string }>({ status: 'idle' });
+  const [createState, setCreateState] = useState<{ status: 'idle' | 'saving' | 'error'; message?: string; field?: 'name' }>({ status: 'idle' });
   const createDialogRef = useRef<HTMLElement | null>(null);
   const createNameInputRef = useRef<HTMLInputElement | null>(null);
+  const createSkillErrorId = 'aui-create-skill-error';
 
   useModalDialog(createDialogRef, {
     active: createDialogOpen,
@@ -106,7 +107,8 @@ export function SkillsSurface({
     event.preventDefault();
     const name = createDraft.name.trim();
     if (!name) {
-      setCreateState({ status: 'error', message: 'Skill name is required.' });
+      setCreateState({ status: 'error', field: 'name', message: 'Skill name is required.' });
+      window.requestAnimationFrame(() => createNameInputRef.current?.focus());
       return;
     }
 
@@ -278,8 +280,13 @@ export function SkillsSurface({
                 <span>Name</span>
                 <input
                   ref={createNameInputRef}
+                  aria-errormessage={createState.field === 'name' ? createSkillErrorId : undefined}
+                  aria-invalid={createState.field === 'name' ? true : undefined}
                   value={createDraft.name}
-                  onChange={(event) => setCreateDraft((current) => ({ ...current, name: event.target.value }))}
+                  onChange={(event) => {
+                    setCreateDraft((current) => ({ ...current, name: event.target.value }));
+                    if (createState.field === 'name') setCreateState({ status: 'idle' });
+                  }}
                   placeholder="Research notes"
                 />
               </label>
@@ -314,7 +321,16 @@ export function SkillsSurface({
                   placeholder="Summarize a paper, Draft a PRD"
                 />
               </label>
-              {createState.status === 'error' ? <p className="aui-connector-dialog-error">{createState.message}</p> : null}
+              {createState.status === 'saving' ? (
+                <p className="aui-connector-dialog-status" role="status" aria-live="polite">
+                  Creating skill...
+                </p>
+              ) : null}
+              {createState.status === 'error' ? (
+                <p id={createSkillErrorId} className="aui-connector-dialog-error" role="alert">
+                  {createState.message}
+                </p>
+              ) : null}
               <footer>
                 <button type="button" onClick={() => setCreateDialogOpen(false)}>
                   Cancel

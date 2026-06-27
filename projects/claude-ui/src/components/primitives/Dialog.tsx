@@ -24,7 +24,7 @@ export const Dialog = memo(function Dialog({
     <div className="aui-dialog-backdrop" role="presentation">
       <section
         ref={dialogRef}
-        className={className ? `aui-share-dialog ${className}` : 'aui-share-dialog'}
+        className={className ? `aui-dialog ${className}` : 'aui-dialog'}
         role={role}
         aria-modal="true"
         aria-label={computedAriaLabel}

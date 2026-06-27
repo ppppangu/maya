@@ -7,6 +7,12 @@
   width: min(672px, 100%);
 }
 
+@media (max-width: 760px) {
+  .aui-composer-shell {
+    width: min(100%, calc(100vw - 36px));
+  }
+}
+
 .aui-availability {
   min-height: 39px;
   display: grid;

@@ -174,6 +174,12 @@
   color: var(--aui-color-muted);
 }
 
+.aui-code-editor textarea:focus-visible,
+.aui-design-composer textarea:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--aui-color-focus) 28%, transparent);
+  outline-offset: 3px;
+}
+
 .aui-code-editor .aui-send-button:disabled {
   cursor: default;
   opacity: 0.45;

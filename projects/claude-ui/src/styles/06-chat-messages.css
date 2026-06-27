@@ -8,6 +8,12 @@
   padding: 4px 8px 8px;
 }
 
+@media (max-width: 760px) {
+  .aui-message-transcript {
+    width: min(100%, calc(100vw - 36px));
+  }
+}
+
 .aui-message-log {
   display: flex;
   flex-direction: column;
@@ -56,10 +62,6 @@
   background: var(--aui-color-surface);
   box-shadow: var(--aui-shadow-soft);
   transform: translateX(calc(-50% + 144px));
-}
-
-.aui-workspace:not(.is-sidebar-open) .aui-scroll-bottom {
-  transform: translateX(calc(-50% + 32px));
 }
 
 .aui-scroll-bottom:hover {
@@ -477,6 +479,16 @@
   border-radius: 50%;
   background: var(--aui-color-accent);
   animation: aui-pulse 1s infinite ease-in-out;
+}
+
+@keyframes aui-pulse {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
 }
 
 .aui-message[data-status="error"] .aui-message-body {

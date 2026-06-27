@@ -1,0 +1,125 @@
+.aui-route-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.aui-route-list-card {
+  position: relative;
+  min-height: 176px;
+  border: 1px solid var(--aui-color-border);
+  border-radius: 12px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  background: var(--aui-color-surface);
+  box-shadow: var(--aui-shadow-soft);
+}
+
+.aui-route-list-card[data-selected="true"] {
+  border-color: color-mix(in srgb, var(--aui-color-accent) 46%, transparent);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--aui-color-accent) 18%, transparent);
+}
+
+.aui-route-list-card > button,
+.aui-route-list-card > div {
+  width: 100%;
+  min-height: 100%;
+  border: 0;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  text-align: left;
+}
+
+.aui-route-list-card > button {
+  cursor: pointer;
+}
+
+.aui-route-list-card > button:focus-visible {
+  outline: 2px solid var(--aui-color-focus);
+  outline-offset: 4px;
+}
+
+.aui-route-list-select {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+}
+
+.aui-route-list-select input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--aui-color-primary);
+}
+
+.aui-route-list-card h2 {
+  margin: 14px 0 8px;
+  color: var(--aui-color-ink-strong);
+  font-size: 17px;
+}
+
+.aui-route-list-card p {
+  margin: 0;
+  color: var(--aui-color-muted-strong);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.aui-route-list-card small {
+  display: block;
+  margin-top: 14px;
+  color: var(--aui-color-muted);
+  font-size: 12px;
+}
+
+.aui-route-list-more {
+  min-height: 176px;
+  border: 1px dashed var(--aui-color-border);
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 10px;
+  padding: 18px;
+  color: var(--aui-color-muted);
+  background: var(--aui-color-panel);
+}
+
+.aui-route-list-more p,
+.aui-route-list-empty {
+  margin: 0;
+  color: var(--aui-color-muted);
+  font-size: 14px;
+}
+
+.aui-route-list-more button {
+  min-height: 32px;
+  border: 1px solid var(--aui-color-border);
+  border-radius: 8px;
+  padding: 0 12px;
+  color: var(--aui-color-ink);
+  background: var(--aui-color-surface);
+  font-weight: 650;
+}
+
+.aui-route-list-more button:hover {
+  background: var(--aui-color-hover);
+}
+
+.aui-route-list-empty {
+  min-height: 180px;
+  display: grid;
+  place-items: center;
+}
+
+@media (max-width: 760px) {
+  .aui-route-list {
+    grid-template-columns: 1fr;
+  }
+}

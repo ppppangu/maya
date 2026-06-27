@@ -1,0 +1,66 @@
+.aui-popover {
+  position: absolute;
+  z-index: 30;
+  min-width: 246px;
+  border: 1px solid var(--aui-color-border);
+  border-radius: 13px;
+  padding: 7px;
+  background: var(--aui-color-surface);
+  box-shadow: var(--aui-shadow-panel);
+}
+
+.aui-popover button {
+  width: 100%;
+  min-height: 34px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 8px;
+  padding: 7px 8px;
+  color: var(--aui-color-ink);
+  font-size: 14px;
+  line-height: 20px;
+  text-align: left;
+}
+
+.aui-popover button:hover,
+.aui-popover button:focus-visible {
+  background: var(--aui-color-hover);
+}
+
+.aui-popover button[aria-disabled="true"] {
+  cursor: default;
+}
+
+.aui-popover button[aria-disabled="true"]:hover,
+.aui-popover button[aria-disabled="true"]:focus-visible {
+  background: transparent;
+}
+
+.aui-popover button span:first-child {
+  flex: 1;
+}
+
+.aui-popover small {
+  display: block;
+  margin-top: 2px;
+  color: var(--aui-color-muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.aui-popover-divider {
+  height: 1px;
+  margin: 5px 6px;
+  background: var(--aui-color-border);
+}
+
+.aui-check {
+  margin-left: auto;
+  color: var(--aui-color-accent);
+}
+
+.aui-rotate-left {
+  margin-left: auto;
+  transform: rotate(-90deg);
+}

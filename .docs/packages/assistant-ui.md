@@ -34,6 +34,7 @@ Use these CSS entries deliberately:
 | CSS entry | Scope | Use |
 | --- | --- | --- |
 | `@maya/assistant-ui/styles.css` | Component-scoped under `.aui-root` | Required for visible components. Includes the generated token variables and package font-face declarations. It must not reset host `body`, host buttons, or non-package controls. |
+| Component CSS subentries such as `@maya/assistant-ui/composer.css` | Component-scoped under `.aui-root` | Import for lightweight standalone components when the host does not render the full workspace. These files are generated from the same CSS partials as `styles.css`; they are not a second style source. |
 | `@maya/assistant-ui/tokens.css` | Token-only custom properties | Import instead of `styles.css` only when the host wants generated `--aui-*` variables without component CSS or JavaScript token data. |
 | `@maya/assistant-ui/global.css` | Document-level opt-in | Optional reset layer. Import once at the application edge, not inside reusable widgets. |
 
@@ -69,6 +70,14 @@ Prefer the lightest subentry that fits the use case. Public imports are exact; p
 | `@maya/assistant-ui/menu` | Use the standalone menu primitive. | `Menu`, `MenuProps` |
 | `@maya/assistant-ui/route-list` | Use route list rendering without the full workspace. | `RouteList`, `RouteListItem`, `RouteListProps` |
 | `@maya/assistant-ui/settings-dialog` | Render settings as a packaged dialog. | `SettingsAccountSession`, `SettingsActionId`, `SettingsActionReceipt`, `SettingsConnector`, `SettingsCustomizeView`, `SettingsDataExportReceipt`, `SettingsDialog`, `SettingsDialogProps`, `SettingsModel`, `SettingsPlugin`, `SettingsSection`, `SettingsSkill`, `SettingsSummary` |
+| `@maya/assistant-ui/auth.css` | Import AuthEntry CSS without the full workspace stylesheet. | CSS asset |
+| `@maya/assistant-ui/composer.css` | Import Composer CSS without the full workspace stylesheet. | CSS asset |
+| `@maya/assistant-ui/dialog.css` | Import Dialog CSS without the full workspace stylesheet. | CSS asset |
+| `@maya/assistant-ui/menu.css` | Import Menu CSS without the full workspace stylesheet. | CSS asset |
+| `@maya/assistant-ui/route-list.css` | Import RouteList CSS without the full workspace stylesheet. | CSS asset |
+| `@maya/assistant-ui/settings-dialog.css` | Import SettingsDialog CSS without the full workspace stylesheet. | CSS asset |
+| `@maya/assistant-ui/share.css` | Import shared-chat page CSS without the full workspace stylesheet. | CSS asset |
+| `@maya/assistant-ui/transcript.css` | Import Transcript CSS without the full workspace stylesheet. | CSS asset |
 | `@maya/assistant-ui/styles.css` | Import component CSS. | CSS asset |
 | `@maya/assistant-ui/global.css` | Opt into the document-level reset. | CSS asset |
 | `@maya/assistant-ui/tokens.css` | Import generated CSS variables without component CSS. | CSS asset |
@@ -219,6 +228,7 @@ Required verification covers keyboard navigation, axe checks, desktop/mobile lay
 Choose subentries by weight:
 
 - Use `@maya/assistant-ui/composer`, `@maya/assistant-ui/dialog`, `@maya/assistant-ui/menu`, or `@maya/assistant-ui/route-list` for lightweight use cases.
+- Pair lightweight JS subentries with their matching CSS subentry, such as `@maya/assistant-ui/composer.css`, when the host is not already importing `styles.css`.
 - Use `@maya/assistant-ui/workspace` only when the full assistant workspace is rendered.
 - Install `mermaid` only for transcript diagram rendering.
 - Keep long message lists and large route/project lists stable by preserving ids and callback references.
@@ -234,7 +244,7 @@ For source-path consumers migrating to the package boundary:
 1. Replace source-path imports with package subentries from the matrix above.
 2. Move protocol or backend payload conversion into the host application boundary.
 3. Create grouped controller objects and pass `AssistantWorkspaceGroupedProps` into `AssistantWorkspace`.
-4. Import `styles.css` wherever package components render, `tokens.css` only for token-only consumers, and `global.css` only at the application edge.
+4. Import `styles.css` for the full component stylesheet, a matching component CSS subentry for lightweight standalone components, `tokens.css` only for token-only consumers, and `global.css` only at the application edge.
 5. Update route, token, composer, transcript, dialog, menu, route-list, settings, and share imports to exact subentries.
 6. Run the package build, public API surface gate, docs/API parity gate, `tools/verify-agent-capability-map.mjs`, consumer smoke, and application typecheck before release.
 

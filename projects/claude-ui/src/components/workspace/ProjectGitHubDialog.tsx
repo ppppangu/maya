@@ -2,12 +2,14 @@ import { ChevronDown, Link2, X } from 'lucide-react';
 import { useRef, useState } from 'react';
 import type { MaybePromise } from '../../types/shared';
 import type { WorkspaceProjectKnowledgeStats } from '../../types/workspace/domain/index';
+import { KeyboardMenu } from '../primitives/KeyboardMenu';
 import { useModalDialog } from '../primitives/interaction';
 import {
   projectKnowledgeCapacityDetail,
   projectKnowledgeCapacityLabel,
   projectKnowledgeOverCapacity,
 } from './projectKnowledge';
+import { useProjectGitHubRepositoryMenu } from './projectGitHubRepositoryMenu';
 
 export function ProjectGitHubDialog({
   projectId,
@@ -20,8 +22,6 @@ export function ProjectGitHubDialog({
   onClose: () => void;
   onImport: (projectId: string, url: string) => MaybePromise<void>;
 }) {
-  const [repositoryOpen, setRepositoryOpen] = useState(false);
-  const [urlInputOpen, setUrlInputOpen] = useState(false);
   const [githubUrl, setGithubUrl] = useState('');
   const [isImporting, setIsImporting] = useState(false);
   const [error, setError] = useState<string | undefined>();
@@ -29,15 +29,22 @@ export function ProjectGitHubDialog({
   const overCapacity = projectKnowledgeOverCapacity(projectKnowledgeStats);
   const canImport = Boolean(normalizedUrl) && !isImporting && !overCapacity;
   const dialogRef = useRef<HTMLElement | null>(null);
-  const repositoryButtonRef = useRef<HTMLButtonElement | null>(null);
+  const {
+    closeRepositoryMenu,
+    onRepositoryButtonKeyDown,
+    onRepositoryMenuKeyDown,
+    openUrlInput,
+    repositoryButtonRef,
+    repositoryOpen,
+    toggleRepositoryMenu,
+    toggleUrlInput,
+    urlInputOpen,
+  } = useProjectGitHubRepositoryMenu(dialogRef);
 
-  useModalDialog(dialogRef, { initialFocusRef: repositoryButtonRef, onEscape: onClose });
-
-  const focusFirstRepositoryOption = () => {
-    window.requestAnimationFrame(() => {
-      dialogRef.current?.querySelector<HTMLButtonElement>('.aui-project-github-repo-menu [role="option"]:not([disabled])')?.focus();
-    });
-  };
+  useModalDialog(dialogRef, {
+    initialFocusRef: repositoryButtonRef,
+    onEscape: repositoryOpen ? closeRepositoryMenu : onClose,
+  });
 
   const importUrl = async () => {
     if (!canImport) return;
@@ -68,18 +75,9 @@ export function ProjectGitHubDialog({
             type="button"
             aria-controls="project-github-repository-list"
             aria-expanded={repositoryOpen}
-            aria-haspopup="listbox"
-            onClick={() => {
-              setRepositoryOpen((open) => !open);
-              setUrlInputOpen(false);
-            }}
-            onKeyDown={(event) => {
-              if (event.key !== 'ArrowDown') return;
-              event.preventDefault();
-              setRepositoryOpen(true);
-              setUrlInputOpen(false);
-              focusFirstRepositoryOption();
-            }}
+            aria-haspopup="menu"
+            onClick={toggleRepositoryMenu}
+            onKeyDown={onRepositoryButtonKeyDown}
           >
             Select a repository
             <ChevronDown size={14} />
@@ -88,31 +86,33 @@ export function ProjectGitHubDialog({
             type="button"
             aria-label="Paste GitHub URL"
             aria-expanded={urlInputOpen}
-            onClick={() => {
-              setUrlInputOpen((open) => !open);
-              setRepositoryOpen(false);
-            }}
+            onClick={toggleUrlInput}
           >
             <Link2 size={15} />
           </button>
         </div>
         {repositoryOpen ? (
-          <div id="project-github-repository-list" className="aui-project-github-repo-menu" role="listbox" aria-label="GitHub repositories">
-            <button type="button" role="option" aria-selected="false" disabled>
+          <KeyboardMenu
+            id="project-github-repository-list"
+            className="aui-project-github-repo-menu"
+            aria-label="GitHub repositories"
+            initialFocus={false}
+            itemSelector="[role='menuitem']:not([disabled])"
+            restoreFocusRef={repositoryButtonRef}
+            onEscape={closeRepositoryMenu}
+            onKeyDown={onRepositoryMenuKeyDown}
+          >
+            <button type="button" role="menuitem" disabled>
               No repositories connected
             </button>
             <button
               type="button"
-              role="option"
-              aria-selected="false"
-              onClick={() => {
-                setRepositoryOpen(false);
-                setUrlInputOpen(true);
-              }}
+              role="menuitem"
+              onClick={openUrlInput}
             >
               Paste repository URL instead
             </button>
-          </div>
+          </KeyboardMenu>
         ) : null}
         {urlInputOpen ? (
           <label className="aui-project-github-url-input">
@@ -143,6 +143,9 @@ export function ProjectGitHubDialog({
             {error}
           </p>
         ) : null}
+        <p className="aui-visually-hidden" role="status" aria-live="polite">
+          {isImporting ? 'Adding GitHub source...' : ''}
+        </p>
         <footer
           className="aui-project-github-capacity"
           aria-label="Project capacity"
@@ -155,7 +158,13 @@ export function ProjectGitHubDialog({
           <span>{projectKnowledgeCapacityDetail(projectKnowledgeStats)}</span>
           <div>
             <strong>{projectKnowledgeCapacityLabel(projectKnowledgeStats)}</strong>
-            <button type="button" aria-label="Add GitHub source" disabled={!canImport} onClick={() => void importUrl()}>
+            <button
+              type="button"
+              aria-disabled={isImporting ? true : undefined}
+              aria-label="Add GitHub source"
+              disabled={!canImport}
+              onClick={() => void importUrl()}
+            >
               {isImporting ? 'Adding' : 'Add'}
             </button>
           </div>

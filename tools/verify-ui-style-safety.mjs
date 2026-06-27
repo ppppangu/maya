@@ -34,6 +34,14 @@ const cssFileSpecs = [
   { label: 'dist/styles.css', filePath: path.join(distRoot, 'styles.css'), scoped: true },
   { label: 'dist/tokens.css', filePath: path.join(distRoot, 'tokens.css'), scoped: true },
   { label: 'dist/global.css', filePath: path.join(distRoot, 'global.css'), scoped: false },
+  { label: 'dist/auth.css', filePath: path.join(distRoot, 'auth.css'), scoped: true },
+  { label: 'dist/composer.css', filePath: path.join(distRoot, 'composer.css'), scoped: true },
+  { label: 'dist/dialog.css', filePath: path.join(distRoot, 'dialog.css'), scoped: true },
+  { label: 'dist/menu.css', filePath: path.join(distRoot, 'menu.css'), scoped: true },
+  { label: 'dist/route-list.css', filePath: path.join(distRoot, 'route-list.css'), scoped: true },
+  { label: 'dist/settings-dialog.css', filePath: path.join(distRoot, 'settings-dialog.css'), scoped: true },
+  { label: 'dist/share.css', filePath: path.join(distRoot, 'share.css'), scoped: true },
+  { label: 'dist/transcript.css', filePath: path.join(distRoot, 'transcript.css'), scoped: true },
 ];
 const tokenManifestPath = path.join(distRoot, 'token-manifest.json');
 
@@ -205,11 +213,20 @@ function checkUndefinedCustomProperties() {
 }
 
 function checkImportantBudget() {
-  if (importantLocations.length <= limits.important) return;
+  const locationsByFile = new Map();
+  for (const location of importantLocations) {
+    const locations = locationsByFile.get(location.file.label) ?? [];
+    locations.push(location);
+    locationsByFile.set(location.file.label, locations);
+  }
 
-  failures.push(`!important usage is ${importantLocations.length}, above budget ${limits.important}`);
-  for (const location of importantLocations.slice(limits.important, limits.important + 5)) {
-    failures.push(`${formatLocation(location.file, location.index)} exceeds !important budget`);
+  for (const [label, locations] of locationsByFile) {
+    if (locations.length <= limits.important) continue;
+
+    failures.push(`${label} !important usage is ${locations.length}, above per-file budget ${limits.important}`);
+    for (const location of locations.slice(limits.important, limits.important + 5)) {
+      failures.push(`${formatLocation(location.file, location.index)} exceeds !important budget`);
+    }
   }
 }
 

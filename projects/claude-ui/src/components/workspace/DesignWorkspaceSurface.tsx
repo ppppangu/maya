@@ -94,7 +94,7 @@ export function DesignWorkspaceSurface({
             value={composerValue}
             onChange={(event) => onComposerChange(event.target.value)}
             onKeyDown={(event) => {
-              if (event.key === 'Enter' && (event.metaKey || event.ctrlKey)) {
+              if (canGenerate && event.key === 'Enter' && (event.metaKey || event.ctrlKey)) {
                 event.preventDefault();
                 runAsyncAction(onSendMessage);
               }

@@ -216,6 +216,7 @@
   background: var(--aui-color-surface);
   color: var(--aui-color-ink-strong);
   box-shadow: var(--aui-shadow-modal);
+  overflow: hidden;
 }
 
 .aui-project-directory-modal .aui-project-modal-close {
@@ -241,7 +242,8 @@
 }
 
 .aui-project-directory-modal > aside button {
-  width: 200px;
+  width: 100%;
+  max-width: 200px;
   height: 32px;
   border-radius: 8px;
   display: flex;
@@ -265,11 +267,11 @@
   display: grid;
   grid-template-rows: 32px 32px minmax(0, 1fr);
   gap: 16px;
-  overflow: hidden;
+  overflow: hidden auto;
 }
 
 .aui-project-directory-search {
-  width: 733px;
+  width: min(733px, 100%);
   height: 32px;
   border-radius: 8px;
   display: grid;
@@ -300,9 +302,9 @@
 
 .aui-project-directory-controls {
   position: relative;
-  width: 744px;
+  width: min(744px, 100%);
   display: grid;
-  grid-template-columns: 165px minmax(0, 1fr) 120px 120px;
+  grid-template-columns: minmax(120px, 165px) minmax(0, 1fr) minmax(92px, 120px) minmax(92px, 120px);
   align-items: center;
   gap: 12px;
 }
@@ -378,7 +380,7 @@
 .aui-project-directory-grid {
   min-height: 0;
   display: grid;
-  grid-template-columns: repeat(2, 359px);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   align-content: start;
   gap: 16px;
   overflow: hidden auto;
@@ -387,7 +389,7 @@
 
 .aui-project-directory-grid article {
   min-width: 0;
-  height: 117.33px;
+  min-height: 117.33px;
   border-radius: 10px;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 32px;
@@ -581,5 +583,51 @@
   border-radius: inherit;
   background: var(--aui-color-primary);
   content: "";
+}
+
+@media (max-width: 760px) {
+  .aui-project-github-modal {
+    width: min(100%, calc(100vw - 32px));
+    padding: 20px;
+  }
+
+  .aui-project-github-modal header {
+    margin-right: 32px;
+  }
+
+  .aui-project-github-repo-menu,
+  .aui-project-github-url-input {
+    left: 20px;
+    right: 20px;
+    width: auto;
+  }
+
+  .aui-project-directory-modal {
+    width: min(100%, calc(100vw - 32px));
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: max-content max-content minmax(0, 1fr);
+    padding: 14px;
+  }
+
+  .aui-project-directory-modal > header,
+  .aui-project-directory-modal > aside,
+  .aui-project-directory-modal > main {
+    grid-column: 1;
+  }
+
+  .aui-project-directory-modal > aside {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(120px, max-content);
+    overflow-x: auto;
+    padding: 0 40px 10px 0;
+  }
+
+  .aui-project-directory-controls {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .aui-project-directory-controls button[role="tab"] {
+    width: auto;
+  }
 }
 

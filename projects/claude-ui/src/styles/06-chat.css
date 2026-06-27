@@ -2,4 +2,5 @@
 @import "./06-chat-messages.css";
 @import "./06-chat-shared.css";
 @import "./06-chat-composer.css";
+@import "./06-chat-popover-primitive.css";
 @import "./06-chat-popovers.css";

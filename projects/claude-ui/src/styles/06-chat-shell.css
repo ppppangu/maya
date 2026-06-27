@@ -97,6 +97,10 @@
   left: 64px;
 }
 
+.aui-workspace:not(.is-sidebar-open) .aui-scroll-bottom {
+  transform: translateX(calc(-50% + 32px));
+}
+
 .aui-chat-title-button,
 .aui-chat-detail-topbar input[data-testid="name-chat"] {
   max-width: min(420px, calc(100vw - 548px));

@@ -23,6 +23,19 @@ const budgets = {
   'settings-dialog': 150 * kib,
   workspace: 240 * kib,
 };
+const cssBudgets = {
+  'auth.css': 18 * kib,
+  'composer.css': 32 * kib,
+  'dialog.css': 18 * kib,
+  'menu.css': 16 * kib,
+  'route-list.css': 26 * kib,
+  'settings-dialog.css': 36 * kib,
+  'share.css': 36 * kib,
+  'styles.css': 36 * kib,
+  'global.css': 12 * kib,
+  'tokens.css': 12 * kib,
+  'transcript.css': 30 * kib,
+};
 const mermaidLazyBudgetBytes = 80 * kib;
 const lightEntries = ['auth', 'composer', 'dialog', 'menu', 'route-list', 'routes', 'tokens'];
 const forbiddenLightPatterns = [
@@ -37,6 +50,7 @@ const forbiddenLightPatterns = [
 ];
 const checks = [];
 const entryReports = {};
+const cssReports = {};
 
 for (const entryName of Object.keys(budgets)) {
   const entryFile = path.join(distRoot, `${entryName}.js`);
@@ -58,6 +72,19 @@ for (const entryName of Object.keys(budgets)) {
   }
 }
 
+for (const [cssFileName, budgetBytes] of Object.entries(cssBudgets)) {
+  const cssFile = path.join(distRoot, cssFileName);
+  if (!fs.existsSync(cssFile)) fail(`Missing ${relativeToRoot(cssFile)}. Run pnpm --filter @maya/assistant-ui build first.`);
+  const css = fs.readFileSync(cssFile);
+  const gzipBytes = gzipSync(css).byteLength;
+  cssReports[cssFileName] = {
+    entry: relativeToRoot(cssFile),
+    gzipBytes,
+    budgetBytes,
+  };
+  check(`bundle.css.${cssFileName}.under-budget`, gzipBytes <= budgetBytes, { gzipBytes, budgetBytes });
+}
+
 const mermaidLightGraphFiles = new Set();
 for (const entryName of lightEntries) {
   for (const file of entryReports[entryName].files) {
@@ -77,9 +104,11 @@ writeAndExit({
   schemaVersion: 1,
   ok: checks.every((item) => item.ok),
   budgets,
+  cssBudgets,
   mermaidLazyBudgetBytes,
   lightEntries,
   entries: entryReports,
+  css: cssReports,
   checks,
 });
 

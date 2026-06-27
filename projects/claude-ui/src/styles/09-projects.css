@@ -486,7 +486,6 @@
 
 .aui-project-detail-back,
 .aui-project-detail-header button,
-.aui-project-composer-card button,
 .aui-project-chat-panel button,
 .aui-project-side-section button {
   border: 0;
@@ -511,7 +510,6 @@
 
 .aui-project-detail-back:hover,
 .aui-project-detail-header nav button:hover,
-.aui-project-composer-footer button:hover,
 .aui-project-chat-list > button:hover,
 .aui-project-empty-state button:hover,
 .aui-project-side-section button:hover,
@@ -575,127 +573,6 @@
 
 .aui-project-detail-menu button[data-separated="true"] {
   margin-top: 9px;
-}
-
-.aui-project-composer-card {
-  width: 709px;
-  height: 121px;
-  min-height: 121px;
-  position: relative;
-  border: 0;
-  border-radius: 20px;
-  display: grid;
-  grid-template-rows: 48px 32px;
-  row-gap: 12px;
-  margin-top: 28px;
-  padding: 15px 15px 14px;
-  background: var(--aui-color-surface);
-  box-shadow: none;
-}
-
-.aui-project-composer-editor {
-  min-width: 0;
-}
-
-.aui-project-composer-editor textarea {
-  width: 100%;
-  height: 48px;
-  min-height: 48px;
-  max-height: 96px;
-  border: 0;
-  outline: 0;
-  resize: none;
-  padding: 0;
-  background: transparent;
-  color: var(--aui-color-ink-strong);
-  font-family: var(--aui-font-sans);
-  font-size: 16px;
-  font-weight: 430;
-  line-height: 22.4px;
-  text-align: left;
-}
-
-.aui-project-composer-editor textarea::placeholder {
-  color: var(--aui-color-ink-strong);
-}
-
-.aui-project-screenshot-status {
-  position: absolute;
-  left: 16px;
-  right: 16px;
-  bottom: -30px;
-  min-height: 24px;
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 4px 8px;
-  color: var(--aui-color-muted-strong);
-  background: var(--aui-color-panel);
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 16px;
-  box-shadow: 0 0 0 1px var(--aui-color-divider-subtle), var(--aui-shadow-status);
-}
-
-.aui-project-screenshot-status.is-error {
-  color: var(--aui-color-danger);
-  background: color-mix(in srgb, var(--aui-color-danger) 10%, var(--aui-color-surface));
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--aui-color-danger) 28%, transparent), var(--aui-shadow-status);
-}
-
-.aui-project-screenshot-status span {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.aui-project-composer-footer {
-  min-width: 0;
-  display: grid;
-  grid-template-columns: 32px 422px 128px 32px;
-  align-items: center;
-  gap: 8px;
-  justify-content: start;
-}
-
-.aui-project-composer-footer button,
-.aui-project-voice-anchor {
-  height: 32px;
-  border-radius: 8px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--aui-color-ink);
-}
-
-.aui-project-voice-anchor > button {
-  width: 32px;
-  height: 32px;
-}
-
-.aui-project-composer-footer > button:first-child {
-  transform: translate(2px, 2.66px);
-}
-
-.aui-project-composer-footer .aui-project-voice-anchor {
-  transform: translateX(1px);
-}
-
-.aui-project-model-pill {
-  min-width: 128px;
-  gap: 4px;
-  padding: 0 8px 0 10px;
-  font-size: 12px;
-  font-weight: 430;
-  line-height: 16px;
-}
-
-.aui-project-model-pill small {
-  color: var(--aui-color-muted);
-  font-size: 12px;
-  font-weight: 650;
 }
 
 .aui-project-chat-panel {

@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
+import { assistantUiIconProbeThemeValues } from '../../tokens/internalIconProbe';
 import { workspaceRouteMeta, type WorkspaceRoute } from '../../workspaceRoutes';
 
 type IconComponent = LucideIcon;
@@ -105,8 +106,8 @@ function anthropicIconFontHasGlyphs() {
 
   const render = (text: string) => {
     context.clearRect(0, 0, canvas.width, canvas.height);
-    context.fillStyle = '#000';
-    context.font = '24px "Anthropicons-Variable", sans-serif';
+    context.fillStyle = assistantUiIconProbeThemeValues.fillStyle;
+    context.font = assistantUiIconProbeThemeValues.font;
     context.textBaseline = 'top';
     context.fillText(text, 8, 8);
     const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;

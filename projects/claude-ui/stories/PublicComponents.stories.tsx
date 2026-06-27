@@ -278,7 +278,7 @@ export const RichTranscript: Story = {
   ),
 };
 
-export const EmptyTranscript: Story = {
+export const EmptyStandaloneTranscript: Story = {
   render: () => (
     <ComponentStage>
       <Transcript messages={[]} readOnly />

@@ -5,6 +5,7 @@
   display: grid;
   place-items: center;
   padding: 24px;
+  overflow: auto;
   background: color-mix(in srgb, var(--aui-color-ink) 24%, transparent);
 }
 
@@ -180,7 +181,8 @@
 
 .aui-project-custom-connector-modal {
   width: min(100%, 536px);
-  height: 512px;
+  height: auto;
+  max-height: calc(100vh - 48px);
   border: 0;
   border-radius: 12px;
   display: block;
@@ -196,21 +198,21 @@
 }
 
 .aui-project-custom-connector-modal.has-url-error {
-  height: 529.88px;
+  height: auto;
 }
 
 .aui-project-custom-connector-modal.is-advanced-collapsed {
-  height: 424px;
+  height: auto;
 }
 
 .aui-project-custom-connector-modal.has-url-error.is-advanced-collapsed {
-  height: 441.88px;
+  height: auto;
 }
 
 .aui-project-custom-connector-body {
-  height: 100%;
+  max-height: calc(100vh - 48px);
   padding: 24px;
-  overflow: visible;
+  overflow: auto;
 }
 
 .aui-project-custom-connector-modal header {
@@ -241,12 +243,18 @@
   min-height: 26px;
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
   margin: -4px 40px 0 0;
   color: var(--aui-color-ink-strong);
   font-size: 22px;
   font-weight: 580;
   line-height: 26px;
+}
+
+.aui-project-custom-connector-modal h2 span {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .aui-project-custom-connector-modal h2 small {
@@ -263,7 +271,7 @@
 }
 
 .aui-project-custom-connector-modal header p {
-  width: 488px;
+  width: min(488px, 100%);
   margin: 14px 0 0;
   color: var(--aui-color-muted-strong);
   font-size: 14px;
@@ -285,7 +293,7 @@
 }
 
 .aui-project-custom-connector-modal input {
-  width: 488px;
+  width: 100%;
   height: 32px;
   border: 0;
   border-radius: 8px;
@@ -382,7 +390,7 @@
 }
 
 .aui-project-custom-connector-modal form > p {
-  width: 488px;
+  width: min(488px, 100%);
   margin: 24px 0 0;
   color: var(--aui-color-muted);
   font-size: 14px;

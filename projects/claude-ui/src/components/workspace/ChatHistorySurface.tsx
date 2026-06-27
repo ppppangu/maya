@@ -73,8 +73,6 @@ export function ChatHistorySurface({
     [archivedConversations, conversations, filterMode],
   );
   const selectedRouteItemIdSet = useMemo(() => new Set(selectedRouteItemIds), [selectedRouteItemIds]);
-  const visibleItemIds = filteredConversations.map((conversation) => conversation.id);
-  const visibleSelectedCount = visibleItemIds.filter((itemId) => selectedRouteItemIdSet.has(itemId)).length;
   const {
     hasMore,
     hiddenCount,
@@ -86,6 +84,8 @@ export function ChatHistorySurface({
     increment: 80,
     resetKey: `${filterMode}:${searchQuery}:${filteredConversations.length}`,
   });
+  const visibleItemIds = visibleConversations.map((conversation) => conversation.id);
+  const visibleSelectedCount = visibleItemIds.filter((itemId) => selectedRouteItemIdSet.has(itemId)).length;
 
   return (
     <section className="aui-chat-history-surface" aria-label="Chats">

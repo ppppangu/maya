@@ -5575,8 +5575,10 @@ function checkSharedComposerSource() {
   compareString(
     'projects.source.attachmentUpload.liveRegion',
     true,
-    attachmentUploadSource.includes('aria-live="polite"') ||
-      attachmentUploadSource.includes("aria-live={upload.status === 'uploading' ? 'polite' : 'assertive'}"),
+    attachmentUploadSource.includes("upload.status === 'error' ? 'alert'") &&
+      attachmentUploadSource.includes("upload.status === 'uploading' ? undefined : 'status'") &&
+      attachmentUploadSource.includes("aria-live={upload.status === 'error' ? 'assertive' : upload.status === 'uploading' ? undefined : 'polite'}") &&
+      attachmentUploadSource.includes('aria-describedby={uploadStatusId}'),
   );
   compareString('projects.source.chatModelButton.hasPopupMenu', true, chatModelButtonSource.includes('aria-haspopup="menu"'));
   compareString('projects.source.chatModelButton.expandedState', true, chatModelButtonSource.includes("aria-expanded={activeMenu === 'model'}"));

@@ -29,13 +29,13 @@ export const RouteList = memo(function RouteList({
   );
 
   return (
-    <div className="aui-route-grid" role={items.length ? 'list' : undefined} aria-label={items.length ? ariaLabel : undefined}>
+    <div className="aui-route-list" role={items.length ? 'list' : undefined} aria-label={items.length ? ariaLabel : undefined}>
       {items.length ? (
         <>
           {visibleItems.map((item) => (
-            <article key={item.id} className="aui-route-card" data-selected={selectedIds.has(item.id) ? 'true' : undefined} role="listitem">
+            <article key={item.id} className="aui-route-list-card" data-selected={selectedIds.has(item.id) ? 'true' : undefined} role="listitem">
               {onItemSelectionChange ? (
-                <label className="aui-route-select">
+                <label className="aui-route-list-select">
                   <input
                     type="checkbox"
                     aria-label={`Select ${item.title}`}
@@ -54,7 +54,7 @@ export const RouteList = memo(function RouteList({
             </article>
           ))}
           {hiddenItemCount ? (
-            <div className="aui-route-more" role="listitem">
+            <div className="aui-route-list-more" role="listitem">
               <p>
                 Showing {visibleItems.length} of {items.length}
               </p>
@@ -68,7 +68,7 @@ export const RouteList = memo(function RouteList({
           ) : null}
         </>
       ) : (
-        <p className="aui-route-empty">{emptyLabel}</p>
+        <p className="aui-route-list-empty">{emptyLabel}</p>
       )}
     </div>
   );

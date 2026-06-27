@@ -101,6 +101,14 @@ try {
         './menu',
         './route-list',
         './settings-dialog',
+        './auth.css',
+        './composer.css',
+        './dialog.css',
+        './menu.css',
+        './route-list.css',
+        './settings-dialog.css',
+        './share.css',
+        './transcript.css',
         './global.css',
         './styles.css',
         './tokens.css',
@@ -283,6 +291,14 @@ async function checkPackedUi(packSummary, manifest, protocolManifest) {
     './menu',
     './route-list',
     './settings-dialog',
+    './auth.css',
+    './composer.css',
+    './dialog.css',
+    './menu.css',
+    './route-list.css',
+    './settings-dialog.css',
+    './share.css',
+    './transcript.css',
     './global.css',
     './styles.css',
     './tokens.css',
@@ -292,6 +308,14 @@ async function checkPackedUi(packSummary, manifest, protocolManifest) {
     'dist/styles.css',
     'dist/global.css',
     'dist/tokens.css',
+    'dist/auth.css',
+    'dist/composer.css',
+    'dist/dialog.css',
+    'dist/menu.css',
+    'dist/route-list.css',
+    'dist/settings-dialog.css',
+    'dist/share.css',
+    'dist/transcript.css',
     'dist/token-manifest.json',
     'dist/assets/fonts/c0f671921-BBxv-EyX.woff2',
     'dist/auth.d.ts',
@@ -405,6 +429,64 @@ function checkPackedExports(packSummary, manifest, packageName, requiredExportKe
 }
 
 async function checkPackedUiCss(packSummary) {
+  const componentCssContracts = {
+    'auth.css': {
+      requiredSelectors: ['.aui-root.aui-auth-page', '.aui-root .aui-brand-mark'],
+      forbiddenSelectors: [/\.aui-root \.aui-workspace\b/, /\.aui-root \.aui-settings-/, /\.aui-root \.aui-projects-/],
+    },
+    'composer.css': {
+      requiredSelectors: ['.aui-root .aui-composer', '.aui-root .aui-project-composer-card'],
+      forbiddenSelectors: [/\.aui-root \.aui-workspace\b/, /\.aui-root \.aui-settings-/, /\.aui-root \.aui-projects-/, /\.aui-root \.aui-project-list\b/, /\.aui-root \.aui-project-detail-/],
+    },
+    'dialog.css': {
+      requiredSelectors: ['.aui-root .aui-dialog-backdrop', '.aui-root .aui-dialog'],
+      forbiddenSelectors: [
+        /\.aui-root \.aui-workspace\b/,
+        /\.aui-root\.aui-workspace\b/,
+        /\.aui-root \.aui-settings-/,
+        /\.aui-root \.aui-project/,
+        /\.aui-root \.aui-share-dialog/,
+        /\.aui-root \.aui-move-chat-dialog/,
+      ],
+    },
+    'menu.css': {
+      requiredSelectors: ['.aui-root .aui-popover'],
+      forbiddenSelectors: [
+        /\.aui-root \.aui-workspace\b/,
+        /\.aui-root\.aui-workspace\b/,
+        /\.aui-root \.aui-settings-/,
+        /\.aui-root \.aui-project/,
+        /\.aui-root \.aui-suggestions\b/,
+        /\.aui-root \.aui-model-menu\b/,
+        /\.aui-root \.aui-model-more-panel\b/,
+      ],
+    },
+    'route-list.css': {
+      requiredSelectors: ['.aui-root .aui-route-list', '.aui-root .aui-route-list-card', '.aui-root .aui-route-list-select', '.aui-root .aui-route-list-more', '.aui-root .aui-route-list-empty'],
+      forbiddenSelectors: [
+        /\.aui-root \.aui-workspace\b/,
+        /\.aui-root\.aui-workspace\b/,
+        /\.aui-root \.aui-settings-/,
+        /\.aui-root \.aui-project/,
+        /\.aui-root \.aui-artifact/,
+        /\.aui-root \.aui-customize/,
+        /\.aui-root \.aui-card-actions\b/,
+      ],
+    },
+    'settings-dialog.css': {
+      requiredSelectors: ['.aui-root .aui-settings-dialog', '.aui-root .aui-settings-main'],
+      forbiddenSelectors: [/\.aui-root \.aui-workspace\b/, /\.aui-root \.aui-projects-/],
+    },
+    'share.css': {
+      requiredSelectors: ['.aui-root.aui-shared-page', '.aui-root .aui-brand-mark', '.aui-root .aui-side-brand-mark'],
+      forbiddenSelectors: [/\.aui-root \.aui-workspace\b/, /\.aui-root\.aui-workspace\b/, /\.aui-root \.aui-settings-/, /\.aui-root \.aui-project/],
+    },
+    'transcript.css': {
+      requiredSelectors: ['.aui-root .aui-message-transcript', '.aui-root .aui-message-log'],
+      forbiddenSelectors: [/\.aui-root \.aui-workspace\b/, /\.aui-root\.aui-workspace\b/, /\.aui-root \.aui-settings-/, /\.aui-root \.aui-project/],
+    },
+  };
+  const componentCssEntries = Object.keys(componentCssContracts);
   const stylesCss = await readPackedFile(packSummary.filename, 'dist/styles.css');
   const globalCss = await readPackedFile(packSummary.filename, 'dist/global.css');
   const tokensCss = await readPackedFile(packSummary.filename, 'dist/tokens.css');
@@ -429,6 +511,23 @@ async function checkPackedUiCss(packSummary) {
   assert(stylesCss.includes('.aui-root.aui-auth-page'), 'dist/styles.css must style the AuthEntry root element');
   assert(stylesCss.includes('.aui-root.aui-workspace'), 'dist/styles.css must style the AssistantWorkspace root element');
   assert(stylesCss.includes('.aui-root.aui-shared-page'), 'dist/styles.css must style the shared chat root element');
+  for (const cssEntry of componentCssEntries) {
+    const componentCss = await readPackedFile(packSummary.filename, `dist/${cssEntry}`);
+    const contract = componentCssContracts[cssEntry];
+    assert(!/url\((["']?)\/fonts\//.test(componentCss), `dist/${cssEntry} must not use absolute /fonts/ URLs`);
+    assert(!/(^|\n)\s*body\s*[{,]/.test(componentCss), `dist/${cssEntry} must not include a global body selector`);
+    assert(!/(^|\n)\s*button\s*[{,]/.test(componentCss), `dist/${cssEntry} must not include a global button selector`);
+    assert(!/(^|\n)\s*:root\s*{/.test(componentCss), `dist/${cssEntry} must not publish global :root token selectors`);
+    assert(!/(^|\n)\s*\.aui-(?!root\b)/.test(componentCss), `dist/${cssEntry} selectors must be scoped under .aui-root`);
+    assert(componentCss.includes('.aui-root {'), `dist/${cssEntry} must include generated .aui-root token variables`);
+    assertThemeableCssUsesTokens(componentCss);
+    for (const selector of contract.requiredSelectors) {
+      assert(componentCss.includes(selector), `dist/${cssEntry} must include standalone selector ${selector}`);
+    }
+    for (const pattern of contract.forbiddenSelectors) {
+      assert(!pattern.test(componentCss), `dist/${cssEntry} must not include unrelated selector ${pattern}`);
+    }
+  }
   assert(tokensCss.includes('.aui-root {'), 'dist/tokens.css must expose .aui-root variables');
   assert(tokensCss.includes('.aui-root[data-theme="dark"]'), 'dist/tokens.css must expose dark theme variables');
   assert(tokensCss.includes('.aui-root[data-color-theme="buttery"]'), 'dist/tokens.css must expose color theme variables');
@@ -485,17 +584,15 @@ async function checkPackedUiSubentries(packSummary) {
   const workspaceGraph = await collectPackedJsGraph(packSummary, 'dist/workspace.js');
   const lightRuntimeBans = [
     /AssistantWorkspace/,
+    /SettingsDialog/,
+    /Settings[A-Za-z]/,
+    /settings-dialog/,
     /workspaceRoutes/,
     /@maya\/assistant-protocol/,
     /mermaid/,
   ];
 
-  assertGraphClean(authGraph, '@maya/assistant-ui/auth', [
-    /AssistantWorkspace/,
-    /workspaceRoutes/,
-    /@maya\/assistant-protocol/,
-    /mermaid/,
-  ]);
+  assertGraphClean(authGraph, '@maya/assistant-ui/auth', lightRuntimeBans);
   assertGraphClean(composerGraph, '@maya/assistant-ui/composer', lightRuntimeBans);
   assertGraphClean(dialogGraph, '@maya/assistant-ui/dialog', lightRuntimeBans);
   assertGraphClean(menuGraph, '@maya/assistant-ui/menu', lightRuntimeBans);
@@ -633,6 +730,13 @@ async function smokeUiConsumer(args) {
   const webDependencies = args.webPackage.dependencies ?? {};
   const webDevDependencies = args.webPackage.devDependencies ?? {};
   const rootDevDependencies = args.rootPackage.devDependencies ?? {};
+  const react19Variant = {
+    name: 'react19',
+    react: webDependencies.react ?? '^19.0.0',
+    reactDom: webDependencies['react-dom'] ?? '^19.0.0',
+    reactTypes: webDevDependencies['@types/react'] ?? rootDevDependencies['@types/react'] ?? '^19.0.0',
+    reactDomTypes: webDevDependencies['@types/react-dom'] ?? rootDevDependencies['@types/react-dom'] ?? '^19.0.0',
+  };
   const matrix = [
     {
       name: 'react18',
@@ -642,11 +746,12 @@ async function smokeUiConsumer(args) {
       reactDomTypes: '^18.2.0',
     },
     {
-      name: 'react19',
-      react: webDependencies.react ?? '^19.0.0',
-      reactDom: webDependencies['react-dom'] ?? '^19.0.0',
-      reactTypes: webDevDependencies['@types/react'] ?? rootDevDependencies['@types/react'] ?? '^19.0.0',
-      reactDomTypes: webDevDependencies['@types/react-dom'] ?? rootDevDependencies['@types/react-dom'] ?? '^19.0.0',
+      ...react19Variant,
+    },
+    {
+      ...react19Variant,
+      name: 'react19-no-mermaid',
+      includeMermaid: false,
     },
   ];
   const results = {};
@@ -681,9 +786,9 @@ async function smokeUiConsumerVariant({ uiTarball, protocolTarball, rootPackage,
     },
     dependencies: {
       '@maya/assistant-ui': uiDependency,
-      mermaid: rootPackage.devDependencies?.mermaid ?? '^11.15.0',
       react: variant.react,
       'react-dom': variant.reactDom,
+      ...(variant.includeMermaid === false ? {} : { mermaid: rootPackage.devDependencies?.mermaid ?? '^11.15.0' }),
     },
     devDependencies: {
       '@types/react': variant.reactTypes,
@@ -696,6 +801,14 @@ async function smokeUiConsumerVariant({ uiTarball, protocolTarball, rootPackage,
   await writeTsConsumerFiles(consumerDir, srcDir, [
     "import '@maya/assistant-ui/global.css';",
     "import '@maya/assistant-ui/styles.css';",
+    "import '@maya/assistant-ui/auth.css';",
+    "import '@maya/assistant-ui/composer.css';",
+    "import '@maya/assistant-ui/dialog.css';",
+    "import '@maya/assistant-ui/menu.css';",
+    "import '@maya/assistant-ui/route-list.css';",
+    "import '@maya/assistant-ui/settings-dialog.css';",
+    "import '@maya/assistant-ui/share.css';",
+    "import '@maya/assistant-ui/transcript.css';",
     "import { AssistantSharedChatPage, AssistantWorkspace, AuthEntry, type AssistantWorkspaceGroupedProps as RootAssistantWorkspaceGroupedProps } from '@maya/assistant-ui';",
     "import { AuthEntry as AuthEntrySubentry, type AuthEntryProps } from '@maya/assistant-ui/auth';",
     "import { Composer, type ComposerProps } from '@maya/assistant-ui/composer';",
@@ -1006,7 +1119,7 @@ async function smokeUiConsumerVariant({ uiTarball, protocolTarball, rootPackage,
     "const dialogProps: DialogProps = { ariaLabel: 'Dialog', children: 'Content' };",
     "const menuProps: MenuProps = { ariaLabel: 'Menu', children: 'Content' };",
     "const routeListItem: RouteListItem = { id: 'route-1', title: 'Route', subtitle: 'Standalone item' };",
-    "const routeListProps: RouteListProps = { items: [listItem], onItemSelect: () => {} };",
+    "const routeListProps: RouteListProps = { items: [routeListItem], onItemSelect: () => {} };",
     'const settingsDialogProps: SettingsDialogProps = {',
     '  accountSessions: [],',
     "  activeSection: 'general',",
@@ -1069,7 +1182,7 @@ async function smokeUiConsumerVariant({ uiTarball, protocolTarball, rootPackage,
     'void AssistantWorkspaceSubentry;',
     "document.querySelector('#root')!.textContent = `${typeof AuthEntry}:${typeof AuthEntrySubentry}:${workspaceHrefForRoute('new')}`;",
     '',
-  ]);
+  ], { externalMermaid: variant.includeMermaid === false });
   await writeFile(path.join(srcDir, 'nodenext.ts'), [
     "import { tokenManifest, tokens, type AssistantUiTokenManifestEntry } from '@maya/assistant-ui/tokens';",
     "import type { AssistantWorkspaceGroupedProps } from '@maya/assistant-ui';",
@@ -1280,7 +1393,7 @@ async function assertProtocolPrivateSubpathsBlocked(consumerDir, srcDir) {
   throw new Error('@maya/assistant-protocol/requestBody must not be externally importable');
 }
 
-async function writeTsConsumerFiles(consumerDir, srcDir, mainSourceLines) {
+async function writeTsConsumerFiles(consumerDir, srcDir, mainSourceLines, options = {}) {
   await writeTsConfig(consumerDir, { dom: true });
   await writeFile(path.join(consumerDir, 'index.html'), '<div id="root"></div><script type="module" src="/src/main.tsx"></script>\n');
   await writeFile(path.join(consumerDir, 'vite.config.ts'), [
@@ -1289,6 +1402,13 @@ async function writeTsConsumerFiles(consumerDir, srcDir, mainSourceLines) {
     '',
     'export default defineConfig({',
     '  plugins: [react()],',
+    ...(options.externalMermaid ? [
+      "  build: {",
+      "    rollupOptions: {",
+      "      external: ['mermaid'],",
+      "    },",
+      "  },",
+    ] : []),
     '});',
     '',
   ].join('\n'));

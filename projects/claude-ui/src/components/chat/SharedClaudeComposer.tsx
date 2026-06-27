@@ -5,6 +5,7 @@ import { runAsyncAction } from '../primitives/interaction';
 export interface SharedClaudeComposerProps {
   ariaLabel: string;
   attachmentsSlot?: ReactNode;
+  canSubmit?: boolean;
   disabled?: boolean;
   footer: ReactNode;
   placeholder: string;
@@ -20,6 +21,7 @@ export interface SharedClaudeComposerProps {
 export function SharedClaudeComposer({
   ariaLabel,
   attachmentsSlot,
+  canSubmit,
   disabled = false,
   footer,
   placeholder,
@@ -31,6 +33,7 @@ export function SharedClaudeComposer({
   onChange,
   onSubmit,
 }: SharedClaudeComposerProps) {
+  const shortcutCanSubmit = canSubmit ?? !disabled;
   const textarea = (
     <textarea
       aria-label="Write your prompt to Claude"
@@ -45,7 +48,7 @@ export function SharedClaudeComposer({
           submitMode === 'mod-enter'
             ? event.key === 'Enter' && (event.metaKey || event.ctrlKey)
             : event.key === 'Enter' && !event.shiftKey;
-        if (!shouldSubmit) return;
+        if (!shouldSubmit || !shortcutCanSubmit) return;
         event.preventDefault();
         runAsyncAction(onSubmit);
       }}

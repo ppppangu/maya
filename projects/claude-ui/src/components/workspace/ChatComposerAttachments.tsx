@@ -30,12 +30,13 @@ export function ChatComposerAttachments({
       {attachmentUploads.map((upload) => {
         const uploadProgress = clampPercent(upload.progress);
         const uploadStatusId = optionDomId('attachment-upload-status', upload.id, 0);
+        const statusRole = upload.status === 'error' ? 'alert' : upload.status === 'uploading' ? undefined : 'status';
 
         return (
           <span className={`aui-attachment-chip aui-attachment-upload is-${upload.status}`} key={upload.id}>
             <FileText size={15} />
             <strong>{upload.name}</strong>
-            <small id={uploadStatusId} role={upload.status === 'error' ? 'alert' : 'status'} aria-live={upload.status === 'uploading' ? 'polite' : 'assertive'} title={upload.error}>
+            <small id={uploadStatusId} role={statusRole} aria-live={upload.status === 'error' ? 'assertive' : upload.status === 'uploading' ? undefined : 'polite'} title={upload.error}>
               {uploadStatusText(upload)}
             </small>
             {upload.status === 'uploading' ? (

@@ -180,33 +180,6 @@
   align-items: start;
 }
 
-.aui-route-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.aui-route-content.has-preview .aui-route-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.aui-route-card {
-  position: relative;
-  min-height: 176px;
-  border: 1px solid var(--aui-color-border);
-  border-radius: 12px;
-  padding: 18px;
-  display: flex;
-  flex-direction: column;
-  background: var(--aui-color-surface);
-  box-shadow: var(--aui-shadow-soft);
-}
-
-.aui-route-card[data-selected="true"] {
-  border-color: color-mix(in srgb, var(--aui-color-accent) 46%, transparent);
-  box-shadow: 0 8px 24px color-mix(in srgb, var(--aui-color-accent) 18%, transparent);
-}
-
 .aui-card-select {
   position: absolute;
   top: 12px;
@@ -224,25 +197,6 @@
 .aui-card-select[aria-pressed="true"] {
   color: var(--aui-color-accent-text);
   background: var(--aui-color-accent);
-}
-
-.aui-route-card h2 {
-  margin: 14px 0 8px;
-  font-size: 17px;
-}
-
-.aui-route-card p {
-  margin: 0;
-  color: var(--aui-color-muted-strong);
-  font-size: 14px;
-  line-height: 1.45;
-}
-
-.aui-route-card small {
-  display: block;
-  margin-top: 14px;
-  color: var(--aui-color-muted);
-  font-size: 12px;
 }
 
 .aui-card-actions {

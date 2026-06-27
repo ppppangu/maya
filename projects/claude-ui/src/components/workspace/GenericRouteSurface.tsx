@@ -90,8 +90,6 @@ export function GenericRouteSurface({
   );
   const activeArtifact = route === 'artifacts' ? artifacts.find((artifact) => artifact.id === activeArtifactId) : undefined;
   const supportsSelection = route === 'artifacts';
-  const visibleItemIds = supportsSelection ? items.map((item) => item.id) : [];
-  const visibleSelectedCount = visibleItemIds.filter((itemId) => selectedRouteItemIdSet.has(itemId)).length;
   const {
     hasMore,
     hiddenCount,
@@ -99,10 +97,12 @@ export function GenericRouteSurface({
     showMore,
     visibleItems,
   } = useProgressiveListItems(items, {
-    initialCount: route === 'artifacts' ? 40 : 80,
-    increment: route === 'artifacts' ? 40 : 80,
+    initialCount: route === 'artifacts' ? 24 : 80,
+    increment: route === 'artifacts' ? 48 : 80,
     resetKey: `${route}:${searchQuery}:${items.length}`,
   });
+  const visibleItemIds = supportsSelection ? visibleItems.map((item) => item.id) : [];
+  const visibleSelectedCount = visibleItemIds.filter((itemId) => selectedRouteItemIdSet.has(itemId)).length;
 
   return (
     <section className="aui-route-surface" aria-label={config.title}>

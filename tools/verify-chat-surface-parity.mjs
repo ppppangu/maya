@@ -313,8 +313,10 @@ compareIncludes('assistantWorkspace.attachmentUpload.progressbarValueMin', attac
 compareIncludes('assistantWorkspace.attachmentUpload.progressbarValueMax', attachmentUploadSource, 'aria-valuemax={100}');
 compareTruthy(
   'assistantWorkspace.attachmentUpload.liveRegion',
-  attachmentUploadSource.includes('aria-live="polite"') ||
-    attachmentUploadSource.includes("aria-live={upload.status === 'uploading' ? 'polite' : 'assertive'}"),
+  attachmentUploadSource.includes("upload.status === 'error' ? 'alert'") &&
+    attachmentUploadSource.includes("upload.status === 'uploading' ? undefined : 'status'") &&
+    attachmentUploadSource.includes("aria-live={upload.status === 'error' ? 'assertive' : upload.status === 'uploading' ? undefined : 'polite'}") &&
+    attachmentUploadSource.includes('aria-describedby={uploadStatusId}'),
 );
 compareIncludes('assistantWorkspace.modelButton.hasPopupMenu', chatModelButtonSource, 'aria-haspopup="menu"');
 compareIncludes('assistantWorkspace.modelButton.expandedState', chatModelButtonSource, "aria-expanded={activeMenu === 'model'}");

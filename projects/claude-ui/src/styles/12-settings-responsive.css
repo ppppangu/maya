@@ -1,0 +1,196 @@
+@media (max-width: 980px) {
+  .aui-settings-main,
+  .aui-settings-section {
+    min-width: 0;
+  }
+
+  .aui-settings-section {
+    max-width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .aui-settings-section > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .aui-settings-section h3 {
+    width: auto;
+  }
+
+  .aui-settings-section[data-section="account"] .aui-settings-large-row,
+  .aui-settings-session-table,
+  .aui-settings-billing-section,
+  .aui-settings-usage-section,
+  .aui-settings-privacy-section,
+  .aui-settings-privacy-data-row {
+    width: 100%;
+  }
+
+  .aui-settings-session-table {
+    display: block;
+  }
+
+  .aui-settings-session-row {
+    min-height: 48.67px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 32px;
+    gap: 2px 12px;
+    align-items: center;
+    padding: 4px 0;
+  }
+
+  .aui-settings-session-row > span,
+  .aui-settings-session-row > time {
+    width: auto !important;
+    height: auto;
+    display: block;
+    padding: 0;
+    white-space: normal;
+  }
+
+  .aui-settings-session-row > span:nth-child(2),
+  .aui-settings-session-row > time {
+    color: var(--aui-color-muted);
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  .aui-settings-session-row > time:nth-of-type(2) {
+    display: none;
+  }
+
+  .aui-settings-session-action-cell {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    justify-self: end;
+    align-self: center;
+    width: 32px;
+    padding-right: 0 !important;
+  }
+
+  .aui-settings-privacy-switch-row {
+    grid-template-columns: minmax(0, 1fr) 36px;
+  }
+
+  .aui-settings-billing-plan {
+    grid-template-columns: 52px minmax(0, 1fr);
+    gap: 12px 18px;
+  }
+
+  .aui-settings-billing-plan a {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .aui-settings-usage-help {
+    width: auto;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 760px) {
+  .aui-settings-toggles {
+    grid-template-columns: 1fr;
+  }
+
+  .aui-settings-row {
+    grid-template-columns: 1fr;
+  }
+
+  .aui-settings-dialog {
+    width: min(100%, 96vw);
+    height: min(90vh, 760px);
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .aui-settings-sidebar {
+    min-width: 0;
+    min-height: 138px;
+    border-right: 0;
+    border-bottom: 1px solid var(--aui-color-border);
+    padding: 12px;
+    overflow: hidden;
+  }
+
+  .aui-settings-nav {
+    min-width: 0;
+    grid-auto-columns: max-content;
+    grid-auto-flow: column;
+    margin-top: -3px;
+    overflow-x: auto;
+  }
+
+  .aui-settings-search {
+    min-width: 0;
+  }
+
+  .aui-settings-search-results {
+    max-height: 132px;
+  }
+
+  .aui-settings-main {
+    padding: 24px 18px 18px;
+  }
+
+  .aui-settings-section {
+    padding-right: 0;
+  }
+
+  .aui-settings-section h3 {
+    width: auto;
+  }
+
+  .aui-settings-section[data-section="account"] .aui-settings-large-row,
+  .aui-settings-session-table,
+  .aui-settings-billing-section,
+  .aui-settings-usage-section,
+  .aui-settings-privacy-section,
+  .aui-settings-privacy-data-row {
+    width: 100%;
+  }
+
+  .aui-settings-large-row,
+  .aui-settings-privacy-data-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .aui-settings-billing-plan {
+    grid-template-columns: 52px minmax(0, 1fr);
+    gap: 12px 18px;
+  }
+
+  .aui-settings-billing-plan a {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .aui-settings-usage-heading,
+  .aui-settings-link-row {
+    flex-wrap: wrap;
+  }
+
+  .aui-settings-usage-help {
+    width: auto;
+  }
+
+  .aui-settings-usage-meter {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .aui-settings-usage-progress {
+    padding-left: 0;
+  }
+
+  .aui-settings-privacy-switch-row {
+    grid-template-columns: minmax(0, 1fr) 36px;
+    gap: 14px;
+  }
+
+  .aui-settings-main footer {
+    margin: 22px -18px -18px;
+    padding: 12px 18px;
+  }
+}

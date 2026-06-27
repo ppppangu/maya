@@ -64,11 +64,12 @@ for (const [index, entry] of manifest.entries()) {
   check(`${prefix}.shape`, isRecord(entry), { entry });
   if (!isRecord(entry)) continue;
 
-  const selectorKey = normalizeSelector(entry.selector);
   const key = `${entry.selector}:${entry.theme}:${entry.name}`;
   check(`${prefix}.unique`, !manifestKeys.has(key), { key });
   manifestKeys.add(key);
-  manifestDefinitionKeys.add(definitionKey(selectorKey, entry.name, entry.value));
+  for (const selector of tokenSelectorAliases(entry.selector)) {
+    manifestDefinitionKeys.add(definitionKey(selector, entry.name, entry.value));
+  }
   check(`${prefix}.name`, typeof entry.name === 'string' && /^--aui-[a-z0-9-]+$/.test(entry.name), { name: entry.name });
   check(`${prefix}.css-var-matches-name`, entry.cssVar === entry.name, { cssVar: entry.cssVar, name: entry.name });
   check(`${prefix}.category`, valid.categories.has(entry.category), { category: entry.category });
@@ -106,8 +107,9 @@ for (const [index, entry] of manifest.entries()) {
     guidanceSource: entry.guidanceSource,
     name: entry.name,
   });
-  check(`${prefix}.css-defined`, tokenBlocks.get(selectorKey)?.get(entry.name) === entry.value, {
-    actual: tokenBlocks.get(selectorKey)?.get(entry.name),
+  const selectorValues = tokenSelectorValues(tokenBlocks, entry.selector, entry.name);
+  check(`${prefix}.css-defined`, selectorValues.every((value) => value === entry.value), {
+    actual: selectorValues,
     expected: entry.value,
     name: entry.name,
     selector: entry.selector,
@@ -286,12 +288,16 @@ function collectCssBlocks(css) {
   const blocks = new Map();
 
   for (const match of css.matchAll(/([^{}]+)\{([^{}]+)\}/g)) {
-    const selector = normalizeSelector(match[1]);
     const declarations = new Map();
     for (const declaration of match[2].matchAll(/(--aui-[\w-]+)\s*:\s*([^;]+);/g)) {
       declarations.set(declaration[1], declaration[2].trim());
     }
-    blocks.set(selector, declarations);
+    for (const selector of splitSelectorList(match[1])) {
+      const selectorKey = normalizeSelector(selector);
+      const existing = blocks.get(selectorKey) ?? new Map();
+      for (const [name, value] of declarations) existing.set(name, value);
+      blocks.set(selectorKey, existing);
+    }
   }
 
   return blocks;
@@ -301,9 +307,11 @@ function collectPublicCustomPropertyDefinitions(css) {
   const definitions = [];
 
   for (const match of css.matchAll(/([^{}]+)\{([^{}]+)\}/g)) {
-    const selector = normalizeSelector(match[1]);
-    for (const declaration of match[2].matchAll(/(--aui-[\w-]+)\s*:\s*([^;]+);/g)) {
-      definitions.push({ name: declaration[1], selector, value: declaration[2].trim() });
+    for (const selector of splitSelectorList(match[1])) {
+      const selectorKey = normalizeSelector(selector);
+      for (const declaration of match[2].matchAll(/(--aui-[\w-]+)\s*:\s*([^;]+);/g)) {
+        definitions.push({ name: declaration[1], selector: selectorKey, value: declaration[2].trim() });
+      }
     }
   }
 
@@ -316,6 +324,51 @@ function definitionKey(selector, name, value) {
 
 function normalizeSelector(selector) {
   return selector.trim().replace(/\s+/g, ' ');
+}
+
+function tokenSelectorAliases(selectorList) {
+  return splitSelectorList(selectorList)
+    .flatMap((selector) => {
+      const normalized = normalizeSelector(selector);
+      return normalized === '.aui-root' ? [normalized] : [normalized, `${normalized} .aui-root`];
+    });
+}
+
+function tokenSelectorValues(blocks, selectorList, name) {
+  return splitSelectorList(selectorList).map((selector) => blocks.get(normalizeSelector(selector))?.get(name));
+}
+
+function splitSelectorList(selectorList) {
+  const selectors = [];
+  let depth = 0;
+  let quote = null;
+  let start = 0;
+
+  for (let index = 0; index < selectorList.length; index += 1) {
+    const character = selectorList[index];
+    const previous = selectorList[index - 1];
+
+    if (quote) {
+      if (character === quote && previous !== '\\') quote = null;
+      continue;
+    }
+
+    if (character === '"' || character === "'") {
+      quote = character;
+      continue;
+    }
+
+    if (character === '(' || character === '[') depth += 1;
+    if (character === ')' || character === ']') depth = Math.max(0, depth - 1);
+
+    if (character === ',' && depth === 0) {
+      selectors.push(selectorList.slice(start, index).trim());
+      start = index + 1;
+    }
+  }
+
+  selectors.push(selectorList.slice(start).trim());
+  return selectors.filter(Boolean);
 }
 
 function parseJson(source) {

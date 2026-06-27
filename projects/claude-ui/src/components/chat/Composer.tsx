@@ -37,6 +37,7 @@ export const Composer = memo(function Composer({
     <SharedClaudeComposer
       ariaLabel={ariaLabel}
       attachmentsSlot={attachmentsSlot}
+      canSubmit={!disabled && !submitting}
       disabled={disabled || submitting}
       footer={footer}
       placeholder={placeholder}

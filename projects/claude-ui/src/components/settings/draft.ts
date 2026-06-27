@@ -1,4 +1,5 @@
 import type { WorkspaceSettingsSummary } from '../../types/workspace/domain/index';
+import { assistantUiAvatarThemeValues } from '../../tokens/internalAvatar';
 
 const workspaceSettingsSummaryKeys = [
   'displayName',
@@ -76,7 +77,7 @@ export function settingsSummaryEqual(left: WorkspaceSettingsSummary, right: Work
   return true;
 }
 
-const settingsAvatarColors = ['#5a564f', '#7c5f46', '#6a6f4f', '#596d7a', '#76596f', '#8a6f38'];
+const settingsAvatarColors: readonly string[] = assistantUiAvatarThemeValues.palette;
 
 export function nextAvatarColor(currentColor: string) {
   const currentIndex = settingsAvatarColors.indexOf(currentColor);

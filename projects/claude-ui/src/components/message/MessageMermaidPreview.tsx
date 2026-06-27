@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { assistantUiMermaidThemeValues } from '../../tokens/internalMermaid';
 import { MessageMermaidFallbackPreview } from './MessageMermaidFallbackPreview';
 
 let mermaidRenderCounter = 0;
@@ -139,12 +140,12 @@ async function renderMermaidSvg(renderId: string, code: string) {
       securityLevel: 'strict',
       theme: 'base',
       themeVariables: {
-        background: '#fffdfa',
-        primaryColor: '#f4efe4',
-        primaryTextColor: '#34322e',
-        primaryBorderColor: 'rgba(101, 84, 58, 0.28)',
-        lineColor: '#9f8a68',
-        fontFamily: 'system-ui, Segoe UI, Roboto, Helvetica, Arial, sans-serif',
+        background: assistantUiMermaidThemeValues.background,
+        primaryColor: assistantUiMermaidThemeValues.primaryColor,
+        primaryTextColor: assistantUiMermaidThemeValues.primaryTextColor,
+        primaryBorderColor: assistantUiMermaidThemeValues.primaryBorderColor,
+        lineColor: assistantUiMermaidThemeValues.lineColor,
+        fontFamily: assistantUiMermaidThemeValues.fontFamily,
       },
     });
     mermaidInitialized = true;

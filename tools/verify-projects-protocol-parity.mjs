@@ -125,6 +125,7 @@ const projectSurfaceSources = [
   path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'ProjectAccessDialog.tsx'),
   path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'ProjectAddContextMenu.tsx'),
   path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'ProjectGitHubDialog.tsx'),
+  path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'projectGitHubRepositoryMenu.ts'),
   path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'ProjectKnowledgeCaptureController.tsx'),
   path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'ProjectVoiceSettingsMenu.tsx'),
   path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'projectKnowledge.ts'),
@@ -4204,7 +4205,8 @@ function checkProjectAddContextInteractiveControls() {
   check(
     '071.add-context.github-repository-menu-source',
     assistantWorkspaceText.includes("className=\"aui-project-github-repo-menu\"") &&
-      assistantWorkspaceText.includes('role="listbox"') &&
+      assistantWorkspaceText.includes('role="menuitem"') &&
+      assistantWorkspaceText.includes('itemSelector="[role=\'menuitem\']:not([disabled])"') &&
       assistantWorkspaceText.includes('Paste repository URL instead'),
   );
   check(
@@ -4224,7 +4226,9 @@ function checkProjectAddContextInteractiveControls() {
   );
   check(
     '071.add-context.github-dialog-escape-source',
-    hasModalDialogSource(githubDialogSource, { initialFocusRef: 'repositoryButtonRef', onEscape: 'onClose' }) &&
+    hasModalDialogSource(githubDialogSource, { initialFocusRef: 'repositoryButtonRef' }) &&
+      githubDialogSource.includes('onEscape: repositoryOpen ? closeRepositoryMenu : onClose') &&
+      githubDialogSource.includes('onEscape={closeRepositoryMenu}') &&
       githubDialogSource.includes('aria-label="Add content from GitHub"') &&
       smokeProjectsText.includes('githubPreEscapeSyncMutationCount') &&
       smokeProjectsText.includes('githubAfterEscapeSyncMutationCount') &&

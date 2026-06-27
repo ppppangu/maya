@@ -153,13 +153,3 @@
     font-size: 34px;
   }
 }
-
-@keyframes aui-pulse {
-  0%,
-  100% {
-    opacity: 0.25;
-  }
-  50% {
-    opacity: 1;
-  }
-}

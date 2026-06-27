@@ -1,6 +1,5 @@
 import type { Preview } from '@storybook/react-vite';
 import React from 'react';
-import '../dist/global.css';
 import '../dist/styles.css';
 
 const preview: Preview = {

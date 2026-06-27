@@ -52,7 +52,9 @@ const packageSpecifiers = Object.keys(packageJson.exports ?? {}).map((exportKey)
 const jsPackageSpecifiers = Object.entries(packageJson.exports ?? {})
   .filter(([, exportTarget]) => hasJavaScriptExportTarget(exportTarget))
   .map(([exportKey]) => packageSpecifier(packageJson.name, exportKey));
+const activePublicStoryCoverage = publicStoryCoverage.filter((entry) => entry.status !== 'removed');
 const metadataSpecifiers = publicStoryCoverage.map((entry) => entry.specifier);
+const activeMetadataSpecifiers = activePublicStoryCoverage.map((entry) => entry.specifier);
 const importedStoryFixtureSpecifiers = collectImportSpecifiers(storyFixtureSources).filter((specifier) =>
   specifier === packageJson.name || specifier.startsWith(`${packageJson.name}/`),
 );
@@ -61,14 +63,17 @@ const privateStoryFixtureSpecifiers = collectImportSpecifiers(storyFixtureSource
 check('storybook.react-vite-configured', mainSource.includes("@storybook/react-vite") && mainSource.includes("stories"));
 check('storybook.autodocs-configured', previewSource.includes("tags: ['autodocs']") && previewSource.includes('toc: true'));
 check('storybook.stable-story-sort', previewSource.includes('storySort') && previewSource.includes('Product Docs') && previewSource.includes('Token Platform'));
-check('storybook.dist-css-imports', ['../dist/global.css', '../dist/styles.css'].every((needle) => previewSource.includes(needle)));
+check('storybook.dist-css-imports', previewSource.includes('../dist/styles.css') && !previewSource.includes('../dist/global.css'));
 check('storybook.no-duplicate-token-css-import', !previewSource.includes('../dist/tokens.css'));
 check('storybook.theme-globals', ['light', 'dark', 'system', 'highContrastDark', 'reducedMotion'].every((needle) => previewSource.includes(needle)));
 check('storybook.aui-root-decorator', previewSource.includes('className="aui-root"') && previewSource.includes('data-theme') && previewSource.includes('data-resolved-theme'));
 check('storybook.product-doc-files', ['ProductDocs.stories.tsx', 'TokenPlatform.stories.tsx', 'storyMetadata.ts'].every((fileName) => fileExists(path.join(packageRoot, 'stories', fileName))));
-check('storybook.public-specifier-coverage', sameMembers(packageSpecifiers, metadataSpecifiers), {
-  actual: metadataSpecifiers,
+check('storybook.public-specifier-coverage', sameMembers(packageSpecifiers, activeMetadataSpecifiers), {
+  actual: activeMetadataSpecifiers,
   expected: packageSpecifiers,
+});
+check('storybook.story-export-names-unique', duplicateStoryExportNames(storyExports).length === 0, {
+  duplicates: duplicateStoryExportNames(storyExports),
 });
 
 for (const specifier of jsPackageSpecifiers) {
@@ -84,15 +89,13 @@ for (const exportName of requiredFixtureExports) {
 
 for (const entry of publicStoryCoverage) {
   const entryPrefix = `story-metadata.${slug(entry.specifier)}`;
-  const storyFilePath = path.join(packageRoot, 'stories', entry.storyFile);
-  const source = readOptional(storyFilePath);
+  const isRemoved = entry.status === 'removed';
 
-  check(`${entryPrefix}.story-file-exists`, Boolean(source), { storyFile: entry.storyFile });
   check(`${entryPrefix}.owner`, typeof entry.owner === 'string' && entry.owner.length > 0);
   check(`${entryPrefix}.lifecycle.status`, ['preview', 'stable', 'deprecated', 'removed', 'internal-contract'].includes(entry.status), {
     status: entry.status,
   });
-  check(`${entryPrefix}.lifecycle.public-status`, entry.kind === 'helper' || entry.status === 'stable' || entry.status === 'deprecated', {
+  check(`${entryPrefix}.lifecycle.public-status`, entry.kind === 'helper' || entry.status === 'stable' || entry.status === 'deprecated' || entry.status === 'removed', {
     kind: entry.kind,
     status: entry.status,
   });
@@ -129,6 +132,11 @@ for (const entry of publicStoryCoverage) {
       status: entry.status,
     },
   );
+  if (isRemoved) continue;
+
+  const storyFilePath = path.join(packageRoot, 'stories', entry.storyFile);
+  const source = readOptional(storyFilePath);
+  check(`${entryPrefix}.story-file-exists`, Boolean(source), { storyFile: entry.storyFile });
   check(`${entryPrefix}.usage`, typeof entry.usage === 'string' && entry.usage.length > 16);
   check(`${entryPrefix}.host-responsibilities`, Array.isArray(entry.hostResponsibilities) && entry.hostResponsibilities.length > 0);
   check(`${entryPrefix}.anatomy`, nonEmptyStringList(entry.anatomy), { anatomy: entry.anatomy });
@@ -215,7 +223,7 @@ for (const group of metadata.scenarioGroups ?? []) {
 }
 
 const scenarioGroupStories = new Set((metadata.scenarioGroups ?? []).flatMap((group) => group.stories ?? []));
-for (const entry of publicStoryCoverage) {
+for (const entry of activePublicStoryCoverage) {
   const coveredStories = (entry.stories ?? []).filter((storyName) => scenarioGroupStories.has(storyName));
   check(`story-metadata.${slug(entry.specifier)}.scenario-group-coverage`, coveredStories.length > 0, {
     coveredStories,
@@ -224,7 +232,7 @@ for (const entry of publicStoryCoverage) {
 }
 
 const classifiedStoryNames = new Set([
-  ...publicStoryCoverage.flatMap((entry) => [
+  ...activePublicStoryCoverage.flatMap((entry) => [
     ...(entry.stories ?? []),
     ...(entry.states ?? []).map((state) => state.story),
   ]),
@@ -258,6 +266,7 @@ writeAndExit({
   publicSpecifiers: packageSpecifiers,
   jsPublicSpecifiers: jsPackageSpecifiers,
   metadataSpecifiers,
+  activeMetadataSpecifiers,
   importedStoryFixtureSpecifiers,
   requiredFixtureExports,
   checks,
@@ -306,6 +315,19 @@ function collectStoryIds(stories) {
     }
   }
   return result;
+}
+
+function duplicateStoryExportNames(storyExportsByFile) {
+  const owners = new Map();
+  for (const [storyFile, exportsForFile] of storyExportsByFile) {
+    for (const storyName of exportsForFile) {
+      owners.set(storyName, [...(owners.get(storyName) ?? []), storyFile]);
+    }
+  }
+
+  return [...owners.entries()]
+    .filter(([, files]) => files.length > 1)
+    .map(([storyName, files]) => ({ storyName, files }));
 }
 
 function collectImportSpecifiers(sources) {

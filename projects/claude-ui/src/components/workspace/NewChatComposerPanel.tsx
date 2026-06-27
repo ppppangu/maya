@@ -58,6 +58,7 @@ export function NewChatComposerPanel({
   const [availabilityDismissed, setAvailabilityDismissed] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const hasUploadingAttachments = attachmentUploads.some((attachment) => attachment.status === 'uploading');
+  const canSubmit = Boolean(composerValue.trim()) && !isSending && !hasUploadingAttachments;
   const chooseFiles = () => {
     onMenuChange(null);
     fileInputRef.current?.click();
@@ -85,6 +86,7 @@ export function NewChatComposerPanel({
       ) : null}
       <SharedClaudeComposer
         ariaLabel="Chat prompt"
+        canSubmit={canSubmit}
         attachmentsSlot={
           <ChatComposerAttachments
             attachments={attachments}

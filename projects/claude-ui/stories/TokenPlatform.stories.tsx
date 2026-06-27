@@ -312,6 +312,10 @@ export const CssEntryContract: Story = {
             <code>@maya/assistant-ui/styles.css</code> is component-scoped under <code>.aui-root</code>.
           </li>
           <li>
+            Lightweight component CSS entries such as <code>@maya/assistant-ui/composer.css</code>, <code>@maya/assistant-ui/dialog.css</code>, and{' '}
+            <code>@maya/assistant-ui/transcript.css</code> are generated from the same partials for standalone consumers.
+          </li>
+          <li>
             <code>@maya/assistant-ui/tokens.css</code> contains generated variables only.
           </li>
           <li>

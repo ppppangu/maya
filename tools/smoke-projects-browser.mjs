@@ -979,7 +979,7 @@ async function smokeProjectInteractions(chromePath, projectsUrl, detailUrl, cust
           'GitHub dialog',
         );
         await waitFor(() => githubFanoutObserved(), () => 'GitHub picker backend fan-out ' + githubFanoutDebug(), 20000);
-        const repositoryButton = githubDialog.querySelector('button[aria-haspopup="listbox"][aria-controls="project-github-repository-list"]');
+        const repositoryButton = githubDialog.querySelector('button[aria-haspopup="menu"][aria-controls="project-github-repository-list"]');
         const pasteUrlButton = githubDialog.querySelector('button[aria-label="Paste GitHub URL"]');
         repositoryButton.click();
         const githubRepoMenu = await waitFor(() => githubDialog.querySelector('.aui-project-github-repo-menu'), 'GitHub repository menu');

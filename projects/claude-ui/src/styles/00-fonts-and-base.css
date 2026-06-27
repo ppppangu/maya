@@ -65,7 +65,7 @@
     outline-color: Highlight;
   }
 
-  .aui-root :where(.aui-popover, .aui-share-dialog, .aui-route-item, .aui-composer, .aui-settings-dialog) {
+  .aui-root :where(.aui-dialog, .aui-popover, .aui-share-dialog, .aui-route-card, .aui-route-list-card, .aui-composer, .aui-settings-dialog) {
     border-color: CanvasText;
   }
 }

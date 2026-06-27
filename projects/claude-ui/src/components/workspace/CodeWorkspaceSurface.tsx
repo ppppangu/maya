@@ -112,7 +112,7 @@ export function CodeWorkspaceSurface({
             value={composerValue}
             onChange={(event) => onComposerChange(event.target.value)}
             onKeyDown={(event) => {
-              if (event.key === 'Enter' && (event.metaKey || event.ctrlKey)) {
+              if (canSend && event.key === 'Enter' && (event.metaKey || event.ctrlKey)) {
                 event.preventDefault();
                 runAsyncAction(onSendMessage);
               }

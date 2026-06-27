@@ -13,6 +13,18 @@ const distAssetsRoot = join(distRoot, 'assets');
 const tokenTempRoot = join(workspaceRoot, '.tmp', 'reports', 'tool-modules');
 let tokenModulePromise;
 
+const baseStyle = '00-fonts-and-base.css';
+const componentCssBundles = {
+  'auth.css': [baseStyle, '00-brand-mark.css', '04-auth.css'],
+  'composer.css': [baseStyle, '06-chat-composer.css', '06-chat-project-composer.css', '06-chat-popover-primitive.css', '06-chat-popovers.css'],
+  'dialog.css': [baseStyle, '11-dialog-primitive.css'],
+  'menu.css': [baseStyle, '06-chat-popover-primitive.css'],
+  'route-list.css': [baseStyle, '08-route-list.css'],
+  'settings-dialog.css': [baseStyle, '11-dialog-primitive.css', '11-dialogs.css', '12-settings.css', '12-settings-responsive.css'],
+  'share.css': [baseStyle, '00-brand-mark.css', '11-dialog-primitive.css', '06-chat-shared.css', '06-chat-messages.css', '11-dialogs.css'],
+  'transcript.css': [baseStyle, '06-chat-messages.css'],
+};
+
 await verifyStyleManifest();
 const generatedAssets = await generateAssets();
 
@@ -25,9 +37,10 @@ if (checkMode) {
 async function generateAssets() {
   const tokenCss = await generateTokenCss();
   const tokenManifestJson = await generateTokenManifestJson();
-  const [stylesCss, globalCss] = await Promise.all([
+  const [stylesCss, globalCss, componentCssAssets] = await Promise.all([
     readCssWithImports(join(packageRoot, 'src/styles.css')),
     readFile(join(packageRoot, 'src/global.css'), 'utf8'),
+    generateComponentCssAssets(tokenCss),
   ]);
 
   return [
@@ -51,7 +64,25 @@ async function generateAssets() {
       filePath: join(distRoot, 'global.css'),
       contents: globalCss,
     },
+    ...componentCssAssets,
   ];
+}
+
+async function generateComponentCssAssets(tokenCss) {
+  return Promise.all(Object.entries(componentCssBundles).map(async ([label, bundle]) => {
+    const css = await readCssBundle(bundle.map((fileName) => join(packageRoot, 'src', 'styles', fileName)));
+    return {
+      label,
+      filePath: join(distRoot, label),
+      contents: `${tokenCss}\n${scopeCssToRoot(css)}`,
+    };
+  }));
+}
+
+async function readCssBundle(filePaths) {
+  const chunks = [];
+  for (const filePath of filePaths) chunks.push(await readCssWithImports(filePath));
+  return chunks.join('\n');
 }
 
 async function writeAssets(assets) {
@@ -317,7 +348,13 @@ async function loadTokenModuleFromSource() {
 }
 
 function cssBlock(selector, vars) {
-  return `${selector} {\n${vars.map(([name, value]) => `  ${name}: ${value};`).join('\n')}\n}`;
+  return `${expandTokenSelector(selector)} {\n${vars.map(([name, value]) => `  ${name}: ${value};`).join('\n')}\n}`;
+}
+
+function expandTokenSelector(selector) {
+  return splitSelectorList(selector)
+    .flatMap((part) => (part === '.aui-root' ? [part] : [part, `${part} .aui-root`]))
+    .join(',\n');
 }
 
 function scopeCssToRoot(css) {

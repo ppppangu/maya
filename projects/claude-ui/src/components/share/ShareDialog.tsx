@@ -16,7 +16,7 @@ export function ShareDialog({
     | { status: 'complete'; sharedChat: WorkspaceSharedChat }
     | { status: 'error'; message: string };
 }) {
-  const [copied, setCopied] = useState(false);
+  const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'unavailable'>('idle');
   const dialogRef = useRef<HTMLElement | null>(null);
   useModalDialog(dialogRef, { onEscape: onClose });
 
@@ -30,7 +30,7 @@ export function ShareDialog({
               <X size={17} />
             </button>
           </header>
-          <p>Creating link...</p>
+          <p role="status" aria-live="polite">Creating link...</p>
         </section>
       </div>
     );
@@ -46,7 +46,7 @@ export function ShareDialog({
               <X size={17} />
             </button>
           </header>
-          <p>{state.message}</p>
+          <p role="alert">{state.message}</p>
           <footer>
             <button type="button" onClick={onClose}>
               Done
@@ -61,13 +61,14 @@ export function ShareDialog({
   const revoked = Boolean(state.sharedChat.revokedAt);
 
   const copyShareUrl = async () => {
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1400);
     try {
-      await navigator.clipboard?.writeText(shareUrl);
+      if (!navigator.clipboard) throw new Error('Clipboard unavailable');
+      await navigator.clipboard.writeText(shareUrl);
+      setCopyStatus('copied');
     } catch {
-      // Embedded browser clipboard access may be unavailable; the link remains visible.
+      setCopyStatus('unavailable');
     }
+    window.setTimeout(() => setCopyStatus('idle'), 1400);
   };
 
   return (
@@ -82,14 +83,17 @@ export function ShareDialog({
             <X size={17} />
           </button>
         </header>
-        <p>{revoked ? 'This link is no longer active.' : 'Anyone with this link can view the read-only shared chat.'}</p>
+        <p role="status" aria-live="polite">{revoked ? 'This link is no longer active.' : 'Anyone with this link can view the read-only shared chat.'}</p>
         <div className="aui-share-link-row">
           <code>{shareUrl}</code>
           <button type="button" onClick={copyShareUrl} disabled={revoked}>
             <Copy size={15} />
-            {copied ? 'Copied' : 'Copy'}
+            {copyStatus === 'copied' ? 'Copied' : 'Copy'}
           </button>
         </div>
+        <span className="aui-visually-hidden" role="status" aria-live="polite">
+          {copyStatus === 'copied' ? 'Shared chat link copied.' : copyStatus === 'unavailable' ? 'Copy unavailable. The link remains visible.' : ''}
+        </span>
         <footer>
           <button type="button" onClick={() => onRevoke(state.sharedChat.id)} disabled={revoked}>
             Revoke link

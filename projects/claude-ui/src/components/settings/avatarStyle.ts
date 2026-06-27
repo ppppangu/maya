@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
+import { assistantUiAvatarThemeValues } from '../../tokens/internalAvatar';
 
-const lightText = '#fffdfa';
-const darkText = '#171614';
+const { darkText, lightText } = assistantUiAvatarThemeValues;
 
 export function avatarColorStyle(avatarColor: string, options: { useThemeColor?: boolean } = {}): CSSProperties | undefined {
   if (options.useThemeColor) return undefined;

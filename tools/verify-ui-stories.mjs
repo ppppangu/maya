@@ -50,7 +50,8 @@ const metadataSpecifiers = publicStoryCoverage.map((entry) => entry.specifier);
 check('storybook.react-vite-configured', mainSource.includes("@storybook/react-vite") && mainSource.includes("stories"));
 check('storybook.autodocs-configured', previewSource.includes("tags: ['autodocs']") && previewSource.includes('toc: true'));
 check('storybook.stable-story-sort', previewSource.includes('storySort') && previewSource.includes('Product Docs') && previewSource.includes('Token Platform'));
-check('storybook.dist-css-imports', ['../dist/global.css', '../dist/styles.css', '../dist/tokens.css'].every((needle) => previewSource.includes(needle)));
+check('storybook.dist-css-imports', ['../dist/global.css', '../dist/styles.css'].every((needle) => previewSource.includes(needle)));
+check('storybook.no-duplicate-token-css-import', !previewSource.includes('../dist/tokens.css'));
 check('storybook.theme-globals', ['light', 'dark', 'system', 'highContrastDark', 'reducedMotion'].every((needle) => previewSource.includes(needle)));
 check('storybook.aui-root-decorator', previewSource.includes('className="aui-root"') && previewSource.includes('data-theme') && previewSource.includes('data-resolved-theme'));
 check('storybook.product-doc-files', ['ProductDocs.stories.tsx', 'TokenPlatform.stories.tsx', 'storyMetadata.ts'].every((fileName) => fileExists(path.join(packageRoot, 'stories', fileName))));
@@ -90,6 +91,12 @@ for (const entry of publicStoryCoverage) {
       stories: entry.stories,
     });
   }
+  if (entry.kind === 'helper' || entry.kind === 'token') {
+    check(`${entryPrefix}.playground-controls`, (entry.stories ?? []).some((storyName) => storyHasControls(source, storyName)), {
+      storyFile: entry.storyFile,
+      stories: entry.stories,
+    });
+  }
   if (entry.gates?.includes('interaction')) {
     const storiesWithPlay = (entry.stories ?? []).filter((storyName) => storyHasPlay(source, storyName));
     check(`${entryPrefix}.interaction-play`, storiesWithPlay.length > 0, {
@@ -122,6 +129,21 @@ for (const group of metadata.scenarioGroups ?? []) {
       storyName,
     });
   }
+  if (group.gates?.includes('interaction')) {
+    const storiesWithoutPlay = (group.stories ?? []).filter(
+      (storyName) => ![...storySources].some((story) => storyHasPlay(story.source, storyName)),
+    );
+    check(`${groupPrefix}.interaction-stories-have-play`, storiesWithoutPlay.length === 0, { storiesWithoutPlay });
+  }
+}
+
+const scenarioGroupStories = new Set((metadata.scenarioGroups ?? []).flatMap((group) => group.stories ?? []));
+for (const entry of publicStoryCoverage) {
+  const coveredStories = (entry.stories ?? []).filter((storyName) => scenarioGroupStories.has(storyName));
+  check(`story-metadata.${slug(entry.specifier)}.scenario-group-coverage`, coveredStories.length > 0, {
+    coveredStories,
+    stories: entry.stories,
+  });
 }
 
 check(
@@ -132,6 +154,7 @@ check(
 );
 check('storybook.token-platform.uses-manifest', readOptional(path.join(packageRoot, 'stories', 'TokenPlatform.stories.tsx')).includes('tokenManifest'));
 check('storybook.no-forbidden-legacy-docs', !/\b(public-types|components\/public|AssistantWorkspaceProps|facade|compat(?:ibility)?)\b/i.test(combinedStoryText));
+check('storybook.public-stories-dogfood-package-exports', !/from\s+['"]\.\.\/src\//.test(`${combinedStoryText}\n${storyDataSource}`));
 
 writeAndExit({
   schemaVersion: 2,

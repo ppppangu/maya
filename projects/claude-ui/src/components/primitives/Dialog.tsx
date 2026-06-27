@@ -14,7 +14,9 @@ export const Dialog = memo(function Dialog({
   title,
   onClose,
 }: DialogProps) {
-  const computedAriaLabel = ariaLabel ?? (typeof title === 'string' && !ariaLabelledBy ? title : ariaLabelledBy ? undefined : 'Dialog');
+  const titleLabel = typeof title === 'string' ? title.trim() : '';
+  const explicitLabel = ariaLabel?.trim();
+  const computedAriaLabel = explicitLabel || (titleLabel && !ariaLabelledBy ? titleLabel : ariaLabelledBy ? undefined : 'Dialog');
   const dialogRef = useRef<HTMLElement | null>(null);
   useModalDialog(dialogRef, { onEscape: onClose });
 

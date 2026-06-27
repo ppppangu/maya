@@ -213,7 +213,7 @@ function checkVerificationGuide() {
     '`pnpm build` builds the protocol, UI, web, and backend packages',
     '`pnpm verify` builds the publishable packages and then runs `pnpm verify:built`',
     '`pnpm verify:full` runs `pnpm build`, web/UI bundle budgets, UI render budgets, and then `pnpm verify:built`',
-    '`pnpm verify:built` includes UI unit, story coverage, token platform, Storybook build, visual matrix, a11y, bundle, and render gates',
+    '`pnpm verify:built` runs protocol contract checks, package-boundary checks, request-key guards, UI surface parity checks, UI unit, story coverage, token platform, Storybook build, visual matrix, a11y, bundle, and render gates',
     '`pnpm release:gate` runs a frozen install, early clean/source-boundary gates, package build and boundary checks',
     'It intentionally does not run `evidence:*` capture scripts or visual evidence refresh smokes',
     '`pnpm evidence:visual` refreshes the Chat, Projects, Customize, and Settings browser visual smoke evidence',

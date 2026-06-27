@@ -5,10 +5,12 @@ import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
 
 const packageRoot = dirname(fileURLToPath(new URL('../package.json', import.meta.url)));
+const workspaceRoot = resolve(packageRoot, '..', '..');
 const distRoot = join(packageRoot, 'dist');
 const checkMode = process.argv.includes('--check');
 const assetsRoot = join(packageRoot, 'src/assets');
 const distAssetsRoot = join(distRoot, 'assets');
+const tokenTempRoot = join(workspaceRoot, '.tmp', 'reports', 'tool-modules');
 let tokenModulePromise;
 
 await verifyStyleManifest();
@@ -294,9 +296,9 @@ function loadTokenModule() {
 }
 
 async function loadTokenModuleFromSource() {
-  await mkdir(distRoot, { recursive: true });
+  await mkdir(tokenTempRoot, { recursive: true });
   const sourcePath = join(packageRoot, 'src', 'tokens', 'theme.ts');
-  const tempModulePath = join(distRoot, `.token-theme-${process.pid}-${Date.now()}.mjs`);
+  const tempModulePath = join(tokenTempRoot, `token-theme-${process.pid}-${Date.now()}.mjs`);
   const source = await readFile(sourcePath, 'utf8');
   const transpiled = ts.transpileModule(source, {
     compilerOptions: {

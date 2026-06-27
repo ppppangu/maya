@@ -235,7 +235,7 @@ function createManifestEntries(selector: string, theme: string, value: unknown, 
     return [
       {
         ...metadata,
-        themeAxis: themeAxisForManifestTheme(theme, metadata.themeAxis, path, String(value)),
+        themeAxis: themeAxisForManifestTheme(theme, metadata.themeAxis),
         name: tokenCssVariableName(path),
         path,
         selector,
@@ -295,26 +295,14 @@ function tokenLayerFor(path: string[], publicToken: boolean): AssistantUiTokenMe
 }
 
 function themeAxisForPath(path: string[]): AssistantUiTokenMetadata['themeAxis'] {
-  if (path[0] === 'theme') return 'appearance';
-  if (path[0] === 'colorTheme') return 'colorTheme';
-  if (path[0] === 'highContrastDark') return 'contrast';
   return 'none';
 }
 
-function themeAxisForManifestTheme(theme: string, fallback: AssistantUiTokenMetadata['themeAxis'], path: string[], value: string) {
-  if (theme === 'dark') return rootTokenValueForPath(path) === value ? fallback : 'appearance';
+function themeAxisForManifestTheme(theme: string, fallback: AssistantUiTokenMetadata['themeAxis']) {
+  if (theme === 'dark') return 'appearance';
   if (theme.startsWith('color:')) return 'colorTheme';
   if (theme === 'high-contrast-dark') return 'contrast';
   return fallback;
-}
-
-function rootTokenValueForPath(path: string[]) {
-  let current: unknown = rootTokenGroups;
-  for (const segment of path) {
-    if (!isRecord(current)) return undefined;
-    current = current[segment];
-  }
-  return current === undefined ? undefined : String(current);
 }
 
 function cssPropertyFor(path: string[], category: AssistantUiTokenCategory) {

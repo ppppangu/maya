@@ -8,11 +8,12 @@ export const Menu = memo(forwardRef<HTMLDivElement, MenuProps>(function Menu(
 ) {
   const menuRef = useRef<HTMLDivElement | null>(null);
   const menuItemSelector = role === 'listbox' ? '[role="option"]' : undefined;
+  const computedAriaLabel = ariaLabel?.trim() || (role === 'menu' || role === 'listbox' ? 'Actions' : undefined);
   useMenuKeyboard(menuRef, { initialFocus: initialFocus ?? role === 'menu', itemSelector: menuItemSelector, onEscape, restoreFocusRef });
   useImperativeHandle(forwardedRef, () => menuRef.current as HTMLDivElement);
 
   return (
-    <div ref={menuRef} className={className ? `aui-popover ${className}` : 'aui-popover'} role={role} aria-label={ariaLabel} onMouseLeave={onMouseLeave}>
+    <div ref={menuRef} className={className ? `aui-popover ${className}` : 'aui-popover'} role={role} aria-label={computedAriaLabel} onMouseLeave={onMouseLeave}>
       {children}
     </div>
   );

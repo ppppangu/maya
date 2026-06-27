@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { AssistantWorkspace, type WorkspaceListItem } from '../src/workspace';
+import { AssistantWorkspace, type WorkspaceListItem } from '@maya/assistant-ui/workspace';
 import {
   createWorkspaceProps,
   longRouteItems,

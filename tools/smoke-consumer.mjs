@@ -687,7 +687,6 @@ async function smokeUiConsumerVariant({ uiTarball, protocolTarball, rootPackage,
   });
   await writeTsConsumerFiles(consumerDir, srcDir, [
     "import '@maya/assistant-ui/global.css';",
-    "import '@maya/assistant-ui/tokens.css';",
     "import '@maya/assistant-ui/styles.css';",
     "import { AssistantSharedChatPage, AssistantWorkspace, AuthEntry, type AssistantWorkspaceGroupedProps as RootAssistantWorkspaceGroupedProps } from '@maya/assistant-ui';",
     "import { AuthEntry as AuthEntrySubentry, type AuthEntryProps } from '@maya/assistant-ui/auth';",

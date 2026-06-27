@@ -15,7 +15,7 @@ import '@maya/assistant-ui/styles.css';
 import { AssistantWorkspace } from '@maya/assistant-ui';
 ```
 
-Import `@maya/assistant-ui/global.css` only when the host wants the package font face declarations and the optional document-level reset.
+Import `@maya/assistant-ui/global.css` only when the host wants the optional document-level reset.
 
 ## Peer Dependencies
 
@@ -33,15 +33,14 @@ Use these CSS entries deliberately:
 
 | CSS entry | Scope | Use |
 | --- | --- | --- |
-| `@maya/assistant-ui/styles.css` | Component-scoped under `.aui-root` | Required for visible components. It must not reset host `body`, host buttons, or non-package controls. |
-| `@maya/assistant-ui/tokens.css` | Custom properties | Required when the host wants package-generated `--aui-*` variables without importing the JavaScript token object. |
-| `@maya/assistant-ui/global.css` | Document-level opt-in | Optional font and reset layer. Import once at the application edge, not inside reusable widgets. |
+| `@maya/assistant-ui/styles.css` | Component-scoped under `.aui-root` | Required for visible components. Includes the generated token variables and package font-face declarations. It must not reset host `body`, host buttons, or non-package controls. |
+| `@maya/assistant-ui/tokens.css` | Token-only custom properties | Import instead of `styles.css` only when the host wants generated `--aui-*` variables without component CSS or JavaScript token data. |
+| `@maya/assistant-ui/global.css` | Document-level opt-in | Optional reset layer. Import once at the application edge, not inside reusable widgets. |
 
 Wrap rendered package surfaces in `.aui-root` unless a component already creates the root wrapper:
 
 ```tsx
 import '@maya/assistant-ui/styles.css';
-import '@maya/assistant-ui/tokens.css';
 
 export function AssistantPane() {
   return (
@@ -71,8 +70,8 @@ Prefer the lightest subentry that fits the use case. Public imports are exact; p
 | `@maya/assistant-ui/route-list` | Use route list rendering without the full workspace. | `RouteList`, `RouteListItem`, `RouteListProps` |
 | `@maya/assistant-ui/settings-dialog` | Render settings as a packaged dialog. | `SettingsAccountSession`, `SettingsActionId`, `SettingsActionReceipt`, `SettingsConnector`, `SettingsCustomizeView`, `SettingsDataExportReceipt`, `SettingsDialog`, `SettingsDialogProps`, `SettingsModel`, `SettingsPlugin`, `SettingsSection`, `SettingsSkill`, `SettingsSummary` |
 | `@maya/assistant-ui/styles.css` | Import component CSS. | CSS asset |
-| `@maya/assistant-ui/global.css` | Opt into font faces and document reset. | CSS asset |
-| `@maya/assistant-ui/tokens.css` | Import generated CSS variables. | CSS asset |
+| `@maya/assistant-ui/global.css` | Opt into the document-level reset. | CSS asset |
+| `@maya/assistant-ui/tokens.css` | Import generated CSS variables without component CSS. | CSS asset |
 | `@maya/assistant-ui/package.json` | Let tooling inspect package metadata. | Metadata asset |
 
 ## Storybook Product Documentation
@@ -133,7 +132,7 @@ Token metadata is part of the package contract. Every manifest entry includes `n
 | --- | --- | --- |
 | `semantic` | Public | App-wide semantic roles such as canvas, surface, text, border, focus, primary action, status, code, radius, font, and elevation. |
 | `component` | Public but scoped by role | Stable component-region tokens such as sidebar colors. These are public only for the named component region. |
-| `theme` | Internal | Raw appearance/color/contrast objects used to generate public variables. Hosts should not depend on internal object paths. |
+| `theme` | Internal source-only | Reserved for raw appearance/color/contrast objects inside `tokens/theme.ts`. The published `tokenManifest` contains public `semantic` and `component` entries only until the gates explicitly add internal manifest support. |
 
 Public token names use `--aui-*` and are scoped to `.aui-root` or `.aui-root[...]` theme selectors. Host applications may override public semantic variables under their own `.aui-root` boundary, but should not override private selectors or create alternate unscoped `:root` definitions.
 
@@ -219,7 +218,7 @@ For older source-only or flat-prop consumers:
 1. Replace source-path imports with package subentries from the matrix above.
 2. Move protocol or backend payload conversion into the host application boundary.
 3. Create grouped controller objects and pass `AssistantWorkspaceGroupedProps` into `AssistantWorkspace`.
-4. Import `styles.css` wherever package components render, `tokens.css` when consuming CSS variables, and `global.css` only at the application edge.
+4. Import `styles.css` wherever package components render, `tokens.css` only for token-only consumers, and `global.css` only at the application edge.
 5. Update route, token, composer, transcript, dialog, menu, route-list, settings, and share imports to exact subentries.
 6. Run the package build, public API surface gate, docs/API parity gate, `tools/verify-agent-capability-map.mjs`, consumer smoke, and application typecheck before release.
 

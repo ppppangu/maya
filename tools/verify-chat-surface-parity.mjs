@@ -330,9 +330,19 @@ compareTruthy(
 compareIncludes('modelMenu.keyboardMenuDefaultRole', keyboardMenuSource, "role = 'menu'");
 compareEquals('assistantWorkspace.dialogControls.allNamed', [], unnamedDialogControls);
 compareIncludes(
+  'assistantWorkspace.dialogComponent.titleLabelTrimmed',
+  dialogSource,
+  "const titleLabel = typeof title === 'string' ? title.trim() : '';",
+);
+compareIncludes(
+  'assistantWorkspace.dialogComponent.explicitLabelTrimmed',
+  dialogSource,
+  'const explicitLabel = ariaLabel?.trim();',
+);
+compareIncludes(
   'assistantWorkspace.dialogComponent.titleFallbackName',
   dialogSource,
-  "const computedAriaLabel = ariaLabel ?? (typeof title === 'string' && !ariaLabelledBy ? title : ariaLabelledBy ? undefined : 'Dialog')",
+  "const computedAriaLabel = explicitLabel || (titleLabel && !ariaLabelledBy ? titleLabel : ariaLabelledBy ? undefined : 'Dialog');",
 );
 compareIncludes('messageMarkdown.codeBlockOwner', messageMarkdownSource, '<MessageCodeBlock');
 compareTruthy(

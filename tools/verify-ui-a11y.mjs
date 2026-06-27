@@ -10,12 +10,13 @@ import {
   startStaticServer,
   storybookStoryUrl,
 } from './storybook-playwright-helpers.mjs';
+import { loadAssistantUiStoryMetadata, storyIdsForEntry } from './storybook-metadata-helpers.mjs';
 
 const workspaceRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const packageRoot = path.join(workspaceRoot, 'projects', 'claude-ui');
 const storybookRoot = path.join(workspaceRoot, '.tmp', 'storybook', 'assistant-ui');
 const reportPath = path.join(workspaceRoot, '.tmp', 'reports', 'ui-a11y.json');
-const axeScenarios = [
+const baseAxeScenarios = [
   {
     name: 'dialog',
     storyId: 'assistant-ui-public-components--modal-dialog',
@@ -50,12 +51,19 @@ const axeScenarios = [
   },
 ];
 const checks = [];
+let axeScenarios = [];
 let server;
 let browser;
 
 try {
   await runStaticA11yGuards();
+  const metadata = await loadAssistantUiStoryMetadata(workspaceRoot);
   const index = await readStorybookIndex(storybookRoot);
+  axeScenarios = uniqueAxeScenarios([
+    ...a11yScenariosFromMetadata(index, metadata.publicStoryCoverage ?? []),
+    ...baseAxeScenarios,
+  ]);
+
   for (const scenario of axeScenarios) {
     check(`storybook.story-present.${scenario.storyId}`, Boolean(index.entries?.[scenario.storyId]));
   }
@@ -67,6 +75,11 @@ try {
     await runAxeScenario(scenario);
   }
   await runKeyboardScenario();
+  await runDialogInteractionScenario();
+  await runMenuInteractionScenario();
+  await runComposerInteractionScenario();
+  await runSettingsSearchKeyboardScenario();
+  await runTranscriptInteractionScenario();
 
   await writeAndExit();
 } catch (error) {
@@ -84,6 +97,7 @@ async function runStaticA11yGuards() {
     keyboardMenu: await readSource('src/components/primitives/KeyboardMenu.tsx'),
     styles: await readSource('dist/styles.css'),
     tokens: await readSource('dist/tokens.css'),
+    transcript: await readSource('src/components/chat/Transcript.tsx'),
   };
 
   check('dialog.has-name-and-modal-role', sources.dialog.includes('aria-modal="true"') && /aria-label=\{computedAriaLabel\}/.test(sources.dialog));
@@ -92,8 +106,12 @@ async function runStaticA11yGuards() {
   check('menu.items-owned-by-current-composite', sources.interaction.includes('owningComposite === menu'));
   check('keyboard-menu.call-sites-own-escape', await allKeyboardMenusOwnEscape());
   check('focus-visible-styles-present', sources.styles.includes(':focus-visible'));
-  check('forced-colors-present', sources.styles.includes('@media (forced-colors: active)'));
+  check('forced-colors-present', sources.styles.includes('@media (forced-colors: active)') && sources.styles.includes('.aui-share-dialog'));
   check('reduced-motion-present', sources.styles.includes('prefers-reduced-motion') || sources.styles.includes('[data-motion="reduced"]'));
+  check(
+    'transcript.scroll-respects-reduced-motion',
+    sources.transcript.includes('shouldReduceMotion') && sources.transcript.includes("behavior: shouldReduceMotion(transcript) ? 'auto' : 'smooth'"),
+  );
 }
 
 async function runAxeScenario(scenario) {
@@ -145,6 +163,115 @@ async function runKeyboardScenario() {
   }
 }
 
+async function runDialogInteractionScenario() {
+  const context = await browser.newContext({ viewport: { width: 900, height: 700 } });
+  const page = await context.newPage();
+
+  try {
+    await page.goto(storybookStoryUrl(server.baseUrl, 'assistant-ui-public-components--dialog-keyboard-interactions'), { waitUntil: 'domcontentloaded' });
+    const trigger = page.getByRole('button', { name: 'Open review dialog' });
+    await trigger.click();
+    await expectLocator(page.getByRole('dialog', { name: 'Keyboard dialog' }), 'interaction.dialog.visible');
+    await page.keyboard.press('Escape');
+    await page.getByRole('dialog', { name: 'Keyboard dialog' }).waitFor({ state: 'hidden', timeout: 10_000 });
+    check('interaction.dialog.escape-restores-focus', await trigger.evaluate((element) => document.activeElement === element));
+  } finally {
+    await context.close();
+  }
+}
+
+async function runMenuInteractionScenario() {
+  const context = await browser.newContext({ viewport: { width: 900, height: 700 } });
+  const page = await context.newPage();
+
+  try {
+    await page.goto(storybookStoryUrl(server.baseUrl, 'assistant-ui-public-components--menu-keyboard-interactions'), { waitUntil: 'domcontentloaded' });
+    const trigger = page.getByRole('button', { name: 'Open action menu' });
+    await trigger.click();
+    const rename = page.getByRole('menuitem', { name: 'Rename' });
+    const share = page.getByRole('menuitem', { name: 'Share' });
+    await rename.waitFor({ state: 'visible', timeout: 10_000 });
+    check('interaction.menu.initial-focus', await rename.evaluate((element) => document.activeElement === element));
+    await page.keyboard.press('ArrowDown');
+    check('interaction.menu.arrowdown-focuses-next', await share.evaluate((element) => document.activeElement === element));
+    await page.keyboard.press('Escape');
+    await page.getByRole('menu', { name: 'Keyboard action menu' }).waitFor({ state: 'hidden', timeout: 10_000 });
+    check('interaction.menu.escape-restores-focus', await trigger.evaluate((element) => document.activeElement === element));
+  } finally {
+    await context.close();
+  }
+}
+
+async function runComposerInteractionScenario() {
+  const context = await browser.newContext({ viewport: { width: 900, height: 700 } });
+  const page = await context.newPage();
+
+  try {
+    await page.goto(storybookStoryUrl(server.baseUrl, 'assistant-ui-public-components--chat-composer'), { waitUntil: 'domcontentloaded' });
+    const textarea = page.getByLabel('Write your prompt to Claude');
+    const expectedValue = 'Ship the public component docs';
+    await textarea.fill(expectedValue);
+    await page
+      .waitForFunction(
+        (value) => {
+          const element = document.querySelector('textarea[aria-label="Write your prompt to Claude"]');
+          return element instanceof HTMLTextAreaElement && element.value === value;
+        },
+        expectedValue,
+        { timeout: 5_000 },
+      )
+      .catch(() => undefined);
+    const valueAfterFill = await textarea.inputValue();
+    check('interaction.composer.fill-complete', valueAfterFill === expectedValue, { valueAfterFill });
+    await textarea.press('Control+Enter');
+    const valueAfterShortcut = await textarea.inputValue();
+    check('interaction.composer.controlled-value', valueAfterShortcut.includes(expectedValue), { valueAfterShortcut });
+  } finally {
+    await context.close();
+  }
+}
+
+async function runSettingsSearchKeyboardScenario() {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const page = await context.newPage();
+
+  try {
+    await page.goto(storybookStoryUrl(server.baseUrl, 'assistant-ui-public-components--settings-general'), { waitUntil: 'domcontentloaded' });
+    const search = page.getByRole('combobox', { name: 'Search settings' });
+    await search.fill('privacy');
+    await page.getByRole('listbox', { name: 'Settings search results' }).waitFor({ state: 'visible', timeout: 10_000 });
+    await page.keyboard.press('ArrowDown');
+    const firstActiveId = await search.getAttribute('aria-activedescendant');
+    await page.keyboard.press('End');
+    const endActiveId = await search.getAttribute('aria-activedescendant');
+    check('interaction.settings-search.active-descendant', Boolean(firstActiveId) && Boolean(endActiveId));
+    check('interaction.settings-search.end-changes-active-descendant', firstActiveId !== endActiveId);
+    await page.keyboard.press('Home');
+    await page.keyboard.press('Enter');
+    const currentPrivacy = page.getByRole('button', { name: 'Privacy' });
+    await currentPrivacy.waitFor({ state: 'visible', timeout: 10_000 });
+    check('interaction.settings-search.enter-selects-section', (await currentPrivacy.getAttribute('aria-current')) === 'page');
+  } finally {
+    await context.close();
+  }
+}
+
+async function runTranscriptInteractionScenario() {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
+  const page = await context.newPage();
+
+  try {
+    await page.goto(storybookStoryUrl(server.baseUrl, 'assistant-ui-message-states--streaming-with-tool-activity'), { waitUntil: 'domcontentloaded' });
+    await expectLocator(page.getByText(/storybook build/i), 'interaction.transcript.streaming-tool-visible');
+    await page.goto(storybookStoryUrl(server.baseUrl, 'assistant-ui-message-states--error-and-retry'), { waitUntil: 'domcontentloaded' });
+    const retryButtons = page.getByTestId('action-bar-retry');
+    await expectLocator(retryButtons.first(), 'interaction.transcript.retry-visible');
+    check('interaction.transcript.retry-action-count', (await retryButtons.count()) >= 1);
+  } finally {
+    await context.close();
+  }
+}
+
 async function allKeyboardMenusOwnEscape() {
   const files = await listSourceFiles(path.join(packageRoot, 'src', 'components'));
   const offenders = [];
@@ -158,6 +285,45 @@ async function allKeyboardMenusOwnEscape() {
 
   check('keyboard-menu.escape-offenders-detail', offenders.length === 0, { offenders });
   return offenders.length === 0;
+}
+
+function a11yScenariosFromMetadata(index, coverage) {
+  return coverage
+    .filter((entry) => entry.gates?.includes('a11y'))
+    .flatMap((entry) =>
+      storyIdsForEntry(index, entry).slice(0, 1).map((storyId) => ({
+        include: '.aui-root',
+        name: `metadata-${slug(entry.specifier)}`,
+        storyId,
+        viewport: entry.specifier === '@maya/assistant-ui/workspace' ? { width: 1440, height: 960 } : { width: 1280, height: 900 },
+      })),
+    );
+}
+
+function uniqueAxeScenarios(scenarios) {
+  const seen = new Set();
+  return scenarios.filter((scenario) => {
+    if (seen.has(scenario.storyId)) return false;
+    seen.add(scenario.storyId);
+    return true;
+  });
+}
+
+async function expectLocator(locator, checkName) {
+  try {
+    await locator.waitFor({ state: 'visible', timeout: 10_000 });
+    check(checkName, true);
+  } catch (error) {
+    check(checkName, false, { message: error instanceof Error ? error.message : String(error) });
+  }
+}
+
+function slug(value) {
+  return value
+    .replace(/^@/, '')
+    .replace(/[^a-zA-Z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+    .toLowerCase();
 }
 
 async function listSourceFiles(directory) {

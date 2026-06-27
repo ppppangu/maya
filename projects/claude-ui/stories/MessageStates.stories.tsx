@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { ReactNode } from 'react';
-import { Transcript, type TranscriptProps } from '../src/transcript';
+import { expect, within } from 'storybook/test';
+import { Transcript, type TranscriptProps } from '@maya/assistant-ui/transcript';
 import { baseMessages, messageStateMessages, transcriptArtifacts, transcriptProps } from './storyData';
 
 const meta = {
@@ -119,6 +120,11 @@ export const StreamingWithToolActivity: Story = {
       <Transcript {...transcriptProps} messages={streamingMessages} artifacts={[]} />
     </TranscriptStage>
   ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByText(/reviewing public component stories/i)).toBeVisible();
+    await expect(canvas.getByText(/storybook build/i)).toBeVisible();
+  },
 };
 
 export const ProtocolRichResponse: Story = {
@@ -127,6 +133,11 @@ export const ProtocolRichResponse: Story = {
       <Transcript {...transcriptProps} messages={messageStateMessages} artifacts={transcriptArtifacts} />
     </TranscriptStage>
   ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByLabelText('Files')).toBeVisible();
+    await expect(canvas.getByText(/versions/i)).toBeVisible();
+  },
 };
 
 export const ErrorAndRetry: Story = {
@@ -135,6 +146,11 @@ export const ErrorAndRetry: Story = {
       <Transcript {...transcriptProps} messages={errorMessages} artifacts={[]} />
     </TranscriptStage>
   ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByText(/backendError/i)).toBeVisible();
+    await expect(canvas.getByRole('button', { name: 'Retry' })).toBeVisible();
+  },
 };
 
 export const ReadOnlySharedTranscript: Story = {
@@ -143,6 +159,11 @@ export const ReadOnlySharedTranscript: Story = {
       <Transcript {...transcriptProps} messages={baseMessages} readOnly />
     </TranscriptStage>
   ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByLabelText('Conversation')).toBeVisible();
+    await expect(canvas.queryByRole('button', { name: 'Scroll to bottom' })).not.toBeInTheDocument();
+  },
 };
 
 export const LongTranscript: Story = {

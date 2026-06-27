@@ -66,6 +66,7 @@ export function SharedClaudeComposer({
     <div className="aui-composer" aria-label={ariaLabel}>
       {textarea}
       {attachmentsSlot}
+      {statusSlot ? <div className="aui-composer-status">{statusSlot}</div> : null}
       <div className="aui-composer-toolbar">{footer}</div>
     </div>
   );

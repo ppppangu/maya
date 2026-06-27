@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { ReactNode } from 'react';
-import { tokenManifest } from '../src/tokens';
+import { tokenManifest, type AssistantUiTokenCategory } from '@maya/assistant-ui/tokens';
 
 const meta = {
   title: 'Assistant UI/Token Platform',
@@ -18,10 +18,14 @@ const meta = {
 
 export default meta;
 
-type Story = StoryObj<typeof meta>;
+type Story<TArgs = Record<string, never>> = StoryObj<TArgs>;
+type TokenCatalogArgs = {
+  category: 'all' | AssistantUiTokenCategory;
+};
 
 const publicTokens = tokenManifest.filter((entry) => entry.visibility === 'public' && entry.theme === 'light');
 const tokenGroups = groupBy(publicTokens, (entry) => entry.category);
+const tokenCategoryOptions = ['all', ...Object.keys(tokenGroups).sort()] as const;
 const colorThemeValues = Array.from(new Set(tokenManifest.filter((entry) => entry.theme.startsWith('color:')).map((entry) => entry.theme.slice('color:'.length)))).sort();
 const tokenThemeAxes = [
   {
@@ -130,10 +134,22 @@ const headStyle = {
   textTransform: 'uppercase',
 } as const;
 
-export const TokenCatalog: Story = {
-  render: () => (
+export const TokenCatalog: Story<TokenCatalogArgs> = {
+  argTypes: {
+    category: { control: 'select', options: tokenCategoryOptions },
+  },
+  args: {
+    category: 'all',
+  },
+  render: (args) => {
+    const visibleGroups =
+      args.category === 'all'
+        ? tokenGroups
+        : Object.fromEntries(Object.entries(tokenGroups).filter(([category]) => category === args.category));
+
+    return (
     <TokenStage>
-      {Object.entries(tokenGroups).map(([category, entries]) => (
+      {Object.entries(visibleGroups).map(([category, entries]) => (
         <TokenPanel key={category} title={`${category} tokens`}>
           <div style={{ overflowX: 'auto' }}>
             <table style={{ borderCollapse: 'collapse', fontSize: 13, width: '100%' }}>
@@ -170,7 +186,8 @@ export const TokenCatalog: Story = {
         </TokenPanel>
       ))}
     </TokenStage>
-  ),
+    );
+  },
 };
 
 export const ThemeAxes: Story = {
@@ -298,7 +315,9 @@ export const CssEntryContract: Story = {
             <code>@maya/assistant-ui/tokens.css</code> contains generated variables only.
           </li>
           <li>
-            <code>@maya/assistant-ui/global.css</code> is an app-edge opt-in for font faces and document reset.
+            <code>@maya/assistant-ui/global.css</code> is an app-edge opt-in for the document reset. Font faces ship with
+            {' '}
+            <code>@maya/assistant-ui/styles.css</code>.
           </li>
         </ul>
       </TokenPanel>

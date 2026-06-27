@@ -9,19 +9,13 @@ import {
   startStaticServer,
   storybookStoryUrl,
 } from './storybook-playwright-helpers.mjs';
+import { loadAssistantUiStoryMetadata as loadMetadata, storyIdsForEntry } from './storybook-metadata-helpers.mjs';
 
 const workspaceRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const storybookRoot = path.join(workspaceRoot, '.tmp', 'storybook', 'assistant-ui');
 const reportPath = path.join(workspaceRoot, '.tmp', 'reports', 'ui-visual.json');
 const screenshotRoot = path.join(workspaceRoot, '.tmp', 'reports', 'ui-visual');
-const requiredStories = [
-  'assistant-ui-public-components--chat-composer',
-  'assistant-ui-public-components--settings-general',
-  'assistant-ui-workspace-compositions--long-conversation-list',
-  'assistant-ui-workspace-compositions--dark-high-contrast-workspace',
-  'assistant-ui-workspace-compositions--reduced-motion-code-workspace',
-];
-const scenarios = [
+const specialScenarios = [
   {
     name: 'desktop-light-composer',
     storyId: 'assistant-ui-public-components--chat-composer',
@@ -58,11 +52,17 @@ const scenarios = [
   },
 ];
 const checks = [];
+let scenarios = [];
 let server;
 let browser;
 
 try {
+  const metadata = await loadMetadata(workspaceRoot);
   const index = await readStorybookIndex(storybookRoot);
+  const metadataScenarios = visualScenariosFromMetadata(index, metadata.publicStoryCoverage ?? []);
+  scenarios = uniqueScenarios([...metadataScenarios, ...specialScenarios]);
+  const requiredStories = [...new Set(scenarios.map((scenario) => scenario.storyId))];
+
   for (const storyId of requiredStories) {
     check(`storybook.story-present.${storyId}`, Boolean(index.entries?.[storyId]));
   }
@@ -145,6 +145,47 @@ async function setPageScaleFactor(page, pageScaleFactor) {
 
 function check(name, ok, details = {}) {
   checks.push({ name, ok: Boolean(ok), ...details });
+}
+
+function visualScenariosFromMetadata(index, coverage) {
+  return coverage
+    .filter((entry) => entry.gates?.includes('visual'))
+    .flatMap((entry) =>
+      storyIdsForEntry(index, entry).slice(0, 1).map((storyId) => ({
+        globals: globalsForEntry(entry),
+        name: `metadata-${slug(entry.specifier)}`,
+        storyId,
+        viewport: viewportForEntry(entry),
+      })),
+    );
+}
+
+function globalsForEntry(entry) {
+  if (entry.specifier === '@maya/assistant-ui/tokens') return { highContrastDark: true, reducedMotion: true, theme: 'dark' };
+  return { theme: 'light' };
+}
+
+function viewportForEntry(entry) {
+  if (entry.specifier === '@maya/assistant-ui/auth' || entry.specifier === '@maya/assistant-ui/share') return { width: 390, height: 844 };
+  return { width: 1280, height: 900 };
+}
+
+function uniqueScenarios(scenarios) {
+  const seen = new Set();
+  return scenarios.filter((scenario) => {
+    const key = `${scenario.name}:${scenario.storyId}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
+function slug(value) {
+  return value
+    .replace(/^@/, '')
+    .replace(/[^a-zA-Z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+    .toLowerCase();
 }
 
 async function writeAndExit(exitCode = checks.every((item) => item.ok) ? 0 : 1) {

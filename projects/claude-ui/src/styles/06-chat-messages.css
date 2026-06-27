@@ -433,7 +433,6 @@
   align-items: center;
   gap: 2px;
   margin-top: 8px;
-  opacity: 0.72;
 }
 
 .aui-message[data-role="user"] .aui-message-actions {
@@ -450,11 +449,6 @@
   font-weight: 600;
 }
 
-.aui-message:hover .aui-message-actions,
-.aui-message-actions:focus-within {
-  opacity: 1;
-}
-
 .aui-message-actions button {
   width: 25px;
   min-height: 25px;
@@ -468,6 +462,12 @@
   background: transparent;
   font-size: 12px;
   font-weight: 650;
+  opacity: 0.72;
+}
+
+.aui-message:hover .aui-message-actions button,
+.aui-message-actions:focus-within button {
+  opacity: 1;
 }
 
 .aui-message-actions button:hover {

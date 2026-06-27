@@ -58,7 +58,11 @@ export const Transcript = memo(function Transcript({
         aria-label="Scroll to bottom"
         onClick={() => {
           const transcript = transcriptRef.current;
-          transcript?.scrollTo({ top: transcript.scrollHeight, behavior: 'smooth' });
+          if (!transcript) return;
+          transcript.scrollTo({
+            top: transcript.scrollHeight,
+            behavior: shouldReduceMotion(transcript) ? 'auto' : 'smooth',
+          });
         }}
       >
         <ChevronDown size={16} />
@@ -67,3 +71,10 @@ export const Transcript = memo(function Transcript({
     </>
   );
 });
+
+function shouldReduceMotion(element: HTMLElement) {
+  const root = element.closest<HTMLElement>('.aui-root');
+  const motion = root?.dataset.motion;
+  if (motion === 'reduced') return true;
+  return motion === 'system' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}

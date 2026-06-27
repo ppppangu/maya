@@ -1,9 +1,9 @@
-import type { ComposerProps } from '../src/composer';
-import type { DialogProps } from '../src/dialog';
-import type { MenuProps } from '../src/menu';
-import type { RouteListItem, RouteListProps } from '../src/route-list';
-import type { AuthEntryProps } from '../src/auth';
-import type { AssistantSharedChatPageProps } from '../src/share';
+import type { ComposerProps } from '@maya/assistant-ui/composer';
+import type { DialogProps } from '@maya/assistant-ui/dialog';
+import type { MenuProps } from '@maya/assistant-ui/menu';
+import type { RouteListItem, RouteListProps } from '@maya/assistant-ui/route-list';
+import type { AuthEntryProps } from '@maya/assistant-ui/auth';
+import type { AssistantSharedChatPageProps } from '@maya/assistant-ui/share';
 import type {
   SettingsAccountSession,
   SettingsActionId,
@@ -16,8 +16,8 @@ import type {
   SettingsSection,
   SettingsSkill,
   SettingsSummary,
-} from '../src/settings-dialog';
-import type { TranscriptProps } from '../src/transcript';
+} from '@maya/assistant-ui/settings-dialog';
+import type { TranscriptProps } from '@maya/assistant-ui/transcript';
 import type {
   AssistantWorkspaceGroupedProps,
   WorkspaceCodeBranch,
@@ -28,7 +28,7 @@ import type {
   WorkspaceProjectKnowledge,
   WorkspaceProjectKnowledgeStats,
   WorkspaceProjectSyncSource,
-} from '../src/workspace';
+} from '@maya/assistant-ui/workspace';
 
 type WorkspaceOverrides = {
   [Key in keyof AssistantWorkspaceGroupedProps]?: Partial<AssistantWorkspaceGroupedProps[Key]>;

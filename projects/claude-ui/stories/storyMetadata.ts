@@ -336,7 +336,7 @@ export const publicStoryCoverage: AssistantUiStoryCoverage[] = [
     status: 'stable',
     stories: ['CssEntryContract'],
     storyFile: 'TokenPlatform.stories.tsx',
-    usage: 'Opt into font faces and the document-level reset.',
+    usage: 'Opt into the document-level reset without importing a second package documentation source.',
   },
   {
     docsStory: 'assistant-ui-token-platform--css-entry-contract',
@@ -366,7 +366,7 @@ export const publicStoryCoverage: AssistantUiStoryCoverage[] = [
   },
 ];
 
-export const scenarioGroups: AssistantUiScenarioGroup[] = [
+const curatedScenarioGroups: AssistantUiScenarioGroup[] = [
   {
     gates: ['docs', 'interaction'],
     id: 'assistant-interaction',
@@ -390,9 +390,30 @@ export const scenarioGroups: AssistantUiScenarioGroup[] = [
   },
 ];
 
+const publicEntryScenarioGroups: AssistantUiScenarioGroup[] = publicStoryCoverage.map((entry) => ({
+  gates: ['docs'],
+  id: `public-entry-${slugSpecifier(entry.specifier)}`,
+  purpose: `${entry.specifier} is documented through ${entry.stories.length} public story contract${entry.stories.length === 1 ? '' : 's'} owned by ${entry.owner}.`,
+  stories: entry.stories,
+  title: `${entry.specifier} Coverage`,
+}));
+
+export const scenarioGroups: AssistantUiScenarioGroup[] = [
+  ...curatedScenarioGroups,
+  ...publicEntryScenarioGroups,
+];
+
 export const storybookDocumentationPrinciples = [
   'Package exports remain the public ABI source.',
   'Long-form package consumption docs stay in .docs/packages/assistant-ui.md.',
   'Storybook owns visual states, controls, interaction contracts, and token catalog examples.',
   'Token docs and CSS are verified from src/tokens/theme.ts rather than maintained as a second table.',
 ] as const;
+
+function slugSpecifier(specifier: string) {
+  return specifier
+    .replace(/^@/, '')
+    .replace(/[^a-zA-Z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+    .toLowerCase();
+}

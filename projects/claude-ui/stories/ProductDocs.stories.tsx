@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { ReactNode } from 'react';
-import { AuthEntry, type AuthEntryProps } from '../src/auth';
+import { AuthEntry, type AuthEntryProps } from '@maya/assistant-ui/auth';
 import {
   workspaceCustomizeViewFromPath,
   workspaceCustomizeViews,
@@ -18,8 +18,8 @@ import {
   workspaceSettingsSectionRoutes,
   type WorkspaceRouteCapabilities,
   type WorkspaceSidebarSection,
-} from '../src/routes';
-import { AssistantSharedChatPage, type AssistantSharedChatPageProps } from '../src/share';
+} from '@maya/assistant-ui/routes';
+import { AssistantSharedChatPage, type AssistantSharedChatPageProps } from '@maya/assistant-ui/share';
 import {
   authEntryProps,
   errorSharedChatPageProps,
@@ -46,6 +46,9 @@ export default meta;
 
 type Story<TArgs = Record<string, never>> = StoryObj<TArgs>;
 type AuthEntryStoryArgs = Pick<AuthEntryProps, 'email'>;
+type RoutesContractArgs = {
+  capabilityPreset: 'all-on' | 'all-off';
+};
 type SharedChatStoryArgs = {
   readOnlyTitle: NonNullable<AssistantSharedChatPageProps['sharedChat']>['title'];
 };
@@ -110,12 +113,20 @@ const disabledCapabilities = {
   code: false,
   design: false,
 } satisfies WorkspaceRouteCapabilities;
+const enabledCapabilities = {
+  artifacts: true,
+  code: true,
+  design: true,
+} satisfies WorkspaceRouteCapabilities;
 const sidebarSections = ['primary', 'product'] satisfies WorkspaceSidebarSection[];
 const authEntryArgTypes = {
   email: { control: 'text' },
 } as const;
 const sharedChatArgTypes = {
   readOnlyTitle: { control: 'text' },
+} as const;
+const routeContractArgTypes = {
+  capabilityPreset: { control: 'radio', options: ['all-on', 'all-off'] },
 } as const;
 
 export const PackageContract: Story = {
@@ -183,8 +194,15 @@ export const ComponentStateMatrix: Story = {
   ),
 };
 
-export const RoutesContract: Story = {
-  render: () => (
+export const RoutesContract: Story<RoutesContractArgs> = {
+  argTypes: routeContractArgTypes,
+  args: {
+    capabilityPreset: 'all-off',
+  },
+  render: (args) => {
+    const capabilities = args.capabilityPreset === 'all-off' ? disabledCapabilities : enabledCapabilities;
+
+    return (
     <DocsStage>
       <DocPanel title="Routes Contract">
         <p>Route helpers are pure UI utilities. Hosts use them for labels and hrefs without reaching into private route tables.</p>
@@ -211,7 +229,7 @@ export const RoutesContract: Story = {
                 </td>
                 <td style={cellStyle}>{workspaceRouteMeta[route].sidebarSection}</td>
                 <td style={cellStyle}>{workspaceRouteMeta[route].requiredCapability ?? 'none'}</td>
-                <td style={cellStyle}>{workspaceRouteEnabledByCapabilities(route, disabledCapabilities) ? 'yes' : 'no'}</td>
+                <td style={cellStyle}>{workspaceRouteEnabledByCapabilities(route, capabilities) ? 'yes' : 'no'}</td>
               </tr>
             ))}
           </tbody>
@@ -279,7 +297,8 @@ export const RoutesContract: Story = {
         </CompactTable>
       </DocPanel>
     </DocsStage>
-  ),
+    );
+  },
 };
 
 export const AuthEntryContract: Story = {

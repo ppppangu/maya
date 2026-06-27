@@ -37,7 +37,7 @@ const lightPublicTokens = new Map();
 const darkPublicTokens = new Map();
 const tokenBlocks = collectCssBlocks(tokensCss);
 const manifestKeys = new Set();
-const manifestTokenNames = new Set();
+const manifestDefinitionKeys = new Set();
 
 for (const [index, entry] of manifest.entries()) {
   const prefix = `manifest[${index}]`;
@@ -48,7 +48,7 @@ for (const [index, entry] of manifest.entries()) {
   const key = `${entry.selector}:${entry.theme}:${entry.name}`;
   check(`${prefix}.unique`, !manifestKeys.has(key), { key });
   manifestKeys.add(key);
-  if (typeof entry.name === 'string') manifestTokenNames.add(entry.name);
+  manifestDefinitionKeys.add(definitionKey(selectorKey, entry.name, entry.value));
   check(`${prefix}.name`, typeof entry.name === 'string' && /^--aui-[a-z0-9-]+$/.test(entry.name), { name: entry.name });
   check(`${prefix}.css-var-matches-name`, entry.cssVar === entry.name, { cssVar: entry.cssVar, name: entry.name });
   check(`${prefix}.category`, valid.categories.has(entry.category), { category: entry.category });
@@ -107,7 +107,9 @@ check('coverage.color-theme-axis', manifest.some((entry) => isRecord(entry) && t
 check('coverage.appearance-axis', manifest.some((entry) => isRecord(entry) && entry.theme === 'dark' && entry.themeAxis === 'appearance'));
 check('css.tokens-scoped', !/(^|[\s,{]):root\b/.test(tokensCss) && tokensCss.includes('.aui-root'));
 check('css.styles-contains-token-css', stylesCss.includes('--aui-color-canvas') && stylesCss.includes('--aui-font-sans'));
-const unmanifestedPublicDefinitions = collectPublicCustomPropertyDefinitions(`${tokensCss}\n${stylesCss}`).filter((definition) => !manifestTokenNames.has(definition.name));
+const unmanifestedPublicDefinitions = collectPublicCustomPropertyDefinitions(`${tokensCss}\n${stylesCss}`).filter(
+  (definition) => !manifestDefinitionKeys.has(definitionKey(definition.selector, definition.name, definition.value)),
+);
 check('css.public-custom-properties-manifested', unmanifestedPublicDefinitions.length === 0, {
   unmanifestedPublicDefinitions,
 });
@@ -118,7 +120,7 @@ check(
     tokenStory.includes('forced-colors') &&
     !tokenStory.includes("from './storyMetadata'"),
 );
-check('css.forced-colors-contract', stylesCss.includes('@media (forced-colors: active)'));
+check('css.forced-colors-contract', stylesCss.includes('@media (forced-colors: active)') && stylesCss.includes('.aui-share-dialog'));
 check('storybook.metadata-token-entry', storyMetadata.includes('@maya/assistant-ui/tokens') && storyMetadata.includes('TokenCatalog'));
 
 for (const requiredDocText of [
@@ -129,6 +131,7 @@ for (const requiredDocText of [
   '`changeLevel`',
   '`themeAxis`',
   '`doNotUseFor`',
+  'published `tokenManifest` contains public `semantic` and `component` entries only',
 ]) {
   check(`docs.token-platform.${slug(requiredDocText)}`, docs.includes(requiredDocText), { requiredDocText });
 }
@@ -190,12 +193,16 @@ function collectPublicCustomPropertyDefinitions(css) {
 
   for (const match of css.matchAll(/([^{}]+)\{([^{}]+)\}/g)) {
     const selector = normalizeSelector(match[1]);
-    for (const declaration of match[2].matchAll(/(--aui-[\w-]+)\s*:/g)) {
-      definitions.push({ name: declaration[1], selector });
+    for (const declaration of match[2].matchAll(/(--aui-[\w-]+)\s*:\s*([^;]+);/g)) {
+      definitions.push({ name: declaration[1], selector, value: declaration[2].trim() });
     }
   }
 
   return definitions;
+}
+
+function definitionKey(selector, name, value) {
+  return `${normalizeSelector(selector)}:${name}:${String(value).trim()}`;
 }
 
 function normalizeSelector(selector) {

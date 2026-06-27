@@ -242,6 +242,20 @@
   font-size: 12px;
 }
 
+.aui-composer-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 16px 10px;
+  color: var(--aui-color-muted-strong);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.aui-composer-status :where(p, span) {
+  margin: 0;
+}
+
 .aui-composer-toolbar {
   min-height: 48px;
   display: flex;

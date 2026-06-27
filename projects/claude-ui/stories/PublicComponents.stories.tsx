@@ -2,12 +2,12 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { ReactNode } from 'react';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { useRef, useState } from 'react';
-import { Composer, type ComposerProps } from '../src/composer';
-import { Dialog, type DialogProps } from '../src/dialog';
-import { Menu, type MenuProps } from '../src/menu';
-import { RouteList, type RouteListProps } from '../src/route-list';
-import { SettingsDialog } from '../src/settings-dialog';
-import { Transcript } from '../src/transcript';
+import { Composer, type ComposerProps } from '@maya/assistant-ui/composer';
+import { Dialog, type DialogProps } from '@maya/assistant-ui/dialog';
+import { Menu, type MenuProps } from '@maya/assistant-ui/menu';
+import { RouteList, type RouteListProps } from '@maya/assistant-ui/route-list';
+import { SettingsDialog } from '@maya/assistant-ui/settings-dialog';
+import { Transcript } from '@maya/assistant-ui/transcript';
 import {
   composerProps,
   createSettingsDialogProps,
@@ -193,7 +193,11 @@ export const ChatComposer: Story<ComposerStoryArgs> = {
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByLabelText('Write your prompt to Claude')).toBeVisible();
+    const textarea = canvas.getByLabelText('Write your prompt to Claude');
+    await expect(textarea).toBeVisible();
+    await userEvent.clear(textarea);
+    await userEvent.type(textarea, 'Ship the public component docs');
+    await expect(textarea).toHaveValue('Ship the public component docs');
   },
 };
 

@@ -1,0 +1,431 @@
+.aui-project-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: color-mix(in srgb, var(--aui-color-ink) 24%, transparent);
+}
+
+.aui-project-modal {
+  position: relative;
+  width: min(100%, 460px);
+  border: 1px solid var(--aui-color-border);
+  border-radius: 14px;
+  display: grid;
+  gap: 13px;
+  padding: 24px;
+  background: var(--aui-color-surface);
+  box-shadow: var(--aui-shadow-modal);
+}
+
+.aui-project-modal.aui-project-access-modal {
+  width: min(100%, 536px);
+  border-radius: 12px;
+}
+
+.aui-project-modal-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+}
+
+.aui-project-modal-close:hover,
+.aui-project-modal footer button:first-child:hover {
+  background: var(--aui-color-hover);
+}
+
+.aui-project-modal label {
+  display: grid;
+  gap: 7px;
+  color: var(--aui-color-muted-strong);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.aui-project-modal-heading {
+  display: grid;
+  gap: 6px;
+  padding-right: 28px;
+}
+
+.aui-project-modal-heading h2 {
+  margin: 0;
+  color: var(--aui-color-ink-strong);
+  font-size: 18px;
+  font-weight: 680;
+  line-height: 1.25;
+}
+
+.aui-project-modal-heading p {
+  margin: 0;
+  color: var(--aui-color-muted);
+  font-size: 13px;
+  line-height: 1.38;
+}
+
+.aui-project-modal input,
+.aui-project-modal textarea {
+  width: 100%;
+  border: 1px solid var(--aui-color-border);
+  border-radius: 9px;
+  padding: 10px 11px;
+  color: var(--aui-color-ink);
+  background: var(--aui-color-surface);
+  font-size: 14px;
+}
+
+.aui-project-modal textarea {
+  min-height: 112px;
+  resize: vertical;
+}
+
+.aui-project-modal footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.aui-project-modal footer button {
+  min-height: 34px;
+  border-radius: 8px;
+  padding: 0 12px;
+  font-weight: 650;
+}
+
+.aui-project-modal footer button:last-child {
+  color: var(--aui-color-primary-text);
+  background: var(--aui-color-primary);
+}
+
+.aui-project-modal footer button:disabled {
+  cursor: default;
+  opacity: 0.46;
+}
+
+.aui-project-confirm-modal {
+  width: min(100%, 392px);
+  border: 0;
+  border-radius: 12px;
+  gap: 0;
+  padding: 20px 24px 24px;
+  background: var(--aui-color-surface);
+  box-shadow: var(--aui-shadow-modal);
+}
+
+.aui-project-confirm-modal .aui-project-modal-heading {
+  display: block;
+  padding-right: 0;
+}
+
+.aui-project-confirm-modal .aui-project-modal-heading h2 {
+  color: var(--aui-color-ink-strong);
+  font-size: 22px;
+  font-weight: 580;
+  line-height: 26px;
+}
+
+.aui-project-confirm-modal p {
+  margin: 3px 0 0;
+  color: var(--aui-color-muted-strong);
+  font-size: 14px;
+  line-height: 20px;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.aui-project-confirm-modal footer {
+  margin-top: 15px;
+}
+
+.aui-project-confirm-modal footer button {
+  height: 32px;
+  min-height: 32px;
+  color: var(--aui-color-ink-strong);
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 20px;
+}
+
+.aui-project-modal.aui-project-instructions-modal footer button {
+  height: 32px;
+  min-height: 32px;
+}
+
+.aui-project-confirm-modal footer button:first-child {
+  width: 70px;
+}
+
+.aui-project-confirm-modal footer button:last-child {
+  position: relative;
+  color: var(--aui-color-primary-text);
+  background: var(--aui-color-primary);
+}
+
+.aui-project-confirm-modal footer button[data-confirm-action="archive"] {
+  width: 75px;
+}
+
+.aui-project-confirm-modal footer button[data-confirm-action="delete"] {
+  width: 67px;
+}
+
+.aui-project-custom-connector-modal {
+  width: min(100%, 536px);
+  height: 512px;
+  border: 0;
+  border-radius: 12px;
+  display: block;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  background: var(--aui-color-surface);
+  color: var(--aui-color-ink-strong);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  box-shadow: var(--aui-shadow-modal);
+}
+
+.aui-project-custom-connector-modal.has-url-error {
+  height: 529.88px;
+}
+
+.aui-project-custom-connector-modal.is-advanced-collapsed {
+  height: 424px;
+}
+
+.aui-project-custom-connector-modal.has-url-error.is-advanced-collapsed {
+  height: 441.88px;
+}
+
+.aui-project-custom-connector-body {
+  height: 100%;
+  padding: 24px;
+  overflow: visible;
+}
+
+.aui-project-custom-connector-modal header {
+  min-height: 92px;
+  position: relative;
+  display: block;
+  margin: 0;
+}
+
+.aui-project-custom-connector-modal header > button {
+  position: absolute;
+  top: -4px;
+  right: -8px;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  color: var(--aui-color-ink-strong);
+  background: transparent;
+}
+
+.aui-project-custom-connector-modal header > button:hover {
+  background: var(--aui-color-hover);
+}
+
+.aui-project-custom-connector-modal h2 {
+  min-height: 26px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: -4px 40px 0 0;
+  color: var(--aui-color-ink-strong);
+  font-size: 22px;
+  font-weight: 580;
+  line-height: 26px;
+}
+
+.aui-project-custom-connector-modal h2 small {
+  height: 22px;
+  border-radius: 5.5px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 8px;
+  color: var(--aui-color-muted-strong);
+  background: var(--aui-color-panel-subtle);
+  font-size: 12px;
+  font-weight: 550;
+  line-height: 15px;
+}
+
+.aui-project-custom-connector-modal header p {
+  width: 488px;
+  margin: 14px 0 0;
+  color: var(--aui-color-muted-strong);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+.aui-project-custom-connector-modal a {
+  color: var(--aui-color-primary);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-underline-offset: 3px;
+}
+
+.aui-project-custom-connector-modal form {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0;
+}
+
+.aui-project-custom-connector-modal input {
+  width: 488px;
+  height: 32px;
+  border: 0;
+  border-radius: 8px;
+  padding: 0 12px;
+  color: var(--aui-color-ink-strong);
+  background: color-mix(in srgb, var(--aui-color-panel) 68%, transparent);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  box-shadow: inset 0 0 0 1px var(--aui-color-divider-subtle);
+}
+
+.aui-project-custom-connector-modal input[aria-invalid="true"] {
+  box-shadow: inset 0 0 0 1px var(--aui-color-danger);
+}
+
+.aui-project-custom-connector-modal form > input + input {
+  margin-top: 16px;
+}
+
+.aui-project-custom-url-error {
+  height: 17.88px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 8px 0 16px;
+  color: var(--aui-color-danger);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 17.875px;
+}
+
+.aui-project-custom-url-error svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.aui-project-custom-url-error span {
+  min-width: 163.07px;
+}
+
+.aui-project-custom-advanced {
+  margin-top: 24px;
+}
+
+.aui-project-custom-connector-modal.has-url-error .aui-project-custom-advanced {
+  margin-top: 0;
+}
+
+.aui-project-custom-connector-modal.is-advanced-collapsed .aui-project-custom-advanced {
+  height: 20px;
+}
+
+.aui-project-custom-advanced > button {
+  width: 142.7px;
+  height: 20px;
+  border: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  color: var(--aui-color-ink-strong);
+  background: transparent;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+.aui-project-custom-advanced-fields {
+  max-height: 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 6px;
+  overflow: hidden;
+  opacity: 1;
+  pointer-events: auto;
+  transition:
+    max-height 200ms ease,
+    margin-top 200ms ease,
+    opacity 200ms ease;
+}
+
+.aui-project-custom-connector-modal.is-advanced-collapsed .aui-project-custom-advanced-fields {
+  max-height: 0;
+  margin-top: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.aui-project-custom-connector-modal form > p {
+  width: 488px;
+  margin: 24px 0 0;
+  color: var(--aui-color-muted);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+.aui-project-custom-connector-modal form > p + p {
+  margin-top: 12px;
+}
+
+.aui-project-custom-connector-modal .aui-project-custom-submit-error {
+  color: var(--aui-color-danger);
+}
+
+.aui-project-custom-connector-modal footer {
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.aui-project-custom-connector-modal footer button {
+  height: 32px;
+  min-height: 32px;
+  border-radius: 8px;
+  padding: 0 12px;
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 20px;
+}
+
+.aui-project-custom-connector-modal footer button:first-child {
+  min-width: 70.95px;
+  color: var(--aui-color-ink-strong);
+  background: transparent;
+}
+
+.aui-project-custom-connector-modal footer button:last-child {
+  min-width: 51.6px;
+  color: var(--aui-color-primary-text);
+  background: var(--aui-color-primary);
+}
+
+.aui-project-custom-connector-modal footer button:disabled {
+  opacity: 0.46;
+}
+

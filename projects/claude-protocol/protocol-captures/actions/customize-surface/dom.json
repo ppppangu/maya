@@ -73,6 +73,14 @@
     "connectAppsNavigation": {
       "location": "/customize/connectors",
       "heading": "Connectors",
+      "surface": {
+        "present": true,
+        "text": "CustomizeSkillsConnectorsPersonal pluginsGive Claude role-level expertise with pluginsBrowse pluginsConnectorsAllWebGitHub IntegrationConnectedGoogle DriveNot connectedGitHub IntegrationDisconnectConnect your GitHub account to give Claude access to your repositories across Claude's products.Chat - Attach files directly from a repo when asking Claude a question.Projects - Sync repository files into a Project so Claude always has your codebase as context.Claude Code - Select repositories, browse branches, and track pull requests in remote sessions.And more - Power repository selection across code review, admin settings, and other GitHub-backed features.StatusConnectedAuth modeOAuthScopesRepository picker, Branches, Pull requests",
+        "ariaLabel": "Customize connectors",
+        "ariaCurrent": null,
+        "ariaSelected": null,
+        "disabled": false
+      },
       "activeCustomizeLink": {
         "present": true,
         "text": "Connectors",
@@ -85,6 +93,14 @@
     "createSkillsNavigation": {
       "location": "/customize/skills",
       "heading": "Skills",
+      "surface": {
+        "present": true,
+        "text": "CustomizeSkillsConnectorsPersonal pluginsGive Claude role-level expertise with pluginsBrowse pluginsSkillsAllDevelopmentWritingCode reviewEnabledWriting styleEnabledskill-creatorEnabledCode reviewDisablePrioritize behavioral regressions, missing tests, and protocol mismatches.InstructionsWhen reviewing code, lead with concrete findings, severity, and file references.Review this changeFind regressionsCheck the protocol pathStatusEnabledCategoryDevelopmentUpdatedJun 26",
+        "ariaLabel": "Customize skills",
+        "ariaCurrent": null,
+        "ariaSelected": null,
+        "disabled": false
+      },
       "activeCustomizeLink": {
         "present": true,
         "text": "Skills",

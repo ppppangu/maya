@@ -1,0 +1,569 @@
+.aui-project-create-modal {
+  width: min(100%, 520px);
+  height: 344px;
+  border: 0;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 24px;
+  background: var(--aui-color-surface);
+  color: var(--aui-color-ink-strong);
+  box-shadow: var(--aui-shadow-modal);
+}
+
+.aui-project-github-modal {
+  width: min(100%, 730px);
+  height: min(681px, calc(100vh - 96px));
+  border: 0;
+  border-radius: 12px;
+  position: relative;
+  display: grid;
+  grid-template-rows: max-content max-content minmax(0, 1fr) max-content;
+  gap: 0;
+  padding: 24px 64px 28px;
+  background: var(--aui-color-surface);
+  color: var(--aui-color-ink-strong);
+  box-shadow: var(--aui-shadow-modal);
+}
+
+.aui-project-github-modal header {
+  display: grid;
+  gap: 6px;
+  margin: 6px 40px 24px 0;
+}
+
+.aui-project-github-modal h2,
+.aui-project-directory-modal h2 {
+  margin: 0;
+  color: var(--aui-color-ink-strong);
+  font-size: 22px;
+  font-weight: 580;
+  line-height: 26px;
+}
+
+.aui-project-github-modal p {
+  margin: 0;
+  color: var(--aui-color-muted);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.aui-project-github-toolbar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.aui-project-github-toolbar button {
+  height: 30px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--aui-color-popover-text);
+  background: var(--aui-color-popover);
+  box-shadow: inset 0 0 0 1px var(--aui-color-divider-subtle);
+}
+
+.aui-project-github-toolbar button:first-child {
+  width: 156px;
+  gap: 7px;
+  padding: 0 10px;
+  font-size: 14px;
+  font-weight: 430;
+}
+
+.aui-project-github-toolbar button:last-child {
+  width: 30px;
+}
+
+.aui-project-github-repo-menu {
+  position: absolute;
+  z-index: 48;
+  top: 152px;
+  left: 64px;
+  width: 224px;
+  border: 1px solid var(--aui-color-divider-subtle);
+  border-radius: 10px;
+  padding: 6px;
+  background: var(--aui-color-popover);
+  box-shadow: var(--aui-shadow-popover);
+}
+
+.aui-project-github-repo-menu button {
+  width: 100%;
+  min-height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0 10px;
+  color: var(--aui-color-popover-text);
+  background: transparent;
+  font-size: 14px;
+  font-weight: 430;
+  line-height: 20px;
+  text-align: left;
+}
+
+.aui-project-github-repo-menu button:hover:not(:disabled) {
+  background: var(--aui-color-popover-hover);
+}
+
+.aui-project-github-repo-menu button:disabled {
+  color: var(--aui-color-popover-muted);
+}
+
+.aui-project-github-url-input {
+  position: absolute;
+  z-index: 47;
+  top: 152px;
+  left: 64px;
+  right: 64px;
+  height: 32px;
+  border-radius: 8px;
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  align-items: center;
+  color: var(--aui-color-popover-muted);
+  background: var(--aui-color-popover);
+  box-shadow: inset 0 0 0 1px var(--aui-color-divider-subtle);
+}
+
+.aui-project-github-url-input svg {
+  justify-self: center;
+}
+
+.aui-project-github-url-input input {
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  padding: 0 10px 0 0;
+  color: var(--aui-color-popover-text);
+  background: transparent;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.aui-project-github-empty {
+  display: grid;
+  place-items: center;
+  color: var(--aui-color-popover-muted);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.aui-project-github-error {
+  margin: 0 0 10px;
+  color: var(--aui-color-danger);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.aui-project-github-capacity {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--aui-color-danger);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.aui-project-github-capacity strong {
+  font-weight: 650;
+}
+
+.aui-project-github-capacity div {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.aui-project-github-capacity button {
+  height: 32px;
+  min-width: 64px;
+  border-radius: 8px;
+  padding: 0 14px;
+  color: var(--aui-color-primary-text);
+  background: var(--aui-color-primary);
+  font-size: 14px;
+  font-weight: 560;
+  line-height: 20px;
+}
+
+.aui-project-github-capacity button:disabled {
+  color: var(--aui-color-muted);
+  background: var(--aui-color-panel-subtle);
+}
+
+.aui-project-github-capacity button:not(:disabled):hover {
+  background: color-mix(in srgb, var(--aui-color-primary) 88%, var(--aui-color-surface));
+}
+
+.aui-project-directory-modal {
+  width: min(1024px, calc(100vw - 64px));
+  height: min(796px, calc(100vh - 80px));
+  border: 0;
+  border-radius: 12px;
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr);
+  grid-template-rows: 54px minmax(0, 1fr);
+  gap: 0;
+  padding: 16px 16px 16px 24px;
+  background: var(--aui-color-surface);
+  color: var(--aui-color-ink-strong);
+  box-shadow: var(--aui-shadow-modal);
+}
+
+.aui-project-directory-modal .aui-project-modal-close {
+  top: 16px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+}
+
+.aui-project-directory-modal > header {
+  grid-column: 1 / 3;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 48px 0 10px;
+}
+
+.aui-project-directory-modal > aside {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 2px 16px 0 0;
+}
+
+.aui-project-directory-modal > aside button {
+  width: 200px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0 12px;
+  color: var(--aui-color-popover-text);
+  background: transparent;
+  font-size: 14px;
+  font-weight: 430;
+  line-height: 20px;
+}
+
+.aui-project-directory-modal > aside button:hover,
+.aui-project-directory-modal > aside button[aria-current="true"] {
+  background: var(--aui-color-popover-hover);
+}
+
+.aui-project-directory-modal > main {
+  min-width: 0;
+  display: grid;
+  grid-template-rows: 32px 32px minmax(0, 1fr);
+  gap: 16px;
+  overflow: hidden;
+}
+
+.aui-project-directory-search {
+  width: 733px;
+  height: 32px;
+  border-radius: 8px;
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  align-items: center;
+  color: var(--aui-color-muted);
+  background: var(--aui-color-panel-subtle);
+}
+
+.aui-project-directory-search svg {
+  justify-self: center;
+}
+
+.aui-project-directory-modal .aui-project-directory-search input {
+  width: 100%;
+  height: 32px;
+  min-width: 0;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  padding: 0;
+  color: var(--aui-color-ink-strong);
+  background: transparent;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+.aui-project-directory-controls {
+  position: relative;
+  width: 744px;
+  display: grid;
+  grid-template-columns: 165px minmax(0, 1fr) 120px 120px;
+  align-items: center;
+  gap: 12px;
+}
+
+.aui-project-directory-controls button {
+  height: 32px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 10px;
+  color: var(--aui-color-popover-text);
+  background: var(--aui-color-panel-subtle);
+  font-size: 14px;
+  font-weight: 430;
+}
+
+.aui-project-directory-controls button[role="tab"] {
+  width: 165px;
+  background: var(--aui-color-active);
+}
+
+.aui-project-directory-popover {
+  position: absolute;
+  z-index: 48;
+  top: 38px;
+  min-width: 150px;
+  border: 1px solid var(--aui-color-divider-subtle);
+  border-radius: 10px;
+  padding: 6px;
+  background: var(--aui-color-popover);
+  box-shadow: var(--aui-shadow-popover);
+}
+
+.aui-project-directory-popover.is-filter {
+  right: 130px;
+}
+
+.aui-project-directory-popover.is-sort {
+  right: 0;
+}
+
+.aui-project-directory-controls .aui-project-directory-popover button {
+  width: 100%;
+  height: 32px;
+  justify-content: space-between;
+  padding: 0 10px;
+  background: transparent;
+  text-align: left;
+}
+
+.aui-project-directory-controls .aui-project-directory-popover button:hover {
+  background: var(--aui-color-popover-hover);
+}
+
+.aui-project-directory-grid {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 359px);
+  align-content: start;
+  gap: 16px;
+  overflow: hidden auto;
+  padding: 0 2px 16px 0;
+}
+
+.aui-project-directory-grid article {
+  min-width: 0;
+  height: 117.33px;
+  border-radius: 10px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 32px;
+  gap: 10px;
+  padding: 16px;
+  color: var(--aui-color-ink-strong);
+  background: var(--aui-color-surface);
+  box-shadow: inset 0 0 0 1px var(--aui-color-divider-subtle);
+}
+
+.aui-project-directory-grid article:hover {
+  background: var(--aui-color-hover);
+}
+
+.aui-project-directory-grid strong,
+.aui-project-directory-grid small,
+.aui-project-directory-grid em {
+  display: block;
+  min-width: 0;
+}
+
+.aui-project-directory-grid strong {
+  overflow: hidden;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 620;
+  line-height: 18px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.aui-project-directory-grid small {
+  margin-top: 2px;
+  color: var(--aui-color-muted);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.aui-project-directory-grid em {
+  height: 48px;
+  margin-top: 6px;
+  overflow: hidden;
+  color: var(--aui-color-muted-strong);
+  font-size: 12px;
+  font-style: normal;
+  line-height: 16px;
+}
+
+.aui-project-directory-grid article > button {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  color: var(--aui-color-popover-text);
+  background: var(--aui-color-panel-subtle);
+}
+
+.aui-project-directory-empty {
+  grid-column: 1 / -1;
+  place-self: center;
+  margin: 64px 0 0;
+  color: var(--aui-color-muted);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.aui-project-create-modal .aui-project-modal-close {
+  top: 24px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  color: var(--aui-color-ink-strong);
+}
+
+.aui-project-create-modal .aui-project-modal-heading {
+  display: block;
+  height: 32px;
+  margin: 0 32px 24px 0;
+  padding: 0;
+}
+
+.aui-project-create-modal .aui-project-modal-heading h2 {
+  margin: 4px 0 0;
+  color: var(--aui-color-ink-strong);
+  font-size: 22px;
+  font-weight: 580;
+  line-height: 26px;
+}
+
+.aui-project-create-modal .aui-project-create-field {
+  display: block;
+  margin: 0;
+  color: var(--aui-color-ink-strong);
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 14px;
+  transform: translateY(1px);
+}
+
+.aui-project-create-modal .aui-project-create-field + .aui-project-create-field {
+  margin-top: 28px;
+}
+
+.aui-project-create-modal .aui-project-create-field label {
+  display: block;
+  height: 14px;
+  margin: 0 0 8px;
+  padding: 0;
+  color: var(--aui-color-ink-strong);
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 14px;
+}
+
+.aui-project-create-modal input,
+.aui-project-create-modal textarea {
+  width: 100%;
+  border: 0;
+  border-radius: 8px;
+  color: var(--aui-color-ink);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  box-shadow: inset 0 0 0 1px var(--aui-color-divider-subtle);
+}
+
+.aui-project-create-modal input {
+  height: 32px;
+  padding: 0 12px;
+  background: var(--aui-color-surface);
+}
+
+.aui-project-create-modal input:focus {
+  outline: 0;
+  box-shadow:
+    inset 0 0 0 1px var(--aui-color-surface),
+    0 0 0 1px var(--aui-color-focus),
+    0 0 6px 1px var(--aui-color-focus-ring);
+}
+
+.aui-project-create-modal textarea {
+  height: 76px;
+  min-height: 76px;
+  max-height: 76px;
+  padding: 8px 12px;
+  resize: none;
+  background: var(--aui-color-panel);
+}
+
+.aui-project-create-modal footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 28px;
+  transform: translateX(-1px);
+}
+
+.aui-project-create-modal footer button {
+  position: relative;
+  height: 32px;
+  min-height: 32px;
+  border-radius: 8px;
+  padding: 0 12px;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 20px;
+}
+
+.aui-project-create-modal footer button:first-child {
+  width: 71px;
+  color: var(--aui-color-ink-strong);
+  background: transparent;
+}
+
+.aui-project-create-modal footer button:last-child {
+  width: 122px;
+  color: var(--aui-color-primary-text);
+  background: transparent;
+}
+
+.aui-project-create-modal footer button:last-child::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--aui-color-primary);
+  content: "";
+}
+

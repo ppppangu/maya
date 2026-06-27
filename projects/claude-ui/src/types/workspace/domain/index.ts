@@ -1,0 +1,45 @@
+export type {
+  WorkspaceArtifactVersion,
+  WorkspaceAttachment,
+  WorkspaceAttachmentEncoding,
+  WorkspaceAttachmentUpload,
+  WorkspaceChatPrivacySnapshot,
+  WorkspaceMessage,
+  WorkspaceMessageErrorCode,
+  WorkspaceMessageVersion,
+  WorkspaceSharedChat,
+  WorkspaceStreamArtifact,
+  WorkspaceStreamCitation,
+  WorkspaceStreamCitationDetail,
+  WorkspaceStreamCitationSource,
+  WorkspaceStreamInteraction,
+  WorkspaceStreamMessageLimit,
+  WorkspaceStreamStopReason,
+  WorkspaceStreamToolResult,
+  WorkspaceStreamToolUse,
+} from './chat';
+export type {
+  WorkspaceAccountSession,
+  WorkspaceDataExportReceipt,
+  WorkspaceSettingsActionId,
+  WorkspaceSettingsActionReceipt,
+  WorkspaceSettingsSection,
+  WorkspaceSettingsSummary,
+} from './settings';
+export type {
+  WorkspaceCodeBranch,
+  WorkspaceCodeRepository,
+  WorkspaceProjectAccess,
+  WorkspaceProjectAccessEntity,
+  WorkspaceProjectAccessEntityKind,
+  WorkspaceProjectDirectoryCard,
+  WorkspaceProjectDirectoryCardsBySection,
+  WorkspaceProjectDirectorySection,
+  WorkspaceProjectKnowledge,
+  WorkspaceProjectKnowledgeStats,
+  WorkspaceProjectSortMode,
+  WorkspaceProjectSyncSource,
+  WorkspaceProjectSyncSourceType,
+} from './projects';
+export type { WorkspaceConnector, WorkspacePlugin, WorkspaceSkill } from './directory';
+export type { WorkspaceCapabilities, WorkspaceListItem, WorkspaceModel } from './workspace';

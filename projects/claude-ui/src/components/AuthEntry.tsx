@@ -1,13 +1,5 @@
 import type { FormEvent } from 'react';
-
-export interface AuthEntryProps {
-  email: string;
-  onEmailChange: (value: string) => void;
-  onContinueEmail?: () => void;
-  onContinueGoogle?: () => void;
-  onContinueSso?: () => void;
-  onDownloadDesktop?: () => void;
-}
+import type { AuthEntryProps } from '../types/auth';
 
 export function AuthEntry({
   email,

@@ -1,11 +1,13 @@
 import type { ClaudeModel, ProviderModelMapping } from './protocol.js';
-import { defaultClaudeModels } from './protocol.js';
+import { defaultClaudeModels, selectableClaudeModels } from './protocol.js';
 
 const defaultProviderModel = process.env.SILICONFLOW_MODEL ?? 'Qwen/Qwen3-8B';
 
 export const claudeModels: ClaudeModel[] = defaultClaudeModels.map((model) => ({ ...model }));
 
-export const providerModelMappings: ProviderModelMapping[] = claudeModels.map((model) => ({
+export const selectableProviderClaudeModels: ClaudeModel[] = selectableClaudeModels.map((model) => ({ ...model }));
+
+export const providerModelMappings: ProviderModelMapping[] = selectableProviderClaudeModels.map((model) => ({
   claudeModelId: model.id,
   providerModel: providerModelFor(model.id),
 }));
@@ -15,7 +17,7 @@ export function resolveProviderModel(claudeModelId: string) {
 }
 
 export function isKnownClaudeModel(claudeModelId: string) {
-  return claudeModels.some((model) => model.id === claudeModelId);
+  return selectableProviderClaudeModels.some((model) => model.id === claudeModelId);
 }
 
 function providerModelFor(claudeModelId: string) {

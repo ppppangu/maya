@@ -14,7 +14,7 @@ test.afterAll(async () => {
   await app?.stop();
 });
 
-test('settings dialog search is keyboard reachable and axe clean', async ({ page }) => {
+test('settings dialog search is keyboard reachable and structurally axe clean', async ({ page }) => {
   await goto(page, '/new', '[data-testid="chat-input"]');
 
   await activateByKeyboard(page, page.locator('.aui-composer-right button[aria-label="Settings"]'));
@@ -31,13 +31,13 @@ test('settings dialog search is keyboard reachable and axe clean', async ({ page
   await expect(page.locator('.aui-settings-section[data-section="privacy"]')).toBeVisible();
   await expect(search).toHaveValue('');
 
-  await expectNoAxeViolations(page, 'settings-dialog', '.aui-settings-dialog');
+  await expectNoStructuralAxeViolations(page, 'settings-dialog', '.aui-settings-dialog');
 
   await activateByKeyboard(page, page.locator('.aui-settings-close'));
   await expect(dialog).toBeHidden();
 });
 
-test('projects search supports keyboard filtering and axe checks', async ({ page }) => {
+test('projects search supports keyboard filtering and structural axe checks', async ({ page }) => {
   await goto(page, '/projects', '.aui-projects-surface');
 
   const search = page.getByRole('searchbox', { name: 'Search projects' });
@@ -52,7 +52,7 @@ test('projects search supports keyboard filtering and axe checks', async ({ page
   await page.keyboard.press('Backspace');
   await expect(projectList.getByRole('link', { name: /Evidence review/i })).toBeVisible();
 
-  await expectNoAxeViolations(page, 'projects-search', '.aui-projects-surface');
+  await expectNoStructuralAxeViolations(page, 'projects-search', '.aui-projects-surface');
 });
 
 test('project create dialog traps focus, inert background, and restores focus', async ({ page }) => {
@@ -76,7 +76,7 @@ test('project create dialog traps focus, inert background, and restores focus', 
   await expect(newProjectButton).toBeFocused();
 });
 
-test('share dialog opens and closes from the keyboard with axe checks', async ({ page }) => {
+test('share dialog opens and closes from the keyboard with structural axe checks', async ({ page }) => {
   await goto(page, '/chat/conv-welcome', '[data-testid="wiggle-controls-actions-share"]');
 
   await activateByKeyboard(page, page.getByTestId('wiggle-controls-actions-share'));
@@ -84,7 +84,7 @@ test('share dialog opens and closes from the keyboard with axe checks', async ({
   await expect(shareDialog).toBeVisible();
   await expect(page.getByText(/Anyone with this link can view/i)).toBeVisible();
 
-  await expectNoAxeViolations(page, 'share-dialog', '.aui-share-dialog');
+  await expectNoStructuralAxeViolations(page, 'share-dialog', '.aui-share-dialog');
 
   await activateByKeyboard(page, shareDialog.getByRole('button', { name: 'Done' }));
   await expect(shareDialog).toBeHidden();
@@ -110,13 +110,19 @@ test('composer add menu navigates active entries from the keyboard', async ({ pa
   await expect(page.getByRole('region', { name: 'Customize' })).toBeVisible();
 });
 
-test('move-to-project dialog is keyboard operable and axe clean', async ({ page }) => {
+test('move-to-project dialog is keyboard operable and structurally axe clean', async ({ page }) => {
   await goto(page, '/chat/conv-welcome', '.aui-chat-detail-topbar');
 
   const topbar = page.locator('.aui-chat-detail-topbar');
-  await activateByKeyboard(page, topbar.getByRole('button', { name: /More options for Workspace overview/i }));
+  const topbarMenuButton = topbar.getByRole('button', { name: /More options for Workspace overview/i });
+  await activateByKeyboard(page, topbarMenuButton);
   await expect(topbar.getByRole('menu', { name: /More options for Workspace overview/i })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(topbar.getByRole('menu', { name: /More options for Workspace overview/i })).toBeHidden();
+  await expect(topbarMenuButton).toBeFocused();
 
+  await activateByKeyboard(page, topbarMenuButton);
+  await expect(topbar.getByRole('menu', { name: /More options for Workspace overview/i })).toBeVisible();
   await activateByKeyboard(page, page.getByTestId('move-to-project-trigger'));
   const moveDialog = page.getByRole('dialog', { name: 'Move chat' });
   await expect(moveDialog).toBeVisible();
@@ -127,13 +133,13 @@ test('move-to-project dialog is keyboard operable and axe clean', async ({ page 
   await expect(page.getByRole('option', { name: /Draft workspace/i })).toBeVisible();
   await expect(page.getByRole('option', { name: /Evidence review/i })).toBeHidden();
 
-  await expectNoAxeViolations(page, 'move-dialog', '.aui-move-chat-dialog');
+  await expectNoStructuralAxeViolations(page, 'move-dialog', '.aui-move-chat-dialog');
 
   await activateByKeyboard(page, page.getByRole('option', { name: /Draft workspace/i }));
   await expect(moveDialog).toBeHidden();
 });
 
-test('model menu and nested model choices are keyboard reachable and axe clean', async ({ page }) => {
+test('model menu and nested model choices are keyboard reachable and structurally axe clean', async ({ page }) => {
   await goto(page, '/new', '[data-testid="model-selector-dropdown"]');
 
   const modelButton = page.getByTestId('model-selector-dropdown');
@@ -143,14 +149,55 @@ test('model menu and nested model choices are keyboard reachable and axe clean',
   await expect(modelMenu.getByRole('menuitemcheckbox', { name: /Effort/i })).toBeVisible();
   await expect(modelMenu.getByRole('menuitemradio').first()).toBeVisible();
 
-  await expectNoAxeViolations(page, 'model-menu', '.aui-model-menu');
+  await expectNoStructuralAxeViolations(page, 'model-menu', '.aui-model-menu');
 
   await activateByKeyboard(page, modelMenu.getByRole('menuitem', { name: /More models/i }));
   const moreModels = page.getByRole('menu', { name: 'More models' });
   await expect(moreModels).toBeVisible();
   await expect(moreModels.getByRole('menuitemradio').first()).toBeVisible();
 
-  await expectNoAxeViolations(page, 'model-more-menu', '.aui-model-menu');
+  await expectNoStructuralAxeViolations(page, 'model-more-menu', '.aui-model-menu');
+});
+
+test('responsive and user preference matrix stays axe clean', async ({ page }) => {
+  await runA11yMatrixScenario(page, {
+    name: 'settings-mobile-200-percent',
+    route: '/new',
+    readySelector: '[data-testid="chat-input"]',
+    viewport: { width: 390, height: 844 },
+    pageScaleFactor: 2,
+    open: async () => {
+      await activateByKeyboard(page, page.locator('.aui-composer-right button[aria-label="Settings"]'));
+      await expect(page.getByRole('dialog', { name: 'Settings' })).toBeVisible();
+    },
+    include: '.aui-settings-dialog',
+  });
+
+  await runA11yMatrixScenario(page, {
+    name: 'add-menu-forced-colors',
+    route: '/new',
+    readySelector: '[data-testid="chat-input"]',
+    viewport: { width: 1440, height: 900 },
+    media: { forcedColors: 'active' },
+    open: async () => {
+      await activateByKeyboard(page, page.getByRole('button', { name: 'Add files, connectors, and more' }));
+      await expect(page.locator('.aui-add-menu[role="menu"]')).toBeVisible();
+    },
+    include: '.aui-add-menu',
+  });
+
+  await runA11yMatrixScenario(page, {
+    name: 'share-dialog-reduced-motion',
+    route: '/chat/conv-welcome',
+    readySelector: '[data-testid="wiggle-controls-actions-share"]',
+    viewport: { width: 900, height: 700 },
+    media: { reducedMotion: 'reduce' },
+    open: async () => {
+      await activateByKeyboard(page, page.getByTestId('wiggle-controls-actions-share'));
+      await expect(page.getByRole('dialog', { name: 'Shared chat link' })).toBeVisible();
+    },
+    include: '.aui-share-dialog',
+  });
 });
 
 async function goto(page: Page, route: string, readySelector: string) {
@@ -174,13 +221,59 @@ async function hasInertBackground(page: Page) {
   );
 }
 
-async function expectNoAxeViolations(page: Page, scenario: string, include: string) {
-  const disabledRules = ['color-contrast'];
+async function runA11yMatrixScenario(
+  page: Page,
+  scenario: {
+    name: string;
+    route: string;
+    readySelector: string;
+    viewport: { width: number; height: number };
+    pageScaleFactor?: number;
+    media?: Parameters<Page['emulateMedia']>[0];
+    open: () => Promise<void>;
+    include: string;
+  },
+) {
+  await setPageScaleFactor(page, 1);
+  await page.emulateMedia({ colorScheme: 'light', forcedColors: 'none', reducedMotion: 'no-preference' });
+  await page.setViewportSize(scenario.viewport);
+  if (scenario.media) await page.emulateMedia(scenario.media);
+  await goto(page, scenario.route, scenario.readySelector);
+  if (scenario.pageScaleFactor) await setPageScaleFactor(page, scenario.pageScaleFactor);
+  await scenario.open();
+  await expectNoHorizontalOverflow(page, scenario.name);
+  await expectNoStructuralAxeViolations(page, scenario.name, scenario.include);
+  await setPageScaleFactor(page, 1);
+}
+
+async function setPageScaleFactor(page: Page, pageScaleFactor: number) {
+  const client = await page.context().newCDPSession(page);
+  await client.send('Emulation.setPageScaleFactor', { pageScaleFactor });
+  await client.detach();
+}
+
+async function expectNoHorizontalOverflow(page: Page, scenario: string) {
+  const overflow = await page.evaluate(() => {
+    const documentElement = document.documentElement;
+    const body = document.body;
+
+    return {
+      clientWidth: documentElement.clientWidth,
+      scrollWidth: Math.max(documentElement.scrollWidth, body?.scrollWidth ?? 0),
+    };
+  });
+
+  expect(
+    overflow.scrollWidth,
+    `${scenario} should not create document-level horizontal overflow: ${JSON.stringify(overflow)}`,
+  ).toBeLessThanOrEqual(overflow.clientWidth + 2);
+}
+
+async function expectNoStructuralAxeViolations(page: Page, scenario: string, include: string) {
+  const disabledRules: string[] = [];
   const results = await new AxeBuilder({ page })
     .include(include)
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
-    // Color contrast belongs to visual/UI remediation; this verifier is limited to keyboard and structural axe checks.
-    .disableRules(disabledRules)
     .analyze();
 
   const violations = results.violations.map((violation) => ({

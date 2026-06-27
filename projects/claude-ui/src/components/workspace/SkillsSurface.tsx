@@ -1,0 +1,354 @@
+import { ArrowLeft, Github, Link2, Plus, Search, Sparkles, X, type LucideIcon } from 'lucide-react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { workspaceHrefForCustomizeView, type WorkspaceCustomizeView, type WorkspaceRoute } from '../../workspaceRoutes';
+import type { MaybePromise } from '../../types/shared';
+import type {
+  WorkspaceConnector,
+  WorkspacePlugin,
+  WorkspaceProjectDirectoryCardsBySection,
+  WorkspaceProjectDirectorySection,
+  WorkspaceSkill,
+} from '../../types/workspace/domain/index';
+import type {
+  WorkspaceConnectorCreateInput,
+  WorkspacePluginCreateInput,
+  WorkspaceProjectCustomConnectorCreateInput,
+  WorkspaceSkillCreateInput,
+} from '../../types/workspace/inputs';
+import { ProjectCustomConnectorDialog } from '../directory/ProjectCustomConnectorDialog';
+import { ProjectDirectoryDialog } from '../directory/ProjectDirectoryDialog';
+import { connectorStatusLabel as statusLabel, skillStatusLabel } from '../settings/labels';
+import { runAsyncAction, useModalDialog } from '../primitives/interaction';
+import { handleCustomizeLinkClick } from './navigation';
+import { CustomizePersonalPluginsPanel } from './CustomizePersonalPluginsPanel';
+
+type IconComponent = LucideIcon;
+type ProjectDirectorySection = WorkspaceProjectDirectorySection;
+
+export function SkillsSurface({
+  projectDirectoryCardsBySection,
+  connectors,
+  plugins,
+  onConnectorCreate,
+  onConnectorStatusChange,
+  onRouteChange,
+  onSkillCreate,
+  onSkillStatusChange,
+  onPluginCreate,
+  onPluginStatusChange,
+  skills,
+}: {
+  projectDirectoryCardsBySection: WorkspaceProjectDirectoryCardsBySection;
+  connectors: WorkspaceConnector[];
+  plugins: WorkspacePlugin[];
+  onConnectorCreate: (input: WorkspaceConnectorCreateInput) => MaybePromise<WorkspaceConnector>;
+  onConnectorStatusChange: (connectorId: string, status: WorkspaceConnector['status']) => void | Promise<void>;
+  onRouteChange: (route: WorkspaceRoute, pathOverride?: string) => void;
+  onSkillCreate: (input: WorkspaceSkillCreateInput) => MaybePromise<WorkspaceSkill>;
+  onSkillStatusChange: (skillId: string, status: WorkspaceSkill['status']) => void | Promise<void>;
+  onPluginCreate: (input: WorkspacePluginCreateInput) => MaybePromise<WorkspacePlugin>;
+  onPluginStatusChange: (pluginId: string, status: WorkspacePlugin['status']) => void | Promise<void>;
+  skills: WorkspaceSkill[];
+}) {
+  const [activeSkillId, setActiveSkillId] = useState<string | undefined>(skills[0]?.id);
+  const [activeCategory, setActiveCategory] = useState('All');
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchTerm, setSearchTerm] = useState('');
+  const [createDialogOpen, setCreateDialogOpen] = useState(false);
+  const [directoryDialogOpen, setDirectoryDialogOpen] = useState(false);
+  const [createDraft, setCreateDraft] = useState({
+    name: '',
+    category: 'Custom',
+    description: '',
+    prompt: '',
+    triggerExamples: '',
+  });
+  const [createState, setCreateState] = useState<{ status: 'idle' | 'saving' | 'error'; message?: string }>({ status: 'idle' });
+  const createDialogRef = useRef<HTMLElement | null>(null);
+  const createNameInputRef = useRef<HTMLInputElement | null>(null);
+
+  useModalDialog(createDialogRef, {
+    active: createDialogOpen,
+    initialFocusRef: createNameInputRef,
+    onEscape: () => setCreateDialogOpen(false),
+  });
+
+  useEffect(() => {
+    if (!skills.length) {
+      setActiveSkillId(undefined);
+      return;
+    }
+
+    if (!activeSkillId || !skills.some((skill) => skill.id === activeSkillId)) {
+      setActiveSkillId(skills[0].id);
+    }
+  }, [activeSkillId, skills]);
+
+  const categories = ['All', ...Array.from(new Set(skills.map((skill) => skill.category)))];
+
+  useEffect(() => {
+    if (!categories.includes(activeCategory)) setActiveCategory('All');
+  }, [activeCategory, categories]);
+
+  const normalizedSearch = searchTerm.trim().toLowerCase();
+  const filteredSkills = skills.filter((skill) => {
+    if (activeCategory !== 'All' && skill.category !== activeCategory) return false;
+    if (!normalizedSearch) return true;
+    return [skill.name, skill.description, skill.category, skill.prompt, ...skill.triggerExamples]
+      .join(' ')
+      .toLowerCase()
+      .includes(normalizedSearch);
+  });
+  const selectedSkill = filteredSkills.find((skill) => skill.id === activeSkillId) ?? filteredSkills[0];
+  const openPluginsDirectory = () => setDirectoryDialogOpen(true);
+
+  const createSkill = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const name = createDraft.name.trim();
+    if (!name) {
+      setCreateState({ status: 'error', message: 'Skill name is required.' });
+      return;
+    }
+
+    setCreateState({ status: 'saving' });
+
+    try {
+      const skill = await onSkillCreate({
+        name,
+        category: createDraft.category.trim() || 'Custom',
+        description: createDraft.description.trim(),
+        prompt: createDraft.prompt.trim(),
+        triggerExamples: createDraft.triggerExamples
+          .split(',')
+          .map((example) => example.trim())
+          .filter(Boolean),
+      });
+      setCreateDraft({ name: '', category: 'Custom', description: '', prompt: '', triggerExamples: '' });
+      setActiveCategory(skill.category);
+      setSearchTerm('');
+      setSearchOpen(false);
+      setActiveSkillId(skill.id);
+      setCreateDialogOpen(false);
+      setCreateState({ status: 'idle' });
+    } catch (error) {
+      setCreateState({ status: 'error', message: error instanceof Error ? error.message : 'Skill request failed.' });
+    }
+  };
+
+  return (
+    <section className="aui-connectors-workspace aui-skills-workspace" aria-label="Customize skills">
+      <aside className="aui-customize-panel" aria-label="Customize">
+        <header>
+          <button type="button" aria-label="Back" onClick={() => onRouteChange('new')}>
+            <ArrowLeft size={17} />
+          </button>
+          <strong>Customize</strong>
+        </header>
+        <nav aria-label="Customize sections">
+          <a aria-current="page" href={workspaceHrefForCustomizeView('skills')} onClick={(event) => handleCustomizeLinkClick(event, 'skills', onRouteChange)}>
+            <Sparkles size={18} />
+            <span>Skills</span>
+          </a>
+          <a href={workspaceHrefForCustomizeView('connectors')} onClick={(event) => handleCustomizeLinkClick(event, 'connectors', onRouteChange)}>
+            <Link2 size={18} />
+            <span>Connectors</span>
+          </a>
+        </nav>
+        <CustomizePersonalPluginsPanel onOpenPluginsDirectory={openPluginsDirectory} />
+      </aside>
+
+      <section className="aui-connector-list-panel" aria-label="Skills">
+        <header>
+          {searchOpen ? (
+            <label className="aui-connector-search">
+              <Search size={16} />
+              <input
+                autoFocus
+                data-aui-shortcut="search"
+                placeholder="Search"
+                value={searchTerm}
+                onChange={(event) => setSearchTerm(event.target.value)}
+              />
+            </label>
+          ) : (
+            <h1>Skills</h1>
+          )}
+          <div className="aui-connector-header-actions">
+            <button
+              type="button"
+              aria-label={searchOpen ? 'Close search' : 'Search skills'}
+              onClick={() => {
+                setSearchOpen(!searchOpen);
+                if (searchOpen) setSearchTerm('');
+              }}
+            >
+              {searchOpen ? <X size={16} /> : <Search size={16} />}
+            </button>
+            <button type="button" aria-label="Add skill" onClick={() => setCreateDialogOpen(true)}>
+              <Plus size={16} />
+            </button>
+          </div>
+        </header>
+        <div className="aui-connector-categories" aria-label="Skill categories">
+          {categories.map((category) => (
+            <button key={category} type="button" aria-pressed={activeCategory === category} onClick={() => setActiveCategory(category)}>
+              {category}
+            </button>
+          ))}
+        </div>
+        <div className="aui-connector-list" aria-label="Skill list">
+          {filteredSkills.length ? (
+            filteredSkills.map((skill) => (
+              <button key={skill.id} type="button" data-active={skill.id === selectedSkill?.id} onClick={() => setActiveSkillId(skill.id)}>
+                <span className="aui-connector-mark">
+                  <Sparkles size={18} />
+                </span>
+                <span>
+                  <strong>{skill.name}</strong>
+                  <small>{skillStatusLabel(skill.status)}</small>
+                </span>
+              </button>
+            ))
+          ) : (
+            <p className="aui-connector-empty">No skills match your search.</p>
+          )}
+        </div>
+      </section>
+
+      <section className="aui-connector-detail-panel" aria-label={selectedSkill?.name ?? 'Skill details'}>
+        {selectedSkill ? (
+          <>
+            <header>
+              <div className="aui-connector-title">
+                <span className="aui-connector-large-mark">
+                  <Sparkles size={22} />
+                </span>
+                <h2>{selectedSkill.name}</h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => runAsyncAction(() => onSkillStatusChange(selectedSkill.id, selectedSkill.status === 'enabled' ? 'disabled' : 'enabled'))}
+              >
+                {selectedSkill.status === 'enabled' ? 'Disable' : 'Enable'}
+              </button>
+            </header>
+            <div className="aui-connector-detail-body">
+              <p>{selectedSkill.description}</p>
+              <div className="aui-skill-prompt-card">
+                <span>Instructions</span>
+                <p>{selectedSkill.prompt}</p>
+              </div>
+              <ul>
+                {selectedSkill.triggerExamples.map((example) => (
+                  <li key={example}>{example}</li>
+                ))}
+              </ul>
+              <div className="aui-connector-meta-grid">
+                <span>Status</span>
+                <strong>{skillStatusLabel(selectedSkill.status)}</strong>
+                <span>Category</span>
+                <strong>{selectedSkill.category}</strong>
+                <span>Updated</span>
+                <strong>{formatSkillDate(selectedSkill.updatedAt)}</strong>
+              </div>
+            </div>
+          </>
+        ) : (
+          <div className="aui-connector-empty-detail">
+            <Sparkles size={20} />
+            <p>No skill selected.</p>
+          </div>
+        )}
+      </section>
+
+      {createDialogOpen ? (
+        <div className="aui-dialog-backdrop" role="presentation">
+          <section ref={createDialogRef} className="aui-connector-dialog aui-skill-dialog" role="dialog" aria-modal="true" aria-label="Create skill" tabIndex={-1}>
+            <header>
+              <div>
+                <h2>Create skill</h2>
+                <p>Save instructions Claude can apply when a task matches this skill.</p>
+              </div>
+              <button type="button" aria-label="Close skill dialog" onClick={() => setCreateDialogOpen(false)}>
+                <X size={18} />
+              </button>
+            </header>
+            <form onSubmit={createSkill}>
+              <label>
+                <span>Name</span>
+                <input
+                  ref={createNameInputRef}
+                  value={createDraft.name}
+                  onChange={(event) => setCreateDraft((current) => ({ ...current, name: event.target.value }))}
+                  placeholder="Research notes"
+                />
+              </label>
+              <label>
+                <span>Category</span>
+                <input
+                  value={createDraft.category}
+                  onChange={(event) => setCreateDraft((current) => ({ ...current, category: event.target.value }))}
+                />
+              </label>
+              <label>
+                <span>Description</span>
+                <textarea
+                  value={createDraft.description}
+                  onChange={(event) => setCreateDraft((current) => ({ ...current, description: event.target.value }))}
+                  placeholder="Describe when Claude should use this skill"
+                />
+              </label>
+              <label>
+                <span>Instructions</span>
+                <textarea
+                  value={createDraft.prompt}
+                  onChange={(event) => setCreateDraft((current) => ({ ...current, prompt: event.target.value }))}
+                  placeholder="Give Claude concrete rules to follow"
+                />
+              </label>
+              <label>
+                <span>Example triggers</span>
+                <input
+                  value={createDraft.triggerExamples}
+                  onChange={(event) => setCreateDraft((current) => ({ ...current, triggerExamples: event.target.value }))}
+                  placeholder="Summarize a paper, Draft a PRD"
+                />
+              </label>
+              {createState.status === 'error' ? <p className="aui-connector-dialog-error">{createState.message}</p> : null}
+              <footer>
+                <button type="button" onClick={() => setCreateDialogOpen(false)}>
+                  Cancel
+                </button>
+                <button type="submit" disabled={createState.status === 'saving'}>
+                  {createState.status === 'saving' ? 'Creating...' : 'Create skill'}
+                </button>
+              </footer>
+            </form>
+          </section>
+        </div>
+      ) : null}
+      {directoryDialogOpen ? (
+        <ProjectDirectoryDialog
+          cardsBySection={projectDirectoryCardsBySection}
+          connectors={connectors}
+          initialSection="Plugins"
+          plugins={plugins}
+          skills={skills}
+          onClose={() => setDirectoryDialogOpen(false)}
+          onConnectorCreate={onConnectorCreate}
+          onConnectorStatusChange={onConnectorStatusChange}
+          onSkillCreate={onSkillCreate}
+          onSkillStatusChange={onSkillStatusChange}
+          onPluginCreate={onPluginCreate}
+          onPluginStatusChange={onPluginStatusChange}
+        />
+      ) : null}
+    </section>
+  );
+}
+
+function formatSkillDate(value: string) {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return 'Unknown';
+  return date.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+}

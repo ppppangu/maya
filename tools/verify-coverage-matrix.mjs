@@ -1,7 +1,7 @@
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { chatCoverageEvidenceByRowId } from '../projects/claude-protocol/src/index.ts';
+import { chatCoverageEvidenceByRowId } from '../projects/claude-protocol/src/official.ts';
 
 const workspace = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const capturesRoot = path.join(workspace, 'projects', 'claude-protocol', 'protocol-captures');

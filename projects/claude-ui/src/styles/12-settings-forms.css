@@ -1,0 +1,373 @@
+.aui-settings-section {
+  border: 0;
+  border-radius: 0;
+  display: grid;
+  gap: 0;
+  padding: 0 10px 0 0;
+  background: transparent;
+}
+
+.aui-settings-section h2 {
+  margin: 9px 0 0;
+  color: var(--aui-color-ink);
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.33;
+}
+
+.aui-settings-section h2:first-child {
+  margin-top: 0;
+}
+
+.aui-settings-section h3 {
+  width: max-content;
+  margin: 36px 0 16px;
+  color: var(--aui-color-ink);
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.33;
+}
+
+.aui-settings-section h3:first-child {
+  margin-top: 0;
+}
+
+.aui-settings-field-title {
+  margin-top: 4px;
+  color: var(--aui-color-ink);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.aui-settings-intro {
+  margin: 0;
+  color: var(--aui-color-muted-strong);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.aui-settings-avatar-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 65px;
+  margin: 0;
+  border-top: 0;
+}
+
+.aui-settings-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--aui-color-primary-text);
+  background: var(--aui-color-primary);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.aui-settings-avatar-row button,
+.aui-settings-large-row,
+.aui-settings-main footer button {
+  border: 0;
+  border-radius: 8px;
+  color: var(--aui-color-muted-strong);
+  background: var(--aui-color-hover);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.aui-settings-avatar-row button {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+
+.aui-settings-dialog label:not(.aui-settings-search) {
+  min-height: 57px;
+  border-top: 1px solid var(--aui-color-border);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(168px, 224px);
+  align-items: center;
+  gap: 12px;
+  color: var(--aui-color-muted-strong);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.aui-settings-dialog label:not(.aui-settings-search):has(textarea) {
+  grid-template-columns: 1fr;
+  align-items: start;
+  gap: 6px;
+}
+
+.aui-settings-dialog label:not(.aui-settings-search) > span {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+
+.aui-settings-dialog label:not(.aui-settings-search) > span small {
+  color: var(--aui-color-muted);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.aui-settings-dialog label:not(.aui-settings-search):has(small) {
+  min-height: 68px;
+}
+
+.aui-settings-dialog input[type="text"],
+.aui-settings-dialog input:not([type]),
+.aui-settings-dialog textarea,
+.aui-settings-dialog select {
+  border-radius: 9px;
+  color: var(--aui-color-ink);
+  background: var(--aui-color-surface);
+}
+
+.aui-settings-dialog textarea {
+  min-height: 88px;
+}
+
+.aui-settings-dialog select {
+  width: auto;
+  min-width: 80px;
+  justify-self: end;
+}
+
+.aui-settings-example-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 6px;
+  color: var(--aui-color-muted);
+  font-size: 11px;
+  line-height: 1.25;
+}
+
+.aui-settings-example-row + h3 {
+  margin-top: 18px;
+}
+
+.aui-settings-example-row span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.aui-settings-note {
+  margin: 0;
+  color: var(--aui-color-muted);
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.aui-settings-moved-note {
+  min-height: 40px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  color: var(--aui-color-muted-strong);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 16px;
+}
+
+.aui-settings-section[data-section='capabilities'] {
+  padding-bottom: 15px;
+}
+
+.aui-settings-note a,
+.aui-settings-moved-note a,
+.aui-settings-link-row a,
+.aui-settings-switch-row a {
+  color: var(--aui-color-muted-strong);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.aui-settings-moved-note a {
+  display: inline-block;
+  width: 65px;
+  color: var(--aui-color-link);
+  border-radius: 2px;
+}
+
+.aui-settings-domain-input > div {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+}
+
+.aui-settings-domain-input button {
+  min-height: 34px;
+  border: 0;
+  border-radius: 8px;
+  padding: 0 12px;
+  color: var(--aui-color-muted-strong);
+  background: var(--aui-color-hover);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.aui-settings-domain-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: -4px;
+}
+
+.aui-settings-domain-list span {
+  min-height: 28px;
+  border: 1px solid var(--aui-color-border);
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 8px 0 11px;
+  color: var(--aui-color-muted-strong);
+  background: var(--aui-color-panel);
+  font-size: 12px;
+  font-weight: 620;
+}
+
+.aui-settings-domain-list button {
+  width: 20px;
+  height: 20px;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--aui-color-muted);
+  background: transparent;
+}
+
+.aui-settings-domain-list button:hover {
+  background: var(--aui-color-hover);
+}
+
+.aui-settings-divider {
+  height: 1px;
+  background: var(--aui-color-border);
+}
+
+.aui-settings-callout {
+  border: 1px solid var(--aui-color-border);
+  border-radius: 10px;
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  color: var(--aui-color-muted-strong);
+  background: var(--aui-color-panel);
+}
+
+.aui-settings-callout strong {
+  color: var(--aui-color-ink);
+  font-size: 14px;
+}
+
+.aui-settings-callout span {
+  color: var(--aui-color-muted);
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.aui-settings-inline-action {
+  width: max-content;
+  min-height: 32px;
+  border: 1px solid var(--aui-color-border);
+  border-radius: 8px;
+  justify-self: end;
+  margin-top: -29px;
+  padding: 0 12px;
+  color: var(--aui-color-ink);
+  background: var(--aui-color-panel);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.aui-settings-inline-action:hover {
+  background: var(--aui-color-hover);
+}
+
+.aui-settings-data-grid,
+.aui-settings-mini-list {
+  display: grid;
+  margin-top: 18px;
+  border-top: 1px solid var(--aui-color-border);
+  color: var(--aui-color-ink);
+}
+
+.aui-settings-data-grid-row {
+  min-height: 42px;
+  border-bottom: 1px solid var(--aui-color-border);
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(88px, 0.65fr) minmax(88px, 0.55fr);
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.aui-settings-data-grid-head {
+  min-height: 34px;
+  color: var(--aui-color-muted);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.aui-settings-data-grid-head span {
+  height: 34px;
+  display: flex;
+  align-items: center;
+  color: var(--aui-color-muted);
+}
+
+.aui-settings-data-grid-row strong,
+.aui-settings-mini-row strong {
+  overflow: hidden;
+  color: var(--aui-color-ink);
+  font-size: 14px;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.aui-settings-data-grid-row span,
+.aui-settings-mini-row span {
+  overflow: hidden;
+  color: var(--aui-color-muted-strong);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.aui-settings-data-grid-row.aui-settings-data-grid-head span {
+  border-color: var(--aui-color-muted);
+  color: var(--aui-color-muted);
+}
+
+.aui-settings-data-grid-row small,
+.aui-settings-mini-row small {
+  width: max-content;
+  border-radius: 999px;
+  padding: 3px 8px;
+  color: var(--aui-color-muted-strong);
+  background: var(--aui-color-hover);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.aui-settings-mini-row {
+  min-height: 50px;
+  border-bottom: 1px solid var(--aui-color-border);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(120px, 0.6fr) auto;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}

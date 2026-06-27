@@ -1,13 +1,13 @@
 import { spawn } from 'node:child_process';
 import { randomBytes, randomUUID } from 'node:crypto';
-import { mkdir, open, readFile, rename, rm, stat, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, open, readFile, rename, rm, stat, writeFile } from 'node:fs/promises';
 import net from 'node:net';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   officialMcpBootstrapStreamEventTypes,
   officialResponsiveViewportMatrix,
-} from '../projects/claude-protocol/src/index.ts';
+} from '../projects/claude-protocol/src/official.ts';
 import {
   workspaceMobileSidebarMaxWidth,
   workspaceShouldForceClosedSidebar,
@@ -345,10 +345,41 @@ async function updateProjectsActionScreenshotEvidence(screenshot, targetPath) {
 }
 
 async function publishProjectsSmokeEvidence() {
-  await rename(stagingScreenshotPath, screenshotPath);
-  await rename(stagingBrowserNetworkPath, browserNetworkPath);
-  await rename(stagingSmokeSummaryPath, smokeSummaryPath);
-  await rename(stagingActionPath, actionPath);
+  await replaceEvidenceFile(stagingScreenshotPath, screenshotPath);
+  await replaceEvidenceFile(stagingBrowserNetworkPath, browserNetworkPath);
+  await replaceEvidenceFile(stagingSmokeSummaryPath, smokeSummaryPath);
+  await replaceEvidenceFile(stagingActionPath, actionPath);
+}
+
+async function replaceEvidenceFile(sourcePath, targetPath) {
+  await retryFileOperation(async () => {
+    await rm(targetPath, { force: true });
+    try {
+      await rename(sourcePath, targetPath);
+    } catch (error) {
+      if (!isRecoverableReplaceError(error)) throw error;
+      await copyFile(sourcePath, targetPath);
+      await rm(sourcePath, { force: true });
+    }
+  });
+}
+
+async function retryFileOperation(operation) {
+  let lastError;
+  for (let attempt = 0; attempt < 5; attempt += 1) {
+    try {
+      return await operation();
+    } catch (error) {
+      lastError = error;
+      if (!isRecoverableReplaceError(error)) throw error;
+      await new Promise((resolve) => setTimeout(resolve, 100 * (attempt + 1)));
+    }
+  }
+  throw lastError;
+}
+
+function isRecoverableReplaceError(error) {
+  return ['EACCES', 'EPERM', 'EXDEV'].includes(error?.code);
 }
 
 function relativePath(filePath) {
@@ -740,6 +771,7 @@ async function smokeProjectInteractions(chromePath, projectsUrl, detailUrl, cust
           ariaExpanded: element?.getAttribute?.('aria-expanded') ?? null,
           ariaChecked: element?.getAttribute?.('aria-checked') ?? null,
           ariaSelected: element?.getAttribute?.('aria-selected') ?? null,
+          ariaDisabled: element?.getAttribute?.('aria-disabled') ?? null,
           ariaInvalid: element?.getAttribute?.('aria-invalid') ?? null,
           placeholder: element?.getAttribute?.('placeholder') ?? null,
           type: element?.getAttribute?.('type') ?? null,
@@ -1931,8 +1963,8 @@ async function captureProjectDetailStarAction(cdp, sessionId) {
         const projectListRefreshes = fetchEvents.filter((event) => {
           return event.method === 'GET' && event.status === 200 && /\\/projects_v2\\?/.test(event.path);
         });
-        const starredLegacyRefreshes = fetchEvents.filter((event) => {
-          return event.method === 'GET' && event.status === 200 && /\\/projects\\?/.test(event.path) && event.path.includes('starred=true');
+        const starredProjectsV2Refreshes = fetchEvents.filter((event) => {
+          return event.method === 'GET' && event.status === 200 && /\\/projects_v2\\?/.test(event.path) && event.path.includes('starred=true');
         });
         const summarizePut = (event) => ({
           path: event?.path ?? null,
@@ -1959,7 +1991,7 @@ async function captureProjectDetailStarAction(cdp, sessionId) {
           projectListRefreshCount: projectListRefreshes.length,
           activeListRefreshCount: projectListRefreshes.filter((event) => event.path.includes('is_archived=false')).length,
           archivedListRefreshCount: projectListRefreshes.filter((event) => event.path.includes('is_archived=true')).length,
-          starredLegacyRefreshCount: starredLegacyRefreshes.length,
+          starredProjectsV2RefreshCount: starredProjectsV2Refreshes.length,
           restoredToInitial: restored.ariaLabel === initialState.ariaLabel,
           fetchEvents,
         };
@@ -1977,7 +2009,7 @@ async function captureProjectDetailStarAction(cdp, sessionId) {
     capture.unstarPut?.requestIsStarred !== false ||
     capture.unstarPut?.responseIsStarred !== false ||
     capture.activeListRefreshCount < 2 ||
-    capture.starredLegacyRefreshCount < 2 ||
+    capture.starredProjectsV2RefreshCount < 2 ||
     !capture.restoredToInitial
   ) {
     throw new Error(`project detail star action did not complete: ${JSON.stringify(capture)}`);
@@ -2694,8 +2726,8 @@ async function captureProjectDetailArchiveUnarchiveAction(cdp, sessionId) {
         const projectListRefreshes = fetchEvents.filter((event) => {
           return event.method === 'GET' && event.status === 200 && /\\/projects_v2\\?/.test(event.path);
         });
-        const starredLegacyRefreshes = fetchEvents.filter((event) => {
-          return event.method === 'GET' && event.status === 200 && /\\/projects\\?/.test(event.path) && event.path.includes('starred=true');
+        const starredProjectsV2Refreshes = fetchEvents.filter((event) => {
+          return event.method === 'GET' && event.status === 200 && /\\/projects_v2\\?/.test(event.path) && event.path.includes('starred=true');
         });
         const summarizePut = (event) => ({
           path: event?.path ?? null,
@@ -2726,7 +2758,7 @@ async function captureProjectDetailArchiveUnarchiveAction(cdp, sessionId) {
           projectListRefreshCount: projectListRefreshes.length,
           activeListRefreshCount: projectListRefreshes.filter((event) => event.path.includes('is_archived=false')).length,
           archivedListRefreshCount: projectListRefreshes.filter((event) => event.path.includes('is_archived=true')).length,
-          starredLegacyRefreshCount: starredLegacyRefreshes.length,
+          starredProjectsV2RefreshCount: starredProjectsV2Refreshes.length,
           archivedComposerDisabled: archivedMenuState.textarea.disabled === true,
           restoredComposerEnabled: restoredMenuState.textarea.disabled === false,
           archivedMenuOnlyUnarchive:
@@ -2756,7 +2788,7 @@ async function captureProjectDetailArchiveUnarchiveAction(cdp, sessionId) {
     capture.unarchivePut?.responseArchivedAt !== null ||
     capture.activeListRefreshCount < 2 ||
     capture.archivedListRefreshCount < 2 ||
-    capture.starredLegacyRefreshCount < 2 ||
+    capture.starredProjectsV2RefreshCount < 2 ||
     !capture.archivedComposerDisabled ||
     !capture.restoredComposerEnabled ||
     !capture.archivedMenuOnlyUnarchive ||
@@ -3991,31 +4023,72 @@ async function captureCustomizeOverviewInteraction(cdp, sessionId, customizeUrl)
           closed: !document.querySelector('[role="dialog"][aria-label="Directory"]'),
         };
       };
+      const waitForCustomizeOverviewAction = async (label) => {
+        return await waitFor(() => {
+          const overview = document.querySelector('.aui-customize-overview');
+          return buttonByText(overview, label);
+        }, label + ' overview action');
+      };
+      const waitForCustomizeOverviewReady = async (label) => {
+        await waitFor(
+          () => {
+            if (location.pathname !== '/customize') return false;
+            const overview = document.querySelector('.aui-customize-overview');
+            return (
+              overview &&
+              buttonByText(overview, 'Connect your apps') &&
+              buttonByText(overview, 'Create new skills') &&
+              buttonByText(overview, 'Browse plugins')
+            );
+          },
+          label,
+        );
+      };
+      const waitForCustomizeRouteReady = async ({ pathname, label, heading, surfaceSelector }) => {
+        await waitFor(() => location.pathname === pathname, label + ' route');
+        const surface = await waitFor(() => document.querySelector(surfaceSelector), label + ' surface');
+        const headingElement = await waitFor(
+          () => Array.from(document.querySelectorAll('.aui-connector-list-panel h1, h1')).find((item) => text(item) === heading),
+          label + ' heading',
+        );
+        const activeCustomizeLink = await waitFor(
+          () => document.querySelector('a[href="' + pathname + '"][aria-current="page"]'),
+          label + ' active customize link',
+        );
+        return {
+          location: location.pathname,
+          heading: text(headingElement),
+          surface: snapshot(surface),
+          activeCustomizeLink: snapshot(activeCustomizeLink),
+        };
+      };
+      const returnToCustomizeOverview = async (label) => {
+        history.pushState(null, '', '/customize');
+        window.dispatchEvent(new PopStateEvent('popstate'));
+        await waitForCustomizeOverviewReady(label);
+      };
 
+      await waitForCustomizeOverviewReady('Customize overview initial surface');
       const initial = overviewSnapshot();
-      const connectAppsButton = buttonByText(document.querySelector('.aui-customize-overview'), 'Connect your apps');
-      connectAppsButton?.click();
-      await waitFor(() => location.pathname === '/customize/connectors', 'Connectors route');
-      const connectAppsNavigation = {
-        location: location.pathname,
-        heading: text(document.querySelector('.aui-connector-list-panel h1')),
-        activeCustomizeLink: snapshot(document.querySelector('a[href="/customize/connectors"][aria-current="page"]')),
-      };
-      history.pushState(null, '', '/customize');
-      window.dispatchEvent(new PopStateEvent('popstate'));
-      await waitFor(() => document.querySelector('.aui-customize-workspace'), 'Customize overview after connector nav');
+      const connectAppsButton = await waitForCustomizeOverviewAction('Connect your apps');
+      connectAppsButton.click();
+      const connectAppsNavigation = await waitForCustomizeRouteReady({
+        pathname: '/customize/connectors',
+        label: 'Connectors',
+        heading: 'Connectors',
+        surfaceSelector: '.aui-connectors-workspace, section[aria-label="Connectors"], .aui-connector-list-panel[aria-label="Connectors"]',
+      });
+      await returnToCustomizeOverview('Customize overview after connector nav');
 
-      const createSkillsButton = buttonByText(document.querySelector('.aui-customize-overview'), 'Create new skills');
-      createSkillsButton?.click();
-      await waitFor(() => location.pathname === '/customize/skills', 'Skills route');
-      const createSkillsNavigation = {
-        location: location.pathname,
-        heading: text(document.querySelector('.aui-connector-list-panel h1')),
-        activeCustomizeLink: snapshot(document.querySelector('a[href="/customize/skills"][aria-current="page"]')),
-      };
-      history.pushState(null, '', '/customize');
-      window.dispatchEvent(new PopStateEvent('popstate'));
-      await waitFor(() => document.querySelector('.aui-customize-workspace'), 'Customize overview after skills nav');
+      const createSkillsButton = await waitForCustomizeOverviewAction('Create new skills');
+      createSkillsButton.click();
+      const createSkillsNavigation = await waitForCustomizeRouteReady({
+        pathname: '/customize/skills',
+        label: 'Skills',
+        heading: 'Skills',
+        surfaceSelector: '.aui-skills-workspace, section[aria-label="Skills"], .aui-connector-list-panel[aria-label="Skills"]',
+      });
+      await returnToCustomizeOverview('Customize overview after skills nav');
 
       const mainBrowsePlugins = await openPluginDirectoryFrom('.aui-customize-overview', 'Browse plugins');
       const sideBrowsePlugins = await openPluginDirectoryFrom('.aui-personal-plugins', 'Browse plugins');
@@ -4683,8 +4756,8 @@ async function captureProjectListRowMenuActions(cdp, sessionId) {
         const projectListRefreshes = fetchEvents.filter((event) => {
           return event.method === 'GET' && event.status === 200 && /\\/projects_v2\\?/.test(event.path);
         });
-        const starredLegacyRefreshes = fetchEvents.filter((event) => {
-          return event.method === 'GET' && event.status === 200 && /\\/projects\\?/.test(event.path) && event.path.includes('starred=true');
+        const starredProjectsV2Refreshes = fetchEvents.filter((event) => {
+          return event.method === 'GET' && event.status === 200 && /\\/projects_v2\\?/.test(event.path) && event.path.includes('starred=true');
         });
         const summarizePut = (event) => ({
           path: event?.path ?? null,
@@ -4726,7 +4799,7 @@ async function captureProjectListRowMenuActions(cdp, sessionId) {
           projectListRefreshCount: projectListRefreshes.length,
           activeListRefreshCount: projectListRefreshes.filter((event) => event.path.includes('is_archived=false')).length,
           archivedListRefreshCount: projectListRefreshes.filter((event) => event.path.includes('is_archived=true')).length,
-          starredLegacyRefreshCount: starredLegacyRefreshes.length,
+          starredProjectsV2RefreshCount: starredProjectsV2Refreshes.length,
           archiveMutationAvoided: !fetchEvents.some((event) => event.method === 'PUT' && event.requestBody?.is_archived === true),
           deleteMutationAvoided: !fetchEvents.some((event) => event.method === 'DELETE' && /\\/projects\\/[^/]+$/.test(event.path)),
           sortDateCreatedRequestObserved: fetchEvents.some((event) => event.method === 'GET' && /\\/projects_v2\\?/.test(event.path) && event.path.includes('order_by=created_at')),
@@ -4748,7 +4821,7 @@ async function captureProjectListRowMenuActions(cdp, sessionId) {
     capture.unstarPut?.responseIsStarred !== false ||
     capture.activeListRefreshCount < 2 ||
     capture.archivedListRefreshCount < 2 ||
-    capture.starredLegacyRefreshCount < 2 ||
+    capture.starredProjectsV2RefreshCount < 2 ||
     !capture.archiveMutationAvoided ||
     !capture.deleteMutationAvoided ||
     !capture.sortDateCreatedRequestObserved ||
@@ -7476,8 +7549,8 @@ async function captureProjectListVisualMetrics(cdp, sessionId) {
         const projectListRefreshes = createFlowEvents.filter((event) => {
           return event.method === 'GET' && event.status === 200 && /\\/projects_v2\\?/.test(event.path);
         });
-        const starredLegacyRefreshes = createFlowEvents.filter((event) => {
-          return event.method === 'GET' && event.status === 200 && /\\/projects\\?/.test(event.path) && event.path.includes('starred=true');
+        const starredProjectsV2Refreshes = createFlowEvents.filter((event) => {
+          return event.method === 'GET' && event.status === 200 && /\\/projects_v2\\?/.test(event.path) && event.path.includes('starred=true');
         });
         const countRefreshes = createFlowEvents.filter((event) => {
           return event.method === 'GET' && event.status === 200 && /\\/projects\\/count$/.test(event.path);
@@ -7544,7 +7617,7 @@ async function captureProjectListVisualMetrics(cdp, sessionId) {
           projectListRefreshCount: projectListRefreshes.length,
           activeListRefreshCount: projectListRefreshes.filter((event) => event.path.includes('is_archived=false')).length,
           archivedListRefreshCount: projectListRefreshes.filter((event) => event.path.includes('is_archived=true')).length,
-          starredLegacyRefreshCount: starredLegacyRefreshes.length,
+          starredProjectsV2RefreshCount: starredProjectsV2Refreshes.length,
           countRefreshCount: countRefreshes.length,
           cleanupDeleteStatus: cleanupDelete?.status ?? null,
           cleanupDeletePath: cleanupDelete?.path ?? null,
@@ -8604,6 +8677,7 @@ async function captureProjectVisualMetrics(cdp, sessionId) {
         ariaLabel: element?.getAttribute?.('aria-label') ?? null,
         ariaExpanded: element?.getAttribute?.('aria-expanded') ?? null,
         ariaChecked: element?.getAttribute?.('aria-checked') ?? null,
+        ariaDisabled: element?.getAttribute?.('aria-disabled') ?? null,
         disabled: Boolean(element?.disabled),
         rect: rectOf(element),
         style: styleOf(element),
@@ -8623,6 +8697,7 @@ async function captureProjectVisualMetrics(cdp, sessionId) {
           ariaLabel: hit?.getAttribute?.('aria-label') ?? null,
           ariaChecked: hit?.getAttribute?.('aria-checked') ?? null,
           ariaExpanded: hit?.getAttribute?.('aria-expanded') ?? null,
+          ariaDisabled: hit?.getAttribute?.('aria-disabled') ?? null,
           disabled: Boolean(hit?.disabled),
         };
       };
@@ -8987,7 +9062,7 @@ function projectsSmokeBackendRequests() {
   return [
     {
       category: 'projects-route',
-      path: `/api/organizations/${organizationId}/projects?include_harmony_projects=true&limit=30&starred=true`,
+      path: `/api/organizations/${organizationId}/projects_v2?limit=30&offset=0&filter=is_creator&order_by=updated_at&searchQuery=&is_archived=false&starred=true`,
     },
     {
       category: 'projects-route',

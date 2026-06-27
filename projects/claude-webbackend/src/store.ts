@@ -36,11 +36,15 @@ import {
   defaultEffortForClaudeModel,
   defaultSettingsState,
   expectedSettingsActionReceiptStatus,
+  isSelectableClaudeModelId,
   isSettingsActionId,
+  officialProjectSyncSourceTypes,
+  officialProjectSyncStatusStates,
   officialProjectSyncSourceLabel,
   officialRemoteServerCustomOauthClientSecretMask,
   settingsActionReceiptTitleById,
 } from './protocol.js';
+import { streamContentBlocksFromMessage } from './chat/streamProjection.js';
 
 interface StoreState {
   conversations: ConversationDetail[];
@@ -71,6 +75,9 @@ interface StoredAttachment extends AttachmentSummary {
   contentText?: string;
   contentBase64?: string;
 }
+
+const officialProjectSyncSourceTypeSet: ReadonlySet<string> = new Set(officialProjectSyncSourceTypes);
+const officialProjectSyncStatusStateSet: ReadonlySet<string> = new Set(officialProjectSyncStatusStates);
 
 interface NewAttachmentInput {
   name: string;
@@ -1458,10 +1465,8 @@ function normalizeSettingsState(settings: SettingsState | undefined): SettingsSt
   return normalized;
 }
 
-const officialClaudeModelIds = new Set(defaultClaudeModels.map((model) => model.id));
-
 function normalizeClaudeModelId(modelId: unknown) {
-  return typeof modelId === 'string' && officialClaudeModelIds.has(modelId) ? modelId : defaultSettingsState.selectedModel;
+  return isSelectableClaudeModelId(modelId) ? modelId : defaultSettingsState.selectedModel;
 }
 
 function normalizePlan(plan: unknown) {
@@ -1482,11 +1487,31 @@ function normalizeMessage(message: StoredMessage): StoredMessage {
       ? message.activeVersionIndex
       : 0;
 
+  const {
+    streamTools: _streamTools,
+    streamToolResults: _streamToolResults,
+    streamArtifacts: _streamArtifacts,
+    streamInteraction: _streamInteraction,
+    streamCitations: _streamCitations,
+    messageLimit: _messageLimit,
+    stopReason: _stopReason,
+    ...messageWithoutLegacyStreamFields
+  } = message as StoredMessage & {
+    streamTools?: unknown;
+    streamToolResults?: unknown;
+    streamArtifacts?: unknown;
+    streamInteraction?: unknown;
+    streamCitations?: unknown;
+    messageLimit?: unknown;
+    stopReason?: unknown;
+  };
+
   const normalized = {
-    ...message,
+    ...messageWithoutLegacyStreamFields,
     versions,
     activeVersionIndex,
     content: versions[activeVersionIndex]?.content ?? message.content,
+    streamContentBlocks: streamContentBlocksFromMessage(message),
   };
 
   return privacy ? { ...normalized, privacy } : normalized;
@@ -1819,34 +1844,11 @@ function isProjectKnowledgeSourceType(value: string | undefined): value is Proje
 }
 
 function isProjectSyncSourceType(value: string | undefined): value is OfficialProjectSyncSourceType {
-  return (
-    value === 'github' ||
-    value === 'gdrive' ||
-    value === 'outlin' ||
-    value === 'sfdc' ||
-    value === 'gmail' ||
-    value === 'gcal' ||
-    value === 'slack' ||
-    value === 'asana' ||
-    value === 'canvas' ||
-    value === 'fiddlehead' ||
-    value === 'cuttlefish' ||
-    value === 'mcpres'
-  );
+  return typeof value === 'string' && officialProjectSyncSourceTypeSet.has(value);
 }
 
 function isProjectSyncStatusState(value: string | undefined): value is OfficialProjectSyncStatusState {
-  return (
-    value === 'created' ||
-    value === 'pending' ||
-    value === 'failed' ||
-    value === 'updating' ||
-    value === 'update_failed' ||
-    value === 'ready' ||
-    value === 'unauthenticated' ||
-    value === 'access_denied' ||
-    value === 'disabled'
-  );
+  return typeof value === 'string' && officialProjectSyncStatusStateSet.has(value);
 }
 
 function normalizeConnectors(connectors: ConnectorSummary[] | undefined) {

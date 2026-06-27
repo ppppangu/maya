@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { gateSequences } from './gate-commands.mjs';
 import {
   officialChatCompletionCreateConversationKeys,
   officialChatCompletionFollowupKeys,
@@ -10,7 +11,7 @@ import {
   officialChatStreamInitialEventTypes,
   officialChatStreamTerminalEventTypes,
   officialResponsiveViewportMatrix,
-} from '../projects/claude-protocol/src/index.ts';
+} from '../projects/claude-protocol/src/official.ts';
 
 const workspace = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const captureDir = path.join(workspace, 'projects', 'claude-protocol', 'protocol-captures', 'actions', 'chat-browser-smoke');
@@ -22,20 +23,33 @@ const networkPath = path.join(captureDir, 'network.ndjson');
 const ssePath = path.join(captureDir, 'sse.ndjson');
 const notesPath = path.join(captureDir, 'notes.md');
 const packageJsonPath = path.join(workspace, 'package.json');
-const readmePath = path.join(workspace, 'README.md');
+const readmePath = path.join(workspace, '.docs', 'verification.md');
 const actionEvidenceSchemaPath = path.join(workspace, 'projects', 'claude-protocol', 'protocol-captures', 'ACTION_EVIDENCE_SCHEMA.md');
 const coverageMatrixPath = path.join(workspace, 'projects', 'claude-protocol', 'protocol-captures', 'COVERAGE_MATRIX.md');
 const smokeSourcePath = path.join(workspace, 'tools', 'smoke-chat-browser.mjs');
 const verifierSourcePath = path.join(workspace, 'tools', 'verify-chat-surface-parity.mjs');
-const protocolSourcePath = path.join(workspace, 'projects', 'claude-protocol', 'src', 'index.ts');
-const chatBackendSourcePath = path.join(workspace, 'projects', 'web', 'src', 'adapters', 'chatBackend.ts');
-const workspaceBackendSourcePath = path.join(workspace, 'projects', 'web', 'src', 'adapters', 'workspaceBackend.ts');
+const protocolSourcePath = path.join(workspace, 'projects', 'claude-protocol', 'src', 'official.ts');
+const chatBackendSourcePath = path.join(workspace, 'projects', 'web', 'src', 'workspace', 'adapters', 'chatBackend.ts');
+const workspaceBackendSourcePath = path.join(workspace, 'projects', 'web', 'src', 'workspace', 'adapters', 'workspaceBackend.ts');
 const workspacePageSourcePath = path.join(workspace, 'projects', 'web', 'src', 'pages', 'WorkspacePage.tsx');
 const assistantWorkspaceSourcePath = path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'AssistantWorkspace.tsx');
+const newChatSurfaceSourcePath = path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'NewChatSurface.tsx');
+const transcriptSourcePath = path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'chat', 'Transcript.tsx');
+const messageRowSourcePath = path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'message', 'MessageRow.tsx');
+const messageMarkdownSourcePath = path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'message', 'MessageMarkdown.tsx');
+const messageCodeBlockSourcePath = path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'message', 'MessageCodeBlock.tsx');
+const messageMermaidPreviewSourcePath = path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'message', 'MessageMermaidPreview.tsx');
+const messageMermaidFallbackPreviewSourcePath = path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'message', 'MessageMermaidFallbackPreview.tsx');
+const dialogSourcePath = path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'primitives', 'Dialog.tsx');
+const keyboardMenuSourcePath = path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'primitives', 'KeyboardMenu.tsx');
+const modelMenuSourcePath = path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'ModelMenu.tsx');
+const chatComposerAttachmentsSourcePath = path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'ChatComposerAttachments.tsx');
+const chatComposerFooterSourcePath = path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'ChatComposerFooter.tsx');
 const stylesSourcePath = path.join(workspace, 'projects', 'claude-ui', 'src', 'styles.css');
 const evidenceTextPaths = [summaryPath, actionPath, domPath, layoutPath, networkPath, ssePath, notesPath];
 
 const checks = [];
+const verifySequence = [...gateSequences.verify, ...(gateSequences['verify-built'] ?? [])].join(' && ');
 
 const [
   summary,
@@ -56,6 +70,18 @@ const [
   workspaceBackendSource,
   workspacePageSource,
   assistantWorkspaceSource,
+  newChatSurfaceSource,
+  transcriptSource,
+  messageRowSource,
+  messageMarkdownSource,
+  messageCodeBlockSource,
+  messageMermaidPreviewSource,
+  messageMermaidFallbackPreviewSource,
+  dialogSource,
+  keyboardMenuSource,
+  modelMenuSource,
+  chatComposerAttachmentsSource,
+  chatComposerFooterSource,
   stylesSource,
   evidenceTexts,
 ] = await Promise.all([
@@ -77,7 +103,19 @@ const [
   readFile(workspaceBackendSourcePath, 'utf8'),
   readFile(workspacePageSourcePath, 'utf8'),
   readFile(assistantWorkspaceSourcePath, 'utf8'),
-  readFile(stylesSourcePath, 'utf8'),
+  readFile(newChatSurfaceSourcePath, 'utf8'),
+  readFile(transcriptSourcePath, 'utf8'),
+  readFile(messageRowSourcePath, 'utf8'),
+  readFile(messageMarkdownSourcePath, 'utf8'),
+  readFile(messageCodeBlockSourcePath, 'utf8'),
+  readFile(messageMermaidPreviewSourcePath, 'utf8'),
+  readFile(messageMermaidFallbackPreviewSourcePath, 'utf8'),
+  readFile(dialogSourcePath, 'utf8'),
+  readFile(keyboardMenuSourcePath, 'utf8'),
+  readFile(modelMenuSourcePath, 'utf8'),
+  readFile(chatComposerAttachmentsSourcePath, 'utf8'),
+  readFile(chatComposerFooterSourcePath, 'utf8'),
+  readCssWithImports(stylesSourcePath),
   readEvidenceTexts(evidenceTextPaths),
 ]);
 
@@ -100,15 +138,8 @@ const expectedFollowupRequestKeys = sortedKeys(officialChatCompletionFollowupKey
 const expectedCreateConversationParamKeys = sortedKeys(
   officialChatCompletionCreateConversationKeys.filter((key) => key !== 'project_uuid'),
 );
-const attachmentUploadSource =
-  sourceSliceBetween(assistantWorkspaceSource, 'attachmentUploads.map((upload) => {', 'footer={') ||
-  sourceSliceBetween(assistantWorkspaceSource, 'attachmentUploads.map((upload) => (', 'footer={');
-const chatModelButtonSource = sourceSliceBetween(
-  assistantWorkspaceSource,
-  'data-testid="model-selector-dropdown"',
-  "{activeMenu === 'model' ? <ModelMenu",
-);
-const modelMenuSource = sourceSliceBetween(assistantWorkspaceSource, 'function ModelMenu', 'type ProductSurfaceProps');
+const attachmentUploadSource = chatComposerAttachmentsSource;
+const chatModelButtonSource = chatComposerFooterSource;
 const unnamedDialogControls = collectUnnamedDialogControls(assistantWorkspaceSource);
 
 compareEquals('summary.ok', true, summary.ok);
@@ -249,7 +280,8 @@ compareEquals('network.localApiScope', true, networkRecords.every((record) => is
 
 compareEquals('package.smokeChat.command', 'node tools/smoke-chat-browser.mjs', packageJson.scripts?.['smoke:chat']);
 compareEquals('package.verifyChat.command', 'node tools/verify-chat-surface-parity.mjs', packageJson.scripts?.['verify:chat-surface']);
-compareIncludes('package.verify.includesChatSurface', packageJson.scripts?.verify ?? '', 'pnpm verify:chat-surface');
+compareEquals('package.verify.runner', 'node tools/run-gate.mjs verify', packageJson.scripts?.verify);
+compareIncludes('gate.verify.includesChatSurface', verifySequence, 'pnpm verify:chat-surface');
 compareIncludes('package.evidenceVisual.includesChatSmoke', packageJson.scripts?.['evidence:visual'] ?? '', 'pnpm smoke:chat');
 compareIncludes('readme.evidenceVisual.chat', readme, '`pnpm evidence:visual` refreshes the Chat, Projects, Customize, and Settings browser visual smoke evidence');
 compareIncludes('readme.verifyChatSurface', readme, '`pnpm verify:chat-surface` compares controlled local Chat create/follow-up browser smoke evidence');
@@ -273,8 +305,8 @@ compareIncludes('workspace.parentMessageId', workspacePageSource, 'parentMessage
 compareIncludes('workspace.latestAssistantLeaf', workspacePageSource, 'latestAssistantLeafMessageId');
 compareIncludes('workspace.currentLeafMessageIdState', workspacePageSource, 'currentLeafMessageId');
 compareIncludes('workspace.officialCurrentLeafFallback', workspacePageSource, 'detail.currentLeafMessageId ?? latestAssistantLeafMessageIdFromStored');
-compareIncludes('assistantWorkspace.messageDataRole', assistantWorkspaceSource, 'data-role={message.role}');
-compareIncludes('assistantWorkspace.messageDataStatus', assistantWorkspaceSource, "data-status={message.status ?? 'complete'}");
+compareIncludes('messageRow.messageDataRole', messageRowSource, 'data-role={message.role}');
+compareIncludes('messageRow.messageDataStatus', messageRowSource, "data-status={message.status ?? 'complete'}");
 compareIncludes('assistantWorkspace.attachmentUpload.progressbarRole', attachmentUploadSource, 'role="progressbar"');
 compareIncludes('assistantWorkspace.attachmentUpload.progressbarValueNow', attachmentUploadSource, 'aria-valuenow=');
 compareIncludes('assistantWorkspace.attachmentUpload.progressbarValueMin', attachmentUploadSource, 'aria-valuemin={0}');
@@ -286,19 +318,33 @@ compareTruthy(
 );
 compareIncludes('assistantWorkspace.modelButton.hasPopupMenu', chatModelButtonSource, 'aria-haspopup="menu"');
 compareIncludes('assistantWorkspace.modelButton.expandedState', chatModelButtonSource, "aria-expanded={activeMenu === 'model'}");
-compareIncludes('assistantWorkspace.modelMenu.menuRole', modelMenuSource, 'className="aui-popover aui-model-menu" role="menu"');
-compareAtLeast('assistantWorkspace.modelMenu.radioRoles.count', countOccurrences(modelMenuSource, 'role="menuitemradio"'), 2);
-compareAtLeast('assistantWorkspace.modelMenu.radioChecked.count', countOccurrences(modelMenuSource, 'aria-checked={settings.selectedModel === model.id}'), 2);
-compareIncludes('assistantWorkspace.modelMenu.morePanelNamed', modelMenuSource, 'role="menu" aria-label="More models"');
+compareIncludes('modelMenu.menuRole', modelMenuSource, 'className="aui-popover aui-model-menu" role="menu"');
+compareAtLeast('modelMenu.radioRoles.count', countOccurrences(modelMenuSource, 'role="menuitemradio"'), 2);
+compareAtLeast('modelMenu.radioChecked.count', countOccurrences(modelMenuSource, 'aria-checked={settings.selectedModel === model.id}'), 2);
+compareTruthy(
+  'modelMenu.morePanelNamed',
+  modelMenuSource.includes('<KeyboardMenu className="aui-model-more-panel"') &&
+    modelMenuSource.includes('aria-label="More models"') &&
+    modelMenuSource.includes('onEscape={() => setMoreModelsOpen(false)}'),
+);
+compareIncludes('modelMenu.keyboardMenuDefaultRole', keyboardMenuSource, "role = 'menu'");
 compareEquals('assistantWorkspace.dialogControls.allNamed', [], unnamedDialogControls);
 compareIncludes(
   'assistantWorkspace.dialogComponent.titleFallbackName',
-  assistantWorkspaceSource,
+  dialogSource,
   "const computedAriaLabel = ariaLabel ?? (typeof title === 'string' && !ariaLabelledBy ? title : ariaLabelledBy ? undefined : 'Dialog')",
 );
-compareIncludes('assistantWorkspace.mermaidPreview', assistantWorkspaceSource, 'function MessageMermaidPreview');
-compareIncludes('assistantWorkspace.mermaidPackageRender', assistantWorkspaceSource, "import('mermaid')");
-compareIncludes('assistantWorkspace.mermaidFallbackOnly', assistantWorkspaceSource, 'function MessageMermaidFallbackPreview');
+compareIncludes('messageMarkdown.codeBlockOwner', messageMarkdownSource, '<MessageCodeBlock');
+compareTruthy(
+  'messageCodeBlock.mermaidPreview',
+  messageCodeBlockSource.includes("lazy(() => import('./MessageMermaidPreview')") &&
+    messageCodeBlockSource.includes('module.MessageMermaidPreview') &&
+    messageCodeBlockSource.includes('createElement(mermaidPreviewComponent, { code: block.code })') &&
+    messageCodeBlockSource.includes("language.toLowerCase() === 'mermaid'"),
+);
+compareIncludes('messageMermaidPreview.packageRender', messageMermaidPreviewSource, "import('mermaid')");
+compareIncludes('messageMermaidPreview.fallbackOwner', messageMermaidPreviewSource, 'MessageMermaidFallbackPreview');
+compareIncludes('messageMermaidFallbackPreview.svgOnly', messageMermaidFallbackPreviewSource, '<svg');
 compareIncludes('styles.mermaidRendered', stylesSource, '.aui-mermaid-rendered svg');
 compareIncludes('styles.mermaidNode', stylesSource, '.aui-mermaid-node rect');
 
@@ -327,6 +373,18 @@ const result = {
     workspaceBackendSource: relativePath(workspaceBackendSourcePath),
     workspacePageSource: relativePath(workspacePageSourcePath),
     assistantWorkspaceSource: relativePath(assistantWorkspaceSourcePath),
+    newChatSurfaceSource: relativePath(newChatSurfaceSourcePath),
+    transcriptSource: relativePath(transcriptSourcePath),
+    messageRowSource: relativePath(messageRowSourcePath),
+    messageMarkdownSource: relativePath(messageMarkdownSourcePath),
+    messageCodeBlockSource: relativePath(messageCodeBlockSourcePath),
+    messageMermaidPreviewSource: relativePath(messageMermaidPreviewSourcePath),
+    messageMermaidFallbackPreviewSource: relativePath(messageMermaidFallbackPreviewSourcePath),
+    dialogSource: relativePath(dialogSourcePath),
+    keyboardMenuSource: relativePath(keyboardMenuSourcePath),
+    modelMenuSource: relativePath(modelMenuSourcePath),
+    chatComposerAttachmentsSource: relativePath(chatComposerAttachmentsSourcePath),
+    chatComposerFooterSource: relativePath(chatComposerFooterSourcePath),
     stylesSource: relativePath(stylesSourcePath),
   },
 };
@@ -357,6 +415,20 @@ async function readEvidenceTexts(filePaths) {
     })),
   );
   return entries;
+}
+
+async function readCssWithImports(filePath, seen = new Set()) {
+  const resolvedPath = path.resolve(filePath);
+  if (seen.has(resolvedPath)) throw new Error(`CSS import cycle detected at ${relativePath(resolvedPath)}`);
+
+  seen.add(resolvedPath);
+  const source = await readFile(resolvedPath, 'utf8');
+  const chunks = [source];
+  for (const match of source.matchAll(/@import\s+["']([^"']+)["'];?/g)) {
+    chunks.push(await readCssWithImports(path.resolve(path.dirname(resolvedPath), match[1]), seen));
+  }
+  seen.delete(resolvedPath);
+  return chunks.join('\n');
 }
 
 function compareEquals(name, expected, actual) {

@@ -38,7 +38,7 @@ import {
   officialSkillUpdateKeys,
   settingsActionEvidenceDirById,
   settingsActionIds,
-} from '../projects/claude-protocol/src/index.ts';
+} from '../projects/claude-protocol/src/official.ts';
 import { collectSummaryFetchEvents } from './browser-summary-helpers.mjs';
 
 const workspace = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');

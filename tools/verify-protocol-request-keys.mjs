@@ -3,25 +3,56 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const workspace = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const protocolSourcePath = path.join(workspace, 'projects', 'claude-protocol', 'src', 'index.ts');
+const protocolSourcePath = path.join(workspace, 'projects', 'claude-protocol', 'src', 'official.ts');
 const protocolAuthSourcePath = path.join(workspace, 'projects', 'claude-protocol', 'src', 'auth.ts');
+const protocolRootRuntimeSourcePath = path.join(workspace, 'projects', 'claude-protocol', 'src', 'rootRuntime.ts');
 const backendProtocolSourcePath = path.join(workspace, 'projects', 'claude-webbackend', 'src', 'protocol.ts');
 const backendServerSourcePath = path.join(workspace, 'projects', 'claude-webbackend', 'src', 'server.ts');
+const backendStreamProjectionSourcePath = path.join(workspace, 'projects', 'claude-webbackend', 'src', 'chat', 'streamProjection.ts');
 const backendProviderSourcePath = path.join(workspace, 'projects', 'claude-webbackend', 'src', 'provider.ts');
 const backendModelRegistrySourcePath = path.join(workspace, 'projects', 'claude-webbackend', 'src', 'modelRegistry.ts');
 const backendStoreSourcePath = path.join(workspace, 'projects', 'claude-webbackend', 'src', 'store.ts');
 const appSourcePath = path.join(workspace, 'projects', 'web', 'src', 'App.tsx');
 const workspacePageSourcePath = path.join(workspace, 'projects', 'web', 'src', 'pages', 'WorkspacePage.tsx');
-const workspaceUiMapperSourcePath = path.join(workspace, 'projects', 'web', 'src', 'adapters', 'workspaceUiMapper.ts');
+const workspaceUiMapperSourcePath = path.join(workspace, 'projects', 'web', 'src', 'workspace', 'mappers', 'workspaceUiMapper.ts');
 const assistantWorkspaceSourcePath = path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'AssistantWorkspace.tsx');
-const assistantPublicTypesSourcePath = path.join(workspace, 'projects', 'claude-ui', 'src', 'public-types.ts');
+const projectSurfaceSourcePaths = [
+  path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'ProjectListSurface.tsx'),
+  path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'ProjectListRow.tsx'),
+  path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'ProjectDetailSurface.tsx'),
+  path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'ProjectDetailHeader.tsx'),
+  path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'ProjectDetailComposer.tsx'),
+  path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'ProjectDetailSidePanel.tsx'),
+  path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'ProjectDetailDialogs.tsx'),
+  path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'ProjectDialogs.tsx'),
+  path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'ProjectAddContextMenu.tsx'),
+  path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'ProjectChatPanel.tsx'),
+  path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'ProjectGitHubDialog.tsx'),
+  path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'ProjectKnowledgeCaptureController.tsx'),
+  path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'ProjectVoiceSettingsMenu.tsx'),
+  path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'ProjectAccessDialog.tsx'),
+  path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'projectDetailModel.ts'),
+  path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'projectKnowledge.ts'),
+  path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'projectKnowledgeCapture.ts'),
+];
+const projectDirectoryDialogSourcePath = path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'directory', 'ProjectDirectoryDialog.tsx');
+const newChatSurfaceSourcePath = path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'NewChatSurface.tsx');
+const newChatComposerPanelSourcePath = path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'NewChatComposerPanel.tsx');
+const workspaceMainSurfaceSourcePath = path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'WorkspaceMainSurface.tsx');
+const productSurfaceSourcePath = path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'ProductSurface.tsx');
+const codeWorkspaceSurfaceSourcePath = path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'CodeWorkspaceSurface.tsx');
+const settingsDialogSourcePath = path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'settings', 'SettingsDialog.tsx');
+const settingsMetadataSourcePath = path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'settings', 'metadata.ts');
+const settingsSearchNavSourcePath = path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'settings', 'SettingsSearchNav.tsx');
+const viewMetadataSourcePath = path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'viewMetadata.ts');
+const assistantWorkspacePublicEntrySourcePath = path.join(workspace, 'projects', 'claude-ui', 'src', 'workspace.ts');
 const workspaceRoutesSourcePath = path.join(workspace, 'projects', 'claude-ui', 'src', 'workspaceRoutes.ts');
 const sharedChatPageSourcePath = path.join(workspace, 'projects', 'web', 'src', 'pages', 'SharedChatPage.tsx');
 const notFoundPageSourcePath = path.join(workspace, 'projects', 'web', 'src', 'pages', 'NotFoundPage.tsx');
 const authBackendSourcePath = path.join(workspace, 'projects', 'web', 'src', 'adapters', 'authBackend.ts');
-const workspaceBackendSourcePath = path.join(workspace, 'projects', 'web', 'src', 'adapters', 'workspaceBackend.ts');
-const chatBackendSourcePath = path.join(workspace, 'projects', 'web', 'src', 'adapters', 'chatBackend.ts');
-const officialClientHeadersSourcePath = path.join(workspace, 'projects', 'web', 'src', 'adapters', 'officialClientHeaders.ts');
+const workspaceBackendSourcePath = path.join(workspace, 'projects', 'web', 'src', 'workspace', 'adapters', 'workspaceBackend.ts');
+const chatBackendSourcePath = path.join(workspace, 'projects', 'web', 'src', 'workspace', 'adapters', 'chatBackend.ts');
+const officialClientHeadersSourcePath = path.join(workspace, 'projects', 'web', 'src', 'workspace', 'adapters', 'officialClientHeaders.ts');
 const apiContractsSourcePath = path.join(workspace, 'tools', 'verify-api-contracts.mjs');
 const protocolRequestHelpersSourcePath = path.join(workspace, 'tools', 'protocol-request-helpers.mjs');
 const captureProjectsLifecycleSourcePath = path.join(workspace, 'tools', 'capture-projects-lifecycle-evidence.mjs');
@@ -47,8 +78,10 @@ const settingsSurfaceSourcePath = path.join(workspace, 'tools', 'verify-settings
 const [
   protocolSource,
   protocolAuthSource,
+  protocolRootRuntimeSource,
   backendProtocolSource,
   backendServerSource,
+  backendStreamProjectionSource,
   backendProviderSource,
   backendModelRegistrySource,
   backendStoreSource,
@@ -56,7 +89,18 @@ const [
   workspacePageSource,
   workspaceUiMapperSource,
   assistantWorkspaceSource,
-  assistantPublicTypesSource,
+  projectSurfacesSourceParts,
+  projectDirectoryDialogSource,
+  newChatSurfaceSource,
+  newChatComposerPanelSource,
+  workspaceMainSurfaceSource,
+  productSurfaceSource,
+  codeWorkspaceSurfaceSource,
+  settingsDialogSource,
+  settingsMetadataSource,
+  settingsSearchNavSource,
+  viewMetadataSource,
+  assistantWorkspacePublicEntrySource,
   workspaceRoutesSource,
   sharedChatPageSource,
   notFoundPageSource,
@@ -88,8 +132,10 @@ const [
 ] = await Promise.all([
   readFile(protocolSourcePath, 'utf8'),
   readFile(protocolAuthSourcePath, 'utf8'),
+  readFile(protocolRootRuntimeSourcePath, 'utf8'),
   readFile(backendProtocolSourcePath, 'utf8'),
   readFile(backendServerSourcePath, 'utf8'),
+  readFile(backendStreamProjectionSourcePath, 'utf8'),
   readFile(backendProviderSourcePath, 'utf8'),
   readFile(backendModelRegistrySourcePath, 'utf8'),
   readFile(backendStoreSourcePath, 'utf8'),
@@ -97,7 +143,18 @@ const [
   readFile(workspacePageSourcePath, 'utf8'),
   readFile(workspaceUiMapperSourcePath, 'utf8'),
   readFile(assistantWorkspaceSourcePath, 'utf8'),
-  readFile(assistantPublicTypesSourcePath, 'utf8'),
+  Promise.all(projectSurfaceSourcePaths.map((sourcePath) => readFile(sourcePath, 'utf8'))),
+  readFile(projectDirectoryDialogSourcePath, 'utf8'),
+  readFile(newChatSurfaceSourcePath, 'utf8'),
+  readFile(newChatComposerPanelSourcePath, 'utf8'),
+  readFile(workspaceMainSurfaceSourcePath, 'utf8'),
+  readFile(productSurfaceSourcePath, 'utf8'),
+  readFile(codeWorkspaceSurfaceSourcePath, 'utf8'),
+  readFile(settingsDialogSourcePath, 'utf8'),
+  readFile(settingsMetadataSourcePath, 'utf8'),
+  readFile(settingsSearchNavSourcePath, 'utf8'),
+  readFile(viewMetadataSourcePath, 'utf8'),
+  readFile(assistantWorkspacePublicEntrySourcePath, 'utf8'),
   readFile(workspaceRoutesSourcePath, 'utf8'),
   readFile(sharedChatPageSourcePath, 'utf8'),
   readFile(notFoundPageSourcePath, 'utf8'),
@@ -128,7 +185,10 @@ const [
   readFile(settingsSurfaceSourcePath, 'utf8'),
 ]);
 
-const protocolSurfaceSource = `${protocolSource}\n${protocolAuthSource}`;
+const protocolSurfaceSource = `${protocolSource}\n${protocolAuthSource}\n${protocolRootRuntimeSource}`;
+const projectSurfacesSource = projectSurfacesSourceParts.join('\n');
+const assistantWorkspaceSurfaceSource = `${assistantWorkspaceSource}\n${newChatSurfaceSource}\n${newChatComposerPanelSource}`;
+const projectSurfaceSource = `${projectSurfacesSource}\n${projectDirectoryDialogSource}`;
 
 const guardedRequestKeys = [
   { exportName: 'officialAuthStartKeys', setName: 'officialAuthStartKeySet' },
@@ -777,10 +837,14 @@ check(
     workspaceBackendSource.includes("this.request<OfficialClaudeCodeRepositoryListPayload>('/api/organizations/:organizationId/code/repos?skip_status=true')") &&
     workspaceBackendSource.includes('`/api/github/organizations/:organizationId/${encodeURIComponent(firstRepository.provider)}/${encodeURIComponent(firstRepository.owner)}/${encodeURIComponent(firstRepository.name)}/branches`') &&
     workspacePageSource.includes('.getCodeRoute()') &&
-    assistantWorkspaceSource.includes('codeRepositories') &&
-    assistantWorkspaceSource.includes('codeBranches') &&
-    assistantWorkspaceSource.includes('{repositoryName}') &&
-    assistantWorkspaceSource.includes('{branchName}') &&
+    workspaceMainSurfaceSource.includes('<lazyWorkspaceSurfaces.ProductSurface') &&
+    workspaceMainSurfaceSource.includes('codeRepositories={codeRepositories}') &&
+    workspaceMainSurfaceSource.includes('codeBranches={codeBranches}') &&
+    productSurfaceSource.includes("if (props.route === 'code') return <CodeWorkspaceSurface {...props} />;") &&
+    codeWorkspaceSurfaceSource.includes('const activeRepository = codeRepositories[0];') &&
+    codeWorkspaceSurfaceSource.includes('const activeBranch = codeBranches.find((branch) => branch.default) ?? codeBranches[0];') &&
+    codeWorkspaceSurfaceSource.includes('{repositoryName}') &&
+    codeWorkspaceSurfaceSource.includes('{branchName}') &&
     apiContractsSource.includes('code_route_lifecycle') &&
     apiContractsSource.includes('/api/github/organizations/not-a-uuid/github/local/pretext-TUI/branches') &&
     !workspaceBackendSource.includes('/api/github/organizations/:organizationId/${encodeURIComponent(firstRepository.owner)}/${encodeURIComponent(firstRepository.name)}/branches'),
@@ -889,9 +953,9 @@ check(
     backendProtocolSource.includes('chatStreamContentBlockDelta') &&
     backendProtocolSource.includes('chatStreamContentBlockDeltaText') &&
     backendProtocolSource.includes('chatStreamMessageStopReason') &&
-    backendServerSource.includes('chatStreamContentBlockDelta(chunk.delta)') &&
-    backendServerSource.includes('chatStreamContentBlockDeltaText(chunk)') &&
-    backendServerSource.includes('chatStreamMessageStopReason(chunk)') &&
+    backendStreamProjectionSource.includes('chatStreamContentBlockDelta(chunk.delta)') &&
+    backendStreamProjectionSource.includes('chatStreamContentBlockDeltaText(chunk)') &&
+    backendStreamProjectionSource.includes('chatStreamMessageStopReason(chunk)') &&
     workspaceUiMapperSource.includes('chatStreamContentBlockDeltaText(chunk)') &&
     workspaceUiMapperSource.includes('chatStreamMessageStopReason(chunk)') &&
     !backendServerSource.includes('function contentBlockDelta(') &&
@@ -972,23 +1036,23 @@ check(
   'officialSettingsWireKeys.server-settings-set',
   backendServerSource.includes('const officialSettingsKeys: ReadonlySet<string> = new Set(officialSettingsWireKeys);'),
 );
-check('settingsActionIds.protocol-export', protocolSource.includes('export const settingsActionIds = ['));
+check('settingsActionIds.protocol-export', protocolRootRuntimeSource.includes('export const settingsActionIds = ['));
 check(
   'SettingsActionId.derives-from-settingsActionIds',
-  protocolSource.includes('export type SettingsActionId = (typeof settingsActionIds)[number];'),
+  protocolRootRuntimeSource.includes('export type SettingsActionId = (typeof settingsActionIds)[number];'),
 );
 check(
   'isSettingsActionId.derives-from-settingsActionIds',
-  protocolSource.includes('const settingsActionIdSet = new Set<string>(settingsActionIds);') &&
-    protocolSource.includes('export function isSettingsActionId(action: string): action is SettingsActionId'),
+  protocolRootRuntimeSource.includes('const settingsActionIdSet = new Set<string>(settingsActionIds);') &&
+    protocolRootRuntimeSource.includes('export function isSettingsActionId(action: string): action is SettingsActionId'),
 );
 check('settingsActionIds.backend-reexport', backendProtocolSource.includes('settingsActionIds'));
 check('isSettingsActionId.backend-reexport', backendProtocolSource.includes('isSettingsActionId'));
 check(
   'settingsActionReceiptStatus.protocol-export',
-  protocolSource.includes("export type SettingsActionReceiptStatus = 'complete' | 'attention';") &&
-    protocolSource.includes('export const settingsActionReceiptStatusById = {') &&
-    protocolSource.includes('export function expectedSettingsActionReceiptStatus(action: SettingsActionId): SettingsActionReceiptStatus'),
+  protocolRootRuntimeSource.includes("export type SettingsActionReceiptStatus = 'complete' | 'attention';") &&
+    protocolRootRuntimeSource.includes('export const settingsActionReceiptStatusById = {') &&
+    protocolRootRuntimeSource.includes('export function expectedSettingsActionReceiptStatus(action: SettingsActionId): SettingsActionReceiptStatus'),
 );
 check(
   'settingsActionReceiptStatus.backend-reexport',
@@ -996,12 +1060,12 @@ check(
 );
 check(
   'settingsActionReceiptTitles.protocol-export',
-  protocolSource.includes('export const settingsActionReceiptTitleById = {') &&
-    protocolSource.includes("'logout-current-device': 'Log out'") &&
-    protocolSource.includes("'copy-organization-id': 'Organization ID'") &&
-    protocolSource.includes("'shared-chats': 'Shared chats'") &&
+  protocolRootRuntimeSource.includes('export const settingsActionReceiptTitleById = {') &&
+    protocolRootRuntimeSource.includes("'logout-current-device': 'Log out'") &&
+    protocolRootRuntimeSource.includes("'copy-organization-id': 'Organization ID'") &&
+    protocolRootRuntimeSource.includes("'shared-chats': 'Shared chats'") &&
     !protocolSource.includes("'backend-session':") &&
-    protocolSource.includes('} as const satisfies Record<SettingsActionId, string>;'),
+    protocolRootRuntimeSource.includes('} as const satisfies Record<SettingsActionId, string>;'),
 );
 check(
   'settingsActionReceiptTitles.backend-reexport',
@@ -1042,16 +1106,16 @@ check(
   workspaceUiMapperSource.includes('export const workspaceDefaultSettingsState = defaultSettingsState;') &&
     workspaceUiMapperSource.includes('export const workspaceDefaultModels = defaultClaudeModels;') &&
     workspaceUiMapperSource.includes('export const workspaceDefaultSessionCapabilities = defaultSessionCapabilities;') &&
-    workspacePageSource.includes('const settings = toSettingsSummary(workspace?.session.settings ?? workspaceDefaultSettingsState);') &&
-    workspacePageSource.includes('const models = workspace?.session.models ?? workspaceDefaultModels;') &&
-    workspacePageSource.includes('const capabilities = workspace?.session.capabilities ?? workspaceDefaultSessionCapabilities;') &&
+    workspacePageSource.includes('const settings = workspaceUi.toSettingsSummary(workspace?.session.settings ?? workspaceUi.workspaceDefaultSettingsState);') &&
+    workspacePageSource.includes('const models = workspace?.session.models ?? workspaceUi.workspaceDefaultModels;') &&
+    workspacePageSource.includes('const capabilities = workspace?.session.capabilities ?? workspaceUi.workspaceDefaultSessionCapabilities;') &&
     !workspacePageSource.includes('fallbackSettings') &&
     !workspacePageSource.includes('fallbackModels') &&
     !workspacePageSource.includes('fallbackCapabilities'),
 );
 check(
   'sessionBootstrap.capabilities-use-protocol-default',
-  protocolSource.includes('export const defaultSessionCapabilities: SessionCapabilities = {') &&
+  protocolRootRuntimeSource.includes('export const defaultSessionCapabilities: SessionCapabilities = {') &&
     backendProtocolSource.includes('defaultSessionCapabilities') &&
     workspaceBackendSource.includes('...defaultSessionCapabilities') &&
     backendServerSource.includes('...defaultSessionCapabilities'),
@@ -1284,8 +1348,8 @@ check(
     backendStoreSource.includes('officialProjectSyncSourceLabel') &&
     backendStoreSource.includes('resource?.name ?? resource?.uri') &&
     workspaceUiMapperSource.includes('officialProjectSyncSourceLabel(item.type)') &&
-    assistantWorkspaceSource.includes('officialProjectSyncSourceLabel(source.type)') &&
-    assistantWorkspaceSource.includes('function projectSyncSourceIconFor(type: OfficialProjectSyncSourceType): LucideIcon'),
+    !viewMetadataSource.includes('projectSyncSourceLabels') &&
+    projectSurfacesSource.includes('function projectSyncSourceIconFor(type: ProjectSyncSourceType): LucideIcon'),
 );
 check(
   'projectAccessPermissions.protocol-source',
@@ -1299,9 +1363,12 @@ check(
     backendServerSource.includes('officialProjectPermissions') &&
     backendServerSource.includes('permissions: [...officialProjectPermissions]') &&
     !backendServerSource.includes("const officialProjectPermissions = [") &&
-    assistantWorkspaceSource.includes('hasProjectPermission(officialProjectPermission.settingsEdit)') &&
-    assistantWorkspaceSource.includes('hasProjectPermission(officialProjectPermission.knowledgeEdit)') &&
-    assistantWorkspaceSource.includes('hasProjectPermission(officialProjectPermission.membersManage)'),
+    viewMetadataSource.includes("settingsEdit: 'chat_project:settings:edit'") &&
+    viewMetadataSource.includes("knowledgeEdit: 'chat_project:knowledge:edit'") &&
+    viewMetadataSource.includes("membersManage: 'chat_project:members:manage'") &&
+    projectSurfacesSource.includes('hasProjectPermission(projectPermission.settingsEdit)') &&
+    projectSurfacesSource.includes('hasProjectPermission(projectPermission.knowledgeEdit)') &&
+    projectSurfacesSource.includes('hasProjectPermission(projectPermission.membersManage)'),
 );
 check(
   'connectorSkillRemoteRequestHelpers.protocol-source',
@@ -1509,9 +1576,9 @@ check(
     workspacePageSource.includes('current.projectConversations.filter((conversation) => conversation.projectId !== projectId)') &&
     workspacePageSource.includes("if (route !== 'projects' || !activeProjectId || !workspaceLoaded) return;") &&
     workspacePageSource.includes('}, [activeProjectId, route, workspace?.projectAccess, workspaceAdapter, workspaceLoaded]);') &&
-    assistantWorkspaceSource.includes('projectConversations: WorkspaceListItem[];') &&
-    assistantWorkspaceSource.includes('const visibleProjectConversations = projectConversations.filter((conversation) => conversation.projectId === project.id);') &&
-    assistantWorkspaceSource.includes('{visibleProjectConversations.map((conversation) => (') &&
+    projectSurfacesSource.includes('projectConversations: WorkspaceListItem[];') &&
+    projectSurfacesSource.includes('const visibleProjectConversations = projectConversationItems(project.id, projectConversations);') &&
+    projectSurfacesSource.includes('export function projectConversationItems(projectId: string, conversations: WorkspaceListItem[])') &&
     !/id: 'conv-welcome'[\s\S]*?projectId: 'proj-evidence-review'[\s\S]*?messages:/.test(backendStoreSource) &&
     !/function ProjectDetailSurface\([\s\S]*?conversations,\s*[\s\S]*?\}\s*:\s*\{[\s\S]*?conversations: WorkspaceListItem\[\];[\s\S]*?\}\)/.test(assistantWorkspaceSource),
 );
@@ -1575,9 +1642,9 @@ check(
     !workspaceUiMapperSource.includes("uri: 'slack://salesforce/slack'") &&
     workspacePageSource.includes('workspaceAdapter.createProjectSyncSource(projectId, request)') &&
     workspacePageSource.includes('workspaceAdapter.listProjectSyncSources(projectId)') &&
-    assistantWorkspaceSource.includes('WorkspaceProjectDirectoryConnectorCreateInput') &&
-    assistantWorkspaceSource.includes('onProjectConnectorSyncCreate') &&
-    assistantWorkspaceSource.includes('projectConnectorSyncInput(card)'),
+    projectSurfaceSource.includes('WorkspaceProjectDirectoryConnectorCreateInput') &&
+    projectSurfaceSource.includes('onProjectConnectorSyncCreate') &&
+    projectSurfaceSource.includes('projectConnectorSyncInput(card)'),
 );
 check(
   'frontendRequestBodyBuilders.protocol-export',
@@ -1625,7 +1692,7 @@ check(
   workspaceBackendSource.includes('officialNotificationChannelsRequestBody()') &&
     workspaceBackendSource.includes("officialConsumerPricingRequestBody({ billingInterval: 'monthly' })") &&
     workspaceBackendSource.includes('officialRemoteServerCreateRequestBody(remoteServerCreateInputFromUi(input))') &&
-    workspaceBackendSource.includes('function remoteServerCreateInputFromUi(input: WorkspaceProjectCustomConnectorCreateInput): RemoteServerCreateInput') &&
+    workspaceBackendSource.includes('function remoteServerCreateInputFromUi(input: ProjectCustomConnectorCreateInput): RemoteServerCreateInput') &&
     workspaceBackendSource.includes('officialConversationTitleRequestBody({') &&
     workspaceBackendSource.includes('officialMessageUpdateRequestBody(update)') &&
     workspaceBackendSource.includes('officialConversationUpdateRequestBody(update)') &&
@@ -1766,15 +1833,15 @@ check(
 );
 check(
   'settingsSectionRoutes.assistantSettingsMetadata-carries-official-keys',
-  assistantWorkspaceSource.includes('officialKey: OfficialSettingsSectionKey') &&
-    assistantPublicTypesSource.includes('export type WorkspaceSettingsSection =') &&
-    assistantWorkspaceSource.includes('officialSettingsNavSections.map((section) => ({') &&
-    assistantWorkspaceSource.includes('id: section.key') &&
-    assistantWorkspaceSource.includes('officialKey: section.key') &&
-    assistantWorkspaceSource.includes('label: section.label') &&
-    assistantWorkspaceSource.includes('officialSettingsCustomizeSections.map((section) => ({') &&
-    assistantWorkspaceSource.includes('section: section.key') &&
-    assistantWorkspaceSource.includes('const settingsSearchItems = officialSettingsSearchItems'),
+  settingsMetadataSource.includes('officialKey: WorkspaceSettingsSection') &&
+    assistantWorkspacePublicEntrySource.includes('WorkspaceSettingsSection') &&
+    settingsMetadataSource.includes('export const settingsNavigationSections') &&
+    settingsMetadataSource.includes("officialKey: 'general'") &&
+    settingsMetadataSource.includes('export const settingsCustomizeLinks') &&
+    settingsMetadataSource.includes("view: 'overview'") &&
+    settingsMetadataSource.includes('export const settingsSearchItems') &&
+    settingsSearchNavSource.includes('settingsNavigationSections.map') &&
+    settingsSearchNavSource.includes('settingsCustomizeNavLinks.map'),
 );
 check(
   'settingsSectionRoutes.tools-use-protocol-routes',
@@ -1806,25 +1873,26 @@ check(
     evidenceStructureSource.includes('officialResponsiveViewportMatrix.map((viewport) => viewport.name)') &&
     settingsSurfaceSource.includes('officialResponsiveViewportMatrix.map(({ name, width, height }) => [name, width, height])'),
 );
-check('defaultClaudeModels.protocol-export', protocolSource.includes('export const defaultClaudeModels: ClaudeModel[] = ['));
+check('defaultClaudeModels.protocol-export', protocolRootRuntimeSource.includes('export const defaultClaudeModels: ClaudeModel[] = ['));
 check('defaultClaudeModels.backend-reexport', backendProtocolSource.includes('defaultClaudeModels'));
-check('defaultEffortForClaudeModel.protocol-export', protocolSource.includes('export function defaultEffortForClaudeModel(modelId: string)'));
+check('defaultEffortForClaudeModel.protocol-export', protocolRootRuntimeSource.includes('export function defaultEffortForClaudeModel(modelId: string)'));
 check('defaultEffortForClaudeModel.backend-reexport', backendProtocolSource.includes('defaultEffortForClaudeModel'));
 check(
-  'modelRegistry.claudeModels.derivedFromDefaultClaudeModels',
-  backendModelRegistrySource.includes("import { defaultClaudeModels } from './protocol.js';") &&
-    backendModelRegistrySource.includes('export const claudeModels: ClaudeModel[] = defaultClaudeModels.map((model) => ({ ...model }));'),
+  'modelRegistry.claudeModels.derivedFromProtocolModels',
+  backendModelRegistrySource.includes("import { defaultClaudeModels, selectableClaudeModels } from './protocol.js';") &&
+    backendModelRegistrySource.includes('export const claudeModels: ClaudeModel[] = defaultClaudeModels.map((model) => ({ ...model }));') &&
+    backendModelRegistrySource.includes('export const selectableProviderClaudeModels: ClaudeModel[] = selectableClaudeModels.map((model) => ({ ...model }));'),
 );
 check(
   'modelRegistry.providerModelMappings.derivedFromClaudeModels',
-  backendModelRegistrySource.includes('export const providerModelMappings: ProviderModelMapping[] = claudeModels.map((model) => ({') &&
+  backendModelRegistrySource.includes('export const providerModelMappings: ProviderModelMapping[] = selectableProviderClaudeModels.map((model) => ({') &&
     backendModelRegistrySource.includes('claudeModelId: model.id,') &&
     backendModelRegistrySource.includes('providerModel: providerModelFor(model.id),'),
 );
 check(
   'modelRegistry.isKnownClaudeModel.derivedFromClaudeModels',
   backendModelRegistrySource.includes('export function isKnownClaudeModel(claudeModelId: string)') &&
-    backendModelRegistrySource.includes('return claudeModels.some((model) => model.id === claudeModelId);'),
+    backendModelRegistrySource.includes('return selectableProviderClaudeModels.some((model) => model.id === claudeModelId);'),
 );
 check(
   'server.chatCompletion.usesModelRegistryPredicate',
@@ -1840,12 +1908,12 @@ check(
 check(
   'store.settingsModelNormalization.usesProtocolModels',
   backendStoreSource.includes('defaultClaudeModels') &&
-    backendStoreSource.includes('defaultEffortForClaudeModel') &&
-    backendStoreSource.includes('defaultSettingsState') &&
-    backendStoreSource.includes('expectedSettingsActionReceiptStatus') &&
-    backendStoreSource.includes('isSettingsActionId') &&
-    backendStoreSource.includes('const officialClaudeModelIds = new Set(defaultClaudeModels.map((model) => model.id));') &&
-    backendStoreSource.includes('return typeof modelId === \'string\' && officialClaudeModelIds.has(modelId) ? modelId : defaultSettingsState.selectedModel;'),
+  backendStoreSource.includes('defaultEffortForClaudeModel') &&
+  backendStoreSource.includes('defaultSettingsState') &&
+  backendStoreSource.includes('expectedSettingsActionReceiptStatus') &&
+  backendStoreSource.includes('isSelectableClaudeModelId') &&
+  backendStoreSource.includes('isSettingsActionId') &&
+    backendStoreSource.includes('return isSelectableClaudeModelId(modelId) ? modelId : defaultSettingsState.selectedModel;'),
 );
 check(
   'workspaceBackend.responseRequests.useProtocolDtoNames',
@@ -1874,8 +1942,8 @@ check(
 );
 check(
   'sharedChatPage.publicRoute.usesConversationDetailOnly',
-  sharedChatPageSource.includes('workspaceAdapter.getSharedChatDetail(sharedChatId)') &&
-    !sharedChatPageSource.includes('workspaceAdapter.getSharedChat(sharedChatId)'),
+  sharedChatPageSource.includes('.getSharedChatDetail(sharedChatId)') &&
+    !sharedChatPageSource.includes('.getSharedChat(sharedChatId)'),
 );
 check(
   'authBackend.responseRequests.useProtocolDtoNames',
@@ -1910,9 +1978,9 @@ check(
     workspacePageSource.includes('isTemporary: incognitoAtSend') &&
     workspacePageSource.includes("const routeAtSend = incognitoAtSend ? 'new' : route") &&
     workspacePageSource.includes("incognitoAtSend || (routeAtSend !== 'code' && routeAtSend !== 'design' && settings.artifactsEnabled)") &&
-    assistantWorkspaceSource.includes("isIncognito ? 'Greetings, whoever you are'") &&
-    assistantWorkspaceSource.includes("placeholder={isIncognito ? 'How can I help you today?' : 'Write your prompt to Claude'}") &&
-    assistantWorkspaceSource.includes('Incognito chats aren’t saved to history or used to train models.'),
+    assistantWorkspaceSurfaceSource.includes("isIncognito ? 'Greetings, whoever you are'") &&
+    assistantWorkspaceSurfaceSource.includes("placeholder={isIncognito ? 'How can I help you today?' : 'Write your prompt to Claude'}") &&
+    assistantWorkspaceSurfaceSource.includes('Incognito chats aren’t saved to history or used to train models.'),
 );
 check(
   'anonymousQna.completionRequestTemporaryKeys',
@@ -1962,10 +2030,10 @@ check(
 );
 check(
   'anonymousQna.backendTemporaryStreamAvoidsStore',
-  backendServerSource.includes('const isAnonymousBoundary = !isFollowup && isAnonymousBoundaryCompletion(body, urlConversationId);') &&
-    backendServerSource.includes('isAnonymousBoundary\n        ? streamTemporaryChat(chatRequest)') &&
-    backendServerSource.includes(': streamAndPersistChat(chatRequest, { isTemporary: chatRequest.isTemporary })') &&
-    backendServerSource.includes('async function* streamTemporaryChat(body: ChatRequest)') &&
+    backendServerSource.includes('const isAnonymousBoundary = !isFollowup && isAnonymousBoundaryCompletion(body, urlConversationId);') &&
+    backendServerSource.includes('isAnonymousBoundary\n          ? streamTemporaryChat(chatRequest, { signal: streamAbortController.signal })') &&
+    backendServerSource.includes(': streamAndPersistChat(chatRequest, { isTemporary: chatRequest.isTemporary, signal: streamAbortController.signal })') &&
+    backendServerSource.includes('async function* streamTemporaryChat(body: ChatRequest, options: { signal?: AbortSignal } = {})') &&
     backendServerSource.includes('const isTemporary = isOfficialChatCompletionFollowupRequest(body) ? Boolean(existingConversation?.isTemporary) : body.create_conversation_params.is_temporary;') &&
     backendServerSource.includes('isTemporary,') &&
     backendServerSource.includes("route: options.isAnonymousBoundary ? 'anonymous' : projectId ? 'project' : 'chat'") &&
@@ -2054,6 +2122,7 @@ const summary = {
     protocolAuth: relativePath(protocolAuthSourcePath),
     backendProtocol: relativePath(backendProtocolSourcePath),
     backendServer: relativePath(backendServerSourcePath),
+    backendStreamProjection: relativePath(backendStreamProjectionSourcePath),
     backendProvider: relativePath(backendProviderSourcePath),
     backendModelRegistry: relativePath(backendModelRegistrySourcePath),
     backendStore: relativePath(backendStoreSourcePath),
@@ -2061,7 +2130,16 @@ const summary = {
     workspacePage: relativePath(workspacePageSourcePath),
     workspaceUiMapper: relativePath(workspaceUiMapperSourcePath),
     assistantWorkspace: relativePath(assistantWorkspaceSourcePath),
-    assistantPublicTypes: relativePath(assistantPublicTypesSourcePath),
+    projectSurfaces: projectSurfaceSourcePaths.map(relativePath),
+    newChatSurface: relativePath(newChatSurfaceSourcePath),
+    workspaceMainSurface: relativePath(workspaceMainSurfaceSourcePath),
+    productSurface: relativePath(productSurfaceSourcePath),
+    codeWorkspaceSurface: relativePath(codeWorkspaceSurfaceSourcePath),
+    settingsDialog: relativePath(settingsDialogSourcePath),
+    settingsMetadata: relativePath(settingsMetadataSourcePath),
+    settingsSearchNav: relativePath(settingsSearchNavSourcePath),
+    viewMetadata: relativePath(viewMetadataSourcePath),
+    assistantWorkspacePublicEntry: relativePath(assistantWorkspacePublicEntrySourcePath),
     workspaceRoutes: relativePath(workspaceRoutesSourcePath),
     sharedChatPage: relativePath(sharedChatPageSourcePath),
     notFoundPage: relativePath(notFoundPageSourcePath),

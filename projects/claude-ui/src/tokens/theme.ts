@@ -1,6 +1,7 @@
 const font = {
   sans: '"Anthropic Sans", system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
   display: 'Georgia, "Times New Roman", serif',
+  anthropicons: '"Anthropicons-Variable"',
 };
 
 const radius = {
@@ -28,8 +29,8 @@ const light = {
     overlayBorder: 'rgba(31, 31, 30, 0.3)',
     popover: '#fff',
     popoverText: '#35332f',
-    popoverMuted: '#7b7974',
-    popoverPlaceholder: '#8a867d',
+    popoverMuted: '#6d6a60',
+    popoverPlaceholder: '#6d6a60',
     popoverHover: '#f0eee7',
     popoverActive: '#dfddd4',
     focus: '#8b5a2b',
@@ -41,6 +42,7 @@ const light = {
     successSubtle: '#e7f0df',
     accent: '#d76f4e',
     accentText: '#fffdfa',
+    link: '#9b3f27',
     codeBg: '#2f2d29',
     codeHeaderBg: '#25231f',
     codeText: '#f6f0df',
@@ -51,9 +53,10 @@ const light = {
   sidebar: {
     bg: '#f8f8f6',
     border: 'rgba(31, 31, 30, 0.15)',
+    controlBorder: 'rgba(11, 11, 11, 0.1)',
     text: '#373734',
     control: '#52514e',
-    muted: '#7b7974',
+    muted: '#6d6a60',
     hover: '#efeeeb',
     active: '#efeeeb',
   },
@@ -98,6 +101,7 @@ const dark: typeof light = {
     successSubtle: '#24341d',
     accent: '#e08a64',
     accentText: '#171614',
+    link: '#ffb18d',
     codeBg: '#2f2d29',
     codeHeaderBg: '#25231f',
     codeText: '#f6f0df',
@@ -108,6 +112,7 @@ const dark: typeof light = {
   sidebar: {
     bg: '#171614',
     border: 'rgba(255, 253, 250, 0.12)',
+    controlBorder: 'rgba(255, 253, 250, 0.12)',
     text: '#f4efe4',
     control: '#d7d0c2',
     muted: '#b9b1a3',
@@ -155,6 +160,7 @@ const highContrastDark = {
   },
   sidebar: {
     border: 'rgba(255, 253, 250, 0.28)',
+    controlBorder: 'rgba(255, 253, 250, 0.28)',
     text: '#fff8ee',
     control: '#fff5e8',
     muted: '#ded7c9',
@@ -175,3 +181,112 @@ export const tokens = {
     dark,
   },
 } as const;
+
+export type AssistantUiTokens = typeof tokens;
+export type AssistantUiTokenCategory = 'color' | 'font' | 'radius' | 'shadow' | 'sidebar';
+export type AssistantUiTokenVisibility = 'public' | 'internal';
+export interface AssistantUiTokenMetadata {
+  category: AssistantUiTokenCategory;
+  description: string;
+  fallback: string;
+  public: boolean;
+  visibility: AssistantUiTokenVisibility;
+}
+export interface AssistantUiTokenManifestEntry extends AssistantUiTokenMetadata {
+  name: `--aui-${string}`;
+  path: string[];
+  selector: string;
+  theme: string;
+  value: string;
+}
+
+const rootTokenGroups = {
+  color: light.color,
+  font,
+  radius,
+  shadow: light.shadow,
+  sidebar: light.sidebar,
+} as const;
+
+export const tokenMetadata = createTokenMetadata({
+  ...rootTokenGroups,
+  colorTheme,
+  highContrastDark,
+  theme: {
+    light,
+    dark,
+  },
+});
+
+export const tokenManifest: AssistantUiTokenManifestEntry[] = [
+  ...createManifestEntries('.aui-root', 'light', rootTokenGroups),
+  ...createManifestEntries('.aui-root[data-theme="dark"], .aui-root[data-theme="system"][data-resolved-theme="dark"]', 'dark', {
+    color: dark.color,
+    font,
+    radius,
+    shadow: dark.shadow,
+    sidebar: dark.sidebar,
+  }),
+  ...Object.entries(colorTheme).flatMap(([themeName, themeTokens]) =>
+    createManifestEntries(`.aui-root[data-color-theme="${themeName}"]`, `color:${themeName}`, { color: themeTokens }),
+  ),
+  ...createManifestEntries('.aui-root[data-high-contrast-dark="true"][data-resolved-theme="dark"]', 'high-contrast-dark', highContrastDark),
+];
+
+function createTokenMetadata(value: unknown, path: string[] = []): unknown {
+  if (!isRecord(value)) {
+    return tokenMetadataFor(path, String(value));
+  }
+
+  return Object.fromEntries(Object.entries(value).map(([key, child]) => [key, createTokenMetadata(child, [...path, key])]));
+}
+
+function createManifestEntries(selector: string, theme: string, value: unknown, path: string[] = []): AssistantUiTokenManifestEntry[] {
+  if (!isRecord(value)) {
+    const metadata = tokenMetadataFor(path, String(value));
+    return [
+      {
+        ...metadata,
+        name: tokenCssVariableName(path),
+        path,
+        selector,
+        theme,
+        value: String(value),
+      },
+    ];
+  }
+
+  return Object.entries(value).flatMap(([key, child]) => createManifestEntries(selector, theme, child, [...path, key]));
+}
+
+function tokenMetadataFor(path: string[], fallback: string): AssistantUiTokenMetadata {
+  const category = tokenCategoryFor(path);
+  const publicToken = !path.includes('theme');
+  return {
+    category,
+    description: `${path.join('.')} ${category} token`,
+    fallback,
+    public: publicToken,
+    visibility: publicToken ? 'public' : 'internal',
+  };
+}
+
+function tokenCategoryFor(path: string[]): AssistantUiTokenCategory {
+  if (path.includes('font')) return 'font';
+  if (path.includes('radius')) return 'radius';
+  if (path.includes('shadow')) return 'shadow';
+  if (path.includes('sidebar')) return 'sidebar';
+  return 'color';
+}
+
+function tokenCssVariableName(path: string[]): `--aui-${string}` {
+  return `--aui-${path.map(kebabCase).join('-')}`;
+}
+
+function kebabCase(value: string) {
+  return value.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`).replace(/^-/, '');
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
+}

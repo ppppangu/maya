@@ -5,6 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   defaultClaudeModels,
+  selectableClaudeModelIds,
   defaultOfficialProjectToolManifest,
   defaultOfficialToolManifest,
   chatMockCreateConversationOptionsForScenario,
@@ -25,7 +26,7 @@ import {
   settingsActionContractScenarioById,
   settingsActionIds,
   settingsActionReceiptTitleById,
-} from '../projects/claude-protocol/src/index.ts';
+} from '../projects/claude-protocol/src/official.ts';
 import {
   artifactCreateRequestBody,
   artifactDownloadBundleRequestBody,
@@ -67,8 +68,9 @@ const officialChatStreamEventTypeSet = new Set(officialChatStreamEventTypes);
 const officialChatStreamContentBlockEventTypeSet = new Set(officialChatStreamContentBlockEventTypes);
 const officialChatStreamTerminalEventTypeSet = new Set(officialChatStreamTerminalEventTypes);
 const officialNonErrorChatStreamEventTypes = officialChatStreamEventTypes.filter((eventType) => eventType !== 'error');
-const officialClaudeModelIds = defaultClaudeModels.map((model) => model.id);
-const officialClaudeModelIdSet = new Set(defaultClaudeModels.map((model) => model.id));
+const officialDisplayClaudeModelIds = defaultClaudeModels.map((model) => model.id);
+const officialSelectableClaudeModelIds = selectableClaudeModelIds;
+const officialSelectableClaudeModelIdSet = new Set(officialSelectableClaudeModelIds);
 const officialChatStreamAllowedTopLevelKeys = new Map([
   ['conversation_ready', ['type']],
   ['message_start', ['type', 'message', 'discarded_parent_message_uuid']],
@@ -3406,8 +3408,8 @@ async function verifyStartupReloadLifecycle({ port }) {
 
   const health = await getJson(`${baseUrl}/health`);
   if (health.status !== 200) errors.push(`health returned ${health.status}`);
-  if (health.body?.modelsMapped !== officialClaudeModelIds.length) {
-    errors.push('health modelsMapped did not match protocol model count');
+  if (health.body?.modelsMapped !== officialSelectableClaudeModelIds.length) {
+    errors.push('health modelsMapped did not match selectable protocol model count');
   }
 
   const observations = [];
@@ -3432,14 +3434,14 @@ async function verifyStartupReloadLifecycle({ port }) {
   const selectorModelIds = Array.isArray(appStart?.model_selector_state)
     ? appStart.model_selector_state.map((item) => item.model).sort()
     : [];
-  if (JSON.stringify(selectorModelIds) !== JSON.stringify([...officialClaudeModelIds].sort())) {
+  if (JSON.stringify(selectorModelIds) !== JSON.stringify([...officialDisplayClaudeModelIds].sort())) {
     errors.push('app_start model selector state did not match protocol model ids');
   }
   const selectorConfigModelIds = appStart?.model_selector_config?.[0]?.models?.map((item) => item.model_id).sort() ?? [];
-  if (JSON.stringify(selectorConfigModelIds) !== JSON.stringify([...officialClaudeModelIds].sort())) {
+  if (JSON.stringify(selectorConfigModelIds) !== JSON.stringify([...officialDisplayClaudeModelIds].sort())) {
     errors.push('app_start model selector config did not match protocol model ids');
   }
-  if (appStart?.default_model && !officialClaudeModelIdSet.has(appStart.default_model)) {
+  if (appStart?.default_model && !officialSelectableClaudeModelIdSet.has(appStart.default_model)) {
     errors.push('app_start default_model used unknown model id');
   }
   if (
@@ -4279,7 +4281,7 @@ function validateMessageStart(event, prefix, errors) {
   if (!isNonEmptyString(message.id)) errors.push(`${prefix} message.id missing`);
   if (!isNonEmptyString(message.uuid)) errors.push(`${prefix} message.uuid missing`);
   if (!isNonEmptyString(message.model)) errors.push(`${prefix} message.model missing`);
-  if (isNonEmptyString(message.model) && !officialClaudeModelIdSet.has(message.model)) errors.push(`${prefix} message.model used unknown model`);
+  if (isNonEmptyString(message.model) && !officialSelectableClaudeModelIdSet.has(message.model)) errors.push(`${prefix} message.model used unknown model`);
   if (!Array.isArray(message.content)) errors.push(`${prefix} message.content was not an array`);
   if (!('stop_reason' in message)) errors.push(`${prefix} message.stop_reason missing`);
   if (!('stop_sequence' in message)) errors.push(`${prefix} message.stop_sequence missing`);

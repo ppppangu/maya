@@ -3,8 +3,8 @@
 - Routes: /customize, /customize/connectors, /customize/skills
 - Excluded routes: /code, /design, /customize/plugins
 - Source: local localhost-controlled evidence extracted from `projects/claude-protocol/protocol-captures/actions/projects-list-detail/browser-smoke-summary.json`.
-- Projects browser smoke run id: mqthg1v7-edb38aa0
-- Customize browser smoke run id: customize-mqthg1v7-edb38aa0
+- Projects browser smoke run id: mquydph7-c5124697
+- Customize browser smoke run id: customize-mquydph7-c5124697
 - Single truth source: Customize interactions are walked by the single Projects browser smoke walker `smoke-projects-browser.mjs` and extracted here so Tasks for Customize can verify independently without duplicating browser interaction logic.
 - Network records: 29
 - SSE records: 8

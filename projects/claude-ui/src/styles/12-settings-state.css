@@ -1,0 +1,218 @@
+.aui-settings-large-row > span {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.aui-settings-large-row strong {
+  overflow: hidden;
+  color: var(--aui-color-ink);
+  font-size: 14px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.aui-settings-large-row small {
+  overflow: hidden;
+  color: var(--aui-color-muted);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.aui-settings-large-row b {
+  color: var(--aui-color-muted-strong);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.aui-settings-static-row {
+  border: 0;
+  border-radius: 8px;
+}
+
+.aui-settings-large-row:hover,
+.aui-settings-main footer button:hover,
+.aui-settings-avatar-row button:hover {
+  background: var(--aui-color-active);
+}
+
+.aui-settings-large-row:focus,
+.aui-settings-billing-plan a:focus,
+.aui-settings-usage-help:focus,
+.aui-settings-usage-credit-row a:focus,
+.aui-settings-privacy-data-row button:focus,
+.aui-settings-domain-list button:focus,
+.aui-settings-shared-list button:focus {
+  outline: auto 1px;
+}
+
+.aui-settings-static-row:hover {
+  background: var(--aui-color-panel);
+}
+
+.aui-settings-large-row:disabled {
+  cursor: default;
+  opacity: 0.68;
+}
+
+.aui-settings-large-row:disabled:hover {
+  background: var(--aui-color-panel);
+}
+
+.aui-settings-shared-list {
+  display: grid;
+  gap: 8px;
+}
+
+.aui-settings-shared-list article {
+  min-height: 48px;
+  border-radius: 8px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  background: var(--aui-color-surface);
+}
+
+.aui-settings-shared-list span {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+
+.aui-settings-shared-list strong,
+.aui-settings-shared-list small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.aui-settings-shared-list strong {
+  color: var(--aui-color-ink);
+  font-size: 13px;
+}
+
+.aui-settings-shared-list small {
+  color: var(--aui-color-muted);
+  font-size: 12px;
+}
+
+.aui-settings-shared-list button {
+  min-height: 30px;
+  border: 0;
+  border-radius: 8px;
+  padding: 0 10px;
+  color: var(--aui-color-muted-strong);
+  background: var(--aui-color-hover);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.aui-settings-shared-list button:disabled {
+  cursor: default;
+  opacity: 0.56;
+}
+
+.aui-settings-action-result {
+  border: 1px solid var(--aui-color-border);
+  border-radius: 10px;
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+  padding: 14px;
+  background: var(--aui-color-surface);
+  box-shadow: var(--aui-shadow-panel);
+}
+
+.aui-settings-action-result > div:first-child {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+}
+
+.aui-settings-action-result strong {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--aui-color-ink);
+  font-size: 15px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.aui-settings-action-result small,
+.aui-settings-action-result p,
+.aui-settings-action-result li,
+.aui-settings-action-result dd {
+  color: var(--aui-color-muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.aui-settings-action-result p {
+  margin: 0;
+}
+
+.aui-settings-action-result ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-left: 18px;
+}
+
+.aui-settings-action-result dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+
+.aui-settings-action-result dl div {
+  border-radius: 8px;
+  display: grid;
+  gap: 2px;
+  padding: 8px;
+  background: var(--aui-color-panel);
+}
+
+.aui-settings-action-result dt {
+  color: var(--aui-color-muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.aui-settings-action-result dd {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.aui-settings-action-result button {
+  justify-self: end;
+  border: 0;
+  border-radius: 8px;
+  min-height: 32px;
+  padding: 0 12px;
+  color: var(--aui-color-primary-text);
+  background: var(--aui-color-primary);
+}
+
+.aui-settings-action-status {
+  border-radius: 999px;
+  padding: 4px 8px;
+  color: var(--aui-color-muted-strong);
+  background: var(--aui-color-hover);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.aui-settings-action-status-attention {
+  color: var(--aui-color-accent-text);
+  background: var(--aui-color-accent);
+}

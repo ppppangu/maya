@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { gateSequences } from './gate-commands.mjs';
 import {
   officialConnectorCreateKeys,
   officialConnectorUpdateKeys,
@@ -11,7 +12,7 @@ import {
   officialResponsiveViewportMatrix,
   officialSkillCreateKeys,
   officialSkillUpdateKeys,
-} from '../projects/claude-protocol/src/index.ts';
+} from '../projects/claude-protocol/src/official.ts';
 import { hasValidEventSlice, submitFlowEvents } from './browser-summary-helpers.mjs';
 
 const workspace = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -38,6 +39,7 @@ const workspaceRoutesPath = path.join(workspace, 'projects', 'claude-ui', 'src',
 const smokeCustomizeSourcePath = path.join(workspace, 'tools', 'smoke-customize-browser.mjs');
 
 const checks = [];
+const verifySequence = [...gateSequences.verify, ...(gateSequences['verify-built'] ?? [])].join(' && ');
 
 const summary = await readJson(summaryPath);
 const projectsSummary = await readJson(projectsSummaryPath);
@@ -116,7 +118,8 @@ function checkScriptsAndDocs() {
     'node tools/verify-customize-surface-parity.mjs',
     packageJson.scripts?.['verify:customize-surface'],
   );
-  compareIncludes('package.verify.includesCustomizeSurface', packageJson.scripts?.verify, 'pnpm verify:customize-surface');
+  compareEquals('package.verify.runner', 'node tools/run-gate.mjs verify', packageJson.scripts?.verify);
+  compareIncludes('gate.verify.includesCustomizeSurface', verifySequence, 'pnpm verify:customize-surface');
   compareIncludes('package.evidenceVisual.includesCustomizeReuse', packageJson.scripts?.['evidence:visual'], 'pnpm smoke:customize:reuse');
   compareIncludes('coverageMatrix.customizeSurface.row', coverageMatrix, '| customize-surface | Customize |');
   compareIncludes('coverageMatrix.customizeSurface.independent', coverageMatrix, '`customize-surface` action');

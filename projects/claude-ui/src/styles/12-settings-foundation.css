@@ -1,0 +1,158 @@
+.aui-settings-dialog {
+  width: min(100%, 760px);
+  max-height: min(86vh, 820px);
+  border: 1px solid var(--aui-color-border);
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  overflow: hidden;
+  color: var(--aui-color-ink);
+  background: var(--aui-color-surface);
+  box-shadow: var(--aui-shadow-panel);
+}
+
+.aui-settings-dialog header,
+.aui-settings-dialog footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px;
+}
+
+.aui-settings-dialog header {
+  border-bottom: 1px solid var(--aui-color-border);
+}
+
+.aui-settings-dialog footer {
+  border-top: 1px solid var(--aui-color-border);
+}
+
+.aui-settings-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 18px 0;
+}
+
+.aui-settings-nav button {
+  min-height: 32px;
+  border: 1px solid var(--aui-color-border);
+  border-radius: var(--aui-radius-sm);
+  padding: 0 11px;
+  color: var(--aui-color-muted-strong);
+  background: var(--aui-color-panel-subtle);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.aui-settings-nav button[aria-current="page"] {
+  color: var(--aui-color-primary-text);
+  background: var(--aui-color-primary);
+}
+
+.aui-settings-dialog header p {
+  margin: 0 0 3px;
+  color: var(--aui-color-muted);
+  font-size: 13px;
+}
+
+.aui-settings-dialog h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.aui-settings-dialog header button,
+.aui-settings-dialog footer button {
+  border: 0;
+  border-radius: var(--aui-radius-sm);
+  min-height: 34px;
+  padding: 0 12px;
+  color: var(--aui-color-ink);
+  background: var(--aui-color-hover);
+}
+
+.aui-settings-dialog footer button:last-child {
+  color: var(--aui-color-primary-text);
+  background: var(--aui-color-primary);
+}
+
+.aui-settings-dialog label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: var(--aui-color-muted-strong);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.aui-settings-dialog input[type="text"],
+.aui-settings-dialog input:not([type]),
+.aui-settings-dialog textarea,
+.aui-settings-dialog select {
+  width: 100%;
+  border: 1px solid var(--aui-color-border);
+  border-radius: var(--aui-radius-sm);
+  padding: 9px 10px;
+  color: var(--aui-color-ink);
+  background: var(--aui-color-surface);
+  font-size: 14px;
+}
+
+.aui-settings-dialog textarea {
+  min-height: 84px;
+  resize: vertical;
+}
+
+.aui-settings-sections {
+  display: grid;
+  gap: 12px;
+  overflow-y: auto;
+  padding: 16px 18px 18px;
+}
+
+.aui-settings-section {
+  border: 1px solid var(--aui-color-border);
+  border-radius: 10px;
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  background: var(--aui-color-panel);
+}
+
+.aui-settings-section h3 {
+  margin: 0;
+  color: var(--aui-color-ink);
+  font-size: 15px;
+}
+
+.aui-settings-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.aui-settings-toggles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.aui-settings-toggle,
+.aui-settings-toggles label {
+  min-height: 42px;
+  border: 1px solid var(--aui-color-border);
+  border-radius: 9px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 9px;
+  padding: 0 10px;
+  background: var(--aui-color-panel);
+}
+
+.aui-settings-toggle input,
+.aui-settings-toggles input {
+  flex: 0 0 auto;
+}

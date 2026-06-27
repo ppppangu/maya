@@ -1,0 +1,205 @@
+.aui-settings-theme {
+  display: inline-grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  border: 1px solid var(--aui-color-border);
+  border-radius: 10px;
+  padding: 4px;
+  background: var(--aui-color-hover);
+}
+
+.aui-settings-choice-row {
+  min-height: 57px;
+  border-top: 1px solid var(--aui-color-border);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+}
+
+.aui-settings-choice-row strong {
+  color: var(--aui-color-ink);
+  font-size: 14px;
+}
+
+.aui-settings-theme button {
+  min-height: 31px;
+  border: 0;
+  border-radius: 7px;
+  color: var(--aui-color-muted-strong);
+  background: transparent;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.aui-settings-theme button[aria-checked="true"] {
+  color: var(--aui-color-primary-text);
+  background: var(--aui-color-primary);
+  box-shadow: var(--aui-shadow-soft);
+}
+
+.aui-settings-link-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 13px;
+}
+
+.aui-settings-large-row {
+  min-height: 52px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 12px;
+  background: var(--aui-color-panel);
+  text-align: left;
+}
+
+.aui-settings-section[data-section="account"] .aui-settings-large-row {
+  width: 720px;
+  min-height: 53px;
+}
+
+.aui-settings-session-table {
+  width: 744px;
+  max-width: 100%;
+  display: table;
+  table-layout: fixed;
+  border-collapse: collapse;
+  color: var(--aui-color-ink);
+}
+
+.aui-settings-session-row {
+  min-height: 48.67px;
+  display: table-row;
+}
+
+.aui-settings-session-row > span,
+.aui-settings-session-row > time {
+  height: 48.67px;
+  display: table-cell;
+  vertical-align: middle;
+  overflow: hidden;
+  padding: 0 12px 0 0;
+  color: var(--aui-color-ink);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.aui-settings-session-row > span:first-child {
+  width: 176px;
+}
+
+.aui-settings-session-row > span:nth-child(2) {
+  width: 222px;
+}
+
+.aui-settings-session-row > time {
+  width: 134px;
+  color: var(--aui-color-muted);
+}
+
+.aui-settings-session-action-cell {
+  position: relative;
+  width: 44px;
+  padding-right: 4px !important;
+  text-align: right;
+}
+
+.aui-settings-session-client {
+  min-width: 0;
+}
+
+.aui-settings-session-client strong {
+  overflow: hidden;
+  display: inline-block;
+  max-width: 100%;
+  color: var(--aui-color-ink);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  text-overflow: ellipsis;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.aui-settings-session-client em {
+  margin-left: 8px;
+  color: var(--aui-color-ink);
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+.aui-settings-session-action-cell > button {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: var(--aui-color-ink);
+  background: transparent;
+}
+
+.aui-settings-session-action-cell > button:hover,
+.aui-settings-session-action-cell > button:focus-visible {
+  background: var(--aui-color-hover);
+}
+
+.aui-settings-session-action-cell > button:focus {
+  outline: auto 1px;
+}
+
+.aui-settings-session-action-cell > button:disabled {
+  opacity: 0.52;
+}
+
+.aui-settings-session-menu {
+  position: absolute;
+  top: 38px;
+  right: 0;
+  z-index: 50;
+  width: 128px;
+  height: 40px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 4px;
+  background: var(--aui-color-surface);
+  box-shadow: var(--aui-shadow-soft);
+}
+
+.aui-settings-session-menu button {
+  height: 32px;
+  border: 0;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  color: var(--aui-color-ink);
+  background: transparent;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  text-align: left;
+}
+
+.aui-settings-session-menu button:hover,
+.aui-settings-session-menu button:focus {
+  background: var(--aui-color-hover);
+  outline: none;
+}
+
+.aui-settings-session-menu button:focus-visible {
+  outline: 2px solid var(--aui-color-focus-ring);
+  outline-offset: 2px;
+}

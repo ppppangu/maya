@@ -31,7 +31,7 @@ import {
   officialSkillCreateRequestBody,
   officialSkillUpdateRequestBody,
   settingsActionIds,
-} from '../projects/claude-protocol/src/index.ts';
+} from '../projects/claude-protocol/src/official.ts';
 
 export function authStartRequestBody(body) {
   return officialAuthStartRequestBody(body);

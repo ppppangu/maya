@@ -1,0 +1,330 @@
+import { Plus, Search } from 'lucide-react';
+import { useMemo } from 'react';
+import { workspaceHrefForCustomizeView, type WorkspaceCustomizeView, type WorkspaceRoute } from '../../workspaceRoutes';
+import type { MaybePromise } from '../../types/shared';
+import type {
+  WorkspaceListItem,
+  WorkspaceModel,
+  WorkspaceSettingsSection,
+  WorkspaceSettingsSummary,
+  WorkspaceSharedChat,
+} from '../../types/workspace/domain/index';
+import type { WorkspaceArtifactUpdateInput, WorkspaceProjectCreateInput } from '../../types/workspace/inputs';
+import { browserExtensionDefaultPolicyLabel } from '../settings/labels';
+import { runAsyncAction } from '../primitives/interaction';
+import { ArtifactPreviewPanel } from './ArtifactPreviewPanel';
+import { useProgressiveListItems } from './progressiveList';
+import { RouteBulkToolbar } from './RouteBulkToolbar';
+import { RouteCard } from './RouteCard';
+
+export function GenericRouteSurface({
+  activeArtifactId,
+  artifacts,
+  conversations,
+  customizeView,
+  models,
+  projects,
+  route,
+  searchQuery,
+  selectedRouteItemIds,
+  settings,
+  onArtifactCreate,
+  onArtifactSelect,
+  onArtifactSave,
+  onArtifactDownload,
+  onArtifactsDownload,
+  onArtifactArchive,
+  onArtifactDelete,
+  onConversationArchive,
+  onConversationDelete,
+  onConversationRename,
+  onConversationShare,
+  onConversationSelect,
+  onProjectCreate,
+  onRouteChange,
+  onSearchChange,
+  onSettingsModalChange,
+  onRouteItemSelectionChange,
+  onRouteSelectionArchive,
+  onRouteSelectionClear,
+  onRouteSelectionDelete,
+  onRouteSelectionSelectAll,
+}: {
+  activeArtifactId: string | null;
+  artifacts: WorkspaceListItem[];
+  conversations: WorkspaceListItem[];
+  customizeView: WorkspaceCustomizeView;
+  models: WorkspaceModel[];
+  projects: WorkspaceListItem[];
+  route: WorkspaceRoute;
+  searchQuery: string;
+  selectedRouteItemIds: string[];
+  settings: WorkspaceSettingsSummary;
+  onArtifactCreate: () => MaybePromise<void>;
+  onArtifactSelect: (artifactId: string | null) => void;
+  onArtifactSave: (artifactId: string, input: WorkspaceArtifactUpdateInput) => MaybePromise<void>;
+  onArtifactDownload: (artifactId: string) => MaybePromise<void>;
+  onArtifactsDownload: (artifactIds: string[]) => MaybePromise<void>;
+  onArtifactArchive: (artifactId: string) => MaybePromise<void>;
+  onArtifactDelete: (artifactId: string) => MaybePromise<void>;
+  onConversationArchive: (conversationId: string) => MaybePromise<void>;
+  onConversationDelete: (conversationId: string) => MaybePromise<void>;
+  onConversationRename: (conversationId: string) => MaybePromise<void>;
+  onConversationShare: (conversationId: string) => MaybePromise<WorkspaceSharedChat>;
+  onConversationSelect: (conversationId: string) => void;
+  onProjectCreate: (input?: WorkspaceProjectCreateInput) => MaybePromise<void>;
+  onRouteChange: (route: WorkspaceRoute, pathOverride?: string) => void;
+  onSearchChange: (value: string) => void;
+  onSettingsModalChange: (open: boolean, section?: WorkspaceSettingsSection) => void;
+  onRouteItemSelectionChange: (itemId: string, selected: boolean) => void;
+  onRouteSelectionArchive: (route: WorkspaceRoute, itemIds: string[]) => MaybePromise<void>;
+  onRouteSelectionClear: () => void;
+  onRouteSelectionDelete: (route: WorkspaceRoute, itemIds: string[]) => MaybePromise<void>;
+  onRouteSelectionSelectAll: (itemIds: string[]) => void;
+}) {
+  const selectedRouteItemIdSet = useMemo(() => new Set(selectedRouteItemIds), [selectedRouteItemIds]);
+  const config = routeConfig(route);
+  const items = useMemo(
+    () => routeItems(route, conversations, projects, artifacts, settings, models, customizeView),
+    [artifacts, conversations, customizeView, models, projects, route, settings],
+  );
+  const activeArtifact = route === 'artifacts' ? artifacts.find((artifact) => artifact.id === activeArtifactId) : undefined;
+  const supportsSelection = route === 'artifacts';
+  const visibleItemIds = supportsSelection ? items.map((item) => item.id) : [];
+  const visibleSelectedCount = visibleItemIds.filter((itemId) => selectedRouteItemIdSet.has(itemId)).length;
+  const {
+    hasMore,
+    hiddenCount,
+    nextCount,
+    showMore,
+    visibleItems,
+  } = useProgressiveListItems(items, {
+    initialCount: route === 'artifacts' ? 40 : 80,
+    increment: route === 'artifacts' ? 40 : 80,
+    resetKey: `${route}:${searchQuery}:${items.length}`,
+  });
+
+  return (
+    <section className="aui-route-surface" aria-label={config.title}>
+      <div className="aui-route-header">
+        <div>
+          <p>{config.eyebrow}</p>
+          <h1>{config.title}</h1>
+        </div>
+        <button
+          type="button"
+          onClick={() => handleRouteAction(route, onRouteChange, onProjectCreate, onArtifactCreate, onSettingsModalChange)}
+        >
+          <Plus size={17} />
+          {config.action}
+        </button>
+      </div>
+      {route === 'artifacts' ? (
+        <label className="aui-route-search">
+          <Search size={17} />
+          <input
+            data-aui-shortcut="search"
+            value={searchQuery}
+            onChange={(event) => onSearchChange(event.target.value)}
+            placeholder={`Search ${config.title.toLowerCase()}`}
+          />
+        </label>
+      ) : null}
+      {supportsSelection && items.length ? (
+        <RouteBulkToolbar
+          route={route}
+          selectedCount={selectedRouteItemIds.length}
+          visibleItemIds={visibleItemIds}
+          visibleSelectedCount={visibleSelectedCount}
+          onArchive={() => onRouteSelectionArchive(route, selectedRouteItemIds)}
+          onClear={onRouteSelectionClear}
+          onDelete={() => onRouteSelectionDelete(route, selectedRouteItemIds)}
+          onDownload={() => onArtifactsDownload(selectedRouteItemIds)}
+          onSelectAll={() => onRouteSelectionSelectAll(visibleItemIds)}
+        />
+      ) : null}
+      <div className={`aui-route-content ${activeArtifact ? 'has-preview' : ''}`}>
+        <div className="aui-route-grid">
+          {visibleItems.map((item) => (
+            <RouteCard
+              key={item.id}
+              item={item}
+              route={route}
+              selected={selectedRouteItemIdSet.has(item.id)}
+              onArtifactArchive={onArtifactArchive}
+              onArtifactDelete={onArtifactDelete}
+              onArtifactDownload={onArtifactDownload}
+              onArtifactSelect={onArtifactSelect}
+              onConversationArchive={onConversationArchive}
+              onConversationDelete={onConversationDelete}
+              onConversationRename={onConversationRename}
+              onConversationShare={onConversationShare}
+              onConversationSelect={onConversationSelect}
+              onRouteChange={onRouteChange}
+              onSelectionChange={onRouteItemSelectionChange}
+              onSettingsModalChange={onSettingsModalChange}
+            />
+          ))}
+        </div>
+        {hasMore ? (
+          <button className="aui-list-show-more" type="button" onClick={showMore}>
+            Show {nextCount || hiddenCount} more
+          </button>
+        ) : null}
+        {activeArtifact ? (
+          <ArtifactPreviewPanel
+            item={activeArtifact}
+            onClose={() => onArtifactSelect(null)}
+            onDownload={onArtifactDownload}
+            onSave={onArtifactSave}
+          />
+        ) : null}
+      </div>
+    </section>
+  );
+}
+
+function routeConfig(route: WorkspaceRoute) {
+  const map = {
+    chats: {
+      title: 'Chats',
+      eyebrow: 'History',
+      action: 'New chat',
+    },
+    projects: {
+      title: 'Projects',
+      eyebrow: 'Workspace collections',
+      action: 'New project',
+    },
+    artifacts: {
+      title: 'Artifacts',
+      eyebrow: 'Generated files and canvases',
+      action: 'Create artifact',
+    },
+    customize: {
+      title: 'Customize',
+      eyebrow: 'Preferences',
+      action: 'Update',
+    },
+    code: {
+      title: 'Claude Code',
+      eyebrow: 'Products',
+      action: 'New session',
+    },
+    design: {
+      title: 'Claude Design',
+      eyebrow: 'Products',
+      action: 'New canvas',
+    },
+    new: {
+      title: 'New chat',
+      eyebrow: 'Composer',
+      action: 'Start',
+    },
+  } satisfies Record<WorkspaceRoute, { title: string; eyebrow: string; action: string }>;
+
+  return map[route];
+}
+
+function routeItems(
+  route: WorkspaceRoute,
+  conversations: WorkspaceListItem[],
+  projects: WorkspaceListItem[],
+  artifacts: WorkspaceListItem[],
+  settings: WorkspaceSettingsSummary,
+  models: WorkspaceModel[],
+  customizeView: WorkspaceCustomizeView,
+) {
+  if (route === 'chats') return conversations;
+  if (route === 'projects') return projects;
+  if (route === 'artifacts') return artifacts;
+  if (route === 'customize') {
+    return [
+      {
+        id: 'settings-general',
+        title: 'General',
+        subtitle: `${settings.style} · ${settings.language}`,
+        meta: `${settings.plan} · ${settings.timezone}`,
+        kind: 'project',
+        settingsSection: 'general',
+      },
+      {
+        id: 'settings-account',
+        title: 'Account',
+        subtitle: 'Active sessions · Organization ID',
+        meta: settings.plan,
+        kind: 'document',
+        settingsSection: 'account',
+      },
+      {
+        id: 'settings-web-search',
+        title: 'Capabilities',
+        subtitle: `${settings.chatSearchEnabled ? 'Chat search on' : 'Chat search off'} · ${settings.toolsLoadWhenNeeded ? 'Tools load when needed' : 'Manual tools'}`,
+        meta: settings.artifactsEnabled ? 'Artifacts on' : 'Artifacts off',
+        kind: 'canvas',
+        settingsSection: 'capabilities',
+      },
+      {
+        id: 'settings-privacy',
+        title: 'Privacy',
+        subtitle: `${settings.dataTrainingEnabled ? 'Training allowed' : 'Training disabled'} · ${settings.dataRetentionDays} day retention`,
+        meta: settings.locationMetadataEnabled ? 'Location metadata on' : 'Location metadata off',
+        kind: 'document',
+        settingsSection: 'privacy',
+      },
+      {
+        id: 'customize-connectors',
+        title: 'Connectors',
+        subtitle: 'Browse, connect, and manage web integrations',
+        meta: customizeView === 'connectors' ? 'Open' : workspaceHrefForCustomizeView('connectors'),
+        kind: 'canvas',
+        customizeView: 'connectors',
+      },
+      {
+        id: 'settings-experience',
+        title: 'Claude in Chrome',
+        subtitle: `Default policy: ${browserExtensionDefaultPolicyLabel(settings.browserExtensionDefaultPolicy)}`,
+        meta: 'Site permissions',
+        kind: 'project',
+        settingsSection: 'experience',
+      },
+      {
+        id: 'settings-developer',
+        title: 'Claude Code',
+        subtitle: `Claude ${settings.claudeCodeAppearance === 'dark' ? 'Dark' : 'Light'} · ${settings.codeFontFamily}`,
+        meta: settings.classifySessionStatesEnabled ? 'Classify session states' : 'Session classification off',
+        kind: 'code',
+        settingsSection: 'developer',
+      },
+    ] satisfies WorkspaceListItem[];
+  }
+
+  return [];
+}
+
+function handleRouteAction(
+  route: WorkspaceRoute,
+  onRouteChange: (route: WorkspaceRoute, pathOverride?: string) => void,
+  onProjectCreate: (input?: WorkspaceProjectCreateInput) => MaybePromise<void>,
+  onArtifactCreate: () => MaybePromise<void>,
+  onSettingsModalChange: (open: boolean, section?: WorkspaceSettingsSection) => void,
+) {
+  if (route === 'chats') {
+    onRouteChange('new');
+    return;
+  }
+
+  if (route === 'projects') {
+    runAsyncAction(() => onProjectCreate());
+    return;
+  }
+
+  if (route === 'artifacts') {
+    runAsyncAction(onArtifactCreate);
+    return;
+  }
+
+  if (route === 'customize') {
+    onSettingsModalChange(true);
+  }
+}

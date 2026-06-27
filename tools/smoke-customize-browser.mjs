@@ -2,7 +2,7 @@ import { spawn } from 'node:child_process';
 import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { officialMcpBootstrapStreamEventTypes, officialResponsiveViewportMatrix } from '../projects/claude-protocol/src/index.ts';
+import { officialMcpBootstrapStreamEventTypes, officialResponsiveViewportMatrix } from '../projects/claude-protocol/src/official.ts';
 import { sanitizeEvidencePayload } from './evidence-sanitizers.mjs';
 
 const workspace = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');

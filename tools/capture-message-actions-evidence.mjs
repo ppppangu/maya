@@ -2,7 +2,7 @@ import { spawn } from 'node:child_process';
 import { mkdir, rm } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { defaultOfficialToolManifest } from '../projects/claude-protocol/src/index.ts';
+import { defaultOfficialToolManifest } from '../projects/claude-protocol/src/official.ts';
 import { chatCompletionRequestBody, messageUpdateRequestBody, officialEvidenceCompletionHeaders } from './protocol-request-helpers.mjs';
 
 const workspace = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');

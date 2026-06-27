@@ -2,6 +2,19 @@
   "name": "@maya/assistant-backend",
   "private": true,
   "version": "0.1.0",
+  "description": "Local Maya assistant backend for official-shaped protocol smoke tests.",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/ppppangu/maya.git",
+    "directory": "projects/claude-webbackend"
+  },
+  "keywords": [
+    "maya",
+    "assistant",
+    "backend",
+    "protocol"
+  ],
   "type": "module",
   "scripts": {
     "build": "tsc -p tsconfig.json",

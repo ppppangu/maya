@@ -3,7 +3,7 @@
   "surface": "customize",
   "route": "/customize,/customize/connectors,/customize/skills",
   "action": "extract standalone Customize overview, plugins, connectors, skills, and shared directory browser evidence",
-  "createdAt": "2026-06-25T12:34:07.279Z",
+  "createdAt": "2026-06-26T13:20:31.551Z",
   "source": "local-controlled-customize-surface",
   "viewportMatrix": [
     {
@@ -29,7 +29,7 @@
     "controlledPromptOrResponseMayBePersisted": true,
     "omittedCredentialHeaderNames": []
   },
-  "browserSmokeRunId": "customize-mqthg1v7-edb38aa0",
-  "derivedFromProjectsBrowserSmokeRunId": "mqthg1v7-edb38aa0",
+  "browserSmokeRunId": "customize-mquydph7-c5124697",
+  "derivedFromProjectsBrowserSmokeRunId": "mquydph7-c5124697",
   "notes": "Standalone Customize surface evidence extracted from the single Projects browser smoke walker to avoid duplicate interaction truth sources."
 }

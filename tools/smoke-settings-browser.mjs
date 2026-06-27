@@ -7,7 +7,7 @@ import {
   officialResponsiveViewportMatrix,
   officialSettingsSectionHashes,
   officialSettingsSectionRoutes,
-} from '../projects/claude-protocol/src/index.ts';
+} from '../projects/claude-protocol/src/official.ts';
 
 const workspace = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const runId = Date.now().toString(36);

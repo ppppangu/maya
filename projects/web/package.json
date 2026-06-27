@@ -2,6 +2,19 @@
   "name": "@maya/assistant-web",
   "private": true,
   "version": "0.1.0",
+  "description": "Local Maya assistant web application.",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/ppppangu/maya.git",
+    "directory": "projects/web"
+  },
+  "keywords": [
+    "maya",
+    "assistant",
+    "web",
+    "vite"
+  ],
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
@@ -12,6 +25,7 @@
   "dependencies": {
     "@maya/assistant-protocol": "workspace:*",
     "@maya/assistant-ui": "workspace:*",
+    "mermaid": "^11.15.0",
     "react": "^19.2.7",
     "react-dom": "^19.2.7"
   },

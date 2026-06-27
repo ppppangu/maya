@@ -1,17 +1,14 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   AssistantSharedChatPage,
-  type WorkspaceAttachment,
-  type WorkspaceMessage,
   type WorkspaceSharedChat,
-} from '@maya/assistant-ui/workspace';
+} from '@maya/assistant-ui/share';
 import type { WorkspaceRoute } from '@maya/assistant-ui/routes';
 import {
-  HttpWorkspaceBackendAdapter,
+  useSharedChatRuntimeController,
   type SharedChatDetail,
   type SharedChatSummary,
-  type StoredMessage,
-} from '../adapters/workspaceBackend';
+} from '../workspace/controllers/sharedChatRuntimeController';
 
 interface SharedChatPageProps {
   locationPath: string;
@@ -23,9 +20,8 @@ type SharedChatPageState =
   | { status: 'ready'; detail: SharedChatDetail }
   | { status: 'error'; message: string };
 
-const workspaceAdapter = new HttpWorkspaceBackendAdapter();
-
 export function SharedChatPage({ locationPath, onRouteChange }: SharedChatPageProps) {
+  const { sharedChatAdapter, ui: sharedChatUi } = useSharedChatRuntimeController();
   const sharedChatId = useMemo(() => sharedChatIdFromPath(locationPath), [locationPath]);
   const [state, setState] = useState<SharedChatPageState>({ status: 'loading' });
 
@@ -41,7 +37,7 @@ export function SharedChatPage({ locationPath, onRouteChange }: SharedChatPagePr
       setState({ status: 'loading' });
 
       try {
-        const detail = await workspaceAdapter.getSharedChatDetail(sharedChatId);
+        const detail = await sharedChatAdapter.getSharedChatDetail(sharedChatId);
         if (!cancelled) setState({ status: 'ready', detail });
       } catch (error) {
         const message = errorMessage(error);
@@ -54,11 +50,11 @@ export function SharedChatPage({ locationPath, onRouteChange }: SharedChatPagePr
     return () => {
       cancelled = true;
     };
-  }, [sharedChatId]);
+  }, [sharedChatAdapter, sharedChatId]);
 
   const detail = state.status === 'ready' ? state.detail : undefined;
   const sharedChat = state.status === 'ready' ? state.detail.sharedChat : undefined;
-  const messages = detail?.conversation.messages.map(toWorkspaceMessage) ?? [];
+  const messages = detail?.conversation.messages.map(sharedChatUi.toWorkspaceMessage) ?? [];
   const originalConversationPath = detail ? `/chat/${encodeURIComponent(detail.conversation.id)}` : undefined;
 
   return (
@@ -77,42 +73,6 @@ function sharedChatIdFromPath(locationPath: string) {
   const [pathname] = locationPath.split('?');
   const match = pathname.match(/^\/share\/([^/?#]+)/);
   return match ? decodeURIComponent(match[1]) : undefined;
-}
-
-function toWorkspaceMessage(message: StoredMessage): WorkspaceMessage {
-  return {
-    id: message.id,
-    role: message.role,
-    content: message.content,
-    status: message.status,
-    attachments: message.attachments?.map(toAttachment),
-    privacy: message.privacy,
-    feedback: message.feedback,
-    readAloudAt: message.readAloudAt,
-    errorCode: message.errorCode,
-    retryAfterMs: message.retryAfterMs,
-    recoverable: message.recoverable,
-  };
-}
-
-function toAttachment(attachment: {
-  id: string;
-  name: string;
-  mimeType: string;
-  size: number;
-  encoding?: WorkspaceAttachment['encoding'];
-  contentPreview?: string;
-  contentDigest?: string;
-}): WorkspaceAttachment {
-  return {
-    id: attachment.id,
-    name: attachment.name,
-    mimeType: attachment.mimeType,
-    size: attachment.size,
-    encoding: attachment.encoding,
-    contentPreview: attachment.contentPreview,
-    contentDigest: attachment.contentDigest,
-  };
 }
 
 function toWorkspaceSharedChat(sharedChat: SharedChatSummary): WorkspaceSharedChat {

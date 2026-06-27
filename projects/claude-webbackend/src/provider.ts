@@ -5,6 +5,10 @@ interface ProviderChatRequest extends ChatRequest {
   projectContext?: ProjectContext;
 }
 
+interface ProviderStreamOptions {
+  signal?: AbortSignal;
+}
+
 interface BudgetedProjectContext {
   prompt: string;
   summary: {
@@ -19,8 +23,14 @@ interface BudgetedProjectContext {
   };
 }
 
-export async function* streamAssistantResponse(request: ProviderChatRequest, config: ProviderConfig): AsyncIterable<ChatResponseChunk> {
+export async function* streamAssistantResponse(
+  request: ProviderChatRequest,
+  config: ProviderConfig,
+  options: ProviderStreamOptions = {},
+): AsyncIterable<ChatResponseChunk> {
   const conversationId = request.conversationId ?? `conversation-${Date.now().toString(36)}`;
+  if (options.signal?.aborted) return;
+
   if (!request.request?.parentMessageId) {
     yield {
       type: 'conversation_ready',
@@ -41,17 +51,19 @@ export async function* streamAssistantResponse(request: ProviderChatRequest, con
 
   let textBlockIndex = 0;
   if (shouldEmitProjectKnowledgeSearch(request)) {
+    if (options.signal?.aborted) return;
     yield* streamProjectKnowledgeSearch(request, conversationId);
     textBlockIndex = 2;
   }
 
   if (shouldUseMockProvider(config)) {
+    if (options.signal?.aborted) return;
     yield* streamMockAssistantResponse(request, config.mockStreamScenario, conversationId, textBlockIndex);
     return;
   }
 
   if (config.siliconFlowApiKey) {
-    yield* streamSiliconFlow(request, config, conversationId, textBlockIndex);
+    yield* streamSiliconFlow(request, config, conversationId, textBlockIndex, options);
     return;
   }
 
@@ -589,103 +601,128 @@ async function* streamSiliconFlow(
   config: ProviderConfig,
   conversationId: string,
   textBlockIndex = 0,
+  options: ProviderStreamOptions = {},
 ): AsyncIterable<ChatResponseChunk> {
   const providerModel = resolveProviderModel(request.model);
-  const response = await fetch(`${config.siliconFlowBaseUrl.replace(/\/$/, '')}/chat/completions`, {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${config.siliconFlowApiKey}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      model: providerModel,
-      messages: providerMessages(request, config),
-      stream: true,
-    }),
-  });
+  const providerAbortController = new AbortController();
+  const abortProviderRequest = () => providerAbortController.abort(options.signal?.reason);
+  const timeout = setTimeout(() => providerAbortController.abort(new Error('Provider request timed out.')), config.providerRequestTimeoutMs);
 
-  if (!response.ok || !response.body) {
-    yield {
-      type: 'error',
-      conversationId,
-      requestId: request.request?.id,
-      error: `Provider request failed with HTTP ${response.status}`,
-      code: 'provider_error',
-      recoverable: true,
-    };
+  if (options.signal?.aborted) {
+    clearTimeout(timeout);
     return;
   }
 
-  const reader = response.body.getReader();
-  const decoder = new TextDecoder();
-  let buffer = '';
-  let contentBlockOpen = false;
+  options.signal?.addEventListener('abort', abortProviderRequest, { once: true });
 
-  while (true) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    buffer += decoder.decode(value, { stream: true });
+  try {
+    const response = await fetch(`${config.siliconFlowBaseUrl.replace(/\/$/, '')}/chat/completions`, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${config.siliconFlowApiKey}`,
+        'Content-Type': 'application/json',
+      },
+      signal: providerAbortController.signal,
+      body: JSON.stringify({
+        model: providerModel,
+        messages: providerMessages(request, config),
+        stream: true,
+      }),
+    });
 
-    const lines = buffer.split('\n');
-    buffer = lines.pop() ?? '';
-
-    for (const line of lines) {
-      const trimmed = line.trim();
-      if (!trimmed.startsWith('data:')) continue;
-      const payload = trimmed.slice(5).trim();
-      if (!payload || payload === '[DONE]') continue;
-
-      try {
-        const data = JSON.parse(payload) as { choices?: Array<{ delta?: { content?: string } }> };
-        const text = data.choices?.[0]?.delta?.content;
-        if (text) {
-          if (!contentBlockOpen) {
-            contentBlockOpen = true;
-            yield {
-              type: 'content_block_start',
-              conversationId,
-              requestId: request.request?.id,
-              messageId: request.request?.assistantMessageId,
-              index: textBlockIndex,
-              contentBlockIndex: textBlockIndex,
-              content_block: {
-                start_timestamp: new Date().toISOString(),
-                stop_timestamp: null,
-                flags: [],
-                type: 'text',
-                text: '',
-                citations: [],
-              },
-            };
-          }
-
-          yield {
-            type: 'content_block_delta',
-            conversationId,
-            requestId: request.request?.id,
-            messageId: request.request?.assistantMessageId,
-            index: textBlockIndex,
-            contentBlockIndex: textBlockIndex,
-            delta: { type: 'text_delta', text },
-          };
-        }
-      } catch {
-        // Ignore malformed provider stream lines while keeping the SSE stream alive.
-      }
+    if (!response.ok || !response.body) {
+      yield {
+        type: 'error',
+        conversationId,
+        requestId: request.request?.id,
+        error: `Provider request failed with HTTP ${response.status}`,
+        code: 'provider_error',
+        recoverable: true,
+      };
+      return;
     }
+
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = '';
+    let contentBlockOpen = false;
+
+    try {
+      while (true) {
+        if (options.signal?.aborted) return;
+        const { done, value } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+
+        const lines = buffer.split('\n');
+        buffer = lines.pop() ?? '';
+
+        for (const line of lines) {
+          const trimmed = line.trim();
+          if (!trimmed.startsWith('data:')) continue;
+          const payload = trimmed.slice(5).trim();
+          if (!payload || payload === '[DONE]') continue;
+
+          try {
+            const data = JSON.parse(payload) as { choices?: Array<{ delta?: { content?: string } }> };
+            const text = data.choices?.[0]?.delta?.content;
+            if (text) {
+              if (!contentBlockOpen) {
+                contentBlockOpen = true;
+                yield {
+                  type: 'content_block_start',
+                  conversationId,
+                  requestId: request.request?.id,
+                  messageId: request.request?.assistantMessageId,
+                  index: textBlockIndex,
+                  contentBlockIndex: textBlockIndex,
+                  content_block: {
+                    start_timestamp: new Date().toISOString(),
+                    stop_timestamp: null,
+                    flags: [],
+                    type: 'text',
+                    text: '',
+                    citations: [],
+                  },
+                };
+              }
+
+              yield {
+                type: 'content_block_delta',
+                conversationId,
+                requestId: request.request?.id,
+                messageId: request.request?.assistantMessageId,
+                index: textBlockIndex,
+                contentBlockIndex: textBlockIndex,
+                delta: { type: 'text_delta', text },
+              };
+            }
+          } catch {
+            // Ignore malformed provider stream lines while keeping the SSE stream alive.
+          }
+        }
+      }
+
+      if (contentBlockOpen) {
+        yield {
+          type: 'content_block_stop',
+          conversationId,
+          requestId: request.request?.id,
+          messageId: request.request?.assistantMessageId,
+          index: textBlockIndex,
+          contentBlockIndex: textBlockIndex,
+          stop_timestamp: new Date().toISOString(),
+        };
+      }
+    } finally {
+      if (options.signal?.aborted) await reader.cancel().catch(() => undefined);
+    }
+  } finally {
+    clearTimeout(timeout);
+    options.signal?.removeEventListener('abort', abortProviderRequest);
   }
 
-  if (contentBlockOpen) {
-    yield {
-      type: 'content_block_stop',
-      conversationId,
-      requestId: request.request?.id,
-      messageId: request.request?.assistantMessageId,
-      index: textBlockIndex,
-      contentBlockIndex: textBlockIndex,
-      stop_timestamp: new Date().toISOString(),
-    };
-  }
+  if (options.signal?.aborted) return;
 
   yield {
     type: 'message_delta',

@@ -8,6 +8,7 @@ import { gzipSync } from 'node:zlib';
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const distDir = path.join(rootDir, 'projects', 'web', 'dist');
 const manifestPath = path.join(distDir, '.vite', 'manifest.json');
+const reportPath = path.join(rootDir, '.tmp', 'reports', 'web-bundle-budget.json');
 const kib = 1024;
 
 const budgets = {
@@ -30,7 +31,15 @@ const routeBudgetSpecs = [
 ];
 
 function fail(message) {
+  writeReport({
+    schemaVersion: 1,
+    ok: false,
+    manifest: relativeToRoot(manifestPath),
+    reportPath: relativeToRoot(reportPath),
+    failures: [message],
+  });
   console.error(`\nBundle budget verification failed: ${message}`);
+  console.log(`Report: ${relativeToRoot(reportPath)}`);
   process.exit(1);
 }
 
@@ -49,6 +58,7 @@ if (entries.length === 0) {
 
 const gzipCache = new Map();
 const failures = [];
+const budgetChecks = [];
 const initialIds = collectStaticGraph(entries);
 const initialFiles = collectGraphFiles(initialIds);
 const initialJsGzip = sumGzip(initialFiles.js);
@@ -84,6 +94,9 @@ for (const report of routeReports) {
   checkBudget(report.label, report.gzip, budgets.routeGzip[report.key]);
 }
 
+const jsonReport = buildReport();
+writeReport(jsonReport);
+
 console.log('Web bundle budget report');
 console.log(`Manifest: ${relativeToRoot(manifestPath)}`);
 console.log(`Initial entries: ${entries.map((id) => describeChunk(id)).join(', ')}`);
@@ -108,6 +121,7 @@ console.log(`Mermaid largest diagram render files: ${formatFiles(mermaidLargestD
 for (const report of routeReports) {
   console.log(`${report.label} files: ${formatFiles(report.files)}`);
 }
+console.log(`Report: ${relativeToRoot(reportPath)}`);
 
 if (failures.length > 0) {
   console.error('\nFailures:');
@@ -269,9 +283,96 @@ function gzipFile(file) {
 }
 
 function checkBudget(label, actual, limit) {
+  budgetChecks.push({
+    label,
+    actualBytes: actual,
+    budgetBytes: limit,
+    ok: actual <= limit,
+  });
   if (actual > limit) {
     failures.push(`${label} is ${formatBytes(actual)}, above ${formatBytes(limit)}`);
   }
+}
+
+function buildReport() {
+  return {
+    schemaVersion: 1,
+    ok: failures.length === 0,
+    manifest: relativeToRoot(manifestPath),
+    reportPath: relativeToRoot(reportPath),
+    entries: chunkReports(entries),
+    budgets,
+    checks: [
+      {
+        label: 'Mermaid absent from initial graph',
+        ok: mermaidInitialIds.length === 0,
+        chunks: chunkReports(mermaidInitialIds),
+      },
+      ...budgetChecks,
+    ],
+    initial: {
+      graphChunks: chunkReports([...initialIds]),
+      jsGzipBytes: initialJsGzip,
+      cssGzipBytes: initialCssGzip,
+      files: {
+        js: fileReports(initialFiles.js),
+        css: fileReports(initialFiles.css),
+      },
+    },
+    mermaid: {
+      initialGraphChunks: chunkReports(mermaidInitialIds),
+      coreRootChunks: chunkReports(mermaidCoreRootIds),
+      coreFirstLoad: {
+        gzipBytes: mermaidCoreFirstLoadGzip,
+        budgetBytes: budgets.mermaidCoreFirstLoadGzip,
+        files: fileReports([...mermaidCoreFiles.js, ...mermaidCoreFiles.css]),
+      },
+      flowchartFirstRender: {
+        label: mermaidFlowchartReport.label,
+        gzipBytes: mermaidFlowchartReport.gzip,
+        budgetBytes: budgets.mermaidFlowchartFirstRenderGzip,
+        files: fileReports(mermaidFlowchartReport.files),
+      },
+      largestDiagramRender: {
+        label: mermaidLargestDiagramReport.label,
+        gzipBytes: mermaidLargestDiagramReport.gzip,
+        budgetBytes: budgets.mermaidLargestDiagramRenderGzip,
+        files: fileReports(mermaidLargestDiagramReport.files),
+      },
+    },
+    routes: routeReports.map((report) => ({
+      key: report.key,
+      label: report.label,
+      rootChunk: chunkReport(report.rootId),
+      gzipBytes: report.gzip,
+      budgetBytes: budgets.routeGzip[report.key],
+      files: fileReports(report.files),
+    })),
+    failures,
+  };
+}
+
+function writeReport(report) {
+  fs.mkdirSync(path.dirname(reportPath), { recursive: true });
+  fs.writeFileSync(reportPath, `${JSON.stringify(report, null, 2)}\n`);
+}
+
+function fileReports(files) {
+  return files.map((file) => ({
+    path: file,
+    gzipBytes: gzipFile(file),
+  }));
+}
+
+function chunkReports(ids) {
+  return [...ids].sort().map((id) => chunkReport(id));
+}
+
+function chunkReport(id) {
+  return {
+    id: normalizeManifestId(id),
+    file: manifest[id]?.file ?? null,
+  };
 }
 
 function isMermaidChunk(id, chunk) {

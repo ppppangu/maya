@@ -8,15 +8,18 @@ import {
   officialResponsiveViewportMatrix,
   officialSettingsSectionHashes,
   officialSettingsSectionRoutes,
-} from '../projects/claude-protocol/src/index.ts';
+} from '../projects/claude-protocol/src/official.ts';
 
 const workspace = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const localRoot = path.join(workspace, 'projects', 'claude-protocol', 'protocol-captures', 'actions');
 const officialRoot = path.join(workspace, '.sessions', '2026-06-18-assistant-web-replication', 'evidence', 'official-web');
 const workspacePageSource = path.join(workspace, 'projects', 'web', 'src', 'pages', 'WorkspacePage.tsx');
-const workspaceUiMapperSource = path.join(workspace, 'projects', 'web', 'src', 'adapters', 'workspaceUiMapper.ts');
-const workspaceBackendSource = path.join(workspace, 'projects', 'web', 'src', 'adapters', 'workspaceBackend.ts');
+const workspaceUiMapperSource = path.join(workspace, 'projects', 'web', 'src', 'workspace', 'mappers', 'workspaceUiMapper.ts');
+const workspaceBackendSource = path.join(workspace, 'projects', 'web', 'src', 'workspace', 'adapters', 'workspaceBackend.ts');
 const assistantWorkspaceSource = path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'AssistantWorkspace.tsx');
+const settingsDialogSource = path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'settings', 'SettingsDialog.tsx');
+const settingsSearchNavSource = path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'settings', 'SettingsSearchNav.tsx');
+const settingsMetadataSource = path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'settings', 'metadata.ts');
 const workspaceRoutesSource = path.join(workspace, 'projects', 'claude-ui', 'src', 'workspaceRoutes.ts');
 
 const localEvidence = {
@@ -142,11 +145,23 @@ const [officialGeneral, officialBilling, officialUsage, officialPrivacy, officia
   readJson(officialEvidence.privacy),
   readJson(officialEvidence.capabilities),
 ]);
-const [workspacePageText, workspaceUiMapperText, workspaceBackendText, assistantWorkspaceText, workspaceRoutesText] = await Promise.all([
+const [
+  workspacePageText,
+  workspaceUiMapperText,
+  workspaceBackendText,
+  assistantWorkspaceText,
+  settingsDialogText,
+  settingsSearchNavText,
+  settingsMetadataText,
+  workspaceRoutesText,
+] = await Promise.all([
   readFile(workspacePageSource, 'utf8'),
   readFile(workspaceUiMapperSource, 'utf8'),
   readFile(workspaceBackendSource, 'utf8'),
   readFile(assistantWorkspaceSource, 'utf8'),
+  readFile(settingsDialogSource, 'utf8'),
+  readFile(settingsSearchNavSource, 'utf8'),
+  readFile(settingsMetadataSource, 'utf8'),
   readFile(workspaceRoutesSource, 'utf8'),
 ]);
 
@@ -201,6 +216,9 @@ const summary = {
     workspaceUiMapperSource: relativePath(workspaceUiMapperSource),
     workspaceBackendSource: relativePath(workspaceBackendSource),
     assistantWorkspaceSource: relativePath(assistantWorkspaceSource),
+    settingsDialogSource: relativePath(settingsDialogSource),
+    settingsSearchNavSource: relativePath(settingsSearchNavSource),
+    settingsMetadataSource: relativePath(settingsMetadataSource),
     workspaceRoutesSource: relativePath(workspaceRoutesSource),
   },
   ...(process.env.VERIFY_SETTINGS_SURFACE_EMIT_CHECKS === '1' ? { checks: checks.map(summarizeCheckForOutput) } : {}),
@@ -1409,27 +1427,27 @@ function checkSettingsSourceRouting() {
   ];
 
   const settingsSectionsSource = sourceSliceBetween(
-    assistantWorkspaceText,
-    'const settingsSections:',
-    'const settingsCustomizeLinks:',
+    settingsMetadataText,
+    'export const settingsNavigationSections',
+    'export const settingsCustomizeLinks',
   );
   const settingsCustomizeLinksSource = sourceSliceBetween(
-    assistantWorkspaceText,
-    'const settingsCustomizeLinks:',
-    'const settingsSearchItems',
+    settingsMetadataText,
+    'export const settingsCustomizeLinks',
+    'export const settingsSectionLabels',
   );
   const settingsSearchItemsSource = sourceSliceBetween(
-    assistantWorkspaceText,
-    'const settingsSearchItems',
-    'type SidebarRecentGroupMode',
+    settingsMetadataText,
+    'export const settingsSearchItems',
+    '];',
   );
   const settingsNavMarkupSource = sourceSliceBetween(
-    assistantWorkspaceText,
+    settingsSearchNavText,
     '<nav className="aui-settings-nav" aria-label="Settings sections">',
-    '<main className="aui-settings-main"',
+    '</nav>',
   );
   const settingsSearchMarkupSource = sourceSliceBetween(
-    assistantWorkspaceText,
+    settingsSearchNavText,
     '<label className="aui-settings-search">',
     '<nav className="aui-settings-nav" aria-label="Settings sections">',
   );
@@ -1599,8 +1617,8 @@ function checkSettingsSourceRouting() {
     expectedCustomizeLinks.map((link) => link.label).join(','),
     customizeLinksDerivedFromProtocol
       ? expectedCustomizeLinks.map((link) => link.label).join(',')
-      : [...settingsCustomizeLinksSource.matchAll(/label: workspaceLabelForCustomizeView\('([^']+)'\)/g)]
-        .map((match) => expectedCustomizeLinks.find((link) => link.view === match[1])?.label ?? match[1])
+      : [...settingsCustomizeLinksSource.matchAll(/label: '([^']+)'/g)]
+        .map((match) => match[1])
         .join(','),
   );
   compareIncludes(
@@ -1626,12 +1644,17 @@ function checkSettingsSourceRouting() {
   compareIncludes(
     'settingsSource.ui.nav.customizeEntries.fromSettingsCustomizeLinks',
     settingsNavMarkupSource,
-    '{settingsCustomizeLinks.map((link) => (',
+    '{settingsCustomizeNavLinks.map((link) => (',
   );
   compareIncludes(
     'settingsSource.ui.nav.customizeEntries.buttonTypeOnly',
     settingsNavMarkupSource,
-    'type="button"\n                aria-current={activeSection === link.section ? \'page\' : undefined}',
+    'type="button"',
+  );
+  compareIncludes(
+    'settingsSource.ui.nav.customizeEntries.ariaCurrent',
+    settingsNavMarkupSource,
+    "aria-current={activeSection === link.section ? 'page' : undefined}",
   );
   compareIncludes(
     'settingsSource.ui.nav.customizeEntries.targetHrefMetadata',
@@ -1660,7 +1683,7 @@ function checkSettingsSourceRouting() {
   );
   for (const link of expectedCustomizeLinks) {
     if (customizeLinksDerivedFromProtocol) {
-      compareIncludes(`settingsSource.ui.customizeNav.${link.label}.protocolView`, assistantWorkspaceText, `${link.section}: '${link.view}'`);
+      compareIncludes(`settingsSource.ui.customizeNav.${link.label}.protocolView`, settingsCustomizeLinksSource, `view: '${link.view}'`);
       compareIncludes(
         `settingsSource.ui.customizeNav.${link.label}.helper`,
         settingsCustomizeLinksSource,
@@ -1670,7 +1693,7 @@ function checkSettingsSourceRouting() {
       compareIncludes(
         `settingsSource.ui.customizeNav.${link.label}.helper`,
         settingsCustomizeLinksSource,
-        `href: workspaceHrefForCustomizeView('${link.view}'), label: workspaceLabelForCustomizeView('${link.view}')`,
+        `href: '${link.href}', label: '${link.label}'`,
       );
     }
     compareIncludes(
@@ -1693,22 +1716,22 @@ function checkSettingsSourceRouting() {
   compareEquals('settingsSource.ui.search.title.order', expectedSearchTitleOrder.join(','), actualSearchTitleOrder.join(','));
   compareEquals('settingsSource.ui.search.customize.titleMatches', '', customizeSearchTitleMatches.map((item) => item.title).join(','));
   compareEquals('settingsSource.ui.search.customize.tokenMatches', '', customizeSearchTokenMatches.map((item) => `${item.section}:${item.title}`).join(','));
-  compareIncludes('settingsSource.ui.search.resultLimit', assistantWorkspaceText, 'settingsSearchItems.filter((item) => settingsSearchMatches(item, settingsSearchQuery)).slice(0, 8)');
-  compareIncludes('settingsSource.ui.search.inputAria', assistantWorkspaceText, 'aria-label="Search settings"');
-  compareIncludes('settingsSource.ui.search.inputPlaceholder', assistantWorkspaceText, 'placeholder="Search"');
+  compareIncludes('settingsSource.ui.search.resultLimit', settingsDialogText, 'settingsSearchItems.filter((item) => settingsSearchMatches(item, settingsSearchQuery)).slice(0, 8)');
+  compareIncludes('settingsSource.ui.search.inputAria', settingsSearchNavText, 'aria-label="Search settings"');
+  compareIncludes('settingsSource.ui.search.inputPlaceholder', settingsSearchNavText, 'placeholder="Search"');
   compareIncludes('settingsSource.ui.search.results.listboxRole', settingsSearchMarkupSource, 'className="aui-settings-search-results" role="listbox"');
   compareIncludes('settingsSource.ui.search.results.listboxName', settingsSearchMarkupSource, 'aria-label="Settings search results"');
   compareIncludes('settingsSource.ui.search.results.optionRole', settingsSearchMarkupSource, 'role="option"');
   compareExcludes('settingsSource.ui.search.results.noGenericGroupRole', settingsSearchMarkupSource, 'role="group" aria-label="Settings search results"');
   compareIncludes(
     'settingsSource.ui.search.escapeClears',
-    assistantWorkspaceText,
-    "if (event.key === 'Escape') {\n                  if (!settingsSearchQuery.trim()) return;\n                  setSettingsSearchQuery('');",
+    settingsSearchNavText,
+    "if (event.key === 'Escape') {\n              if (!trimmedQuery) return;\n              onQueryChange('');",
   );
-  compareIncludes('settingsSource.ui.search.escapePreventsDefault', assistantWorkspaceText, "event.preventDefault();\n                  event.stopPropagation();");
-  compareIncludes('settingsSource.ui.search.nativeSearchClear', assistantWorkspaceText, "if (event.currentTarget.value === '') {\n                  setSettingsSearchQuery('');");
-  compareIncludes('settingsSource.ui.search.enterSelectsFirst', assistantWorkspaceText, "if (event.key === 'Enter' && activeSettingsSearchResult)");
-  compareIncludes('settingsSource.ui.search.chooseClearsQuery', assistantWorkspaceText, "setSettingsSearchQuery('');");
+  compareIncludes('settingsSource.ui.search.escapePreventsDefault', settingsSearchNavText, "event.preventDefault();\n              event.stopPropagation();");
+  compareIncludes('settingsSource.ui.search.nativeSearchClear', settingsSearchNavText, "if (event.currentTarget.value === '') onQueryChange('');");
+  compareIncludes('settingsSource.ui.search.enterSelectsFirst', settingsSearchNavText, "if (event.key === 'Enter' && activeSearchResult)");
+  compareIncludes('settingsSource.ui.search.chooseClearsQuery', settingsDialogText, "setSettingsSearchQuery('');");
   compareIncludes(
     'settingsSource.activeSessions.backendSessionOnly',
     workspacePageText,
@@ -1720,15 +1743,15 @@ function checkSettingsSourceRouting() {
   compareIncludes(
     'settingsSource.sessionBootstrap.protocolSettingsDefault',
     workspacePageText,
-    'const settings = toSettingsSummary(workspace?.session.settings ?? workspaceDefaultSettingsState);',
+    'const settings = workspaceUi.toSettingsSummary(workspace?.session.settings ?? workspaceUi.workspaceDefaultSettingsState);',
   );
   compareIncludes('settingsSource.sessionBootstrap.mapperSettingsDefault', workspaceUiMapperText, 'export const workspaceDefaultSettingsState = defaultSettingsState;');
-  compareIncludes('settingsSource.sessionBootstrap.protocolModelDefault', workspacePageText, 'const models = workspace?.session.models ?? workspaceDefaultModels;');
+  compareIncludes('settingsSource.sessionBootstrap.protocolModelDefault', workspacePageText, 'const models = workspace?.session.models ?? workspaceUi.workspaceDefaultModels;');
   compareIncludes('settingsSource.sessionBootstrap.mapperModelDefault', workspaceUiMapperText, 'export const workspaceDefaultModels = defaultClaudeModels;');
   compareIncludes(
     'settingsSource.sessionBootstrap.protocolCapabilitiesDefault',
     workspacePageText,
-    'const capabilities = workspace?.session.capabilities ?? workspaceDefaultSessionCapabilities;',
+    'const capabilities = workspace?.session.capabilities ?? workspaceUi.workspaceDefaultSessionCapabilities;',
   );
   compareIncludes(
     'settingsSource.sessionBootstrap.mapperCapabilitiesDefault',
@@ -1755,11 +1778,8 @@ function checkSettingsSourceRouting() {
     if (searchItemsDerivedFromProtocol) {
       compareIncludes(`settingsSource.ui.search.${section.internal}.${section.officialKey}`, settingsSearchItemsSource, 'const settingsSearchItems = officialSettingsSearchItems');
     } else {
-      compareIncludes(
-        `settingsSource.ui.search.${section.internal}.${section.officialKey}`,
-        settingsSearchItemsSource,
-        `section: '${section.internal}', officialKey: '${section.officialKey}', title: '${section.searchTitle}'`,
-      );
+      compareIncludes(`settingsSource.ui.search.${section.internal}.${section.officialKey}.section`, settingsSearchItemsSource, `section: '${section.internal}'`);
+      compareIncludes(`settingsSource.ui.search.${section.internal}.${section.officialKey}.title`, settingsSearchItemsSource, `title: '${section.searchTitle}'`);
     }
   }
 

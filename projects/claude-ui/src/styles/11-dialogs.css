@@ -1,0 +1,179 @@
+.aui-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: color-mix(in srgb, var(--aui-color-ink) 24%, transparent);
+}
+
+.aui-share-dialog,
+.aui-move-chat-dialog {
+  border: 1px solid var(--aui-color-border);
+  border-radius: 14px;
+  display: grid;
+  color: var(--aui-color-ink);
+  background: var(--aui-color-surface);
+  box-shadow: var(--aui-shadow-panel);
+}
+
+.aui-share-dialog {
+  width: min(100%, 460px);
+  gap: 16px;
+  padding: 18px;
+}
+
+.aui-move-chat-dialog {
+  width: min(100%, 520px);
+  min-height: 402px;
+  gap: 16px;
+  padding: 16px 20px 20px;
+}
+
+.aui-share-dialog header,
+.aui-move-chat-dialog header,
+.aui-share-dialog footer,
+.aui-share-link-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.aui-share-dialog header,
+.aui-move-chat-dialog header {
+  justify-content: space-between;
+}
+
+.aui-share-dialog h2,
+.aui-move-chat-dialog h2 {
+  margin: 0;
+  color: var(--aui-color-ink);
+  font-size: 18px;
+}
+
+.aui-share-dialog header span,
+.aui-share-dialog p,
+.aui-move-chat-dialog p {
+  color: var(--aui-color-muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.aui-share-dialog p,
+.aui-move-chat-dialog p {
+  margin: 0;
+}
+
+.aui-share-dialog header button,
+.aui-move-chat-dialog header button,
+.aui-share-dialog footer button,
+.aui-share-link-row button {
+  min-height: 34px;
+  border: 0;
+  border-radius: var(--aui-radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 12px;
+  color: var(--aui-color-ink);
+  background: var(--aui-color-hover);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.aui-share-dialog header button,
+.aui-move-chat-dialog header button {
+  width: 34px;
+  padding: 0;
+}
+
+.aui-move-chat-combobox {
+  height: 40px;
+  border-bottom: 1px solid var(--aui-color-border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--aui-color-muted);
+}
+
+.aui-move-chat-combobox input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  color: var(--aui-color-ink-strong);
+  background: transparent;
+  font-size: 14px;
+}
+
+.aui-move-chat-list {
+  display: grid;
+  gap: 0;
+  max-height: 248px;
+  overflow: auto;
+}
+
+.aui-move-chat-list button,
+.aui-move-chat-empty {
+  height: 40px;
+  min-height: 40px;
+  border: 0;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 10px;
+  color: var(--aui-color-popover-text);
+  background: transparent;
+  font-size: 14px;
+  text-align: left;
+}
+
+.aui-move-chat-list button span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.aui-move-chat-list button:hover,
+.aui-move-chat-list button[aria-selected="true"] {
+  background: var(--aui-color-popover-hover);
+}
+
+.aui-move-chat-empty {
+  color: var(--aui-color-popover-muted);
+}
+
+.aui-share-dialog footer {
+  justify-content: flex-end;
+}
+
+.aui-share-dialog footer button:last-child {
+  color: var(--aui-color-primary-text);
+  background: var(--aui-color-primary);
+}
+
+.aui-share-dialog button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.aui-share-link-row {
+  min-width: 0;
+  border-radius: 10px;
+  padding: 8px;
+  background: var(--aui-color-panel-subtle);
+}
+
+.aui-share-link-row code {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  color: var(--aui-color-ink-strong);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+

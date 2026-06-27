@@ -5,7 +5,6 @@ import type {
   OfficialAuthStartReceipt,
 } from '@maya/assistant-protocol/auth';
 import { officialAuthStartRequestBody } from '@maya/assistant-protocol/auth';
-import { officialClientHeaders } from './officialClientHeaders';
 
 export class HttpAuthBackendAdapter {
   constructor(private readonly baseUrl = import.meta.env.VITE_ASSISTANT_API_BASE ?? 'http://127.0.0.1:8787') {}
@@ -29,7 +28,7 @@ export class HttpAuthBackendAdapter {
     const response = await fetch(`${this.baseUrl}${path}`, {
       ...init,
       headers: {
-        ...officialClientHeaders(),
+        ...authClientHeaders(),
         ...init?.headers,
       },
     });
@@ -47,4 +46,13 @@ export class HttpAuthBackendAdapter {
 
     return (await response.json()) as T;
   }
+}
+
+function authClientHeaders() {
+  return {
+    'Content-Type': 'application/json',
+    'anthropic-client-platform': 'web_claude_ai',
+    'anthropic-client-sha': 'local',
+    'anthropic-client-version': 'local',
+  };
 }

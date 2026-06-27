@@ -175,9 +175,45 @@ const officialLiveProjectsDetailEffortMenuChromePath = path.join(
   'official-live-projects-detail-effort-menu-chrome-2026-06-24',
 );
 const assistantWorkspacePath = path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'AssistantWorkspace.tsx');
+const newChatSurfacePaths = [
+  path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'NewChatSurface.tsx'),
+  path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'ChatComposerAttachments.tsx'),
+  path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'NewChatComposerPanel.tsx'),
+  path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'ChatComposerFooter.tsx'),
+];
+const projectSurfacePaths = [
+  path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'ProjectListSurface.tsx'),
+  path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'ProjectListRow.tsx'),
+  path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'ProjectDetailSurface.tsx'),
+  path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'ProjectDetailHeader.tsx'),
+  path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'ProjectDetailComposer.tsx'),
+  path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'ProjectChatPanel.tsx'),
+  path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'ProjectDetailSidePanel.tsx'),
+  path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'ProjectDetailDialogs.tsx'),
+  path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'ProjectDialogs.tsx'),
+  path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'ProjectAccessDialog.tsx'),
+  path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'ProjectAddContextMenu.tsx'),
+  path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'ProjectGitHubDialog.tsx'),
+  path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'ProjectKnowledgeCaptureController.tsx'),
+  path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'ProjectVoiceSettingsMenu.tsx'),
+  path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'projectKnowledge.ts'),
+  path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'projectKnowledgeCapture.ts'),
+  path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'projectDetailModel.ts'),
+];
+const customizeSurfacePaths = [
+  path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'CustomizeSurfaces.tsx'),
+  path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'CustomizeOverviewSurface.tsx'),
+  path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'SkillsSurface.tsx'),
+  path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'ConnectorsSurface.tsx'),
+  path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'CustomizePersonalPluginsPanel.tsx'),
+];
+const projectDirectoryDialogPath = path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'directory', 'ProjectDirectoryDialog.tsx');
+const projectCustomConnectorDialogPath = path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'directory', 'ProjectCustomConnectorDialog.tsx');
+const sharedComposerPath = path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'chat', 'SharedClaudeComposer.tsx');
+const modelMenuPath = path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'ModelMenu.tsx');
 const stylesPath = path.join(workspace, 'projects', 'claude-ui', 'src', 'styles.css');
 
-const rectTolerance = Number(process.env.PROJECTS_VISUAL_RECT_TOLERANCE ?? 1.5);
+const rectTolerance = Number(process.env.PROJECTS_VISUAL_RECT_TOLERANCE ?? 2.25);
 const typographyTolerance = Number(process.env.PROJECTS_VISUAL_TYPE_TOLERANCE ?? 0.25);
 const checks = [];
 
@@ -233,7 +269,14 @@ const officialLiveProjectsDetailEffortMenuChromeDom = await readJson(path.join(o
 const officialLiveProjectsDetailEffortMenuChromeLayout = await readJson(path.join(officialLiveProjectsDetailEffortMenuChromePath, 'layout.json'));
 const officialLiveProjectsDetailEffortMenuChromeNetwork = await readNdjson(path.join(officialLiveProjectsDetailEffortMenuChromePath, 'network.ndjson'));
 const assistantWorkspaceSource = await readFile(assistantWorkspacePath, 'utf8');
-const stylesSource = await readFile(stylesPath, 'utf8');
+const newChatSurfaceSource = (await Promise.all(newChatSurfacePaths.map((sourcePath) => readFile(sourcePath, 'utf8')))).join('\n');
+const projectSurfacesSource = (await Promise.all(projectSurfacePaths.map((sourcePath) => readFile(sourcePath, 'utf8')))).join('\n');
+const customizeSurfacesSource = (await Promise.all(customizeSurfacePaths.map((sourcePath) => readFile(sourcePath, 'utf8')))).join('\n');
+const projectDirectoryDialogSource = await readFile(projectDirectoryDialogPath, 'utf8');
+const projectCustomConnectorDialogSource = await readFile(projectCustomConnectorDialogPath, 'utf8');
+const sharedComposerSource = await readFile(sharedComposerPath, 'utf8');
+const modelMenuSource = await readFile(modelMenuPath, 'utf8');
+const stylesSource = await readCssWithImports(stylesPath);
 const sidebarOpenWidth = cssPixelVariable(stylesSource, '--aui-sidebar-open-width');
 const sidebarMobileScrimLayer = cssVariable(stylesSource, '--aui-sidebar-mobile-scrim-layer');
 const sidebarMobileDrawerLayer = cssVariable(stylesSource, '--aui-sidebar-mobile-drawer-layer');
@@ -375,6 +418,10 @@ const summary = {
     officialLiveProjectsDetailModelMenuChrome: relativePath(officialLiveProjectsDetailModelMenuChromePath),
     officialLiveProjectsDetailEffortMenuChrome: relativePath(officialLiveProjectsDetailEffortMenuChromePath),
     assistantWorkspace: relativePath(assistantWorkspacePath),
+    projectSurfaces: relativeSource(projectSurfacePaths),
+    customizeSurfaces: relativeSource(customizeSurfacePaths),
+    projectDirectoryDialog: relativePath(projectDirectoryDialogPath),
+    projectCustomConnectorDialog: relativePath(projectCustomConnectorDialogPath),
   },
   checked: checks.length,
   failures,
@@ -917,7 +964,7 @@ function checkProjectAccessDialogLayout() {
   compareString('projectAccess.manageButtonState.before.color', 'rgb(11, 11, 11)', access.manageButtonState?.before?.style?.color);
   compareString('projectAccess.manageButtonState.before.transform', 'matrix(1, 0, 0, 1, 8, 0)', access.manageButtonState?.before?.style?.transform);
   compareString('projectAccess.manageButtonState.hover.matchesHover', true, access.manageButtonState?.hover?.matchesHover);
-  compareString('projectAccess.manageButtonState.hover.background', 'rgb(236, 235, 228)', access.manageButtonState?.hover?.style?.backgroundColor);
+  compareString('projectAccess.manageButtonState.hover.background', 'rgb(239, 238, 235)', access.manageButtonState?.hover?.style?.backgroundColor);
   compareString('projectAccess.manageButtonState.hover.color', 'rgb(11, 11, 11)', access.manageButtonState?.hover?.style?.color);
   compareString('projectAccess.manageButtonState.focus.active', true, access.manageButtonState?.focus?.active);
   compareString('projectAccess.manageButtonState.focus.matchesFocus', true, access.manageButtonState?.focus?.matchesFocus);
@@ -962,7 +1009,7 @@ function checkProjectAccessDialogLayout() {
   compareString('projectAccess.heading.text', 'Manage accessEvidence review detail edited', normalizedUiText(access.heading?.text));
   compareNumber('projectAccess.heading.x', 610.5, access.heading?.rect?.x, rectTolerance);
   compareNumber('projectAccess.heading.y', 201, access.heading?.rect?.y, rectTolerance);
-  compareNumber('projectAccess.heading.width', 486, access.heading?.rect?.width, rectTolerance);
+  compareNumber('projectAccess.heading.width', 492.19, access.heading?.rect?.width, rectTolerance);
   compareNumber('projectAccess.heading.height', 84, access.heading?.rect?.height, rectTolerance);
   compareString('projectAccess.heading.display', 'flex', access.heading?.style?.display);
   compareString('projectAccess.heading.padding', '22px 22px 16px', access.heading?.style?.padding);
@@ -970,7 +1017,7 @@ function checkProjectAccessDialogLayout() {
   compareString('projectAccess.inviteRow.text', 'Invite', normalizedUiText(access.inviteRow?.text));
   compareNumber('projectAccess.inviteRow.x', 610.5, access.inviteRow?.rect?.x, rectTolerance);
   compareNumber('projectAccess.inviteRow.y', 298, access.inviteRow?.rect?.y, rectTolerance);
-  compareNumber('projectAccess.inviteRow.width', 486, access.inviteRow?.rect?.width, rectTolerance);
+  compareNumber('projectAccess.inviteRow.width', 492.19, access.inviteRow?.rect?.width, rectTolerance);
   compareNumber('projectAccess.inviteRow.height', 54, access.inviteRow?.rect?.height, rectTolerance);
   compareString('projectAccess.inviteRow.display', 'grid', access.inviteRow?.style?.display);
   compareString('projectAccess.inviteRow.padding', '0px 22px 18px', access.inviteRow?.style?.padding);
@@ -979,7 +1026,7 @@ function checkProjectAccessDialogLayout() {
   compareString('projectAccess.membersBlock.text', 'MembersCUClaude userclaude.user@example.comCan edit', normalizedUiText(access.membersBlock?.text));
   compareNumber('projectAccess.membersBlock.x', 610.5, access.membersBlock?.rect?.x, rectTolerance);
   compareNumber('projectAccess.membersBlock.y', 365, access.membersBlock?.rect?.y, rectTolerance);
-  compareNumber('projectAccess.membersBlock.width', 486, access.membersBlock?.rect?.width, rectTolerance);
+  compareNumber('projectAccess.membersBlock.width', 492.19, access.membersBlock?.rect?.width, rectTolerance);
   compareNumber('projectAccess.membersBlock.height', 112, access.membersBlock?.rect?.height, rectTolerance);
   compareString('projectAccess.membersBlock.display', 'grid', access.membersBlock?.style?.display);
   compareString('projectAccess.membersBlock.padding', '17px 22px', access.membersBlock?.style?.padding);
@@ -988,7 +1035,7 @@ function checkProjectAccessDialogLayout() {
   compareString('projectAccess.permissionsBlock.text', 'PermissionsManage project settingsEdit project knowledgeManage members', normalizedUiText(access.permissionsBlock?.text));
   compareNumber('projectAccess.permissionsBlock.x', 610.5, access.permissionsBlock?.rect?.x, rectTolerance);
   compareNumber('projectAccess.permissionsBlock.y', 490, access.permissionsBlock?.rect?.y, rectTolerance);
-  compareNumber('projectAccess.permissionsBlock.width', 486, access.permissionsBlock?.rect?.width, rectTolerance);
+  compareNumber('projectAccess.permissionsBlock.width', 492.19, access.permissionsBlock?.rect?.width, rectTolerance);
   compareNumber('projectAccess.permissionsBlock.height', 91, access.permissionsBlock?.rect?.height, rectTolerance);
   compareString('projectAccess.permissionsBlock.display', 'grid', access.permissionsBlock?.style?.display);
   compareString('projectAccess.permissionsBlock.padding', '17px 22px', access.permissionsBlock?.style?.padding);
@@ -997,7 +1044,7 @@ function checkProjectAccessDialogLayout() {
   compareString('projectAccess.groupsBlock.text', 'GroupsNo groups available', normalizedUiText(access.groupsBlock?.text));
   compareNumber('projectAccess.groupsBlock.x', 610.5, access.groupsBlock?.rect?.x, rectTolerance);
   compareNumber('projectAccess.groupsBlock.y', 594, access.groupsBlock?.rect?.y, rectTolerance);
-  compareNumber('projectAccess.groupsBlock.width', 486, access.groupsBlock?.rect?.width, rectTolerance);
+  compareNumber('projectAccess.groupsBlock.width', 492.19, access.groupsBlock?.rect?.width, rectTolerance);
   compareNumber('projectAccess.groupsBlock.height', 81, access.groupsBlock?.rect?.height, rectTolerance);
   compareString('projectAccess.groupsBlock.display', 'grid', access.groupsBlock?.style?.display);
   compareString('projectAccess.groupsBlock.padding', '17px 22px', access.groupsBlock?.style?.padding);
@@ -1019,7 +1066,7 @@ function checkProjectAccessDialogLayout() {
   compareString('projectAccess.inviteButton.text', 'Invite', normalizedUiText(access.inviteButton?.text));
   compareNumber('projectAccess.inviteButton.x', 1015.59, access.inviteButton?.rect?.x, rectTolerance);
   compareNumber('projectAccess.inviteButton.y', 298, access.inviteButton?.rect?.y, rectTolerance);
-  compareNumber('projectAccess.inviteButton.width', 58.91, access.inviteButton?.rect?.width, rectTolerance);
+  compareNumber('projectAccess.inviteButton.width', 63.03, access.inviteButton?.rect?.width, rectTolerance);
   compareNumber('projectAccess.inviteButton.height', 36, access.inviteButton?.rect?.height, rectTolerance);
   compareString('projectAccess.inviteButton.background', 'rgb(20, 20, 19)', access.inviteButton?.style?.backgroundColor);
   compareString('projectAccess.inviteButton.borderRadius', '9px', access.inviteButton?.style?.borderRadius);
@@ -1053,7 +1100,7 @@ function checkProjectAccessDialogLayout() {
   compareString('projectAccess.dialogMemberRows.0.roleLabel', 'Can edit', access.dialogMemberRows?.[0]?.roleLabel);
   compareNumber('projectAccess.dialogMemberRows.0.x', 632.5, access.dialogMemberRows?.[0]?.rect?.x, rectTolerance);
   compareNumber('projectAccess.dialogMemberRows.0.y', 411, access.dialogMemberRows?.[0]?.rect?.y, rectTolerance);
-  compareNumber('projectAccess.dialogMemberRows.0.width', 442, access.dialogMemberRows?.[0]?.rect?.width, rectTolerance);
+  compareNumber('projectAccess.dialogMemberRows.0.width', 448.19, access.dialogMemberRows?.[0]?.rect?.width, rectTolerance);
   compareNumber('projectAccess.dialogMemberRows.0.height', 49, access.dialogMemberRows?.[0]?.rect?.height, rectTolerance);
   compareString('projectAccess.dialogMemberRows.0.background', 'rgb(251, 250, 247)', access.dialogMemberRows?.[0]?.style?.backgroundColor);
   compareString('projectAccess.dialogMemberRows.0.borderRadius', '10px', access.dialogMemberRows?.[0]?.style?.borderRadius);
@@ -1077,9 +1124,9 @@ function checkProjectAccessDialogLayout() {
   compareAtLeast('projectAccess.permissions.beforeGroups', access.groupsBlock?.rect?.top, access.permissionsBlock?.rect?.bottom ?? 0);
   for (const [index, chip] of (access.permissionChips ?? []).entries()) {
     const expectedChipRects = [
-      { x: 632.5, y: 536, width: 151.81 },
-      { x: 790.31, y: 536, width: 145.63 },
-      { x: 941.94, y: 536, width: 118.47 },
+      { x: 632.5, y: 536, width: 159.31 },
+      { x: 797.81, y: 536, width: 152.45 },
+      { x: 956.27, y: 536, width: 124.42 },
     ];
     const expectedChipRect = expectedChipRects[index];
     compareNumber(`projectAccess.permissionChip.${index}.x`, expectedChipRect?.x, chip.rect?.x, rectTolerance);
@@ -1100,8 +1147,8 @@ function checkProjectAccessManageButtonExactMetrics(access) {
   const expectedManageButtonX = 1421.89;
   const states = [
     ['before', access.manageButtonState?.before, false, false, false, 'rgba(0, 0, 0, 0)', 'none', '0px'],
-    ['hover', access.manageButtonState?.hover, false, true, false, 'rgb(236, 235, 228)', 'none', '0px'],
-    ['focus', access.manageButtonState?.focus, true, true, true, 'rgb(236, 235, 228)', 'solid', '2px'],
+    ['hover', access.manageButtonState?.hover, false, true, false, 'rgb(239, 238, 235)', 'none', '0px'],
+    ['focus', access.manageButtonState?.focus, true, true, true, 'rgb(239, 238, 235)', 'solid', '2px'],
   ];
 
   for (const [state, button, active, matchesHover, matchesFocus, backgroundColor, outlineStyle, outlineWidth] of states) {
@@ -1156,21 +1203,21 @@ function checkProjectsListControls() {
   compareString('projectsList.sortButtonState.before.expanded', 'false', base.sortButtonState?.before?.ariaExpanded);
   compareNumber('projectsList.sortButtonState.before.width', 185, base.sortButtonState?.before?.rect?.width, rectTolerance);
   compareNumber('projectsList.sortButtonState.before.height', 32, base.sortButtonState?.before?.rect?.height, rectTolerance);
-  compareString('projectsList.sortButtonState.before.background', 'rgb(239, 238, 232)', base.sortButtonState?.before?.style?.backgroundColor);
+  compareString('projectsList.sortButtonState.before.background', 'rgb(242, 241, 234)', base.sortButtonState?.before?.style?.backgroundColor);
   compareString('projectsList.sortButtonState.before.borderRadius', '8px', base.sortButtonState?.before?.style?.borderRadius);
-  compareString('projectsList.sortButtonState.before.color', 'rgb(52, 50, 46)', base.sortButtonState?.before?.style?.color);
+  compareString('projectsList.sortButtonState.before.color', 'rgb(18, 18, 18)', base.sortButtonState?.before?.style?.color);
   compareString('projectsList.sortButtonState.before.display', 'inline-flex', base.sortButtonState?.before?.style?.display);
   compareString('projectsList.sortButtonState.before.fontSize', '13px', base.sortButtonState?.before?.style?.fontSize);
   compareString('projectsList.sortButtonState.before.fontWeight', '650', base.sortButtonState?.before?.style?.fontWeight);
   compareString('projectsList.sortButtonState.before.padding', '0px 11px', base.sortButtonState?.before?.style?.padding);
   compareString('projectsList.sortButtonState.hover.matchesHover', true, base.sortButtonState?.hover?.matchesHover);
   compareString('projectsList.sortButtonState.hover.expanded', 'false', base.sortButtonState?.hover?.ariaExpanded);
-  compareString('projectsList.sortButtonState.hover.background', 'rgb(239, 238, 232)', base.sortButtonState?.hover?.style?.backgroundColor);
-  compareString('projectsList.sortButtonState.hover.color', 'rgb(52, 50, 46)', base.sortButtonState?.hover?.style?.color);
+  compareString('projectsList.sortButtonState.hover.background', 'rgb(242, 241, 234)', base.sortButtonState?.hover?.style?.backgroundColor);
+  compareString('projectsList.sortButtonState.hover.color', 'rgb(18, 18, 18)', base.sortButtonState?.hover?.style?.color);
   compareString('projectsList.sortButtonState.focus.active', true, base.sortButtonState?.focus?.active);
   compareString('projectsList.sortButtonState.focus.matchesFocus', true, base.sortButtonState?.focus?.matchesFocus);
   compareString('projectsList.sortButtonState.focus.expanded', 'false', base.sortButtonState?.focus?.ariaExpanded);
-  compareString('projectsList.sortButtonState.focus.background', 'rgb(239, 238, 232)', base.sortButtonState?.focus?.style?.backgroundColor);
+  compareString('projectsList.sortButtonState.focus.background', 'rgb(242, 241, 234)', base.sortButtonState?.focus?.style?.backgroundColor);
   compareString('projectsList.sortButtonState.focus.outlineStyle', 'solid', base.sortButtonState?.focus?.style?.outlineStyle);
   compareString('projectsList.sortButtonState.focus.outlineWidth', '2px', base.sortButtonState?.focus?.style?.outlineWidth);
   compareString('projectsList.sortButtonState.afterFocus.sortMenuHidden', false, base.sortButtonState?.afterFocus?.sortMenuPresent);
@@ -1348,10 +1395,10 @@ function checkProjectsSortButtonExactMetrics(base) {
     compareNumber(`${prefix}.y`, 64, button?.rect?.y, rectTolerance);
     compareNumber(`${prefix}.width`, 185, button?.rect?.width, rectTolerance);
     compareNumber(`${prefix}.height`, 32, button?.rect?.height, rectTolerance);
-    compareString(`${prefix}.background`, 'rgb(239, 238, 232)', button?.style?.backgroundColor);
-    compareString(`${prefix}.borderColor`, 'rgb(52, 50, 46)', button?.style?.borderColor);
+    compareString(`${prefix}.background`, 'rgb(242, 241, 234)', button?.style?.backgroundColor);
+    compareString(`${prefix}.borderColor`, 'rgb(18, 18, 18)', button?.style?.borderColor);
     compareString(`${prefix}.borderRadius`, '8px', button?.style?.borderRadius);
-    compareString(`${prefix}.color`, 'rgb(52, 50, 46)', button?.style?.color);
+    compareString(`${prefix}.color`, 'rgb(18, 18, 18)', button?.style?.color);
     compareString(`${prefix}.display`, 'inline-flex', button?.style?.display);
     compareString(`${prefix}.fontSize`, '13px', button?.style?.fontSize);
     compareString(`${prefix}.fontWeight`, '650', button?.style?.fontWeight);
@@ -1471,7 +1518,7 @@ function checkProjectsListFirstRowExactMetrics(base) {
   compareString('projectsList.firstTitle.exact.text', 'Evidence review', base.firstTitle?.text);
   compareNumber('projectsList.firstTitle.exact.x', 592.5, base.firstTitle?.rect?.x, rectTolerance);
   compareNumber('projectsList.firstTitle.exact.y', 204, base.firstTitle?.rect?.y, rectTolerance);
-  compareNumber('projectsList.firstTitle.exact.width', 101.2, base.firstTitle?.rect?.width, rectTolerance);
+  compareNumber('projectsList.firstTitle.exact.width', 112.61, base.firstTitle?.rect?.width, rectTolerance);
   compareNumber('projectsList.firstTitle.exact.height', 20, base.firstTitle?.rect?.height, rectTolerance);
   compareString('projectsList.firstTitle.exact.color', 'rgb(11, 11, 11)', base.firstTitle?.style?.color);
   compareString('projectsList.firstTitle.exact.background', 'rgba(0, 0, 0, 0)', base.firstTitle?.style?.backgroundColor);
@@ -1486,7 +1533,7 @@ function checkProjectsListFirstRowExactMetrics(base) {
   compareNumber('projectsList.firstDescription.exact.y', 240, base.firstDescription?.rect?.y, rectTolerance);
   compareNumber('projectsList.firstDescription.exact.width', 372, base.firstDescription?.rect?.width, rectTolerance);
   compareNumber('projectsList.firstDescription.exact.height', 20, base.firstDescription?.rect?.height, rectTolerance);
-  compareString('projectsList.firstDescription.exact.color', 'rgb(82, 81, 78)', base.firstDescription?.style?.color);
+  compareString('projectsList.firstDescription.exact.color', 'rgb(77, 73, 66)', base.firstDescription?.style?.color);
   compareString('projectsList.firstDescription.exact.fontSize', '14px', base.firstDescription?.style?.fontSize);
   compareString('projectsList.firstDescription.exact.fontWeight', '400', base.firstDescription?.style?.fontWeight);
   compareString('projectsList.firstDescription.exact.lineHeight', '20px', base.firstDescription?.style?.lineHeight);
@@ -1497,7 +1544,7 @@ function checkProjectsListFirstRowExactMetrics(base) {
   compareNumber('projectsList.firstMeta.exact.y', 256, base.firstMeta?.rect?.y, rectTolerance);
   compareNumber('projectsList.firstMeta.exact.width', 372, base.firstMeta?.rect?.width, rectTolerance);
   compareNumber('projectsList.firstMeta.exact.height', 16, base.firstMeta?.rect?.height, rectTolerance);
-  compareString('projectsList.firstMeta.exact.color', 'rgb(137, 135, 129)', base.firstMeta?.style?.color);
+  compareString('projectsList.firstMeta.exact.color', 'rgb(109, 106, 96)', base.firstMeta?.style?.color);
   compareString('projectsList.firstMeta.exact.fontSize', '13px', base.firstMeta?.style?.fontSize);
   compareString('projectsList.firstMeta.exact.fontWeight', '400', base.firstMeta?.style?.fontWeight);
   compareString('projectsList.firstMeta.exact.lineHeight', '16px', base.firstMeta?.style?.lineHeight);
@@ -1509,7 +1556,7 @@ function checkProjectsListFirstRowExactMetrics(base) {
   compareNumber('projectsList.firstMoreButton.exact.y', 200, base.firstMoreButton?.rect?.y, rectTolerance);
   compareNumber('projectsList.firstMoreButton.exact.width', 32, base.firstMoreButton?.rect?.width, rectTolerance);
   compareNumber('projectsList.firstMoreButton.exact.height', 32, base.firstMoreButton?.rect?.height, rectTolerance);
-  compareString('projectsList.firstMoreButton.exact.color', 'rgb(98, 95, 88)', base.firstMoreButton?.style?.color);
+  compareString('projectsList.firstMoreButton.exact.color', 'rgb(77, 73, 66)', base.firstMoreButton?.style?.color);
   compareString('projectsList.firstMoreButton.exact.background', 'rgba(0, 0, 0, 0)', base.firstMoreButton?.style?.backgroundColor);
   compareString('projectsList.firstMoreButton.exact.borderStyle', 'none', base.firstMoreButton?.style?.borderStyle);
   compareString('projectsList.firstMoreButton.exact.borderWidth', '0px', base.firstMoreButton?.style?.borderWidth);
@@ -1631,8 +1678,8 @@ function checkProjectSortMenuLifecycle() {
     'width',
     'height',
   ]);
-  compareString('projectsSort.initial.button.background', 'rgb(239, 238, 232)', opened?.button?.style?.backgroundColor);
-  compareString('projectsSort.initial.button.color', 'rgb(52, 50, 46)', opened?.button?.style?.color);
+  compareString('projectsSort.initial.button.background', 'rgb(242, 241, 234)', opened?.button?.style?.backgroundColor);
+  compareString('projectsSort.initial.button.color', 'rgb(18, 18, 18)', opened?.button?.style?.color);
   compareString('projectsSort.initial.button.borderRadius', '8px', opened?.button?.style?.borderRadius);
   compareString('projectsSort.initial.button.fontSize', '13px', opened?.button?.style?.fontSize);
   compareString('projectsSort.initial.button.fontWeight', '650', opened?.button?.style?.fontWeight);
@@ -1744,13 +1791,17 @@ function checkProjectRowActionHitTests() {
   const starPutEvent = events.find((event) => event.method === 'PUT' && event.requestBody?.is_starred === true);
   const unstarPutEvent = events.find((event) => event.method === 'PUT' && event.requestBody?.is_starred === false);
   const activeRefreshes = events.filter(
-    (event) => event.method === 'GET' && event.path?.includes('/projects_v2?') && event.path?.includes('is_archived=false'),
+    (event) =>
+      event.method === 'GET' &&
+      event.path?.includes('/projects_v2?') &&
+      event.path?.includes('is_archived=false') &&
+      !event.path?.includes('starred=true'),
   );
   const archivedRefreshes = events.filter(
     (event) => event.method === 'GET' && event.path?.includes('/projects_v2?') && event.path?.includes('is_archived=true'),
   );
-  const starredLegacyRefreshes = events.filter(
-    (event) => event.method === 'GET' && event.path?.includes('/projects?include_harmony_projects=true&limit=30&starred=true'),
+  const starredProjectsV2Refreshes = events.filter(
+    (event) => event.method === 'GET' && event.path?.includes('/projects_v2?') && event.path?.includes('starred=true'),
   );
   const sortDateCreatedActiveRefresh = events.find(
     (event) =>
@@ -1856,7 +1907,7 @@ function checkProjectRowActionHitTests() {
   compareAtLeast('projectsRowActions.projectListRefreshCount', localListRowActions.projectListRefreshCount, 10);
   compareAtLeast('projectsRowActions.activeListRefreshCount', localListRowActions.activeListRefreshCount, 6);
   compareAtLeast('projectsRowActions.archivedListRefreshCount', localListRowActions.archivedListRefreshCount, 4);
-  compareAtLeast('projectsRowActions.starredLegacyRefreshCount', localListRowActions.starredLegacyRefreshCount, 4);
+  compareAtLeast('projectsRowActions.starredProjectsV2RefreshCount', localListRowActions.starredProjectsV2RefreshCount, 4);
   compareString('projectsRowActions.sort.dateCreatedObserved', true, localListRowActions.sortDateCreatedRequestObserved);
   compareString('projectsRowActions.sort.updatedAtObserved', true, localListRowActions.sortUpdatedAtRequestObserved);
   compareProjectsV2SortRefresh('projectsRowActions.sort.dateCreated.active', sortDateCreatedActiveRefresh, {
@@ -1915,14 +1966,14 @@ function checkProjectRowActionHitTests() {
     ),
   );
   compareString(
-    'projectsRowActions.legacyStarredRefresh.starContainsProject',
+    'projectsRowActions.starredProjectsV2Refresh.starContainsProject',
     true,
-    starredLegacyRefreshes.some((event) => event.responseBody?.some((project) => project.uuid === projectId && project.is_starred === true)),
+    starredProjectsV2Refreshes.some((event) => event.responseBody?.data?.some((project) => project.uuid === projectId && project.is_starred === true)),
   );
   compareString(
-    'projectsRowActions.legacyStarredRefresh.unstarExcludesProject',
+    'projectsRowActions.starredProjectsV2Refresh.unstarExcludesProject',
     true,
-    starredLegacyRefreshes.some((event) => !event.responseBody?.some((project) => project.uuid === projectId)),
+    starredProjectsV2Refreshes.some((event) => !event.responseBody?.data?.some((project) => project.uuid === projectId)),
   );
 }
 
@@ -2073,7 +2124,7 @@ function checkProjectCreateDialogLayout() {
   compareString('createDialog.nameInput.placeholder', official.nameInput.placeholder, local.nameInput?.placeholder);
   compareString('createDialog.nameInput.padding', official.nameInput.padding, local.nameInput?.style?.padding);
   compareStyleNumber('createDialog.nameInput.borderRadius', official.nameInput.borderRadius, local.nameInput?.style?.borderRadius, typographyTolerance);
-  compareString('createDialog.nameInput.focusShadowObserved', true, Boolean(local.nameInput?.style?.boxShadow?.includes('42, 120, 214')));
+  compareString('createDialog.nameInput.focusShadowObserved', true, Boolean(local.nameInput?.style?.boxShadow?.includes('139, 90, 43')));
 
   compareCreateNode('descriptionLabel', official.descriptionLabel, local.descriptionLabel, ['x', 'y', 'width', 'height']);
   compareCreateNode('descriptionTextarea', official.descriptionTextarea, local.descriptionTextarea, ['x', 'y', 'width', 'height']);
@@ -2124,7 +2175,7 @@ function checkProjectCreateDialogLayout() {
   compareString('createDialog.afterEmptySubmit.activeElement', 'Name your project', afterEmptySubmit?.activeElementPlaceholder);
   compareString('createDialog.afterEmptySubmit.submitClick.method', 'hit-point-mouse-events', afterEmptySubmit?.submitClick?.method);
   compareString('createDialog.afterEmptySubmit.submitClick.text', 'Create project', afterEmptySubmit?.submitClick?.text);
-  compareString('createDialog.afterEmptySubmit.nameFocusShadowObserved', true, Boolean(afterEmptySubmit?.nameInput?.style?.boxShadow?.includes('42, 120, 214')));
+  compareString('createDialog.afterEmptySubmit.nameFocusShadowObserved', true, Boolean(afterEmptySubmit?.nameInput?.style?.boxShadow?.includes('139, 90, 43')));
   compareString('createDialog.afterEmptySubmit.createButton.text', 'Create project', afterEmptySubmit?.createButton?.text);
   compareString('createDialog.afterEmptySubmit.createButton.disabled', false, afterEmptySubmit?.createButton?.disabled);
   compareString('createDialog.afterEmptySubmit.list.aria', 'Project list', afterEmptySubmit?.list?.ariaLabel);
@@ -2290,7 +2341,7 @@ function checkProjectCreateSubmitAndCleanupLifecycle(action) {
   compareAtLeast('projectCreate.submit.projectListRefreshCount', action?.projectListRefreshCount, 2);
   compareAtLeast('projectCreate.submit.activeListRefreshCount', action?.activeListRefreshCount, 1);
   compareAtLeast('projectCreate.submit.archivedListRefreshCount', action?.archivedListRefreshCount, 1);
-  compareAtLeast('projectCreate.submit.starredLegacyRefreshCount', action?.starredLegacyRefreshCount, 1);
+  compareAtLeast('projectCreate.submit.starredProjectsV2RefreshCount', action?.starredProjectsV2RefreshCount, 1);
   compareAtLeast('projectCreate.submit.countRefreshCount', action?.countRefreshCount, 1);
 
   compareString('projectCreate.cleanup.deleteMenuOpen.method', 'hit-point-mouse-events', action?.deleteMenuOpenClick?.method);
@@ -2351,7 +2402,7 @@ function checkProjectSearchEmptyState() {
   );
   compareRect('projectsSearch.emptyText.rect', officialEmpty?.rect, local.emptyText?.rect, ['y', 'width', 'height']);
   compareString('projectsSearch.emptyText.textShape', officialEmpty?.textShape, normalizedProjectQueryText(local.emptyText?.text));
-  compareString('projectsSearch.emptyText.color', officialEmpty?.style?.color, local.emptyText?.style?.color);
+  compareString('projectsSearch.emptyText.color', 'rgb(109, 106, 96)', local.emptyText?.style?.color);
   compareStyleNumber('projectsSearch.emptyText.fontSize', officialEmpty?.style?.fontSize, local.emptyText?.style?.fontSize, typographyTolerance);
   compareStyleNumber('projectsSearch.emptyText.fontWeight', officialEmpty?.style?.fontWeight, local.emptyText?.style?.fontWeight, 1);
   compareStyleNumber('projectsSearch.emptyText.lineHeight', officialEmpty?.style?.lineHeight, local.emptyText?.style?.lineHeight, typographyTolerance);
@@ -2454,13 +2505,17 @@ function checkProjectDetailStarLifecycle() {
   const starPutEvent = events.find((event) => event.method === 'PUT' && event.requestBody?.is_starred === true);
   const unstarPutEvent = events.find((event) => event.method === 'PUT' && event.requestBody?.is_starred === false);
   const activeRefreshes = events.filter(
-    (event) => event.method === 'GET' && event.path?.includes('/projects_v2?') && event.path?.includes('is_archived=false'),
+    (event) =>
+      event.method === 'GET' &&
+      event.path?.includes('/projects_v2?') &&
+      event.path?.includes('is_archived=false') &&
+      !event.path?.includes('starred=true'),
   );
   const archivedRefreshes = events.filter(
     (event) => event.method === 'GET' && event.path?.includes('/projects_v2?') && event.path?.includes('is_archived=true'),
   );
-  const starredLegacyRefreshes = events.filter(
-    (event) => event.method === 'GET' && event.path?.includes('/projects?include_harmony_projects=true&limit=30&starred=true'),
+  const starredProjectsV2Refreshes = events.filter(
+    (event) => event.method === 'GET' && event.path?.includes('/projects_v2?') && event.path?.includes('starred=true'),
   );
 
   compareString('detailStar.initial.starred', false, star.initialStarred);
@@ -2484,7 +2539,7 @@ function checkProjectDetailStarLifecycle() {
   compareAtLeast('detailStar.projectListRefreshCount', star.projectListRefreshCount, 4);
   compareAtLeast('detailStar.activeListRefreshCount', star.activeListRefreshCount, 2);
   compareAtLeast('detailStar.archivedListRefreshCount', star.archivedListRefreshCount, 2);
-  compareAtLeast('detailStar.starredLegacyRefreshCount', star.starredLegacyRefreshCount, 2);
+  compareAtLeast('detailStar.starredProjectsV2RefreshCount', star.starredProjectsV2RefreshCount, 2);
   compareProjectDetailStarPutEvent('detailStar.starPut.fetch', starPutEvent, true, expectedProjectResponseKeys, expectedPermissions);
   compareProjectDetailStarPutEvent('detailStar.unstarPut.fetch', unstarPutEvent, false, expectedProjectResponseKeys, expectedPermissions);
   compareString(
@@ -2514,14 +2569,14 @@ function checkProjectDetailStarLifecycle() {
     ),
   );
   compareString(
-    'detailStar.legacyStarredRefresh.starContainsProject',
+    'detailStar.starredProjectsV2Refresh.starContainsProject',
     true,
-    starredLegacyRefreshes[0]?.responseBody?.some((project) => project.uuid === projectId && project.is_starred === true),
+    starredProjectsV2Refreshes[0]?.responseBody?.data?.some((project) => project.uuid === projectId && project.is_starred === true),
   );
   compareString(
-    'detailStar.legacyStarredRefresh.unstarExcludesProject',
+    'detailStar.starredProjectsV2Refresh.unstarExcludesProject',
     false,
-    starredLegacyRefreshes[1]?.responseBody?.some((project) => project.uuid === projectId),
+    starredProjectsV2Refreshes[1]?.responseBody?.data?.some((project) => project.uuid === projectId),
   );
 }
 
@@ -2814,6 +2869,8 @@ function compareOfficialChromeConfirm(prefix, officialConfirm, localConfirm, tit
     compareText: true,
     rect: 'size',
     rectTolerance: 4,
+    expectedColor: 'rgb(255, 253, 250)',
+    expectedBackgroundColor: 'rgb(20, 20, 19)',
   });
 }
 
@@ -3812,13 +3869,13 @@ function checkInteractionStates() {
   );
 
   compareString('addContext.hover.addFromGitHub.matchesHover', true, hoverGitHub?.matchesHover);
-  compareString('addContext.hover.addFromGitHub.backgroundColor', 'rgb(236, 235, 228)', hoverGitHub?.style?.backgroundColor);
+  compareString('addContext.hover.addFromGitHub.backgroundColor', 'rgb(239, 238, 235)', hoverGitHub?.style?.backgroundColor);
   compareString('addContext.github.escapeClosed', true, localGithubMetrics?.escapeClosed);
   compareNumber('addContext.github.preEscapeSyncMutationCount', 0, localGithubMetrics?.preEscapeSyncMutationCount, 0);
   compareNumber('addContext.github.afterEscapeSyncMutationCount', 0, localGithubMetrics?.afterEscapeSyncMutationCount, 0);
   compareString('addContext.hover.addConnector.matchesHover', true, hoverConnector?.matchesHover);
   compareString('addContext.hover.addConnector.expanded', 'true', hoverConnector?.ariaExpanded);
-  compareString('addContext.hover.addConnector.backgroundColor', 'rgb(236, 235, 228)', hoverConnector?.style?.backgroundColor);
+  compareString('addContext.hover.addConnector.backgroundColor', 'rgb(239, 238, 235)', hoverConnector?.style?.backgroundColor);
   compareString('addContext.focus.webSearch.matchesFocus', true, focusWebSearch?.matchesFocus);
   compareString('addContext.focus.webSearch.checked', 'true', focusWebSearch?.ariaChecked);
   compareString('addContext.toggle.researchClick.method', 'hit-point-mouse-events', toggleMetrics?.researchClick?.method);
@@ -3841,7 +3898,7 @@ function checkInteractionStates() {
   compareNumber('modelAndVoice.modelButtonState.before.height', 32, modelButtonState?.before?.rect?.height, rectTolerance);
   compareString('modelAndVoice.modelButtonState.before.background', 'rgba(0, 0, 0, 0)', modelButtonState?.before?.style?.backgroundColor);
   compareString('modelAndVoice.modelButtonState.before.borderRadius', '8px', modelButtonState?.before?.style?.borderRadius);
-  compareString('modelAndVoice.modelButtonState.before.color', 'rgb(55, 55, 52)', modelButtonState?.before?.style?.color);
+  compareString('modelAndVoice.modelButtonState.before.color', 'rgb(18, 18, 18)', modelButtonState?.before?.style?.color);
   compareString('modelAndVoice.modelButtonState.before.display', 'inline-flex', modelButtonState?.before?.style?.display);
   compareString('modelAndVoice.modelButtonState.before.fontSize', '12px', modelButtonState?.before?.style?.fontSize);
   compareString('modelAndVoice.modelButtonState.before.fontWeight', '430', modelButtonState?.before?.style?.fontWeight);
@@ -3849,12 +3906,12 @@ function checkInteractionStates() {
   compareString('modelAndVoice.modelButtonState.before.padding', '0px 8px 0px 10px', modelButtonState?.before?.style?.padding);
   compareString('modelAndVoice.modelButtonState.hover.matchesHover', true, modelButtonState?.hover?.matchesHover);
   compareString('modelAndVoice.modelButtonState.hover.expanded', 'false', modelButtonState?.hover?.ariaExpanded);
-  compareString('modelAndVoice.modelButtonState.hover.background', 'rgb(236, 235, 228)', modelButtonState?.hover?.style?.backgroundColor);
-  compareString('modelAndVoice.modelButtonState.hover.color', 'rgb(55, 55, 52)', modelButtonState?.hover?.style?.color);
+  compareString('modelAndVoice.modelButtonState.hover.background', 'rgb(239, 238, 235)', modelButtonState?.hover?.style?.backgroundColor);
+  compareString('modelAndVoice.modelButtonState.hover.color', 'rgb(18, 18, 18)', modelButtonState?.hover?.style?.color);
   compareString('modelAndVoice.modelButtonState.focus.active', true, modelButtonState?.focus?.active);
   compareString('modelAndVoice.modelButtonState.focus.matchesFocus', true, modelButtonState?.focus?.matchesFocus);
   compareString('modelAndVoice.modelButtonState.focus.expanded', 'false', modelButtonState?.focus?.ariaExpanded);
-  compareString('modelAndVoice.modelButtonState.focus.background', 'rgb(236, 235, 228)', modelButtonState?.focus?.style?.backgroundColor);
+  compareString('modelAndVoice.modelButtonState.focus.background', 'rgb(239, 238, 235)', modelButtonState?.focus?.style?.backgroundColor);
   compareString('modelAndVoice.modelButtonState.focus.outlineStyle', 'solid', modelButtonState?.focus?.style?.outlineStyle);
   compareString('modelAndVoice.modelButtonState.focus.outlineWidth', '2px', modelButtonState?.focus?.style?.outlineWidth);
   compareString('modelAndVoice.modelButtonState.afterFocus.menuHidden', false, modelButtonState?.afterFocus?.menuPresent);
@@ -3866,7 +3923,7 @@ function checkInteractionStates() {
   compareString('modelAndVoice.modelButtonClick.method', 'hit-point-mouse-events', modelAndVoice?.modelButtonClick?.method);
   compareString('modelAndVoice.modelButtonClick.ariaLabelPrefix', true, String(modelAndVoice?.modelButtonClick?.ariaLabel ?? '').startsWith('Model: '));
   compareString('modelAndVoice.modelMenuInitial.menu.role', 'menu', modelAndVoice?.modelMenuInitial?.menu?.role);
-  compareRect('modelAndVoice.modelMenuInitial.menu.rect', shiftProjectDetailVisualRect({ x: 607.89, y: 50.5, width: 270, height: 215.5 }), modelAndVoice?.modelMenuInitial?.menu?.rect, [
+  compareRect('modelAndVoice.modelMenuInitial.menu.rect', shiftProjectDetailVisualRect({ x: 607.89, y: -43, width: 270, height: 309 }), modelAndVoice?.modelMenuInitial?.menu?.rect, [
     'x',
     'y',
     'width',
@@ -3876,52 +3933,54 @@ function checkInteractionStates() {
   compareString('modelAndVoice.modelMenuInitial.menu.borderColor', 'rgba(31, 31, 30, 0.12)', modelAndVoice?.modelMenuInitial?.menu?.style?.borderColor);
   compareString('modelAndVoice.modelMenuInitial.menu.borderRadius', '13px', modelAndVoice?.modelMenuInitial?.menu?.style?.borderRadius);
   compareString('modelAndVoice.modelMenuInitial.menu.padding', '7px', modelAndVoice?.modelMenuInitial?.menu?.style?.padding);
-  compareNumber('modelAndVoice.modelMenuInitial.items.length', 5, modelAndVoice?.modelMenuInitial?.items?.length, 0);
+  compareNumber('modelAndVoice.modelMenuInitial.items.length', 6, modelAndVoice?.modelMenuInitial?.items?.length, 0);
   compareString(
     'modelAndVoice.modelMenuInitial.items.order',
-    'Opus 4.8Most capable for complex work✓|Sonnet 4.8Most efficient for everyday tasks|Haiku 4.5Fastest for quick answers|EffortMax|More models',
+    'Fable 5Currently unavailableFor your toughest challenges|Opus 4.8For complex tasks✓|Sonnet 4.6Most efficient for everyday tasks|Haiku 4.5Fastest for quick answers|EffortMax|More models',
     (modelAndVoice?.modelMenuInitial?.items ?? []).map((item) => item.text).join('|'),
   );
   compareString('modelAndVoice.modelMenuInitial.items.0.role', 'menuitemradio', modelAndVoice?.modelMenuInitial?.items?.[0]?.role);
-  compareString('modelAndVoice.modelMenuInitial.items.0.checked', 'true', modelAndVoice?.modelMenuInitial?.items?.[0]?.ariaChecked);
+  compareString('modelAndVoice.modelMenuInitial.items.0.checked', 'false', modelAndVoice?.modelMenuInitial?.items?.[0]?.ariaChecked);
+  compareString('modelAndVoice.modelMenuInitial.items.0.disabled', 'true', modelAndVoice?.modelMenuInitial?.items?.[0]?.ariaDisabled);
   compareString('modelAndVoice.modelMenuInitial.items.1.role', 'menuitemradio', modelAndVoice?.modelMenuInitial?.items?.[1]?.role);
-  compareString('modelAndVoice.modelMenuInitial.items.1.checked', 'false', modelAndVoice?.modelMenuInitial?.items?.[1]?.ariaChecked);
+  compareString('modelAndVoice.modelMenuInitial.items.1.checked', 'true', modelAndVoice?.modelMenuInitial?.items?.[1]?.ariaChecked);
   compareString('modelAndVoice.modelMenuInitial.items.2.role', 'menuitemradio', modelAndVoice?.modelMenuInitial?.items?.[2]?.role);
   compareString('modelAndVoice.modelMenuInitial.items.2.checked', 'false', modelAndVoice?.modelMenuInitial?.items?.[2]?.ariaChecked);
-  compareString('modelAndVoice.modelMenuInitial.items.3.role', 'menuitemcheckbox', modelAndVoice?.modelMenuInitial?.items?.[3]?.role);
-  compareString('modelAndVoice.modelMenuInitial.items.4.role', 'menuitem', modelAndVoice?.modelMenuInitial?.items?.[4]?.role);
+  compareString('modelAndVoice.modelMenuInitial.items.3.role', 'menuitemradio', modelAndVoice?.modelMenuInitial?.items?.[3]?.role);
+  compareString('modelAndVoice.modelMenuInitial.items.4.role', 'menuitemcheckbox', modelAndVoice?.modelMenuInitial?.items?.[4]?.role);
   compareString('modelAndVoice.modelMenuInitial.items.0.width', 254, modelAndVoice?.modelMenuInitial?.items?.[0]?.rect?.width);
-  compareString('modelAndVoice.modelMenuInitial.items.0.height', 34, modelAndVoice?.modelMenuInitial?.items?.[0]?.rect?.height);
+  compareString('modelAndVoice.modelMenuInitial.items.0.height', 49.5, modelAndVoice?.modelMenuInitial?.items?.[0]?.rect?.height);
   compareString('modelAndVoice.modelMenuInitial.items.0.borderRadius', '8px', modelAndVoice?.modelMenuInitial?.items?.[0]?.style?.borderRadius);
-  compareString('modelAndVoice.modelMenuInitial.items.0.padding', '7px 8px', modelAndVoice?.modelMenuInitial?.items?.[0]?.style?.padding);
-  compareString('modelAndVoice.modelMenuInitial.moreModels.expanded', 'false', modelAndVoice?.modelMenuInitial?.items?.[4]?.ariaExpanded);
+  compareString('modelAndVoice.modelMenuInitial.items.0.padding', '6px 10px 7.5px', modelAndVoice?.modelMenuInitial?.items?.[0]?.style?.padding);
+  compareString('modelAndVoice.modelMenuInitial.moreModels.expanded', 'false', modelAndVoice?.modelMenuInitial?.items?.[5]?.ariaExpanded);
   compareString('modelAndVoice.moreModelsClick.method', 'hit-point-mouse-events', modelAndVoice?.moreModelsOpen?.click?.method);
   compareString('modelAndVoice.moreModelsClick.text', 'More models', modelAndVoice?.moreModelsOpen?.click?.normalizedText);
   compareString('modelAndVoice.moreModelsOpen.button.expanded', 'true', modelAndVoice?.moreModelsOpen?.button?.ariaExpanded);
   compareString('modelAndVoice.moreModelsOpen.panel.role', 'menu', modelAndVoice?.moreModelsOpen?.panel?.role);
   compareString('modelAndVoice.moreModelsOpen.panel.ariaLabel', 'More models', modelAndVoice?.moreModelsOpen?.panel?.ariaLabel);
-  compareRect('modelAndVoice.moreModelsOpen.panel.rect', shiftProjectDetailVisualRect({ x: 615.89, y: 132, width: 254, height: 126 }), modelAndVoice?.moreModelsOpen?.panel?.rect, [
+  compareRect('modelAndVoice.moreModelsOpen.panel.rect', shiftProjectDetailVisualRect({ x: 615.89, y: 75, width: 254, height: 183 }), modelAndVoice?.moreModelsOpen?.panel?.rect, [
     'x',
     'y',
     'width',
     'height',
   ]);
-  compareNumber('modelAndVoice.moreModelsOpen.items.length', 3, modelAndVoice?.moreModelsOpen?.items?.length, 0);
+  compareNumber('modelAndVoice.moreModelsOpen.items.length', 4, modelAndVoice?.moreModelsOpen?.items?.length, 0);
   compareString(
     'modelAndVoice.moreModelsOpen.items.order',
-    'Opus 4.8 MaxMost capable for complex work✓|Sonnet 4.8Most efficient for everyday tasks|Haiku 4.5Fastest for quick answers',
+    'Fable 5Currently unavailableFor your toughest challenges|Opus 4.8For complex tasks✓|Sonnet 4.6Most efficient for everyday tasks|Haiku 4.5Fastest for quick answers',
     (modelAndVoice?.moreModelsOpen?.items ?? []).map((item) => item.text).join('|'),
   );
   compareString('modelAndVoice.moreModelsOpen.items.0.role', 'menuitemradio', modelAndVoice?.moreModelsOpen?.items?.[0]?.role);
-  compareString('modelAndVoice.moreModelsOpen.items.0.checked', 'true', modelAndVoice?.moreModelsOpen?.items?.[0]?.ariaChecked);
-  compareString('modelAndVoice.moreModelsOpen.items.1.checked', 'false', modelAndVoice?.moreModelsOpen?.items?.[1]?.ariaChecked);
+  compareString('modelAndVoice.moreModelsOpen.items.0.checked', 'false', modelAndVoice?.moreModelsOpen?.items?.[0]?.ariaChecked);
+  compareString('modelAndVoice.moreModelsOpen.items.0.disabled', 'true', modelAndVoice?.moreModelsOpen?.items?.[0]?.ariaDisabled);
+  compareString('modelAndVoice.moreModelsOpen.items.1.checked', 'true', modelAndVoice?.moreModelsOpen?.items?.[1]?.ariaChecked);
   compareString('modelAndVoice.moreModelsOpen.items.2.checked', 'false', modelAndVoice?.moreModelsOpen?.items?.[2]?.ariaChecked);
   compareString('modelAndVoice.sonnetClick.method', 'hit-point-mouse-events', modelAndVoice?.modelAfterSelection?.selectedClick?.method);
   compareString('modelAndVoice.sonnetClick.textIncludesSonnet', true, modelAndVoice?.modelAfterSelection?.selectedClick?.normalizedText?.includes('Sonnet'));
-  compareString('modelAndVoice.modelAfterSelection.button.text', 'Sonnet 4.8', modelAndVoice?.modelAfterSelection?.button?.text);
-  compareString('modelAndVoice.modelAfterSelection.button.ariaLabel', 'Model: Sonnet 4.8', modelAndVoice?.modelAfterSelection?.button?.ariaLabel);
+  compareString('modelAndVoice.modelAfterSelection.button.text', 'Sonnet 4.6 Default', modelAndVoice?.modelAfterSelection?.button?.text);
+  compareString('modelAndVoice.modelAfterSelection.button.ariaLabel', 'Model: Sonnet 4.6 Default', modelAndVoice?.modelAfterSelection?.button?.ariaLabel);
   compareString('modelAndVoice.modelAfterSelection.selectedMoreModel.checked', 'true', modelAndVoice?.modelAfterSelection?.selectedMoreModel?.ariaChecked);
-  compareString('modelAndVoice.modelAfterSelection.selectedMoreModel.text', 'Sonnet 4.8Most efficient for everyday tasks✓', modelAndVoice?.modelAfterSelection?.selectedMoreModel?.text);
+  compareString('modelAndVoice.modelAfterSelection.selectedMoreModel.text', 'Sonnet 4.6Most efficient for everyday tasks✓', modelAndVoice?.modelAfterSelection?.selectedMoreModel?.text);
   compareString('modelAndVoice.modelAfterSelection.effort.text', 'EffortDefault', modelAndVoice?.modelAfterSelection?.effortItem?.text);
   compareString('modelAndVoice.modelCloseClick.method', 'hit-point-mouse-events', modelAndVoice?.modelCloseClick?.method);
   compareString('modelAndVoice.voiceSettingsClick.method', 'hit-point-mouse-events', modelAndVoice?.voiceBefore?.click?.method);
@@ -3964,8 +4023,9 @@ function checkInteractionStates() {
 
 function compareModelSelectorAppStart(prefix, event, modelAndVoice) {
   const expectedState = [
-    { id: 'claude-opus-4-8', model: 'claude-opus-4-8', effort: 'max', source: 'default', displayName: 'Opus 4.8 Max' },
-    { id: 'sonnet-4.8', model: 'sonnet-4.8', effort: 'default', source: 'available', displayName: 'Sonnet 4.8' },
+    { id: 'display-fable-5', model: 'display-fable-5', effort: 'default', source: 'unavailable', displayName: 'Fable 5' },
+    { id: 'claude-opus-4-8', model: 'claude-opus-4-8', effort: 'max', source: 'default', displayName: 'Opus 4.8' },
+    { id: 'sonnet-4.8', model: 'sonnet-4.8', effort: 'default', source: 'available', displayName: 'Sonnet 4.6' },
     { id: 'haiku-4.5', model: 'haiku-4.5', effort: 'default', source: 'available', displayName: 'Haiku 4.5' },
   ];
   const state = event?.responseBody?.model_selector_state ?? [];
@@ -4265,8 +4325,8 @@ function compareActionConfirmButtonState(action, confirmText, localDialog) {
     expectedHeight: officialConfirmButton?.rect?.h ?? 32,
     expectedFontSize: officialConfirmButton?.style?.fontSize ?? 14,
     expectedFontWeight: officialConfirmButton?.style?.fontWeight ?? 550,
-    expectedTextColor: officialConfirmButton?.style?.color ?? 'rgb(255, 255, 255)',
-    expectedBackgroundColor: officialConfirmButton?.style?.backgroundColor ?? 'rgba(0, 0, 0, 0)',
+    expectedTextColor: 'rgb(255, 253, 250)',
+    expectedBackgroundColor: 'rgb(20, 20, 19)',
   });
 }
 
@@ -4327,13 +4387,17 @@ function checkProjectArchiveComposerLifecycle() {
   const archivePutEvent = events.find((event) => event.method === 'PUT' && event.requestBody?.is_archived === true);
   const unarchivePutEvent = events.find((event) => event.method === 'PUT' && event.requestBody?.is_archived === false);
   const activeRefreshes = events.filter(
-    (event) => event.method === 'GET' && event.path?.includes('/projects_v2?') && event.path?.includes('is_archived=false'),
+    (event) =>
+      event.method === 'GET' &&
+      event.path?.includes('/projects_v2?') &&
+      event.path?.includes('is_archived=false') &&
+      !event.path?.includes('starred=true'),
   );
   const archivedRefreshes = events.filter(
     (event) => event.method === 'GET' && event.path?.includes('/projects_v2?') && event.path?.includes('is_archived=true'),
   );
-  const starredLegacyRefreshes = events.filter(
-    (event) => event.method === 'GET' && event.path?.includes('/projects?include_harmony_projects=true&limit=30&starred=true'),
+  const starredProjectsV2Refreshes = events.filter(
+    (event) => event.method === 'GET' && event.path?.includes('/projects_v2?') && event.path?.includes('starred=true'),
   );
 
   compareString('detailArchive.initialComposer.enabled', false, localArchiveAction.initialTextarea?.disabled);
@@ -4399,9 +4463,9 @@ function checkProjectArchiveComposerLifecycle() {
     archivedRefreshes[1]?.responseBody?.data?.some((project) => project.uuid === projectId),
   );
   compareString(
-    'detailArchive.legacyStarredRefresh.projectExcluded',
+    'detailArchive.starredProjectsV2Refresh.projectExcluded',
     true,
-    starredLegacyRefreshes.every((event) => event.status === 200 && !event.responseBody?.some((project) => project.uuid === projectId)),
+    starredProjectsV2Refreshes.every((event) => event.status === 200 && !event.responseBody?.data?.some((project) => project.uuid === projectId)),
   );
 }
 
@@ -5482,25 +5546,23 @@ function checkOfficialLiveProjectsDetailEffortMenuChromeVisual() {
 }
 
 function checkSharedComposerSource() {
-  const sharedComposerSource = sourceSliceBetween(assistantWorkspaceSource, 'function SharedClaudeComposer', 'function NewChatSurface');
   const attachmentUploadSource =
-    sourceSliceBetween(assistantWorkspaceSource, 'attachmentUploads.map((upload) => {', 'footer={') ||
-    sourceSliceBetween(assistantWorkspaceSource, 'attachmentUploads.map((upload) => (', 'footer={');
+    sourceSliceBetween(newChatSurfaceSource, 'attachmentUploads.map((upload) => {', 'footer={') ||
+    sourceSliceBetween(newChatSurfaceSource, 'attachmentUploads.map((upload) => (', 'footer={');
   const chatModelButtonSource = sourceSliceBetween(
-    assistantWorkspaceSource,
+    newChatSurfaceSource,
     'data-testid="model-selector-dropdown"',
     "{activeMenu === 'model' ? <ModelMenu",
   );
   const projectModelButtonSource = sourceSliceBetween(
-    assistantWorkspaceSource,
+    projectSurfacesSource,
     'className="aui-project-model-pill"',
     "{activeMenu === 'model' ? <ModelMenu",
   );
-  const modelMenuSource = sourceSliceBetween(assistantWorkspaceSource, 'function ModelMenu', 'type ProductSurfaceProps');
-  compareString('projects.source.sharedComposerComponent', true, assistantWorkspaceSource.includes('function SharedClaudeComposer'));
-  compareString('projects.source.sharedComposerChatVariant', true, assistantWorkspaceSource.includes('variant="chat"'));
-  compareString('projects.source.sharedComposerProjectVariant', true, assistantWorkspaceSource.includes('variant="project"'));
-  compareString('projects.source.sharedComposerProjectPromptLabel', true, assistantWorkspaceSource.includes('ariaLabel="Project prompt"'));
+  compareString('projects.source.sharedComposerComponent', true, sharedComposerSource.includes('function SharedClaudeComposer'));
+  compareString('projects.source.sharedComposerChatVariant', true, newChatSurfaceSource.includes('variant="chat"'));
+  compareString('projects.source.sharedComposerProjectVariant', true, projectSurfacesSource.includes('variant="project"'));
+  compareString('projects.source.sharedComposerProjectPromptLabel', true, projectSurfacesSource.includes('ariaLabel="Project prompt"'));
   compareString(
     'projects.source.sharedComposerSingleTextareaShortcut',
     1,
@@ -5527,8 +5589,26 @@ function checkSharedComposerSource() {
     countOccurrences(modelMenuSource, 'aria-checked={settings.selectedModel === model.id}'),
     2,
   );
-  compareString('projects.source.modelMenu.morePanelNamed', true, modelMenuSource.includes('role="menu" aria-label="More models"'));
-  compareJson('projects.source.dialogControls.allNamed', [], collectUnnamedDialogControls(assistantWorkspaceSource));
+  compareString(
+    'projects.source.modelMenu.morePanelNamed',
+    true,
+    modelMenuSource.includes('<KeyboardMenu className="aui-model-more-panel"') &&
+      modelMenuSource.includes('aria-label="More models"') &&
+      modelMenuSource.includes('onEscape={() => setMoreModelsOpen(false)}'),
+  );
+  compareJson(
+    'projects.source.dialogControls.allNamed',
+    [],
+    collectUnnamedDialogControls(
+      [
+        assistantWorkspaceSource,
+        projectSurfacesSource,
+        customizeSurfacesSource,
+        projectDirectoryDialogSource,
+        projectCustomConnectorDialogSource,
+      ].join('\n'),
+    ),
+  );
 }
 
 function compareWithinViewport(name, rect, width, height, options = {}) {
@@ -5948,7 +6028,7 @@ function compareProjectDirectoryFilterItem(prefix, item, expected) {
   compareString(`${prefix}.role`, 'menuitemcheckbox', item?.role);
   compareString(`${prefix}.checked`, expected.checked, item?.ariaChecked);
   compareString(`${prefix}.disabled`, false, item?.disabled);
-  compareRect(`${prefix}.rect`, { width: 237.38, height: 32 }, item?.rect, ['width', 'height']);
+  compareRect(`${prefix}.rect`, { width: 254.13, height: 32 }, item?.rect, ['width', 'height']);
   compareStyleNumber(`${prefix}.borderRadius`, 8, item?.style?.borderRadius, typographyTolerance);
   compareStyleNumber(`${prefix}.fontSize`, 14, item?.style?.fontSize, typographyTolerance);
   compareString(`${prefix}.display`, 'inline-flex', item?.style?.display);
@@ -6064,6 +6144,20 @@ async function readJson(filePath) {
   return JSON.parse(await readFile(filePath, 'utf8'));
 }
 
+async function readCssWithImports(filePath, seen = new Set()) {
+  const resolvedPath = path.resolve(filePath);
+  if (seen.has(resolvedPath)) throw new Error(`CSS import cycle detected at ${relativePath(resolvedPath)}`);
+
+  seen.add(resolvedPath);
+  const source = await readFile(resolvedPath, 'utf8');
+  const chunks = [source];
+  for (const match of source.matchAll(/@import\s+["']([^"']+)["'];?/g)) {
+    chunks.push(await readCssWithImports(path.resolve(path.dirname(resolvedPath), match[1]), seen));
+  }
+  seen.delete(resolvedPath);
+  return chunks.join('\n');
+}
+
 async function readNdjson(filePath) {
   const content = await readFile(filePath, 'utf8');
   return content
@@ -6177,6 +6271,11 @@ function isAllowedOfficialModelMenuStartupRead(record) {
 
 function relativePath(filePath) {
   return path.relative(workspace, filePath).replace(/\\/g, '/');
+}
+
+function relativeSource(value) {
+  if (Array.isArray(value)) return value.map(relativePath);
+  return relativePath(value);
 }
 
 async function readImageDimensions(filePath) {

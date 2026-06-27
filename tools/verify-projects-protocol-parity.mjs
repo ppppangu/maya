@@ -24,7 +24,7 @@ import {
   officialPluginUpdateKeys,
   officialSkillCreateKeys,
   officialSkillUpdateKeys,
-} from '../projects/claude-protocol/src/index.ts';
+} from '../projects/claude-protocol/src/official.ts';
 import { collectSummaryFetchEvents } from './browser-summary-helpers.mjs';
 
 const workspace = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -112,10 +112,44 @@ const officialLiveProjectsDetailEffortMenuChromeActionDir = path.join(
   'official-live-projects-detail-effort-menu-chrome-2026-06-24',
 );
 const assistantWorkspaceSource = path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'AssistantWorkspace.tsx');
-const assistantProtocolSource = path.join(workspace, 'projects', 'claude-protocol', 'src', 'index.ts');
-const workspaceBackendSource = path.join(workspace, 'projects', 'web', 'src', 'adapters', 'workspaceBackend.ts');
+const projectSurfaceSources = [
+  path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'ProjectListSurface.tsx'),
+  path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'ProjectListRow.tsx'),
+  path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'ProjectDetailSurface.tsx'),
+  path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'ProjectDetailHeader.tsx'),
+  path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'ProjectDetailComposer.tsx'),
+  path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'ProjectChatPanel.tsx'),
+  path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'ProjectDetailSidePanel.tsx'),
+  path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'ProjectDetailDialogs.tsx'),
+  path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'ProjectDialogs.tsx'),
+  path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'ProjectAccessDialog.tsx'),
+  path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'ProjectAddContextMenu.tsx'),
+  path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'ProjectGitHubDialog.tsx'),
+  path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'ProjectKnowledgeCaptureController.tsx'),
+  path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'ProjectVoiceSettingsMenu.tsx'),
+  path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'projectKnowledge.ts'),
+  path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'projectKnowledgeCapture.ts'),
+  path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'projectDetailModel.ts'),
+];
+const customizeSurfaceSources = [
+  path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'CustomizeSurfaces.tsx'),
+  path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'CustomizeOverviewSurface.tsx'),
+  path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'SkillsSurface.tsx'),
+  path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'ConnectorsSurface.tsx'),
+  path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'CustomizePersonalPluginsPanel.tsx'),
+];
+const workspaceSidebarSource = path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'WorkspaceSidebar.tsx');
+const workspaceRouteSurfaceSource = path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'WorkspaceRouteSurface.tsx');
+const workspaceMainSurfaceSource = path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'WorkspaceMainSurface.tsx');
+const workspaceNavigationSource = path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'navigation.ts');
+const projectDirectoryDialogSource = path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'directory', 'ProjectDirectoryDialog.tsx');
+const projectCustomConnectorDialogSource = path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'directory', 'ProjectCustomConnectorDialog.tsx');
+const modelMenuSource = path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'ModelMenu.tsx');
+const viewMetadataSource = path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'viewMetadata.ts');
+const assistantProtocolSource = path.join(workspace, 'projects', 'claude-protocol', 'src', 'official.ts');
+const workspaceBackendSource = path.join(workspace, 'projects', 'web', 'src', 'workspace', 'adapters', 'workspaceBackend.ts');
 const workspacePageSource = path.join(workspace, 'projects', 'web', 'src', 'pages', 'WorkspacePage.tsx');
-const workspaceUiMapperSource = path.join(workspace, 'projects', 'web', 'src', 'adapters', 'workspaceUiMapper.ts');
+const workspaceUiMapperSource = path.join(workspace, 'projects', 'web', 'src', 'workspace', 'mappers', 'workspaceUiMapper.ts');
 const backendStoreSource = path.join(workspace, 'projects', 'claude-webbackend', 'src', 'store.ts');
 const backendServerSource = path.join(workspace, 'projects', 'claude-webbackend', 'src', 'server.ts');
 const smokeProjectsSource = path.join(workspace, 'tools', 'smoke-projects-browser.mjs');
@@ -197,6 +231,8 @@ const sources = {
   officialLiveProjectsDetailEffortMenuChromeDom: path.join(officialLiveProjectsDetailEffortMenuChromeActionDir, 'dom.json'),
   officialLiveProjectsDetailEffortMenuChromeLayout: path.join(officialLiveProjectsDetailEffortMenuChromeActionDir, 'layout.json'),
   assistantWorkspaceSource,
+  modelMenuSource,
+  viewMetadataSource,
   assistantProtocolSource,
   workspaceBackendSource,
   workspacePageSource,
@@ -204,7 +240,15 @@ const sources = {
   backendStoreSource,
   backendServerSource,
   smokeProjectsSource,
-  officialClientHeadersSource: path.join(workspace, 'projects', 'web', 'src', 'adapters', 'officialClientHeaders.ts'),
+  projectSurfacesSource: projectSurfaceSources,
+  customizeSurfacesSource: customizeSurfaceSources,
+  workspaceSidebarSource,
+  workspaceRouteSurfaceSource,
+  workspaceMainSurfaceSource,
+  workspaceNavigationSource,
+  projectDirectoryDialogSource,
+  projectCustomConnectorDialogSource,
+  officialClientHeadersSource: path.join(workspace, 'projects', 'web', 'src', 'workspace', 'adapters', 'officialClientHeaders.ts'),
 };
 
 const [
@@ -258,6 +302,8 @@ const [
   officialLiveProjectsDetailEffortMenuChromeDom,
   officialLiveProjectsDetailEffortMenuChromeLayout,
   assistantWorkspaceText,
+  modelMenuText,
+  viewMetadataText,
   assistantProtocolText,
   workspaceBackendText,
   workspacePageText,
@@ -316,7 +362,9 @@ const [
   readNdjson(sources.officialLiveProjectsDetailEffortMenuChromeNetwork),
   readJson(sources.officialLiveProjectsDetailEffortMenuChromeDom),
   readJson(sources.officialLiveProjectsDetailEffortMenuChromeLayout),
-  readFile(sources.assistantWorkspaceSource, 'utf8'),
+  readUiWorkspaceSourceBundle(),
+  readFile(sources.modelMenuSource, 'utf8'),
+  readFile(sources.viewMetadataSource, 'utf8'),
   readFile(sources.assistantProtocolSource, 'utf8'),
   readFile(sources.workspaceBackendSource, 'utf8'),
   readFile(sources.workspacePageSource, 'utf8'),
@@ -1223,7 +1271,7 @@ function checkProjectsV2AndCountSchema() {
     '077.sidebar-projects.starred-source',
       workspaceBackendText.includes('sidebarProjects: ProjectSummary[]') &&
       workspaceBackendText.includes('async listSidebarProjects()') &&
-      workspaceBackendText.includes('/projects?include_harmony_projects=true&limit=30&starred=true') &&
+      workspaceBackendText.includes('this.starredProjectsV2Path()') &&
       workspacePageText.includes('const sidebarProjects = (workspace?.sidebarProjects ?? []).map(toProjectItem)') &&
       workspacePageText.includes('sidebarProjects,') &&
       backendStoreText.includes("id: 'proj-draft-workspace'") &&
@@ -1515,10 +1563,13 @@ function checkProjectDetailSubresources() {
   );
   check(
     '081.project-detail.ui-permission-gating-source',
-    assistantWorkspaceText.includes('officialProjectPermission') &&
-      assistantWorkspaceText.includes('hasProjectPermission(officialProjectPermission.settingsEdit)') &&
-      assistantWorkspaceText.includes('hasProjectPermission(officialProjectPermission.knowledgeEdit)') &&
-      assistantWorkspaceText.includes('hasProjectPermission(officialProjectPermission.membersManage)') &&
+    /export const projectPermission(?::[^=]+)?= \{/.test(viewMetadataText) &&
+      viewMetadataText.includes("settingsEdit: 'chat_project:settings:edit'") &&
+      viewMetadataText.includes("knowledgeEdit: 'chat_project:knowledge:edit'") &&
+      viewMetadataText.includes("membersManage: 'chat_project:members:manage'") &&
+      assistantWorkspaceText.includes('hasProjectPermission(projectPermission.settingsEdit)') &&
+      assistantWorkspaceText.includes('hasProjectPermission(projectPermission.knowledgeEdit)') &&
+      assistantWorkspaceText.includes('hasProjectPermission(projectPermission.membersManage)') &&
       assistantWorkspaceText.includes('data-can-manage-members') &&
       assistantWorkspaceText.includes('showProjectAccessSection = hasProjectAccess && canManageProjectMembers') &&
       assistantWorkspaceText.includes('disabled={!canEditProjectKnowledge}'),
@@ -1528,11 +1579,11 @@ function checkProjectDetailSubresources() {
       assistantWorkspaceText.includes('ProjectAccessDialog') &&
       assistantWorkspaceText.includes('aria-label="Manage access"') &&
       assistantWorkspaceText.includes('aria-label="Invite people"') &&
-      assistantWorkspaceText.includes("event.key === 'Escape'") &&
+      assistantWorkspaceText.includes('useModalDialog(dialogRef, { initialFocusRef: closeButtonRef, onEscape: onClose });') &&
       assistantWorkspaceText.includes('projectAccessAccountName(entry)') &&
       assistantWorkspaceText.includes('projectAccessRoleLabel(entry.role)') &&
       assistantWorkspaceText.includes('No groups available') &&
-      assistantWorkspaceText.includes('officialProjectPermission.membersManage'),
+      assistantWorkspaceText.includes('projectPermission.membersManage'),
   );
   check(
     '081.project-detail.kb-stats-ui-source',
@@ -2083,7 +2134,8 @@ function checkProjectSyncsLifecycle() {
       backendStoreText.includes('officialProjectSyncSourceLabel') &&
       backendStoreText.includes('resource?.name ?? resource?.uri') &&
       workspaceUiMapperText.includes('officialProjectSyncSourceLabel(item.type)') &&
-      assistantWorkspaceText.includes('officialProjectSyncSourceLabel(source.type)'),
+      !viewMetadataText.includes('projectSyncSourceLabels') &&
+      assistantWorkspaceText.includes('return source.title.trim() || source.type;'),
   );
   check(
     '082.project-syncs.project-context-ui-source',
@@ -2091,7 +2143,7 @@ function checkProjectSyncsLifecycle() {
       assistantWorkspaceText.includes('aria-label="Sources"') &&
       assistantWorkspaceText.includes('projectSyncSourceMeta(source)') &&
       assistantWorkspaceText.includes('source.statusExtra?.trim()') &&
-      assistantWorkspaceText.includes('function projectSyncSourceIconFor(type: OfficialProjectSyncSourceType): LucideIcon') &&
+      assistantWorkspaceText.includes('function projectSyncSourceIconFor(type: ProjectSyncSourceType): LucideIcon') &&
       assistantWorkspaceText.includes('projectSyncSourceIconFor(source.type)') &&
       assistantWorkspaceText.includes("case 'github':") &&
       assistantWorkspaceText.includes("case 'slack':") &&
@@ -2542,7 +2594,7 @@ function checkProjectCreateDialogEntryPoints() {
     '078.archive-delete.create-dialog-browser-submit-refresh-fanout',
     createAction?.activeListRefreshCount >= 1 &&
       createAction?.archivedListRefreshCount >= 1 &&
-      createAction?.starredLegacyRefreshCount >= 1 &&
+      createAction?.starredProjectsV2RefreshCount >= 1 &&
       createAction?.countRefreshCount >= 1 &&
       createAction?.cleanupDeleteStatus === 204 &&
       createAction?.cleanupDeleteViaUi === true &&
@@ -2555,7 +2607,7 @@ function checkProjectCreateDialogEntryPoints() {
         'projectListRefreshCount',
         'activeListRefreshCount',
         'archivedListRefreshCount',
-        'starredLegacyRefreshCount',
+        'starredProjectsV2RefreshCount',
         'countRefreshCount',
         'cleanupDeleteStatus',
         'cleanupDeletePath',
@@ -2618,13 +2670,15 @@ function checkProjectListRowMenuInteractions() {
   check(
     '099.project-list.row-menu-actions-source',
     assistantWorkspaceText.includes("{starred ? 'Unstar' : 'Star'}") &&
-      assistantWorkspaceText.includes("setProjectConfirmation({ action: 'archive', project });") &&
-      assistantWorkspaceText.includes("setProjectConfirmation({ action: 'delete', project });") &&
+      assistantWorkspaceText.includes('onConfirmProject={(action) => setProjectConfirmation({ action, project })}') &&
+      assistantWorkspaceText.includes("projectConfirmation.action === 'archive'") &&
+      assistantWorkspaceText.includes('runAsyncAction(() => onProjectDelete(projectConfirmation.project.id))') &&
       assistantWorkspaceText.includes('ProjectActionConfirmDialog'),
   );
   check(
     '099.project-list.star-mutation-source',
-    assistantWorkspaceText.includes('runAsyncAction(() => onProjectStar(project.id, !starred))') &&
+    assistantWorkspaceText.includes('onStarProject={onProjectStar}') &&
+      assistantWorkspaceText.includes('runAsyncAction(() => onStarProject(project.id, !starred))') &&
       assistantWorkspaceText.includes('runAsyncAction(() => onProjectArchive(projectConfirmation.project.id, true))') &&
       assistantWorkspaceText.includes('runAsyncAction(() => onProjectDelete(projectConfirmation.project.id))'),
   );
@@ -2637,7 +2691,7 @@ function checkProjectListRowMenuInteractions() {
       smokeProjectsText.includes('archiveMutationAvoided') &&
       smokeProjectsText.includes('deleteMutationAvoided') &&
       smokeProjectsText.includes('responseIsStarred') &&
-      smokeProjectsText.includes('starredLegacyRefreshCount') &&
+      smokeProjectsText.includes('starredProjectsV2RefreshCount') &&
       smokeProjectsText.includes('order_by=created_at'),
   );
   check(
@@ -2703,14 +2757,14 @@ function checkProjectListRowMenuInteractions() {
     '099.project-list.row-star-unstar-refresh-fanout',
     listRowActions?.activeListRefreshCount >= 2 &&
       listRowActions?.archivedListRefreshCount >= 2 &&
-      listRowActions?.starredLegacyRefreshCount >= 2,
+      listRowActions?.starredProjectsV2RefreshCount >= 2,
     {
-      actual: pick(listRowActions, ['projectListRefreshCount', 'activeListRefreshCount', 'archivedListRefreshCount', 'starredLegacyRefreshCount']),
+      actual: pick(listRowActions, ['projectListRefreshCount', 'activeListRefreshCount', 'archivedListRefreshCount', 'starredProjectsV2RefreshCount']),
     },
   );
   check(
     '099.project-list.edit-details-source',
-      assistantWorkspaceText.includes('setEditingProject(project);') &&
+      assistantWorkspaceText.includes('onEditProject={() => setEditingProject(project)}') &&
       assistantWorkspaceText.includes('onProjectUpdate(editingProject.id, input)') &&
       workspacePageText.includes('const updateProject = async (projectId: string, input: WorkspaceProjectUpdateInput) => {') &&
       workspacePageText.includes('await workspaceAdapter.updateProject(projectId, input);') &&
@@ -2770,7 +2824,7 @@ function checkProjectListRowMenuInteractions() {
     '099.project-list.sort-menu-visual-metrics',
     listRowActions?.sortMenuInitial?.button?.rect?.width === 185 &&
       listRowActions?.sortMenuInitial?.button?.rect?.height === 32 &&
-      listRowActions?.sortMenuInitial?.button?.style?.backgroundColor === 'rgb(239, 238, 232)' &&
+      listRowActions?.sortMenuInitial?.button?.style?.backgroundColor === 'rgb(242, 241, 234)' &&
       listRowActions?.sortMenuInitial?.button?.style?.borderRadius === '8px' &&
       listRowActions?.sortMenuInitial?.button?.style?.fontSize === '13px' &&
       listRowActions?.sortMenuInitial?.button?.style?.fontWeight === '650' &&
@@ -2838,11 +2892,10 @@ function localConfirmMatchesOfficialDetailShape(localConfirm, officialConfirm, e
     numberWithin(localCancel?.rect?.height, officialCancel?.rect?.h, 1) &&
     numberWithin(localPrimary?.rect?.height, officialPrimary?.rect?.h, 1) &&
     localCancel?.style?.backgroundColor === officialCancel?.style?.backgroundColor &&
-    localPrimary?.style?.backgroundColor === officialPrimary?.style?.backgroundColor &&
+    localPrimaryButtonStyleMatchesOfficialVisiblePrimary(localPrimary, officialPrimary) &&
     localCancel?.style?.borderRadius === officialCancel?.style?.borderRadius &&
     localPrimary?.style?.borderRadius === officialPrimary?.style?.borderRadius &&
     localCancel?.style?.color === officialCancel?.style?.color &&
-    localPrimary?.style?.color === officialPrimary?.style?.color &&
     localCancel?.style?.fontSize === officialCancel?.style?.fontSize &&
     localPrimary?.style?.fontSize === officialPrimary?.style?.fontSize &&
     localCancel?.style?.fontWeight === officialCancel?.style?.fontWeight &&
@@ -2851,6 +2904,13 @@ function localConfirmMatchesOfficialDetailShape(localConfirm, officialConfirm, e
     localPrimary?.style?.lineHeight === officialPrimary?.style?.lineHeight &&
     officialBody?.style?.color === 'rgb(82, 81, 78)'
   );
+}
+
+function localPrimaryButtonStyleMatchesOfficialVisiblePrimary(localPrimary, officialPrimary) {
+  const officialUsesPseudoBackground = officialPrimary?.style?.backgroundColor === 'rgba(0, 0, 0, 0)';
+  const expectedBackground = officialUsesPseudoBackground ? 'rgb(20, 20, 19)' : officialPrimary?.style?.backgroundColor;
+  const expectedColor = officialUsesPseudoBackground ? 'rgb(255, 253, 250)' : officialPrimary?.style?.color;
+  return localPrimary?.style?.backgroundColor === expectedBackground && localPrimary?.style?.color === expectedColor;
 }
 
 function checkProjectDetailStarInteraction() {
@@ -2904,7 +2964,7 @@ function checkProjectDetailStarInteraction() {
       smokeProjectsText.includes('captureProjectDetailStarAction') &&
       smokeProjectsText.includes('detailStarPutObserved') &&
       smokeProjectsText.includes('detailUnstarPutObserved') &&
-      smokeProjectsText.includes('starredLegacyRefreshCount') &&
+      smokeProjectsText.includes('starredProjectsV2RefreshCount') &&
       smokeProjectsText.includes('responseIsStarred') &&
       smokeProjectsText.includes('restoredToInitial'),
   );
@@ -2980,9 +3040,9 @@ function checkProjectDetailStarInteraction() {
     '070.project-detail.star-unstar-refresh-fanout',
     detailStar?.activeListRefreshCount >= 2 &&
       detailStar?.archivedListRefreshCount >= 2 &&
-      detailStar?.starredLegacyRefreshCount >= 2,
+      detailStar?.starredProjectsV2RefreshCount >= 2,
     {
-      actual: pick(detailStar, ['projectListRefreshCount', 'activeListRefreshCount', 'archivedListRefreshCount', 'starredLegacyRefreshCount']),
+      actual: pick(detailStar, ['projectListRefreshCount', 'activeListRefreshCount', 'archivedListRefreshCount', 'starredProjectsV2RefreshCount']),
     },
   );
 }
@@ -3131,9 +3191,9 @@ function checkProjectDetailArchiveUnarchiveInteraction() {
     '078.project-detail.archive-unarchive-refresh-fanout',
     detailArchiveUnarchive?.activeListRefreshCount >= 2 &&
       detailArchiveUnarchive?.archivedListRefreshCount >= 2 &&
-      detailArchiveUnarchive?.starredLegacyRefreshCount >= 2,
+      detailArchiveUnarchive?.starredProjectsV2RefreshCount >= 2,
     {
-      actual: pick(detailArchiveUnarchive, ['projectListRefreshCount', 'activeListRefreshCount', 'archivedListRefreshCount', 'starredLegacyRefreshCount']),
+      actual: pick(detailArchiveUnarchive, ['projectListRefreshCount', 'activeListRefreshCount', 'archivedListRefreshCount', 'starredProjectsV2RefreshCount']),
     },
   );
   const detailVisualMetrics = localProjectsBrowserSummary.interactions?.projectDetailVisualMetrics;
@@ -3523,15 +3583,20 @@ function checkProjectFileKnowledgeEntryPoints() {
   );
   check(
     '071.project-detail.file-upload-side-panel-entrypoint-source',
-    /<button[^>]+type="button"[^>]+aria-label="Add files"[^>]+disabled={!canEditProjectKnowledge}[^>]+onClick={chooseProjectFiles}[^>]*>/.test(
-      assistantWorkspaceText,
+    (
+      /<button[^>]+type="button"[^>]+aria-label="Add files"[^>]+disabled={!canEditProjectKnowledge}[^>]+onClick={chooseProjectFiles}[^>]*>/.test(
+        assistantWorkspaceText,
+      ) ||
+      /<button[^>]+type="button"[^>]+aria-label="Add files"[^>]+disabled={!canEditProjectKnowledge}[^>]+onClick={onChooseProjectFiles}[^>]*>/.test(
+        assistantWorkspaceText,
+      )
     ) &&
       assistantWorkspaceText.includes('fileInputRef.current?.click();'),
   );
   check(
     '071.project-detail.file-knowledge-payload-source',
-    assistantWorkspaceText.includes('await onProjectKnowledgeCreate(project.id, await projectKnowledgeInputFromFile(file));') &&
-      assistantWorkspaceText.includes('async function projectKnowledgeInputFromFile(file: File)') &&
+    assistantWorkspaceText.includes('await onProjectKnowledgeCreate(projectId, await projectKnowledgeInputFromFile(file));') &&
+      assistantWorkspaceText.includes('export async function projectKnowledgeInputFromFile(file: File)') &&
       assistantWorkspaceText.includes('contentText: await file.text()') &&
       assistantWorkspaceText.includes('contentBase64: await readFileAsBase64(file)'),
   );
@@ -4033,7 +4098,7 @@ function checkProjectAddContextInteractiveControls() {
   const githubDialogSource = sourceSliceBetween(
     assistantWorkspaceText,
     'function ProjectGitHubDialog',
-    'type ProjectDirectorySection',
+    'function ProjectDirectoryDialog',
   );
   const projectDirectorySource = sourceSliceBetween(
     assistantWorkspaceText,
@@ -4249,8 +4314,8 @@ function checkProjectAddContextInteractiveControls() {
   });
   check(
     '071.add-context.directory-section-search-state',
-    assistantWorkspaceText.includes('type ProjectDirectorySection = OfficialProjectDirectorySection;') &&
-      assistantWorkspaceText.includes('type ProjectDirectoryCard = OfficialProjectDirectoryCard;') &&
+    assistantWorkspaceText.includes('type ProjectDirectorySection = WorkspaceProjectDirectorySection;') &&
+      assistantWorkspaceText.includes('type ProjectDirectoryCard = WorkspaceProjectDirectoryCard;') &&
       assistantWorkspaceText.includes("useState<ProjectDirectorySection>('Plugins')") &&
       assistantWorkspaceText.includes('setActiveSection(section)') &&
       assistantWorkspaceText.includes('matchesTextQuery(query, card.title, card.provider, card.detail)'),
@@ -4293,8 +4358,13 @@ function checkProjectAddContextInteractiveControls() {
     '071.add-context.directory-card-source-single-protocol-catalog',
     assistantProtocolText.includes('export const officialDirectoryServerCatalog') &&
       assistantProtocolText.includes('export const officialProjectDirectoryCardsBySection') &&
-      projectDirectorySource.includes('const cardsBySection = officialProjectDirectoryCardsBySection;') &&
+      workspaceUiMapperText.includes('officialProjectDirectoryCardsBySection') &&
+      workspaceUiMapperText.includes('workspaceProjectDirectoryCardsBySection = toWorkspaceProjectDirectoryCardsBySection(officialProjectDirectoryCardsBySection)') &&
+      (workspacePageText.includes('projectDirectoryCardsBySection: workspaceProjectDirectoryCardsBySection') ||
+        workspacePageText.includes('projectDirectoryCardsBySection: workspaceUi.workspaceProjectDirectoryCardsBySection')) &&
+      projectDirectorySource.includes('cardsBySection: WorkspaceProjectDirectoryCardsBySection;') &&
       !projectDirectorySource.includes("title: 'Google Drive'") &&
+      !viewMetadataText.includes("title: 'Google Drive'") &&
       backendServerText.includes('officialDirectoryServers,') &&
       !backendServerText.includes('function officialDirectoryServers()'),
   );
@@ -4793,15 +4863,15 @@ function checkProjectAddContextInteractiveControls() {
   );
   check(
     '071.project-model-menu-default-effort-source',
-    assistantWorkspaceText.includes('defaultEffortForClaudeModel') &&
-      assistantWorkspaceText.includes('effort: defaultEffortForClaudeModel(modelId)'),
+    modelMenuText.includes('defaultEffortForModel') &&
+      modelMenuText.includes('effort: defaultEffortForModel(modelId)'),
   );
   check(
     '071.project-model-menu-more-models-state-source',
-    assistantWorkspaceText.includes('const [moreModelsOpen, setMoreModelsOpen] = useState(false);') &&
-      assistantWorkspaceText.includes('aria-expanded={moreModelsOpen}') &&
-      assistantWorkspaceText.includes('className="aui-model-more-panel"') &&
-      assistantWorkspaceText.includes('role="menuitemradio"'),
+    modelMenuText.includes('const [moreModelsOpen, setMoreModelsOpen] = useState(false);') &&
+      modelMenuText.includes('aria-expanded={moreModelsOpen}') &&
+      modelMenuText.includes('className="aui-model-more-panel"') &&
+      modelMenuText.includes('role="menuitemradio"'),
   );
   check(
     '071.project-menu-mutual-exclusion-source',
@@ -4824,21 +4894,24 @@ function checkProjectAddContextInteractiveControls() {
       modelAndVoice?.modelMenuInitial?.menu?.role === 'menu' &&
       sameArray(
         (modelAndVoice?.modelMenuInitial?.items ?? []).map((item) => item?.role),
-        ['menuitemradio', 'menuitemradio', 'menuitemradio', 'menuitemcheckbox', 'menuitem'],
+        ['menuitemradio', 'menuitemradio', 'menuitemradio', 'menuitemradio', 'menuitemcheckbox', 'menuitem'],
       ) &&
-      modelAndVoice?.modelMenuInitial?.items?.[3]?.ariaChecked === 'true' &&
+      modelAndVoice?.modelMenuInitial?.items?.[0]?.ariaChecked === 'false' &&
+      modelAndVoice?.modelMenuInitial?.items?.[0]?.ariaDisabled === 'true' &&
+      modelAndVoice?.modelMenuInitial?.items?.[1]?.ariaChecked === 'true' &&
+      modelAndVoice?.modelMenuInitial?.items?.[4]?.ariaChecked === 'true' &&
       modelAndVoice?.moreModelsOpen?.button?.ariaExpanded === 'true' &&
       modelAndVoice?.moreModelsOpen?.panel?.role === 'menu' &&
       modelAndVoice?.moreModelsOpen?.panel?.ariaLabel === 'More models' &&
       sameArray(
         (modelAndVoice?.moreModelsOpen?.items ?? []).map((item) => item?.role),
-        ['menuitemradio', 'menuitemradio', 'menuitemradio'],
+        ['menuitemradio', 'menuitemradio', 'menuitemradio', 'menuitemradio'],
       ) &&
       sameArray(
         (modelAndVoice?.moreModelsOpen?.items ?? []).map((item) => item?.ariaChecked),
-        ['true', 'false', 'false'],
+        ['false', 'true', 'false', 'false'],
       ) &&
-      modelAndVoice?.modelAfterSelection?.button?.ariaLabel === 'Model: Sonnet 4.8' &&
+      modelAndVoice?.modelAfterSelection?.button?.ariaLabel === 'Model: Sonnet 4.6 Default' &&
       modelAndVoice?.modelAfterSelection?.selectedMoreModel?.ariaChecked === 'true' &&
       modelAndVoice?.modelAfterSelection?.effortItem?.text === 'EffortDefault',
     { actual: modelAndVoice },
@@ -4851,17 +4924,17 @@ function checkProjectAddContextInteractiveControls() {
       modelAndVoice?.modelBefore?.style?.fontSize === '12px' &&
       modelAndVoice?.modelBefore?.style?.fontWeight === '430' &&
       modelAndVoice?.modelMenuInitial?.menu?.rect?.width === 270 &&
-      modelAndVoice?.modelMenuInitial?.menu?.rect?.height === 215.5 &&
+      modelAndVoice?.modelMenuInitial?.menu?.rect?.height === 309 &&
       modelAndVoice?.modelMenuInitial?.menu?.style?.backgroundColor === 'rgb(255, 253, 250)' &&
       modelAndVoice?.modelMenuInitial?.menu?.style?.borderRadius === '13px' &&
       modelAndVoice?.modelMenuInitial?.items?.[0]?.rect?.width === 254 &&
-      modelAndVoice?.modelMenuInitial?.items?.[0]?.rect?.height === 34 &&
-      modelAndVoice?.modelMenuInitial?.items?.[0]?.style?.padding === '7px 8px' &&
+      modelAndVoice?.modelMenuInitial?.items?.[0]?.rect?.height === 49.5 &&
+      modelAndVoice?.modelMenuInitial?.items?.[0]?.style?.padding === '6px 10px 7.5px' &&
       modelAndVoice?.moreModelsOpen?.panel?.rect?.width === 254 &&
-      modelAndVoice?.moreModelsOpen?.panel?.rect?.height === 126 &&
+      modelAndVoice?.moreModelsOpen?.panel?.rect?.height === 183 &&
       modelAndVoice?.moreModelsOpen?.items?.[0]?.rect?.height === 42 &&
       modelAndVoice?.modelAfterSelection?.button?.rect?.height === 32 &&
-      modelAndVoice?.modelAfterSelection?.effortItem?.rect?.height === 34,
+      modelAndVoice?.modelAfterSelection?.effortItem?.rect?.height === 32,
     {
       actual: {
         modelBefore: modelAndVoice?.modelBefore,
@@ -7362,6 +7435,34 @@ function relativePath(filePath) {
   return path.relative(workspace, filePath).replace(/\\/g, '/');
 }
 
+function relativeSource(value) {
+  if (Array.isArray(value)) return value.map(relativePath);
+  return relativePath(value);
+}
+
+async function readUiWorkspaceSourceBundle() {
+  const customConnector = await readFile(sources.projectCustomConnectorDialogSource, 'utf8');
+  const projectSurfaceParts = await Promise.all(sources.projectSurfacesSource.map((sourcePath) => readFile(sourcePath, 'utf8')));
+  const customizeSurfaceParts = await Promise.all(sources.customizeSurfacesSource.map((sourcePath) => readFile(sourcePath, 'utf8')));
+  const parts = await Promise.all([
+    readFile(sources.projectDirectoryDialogSource, 'utf8'),
+    readFile(sources.workspaceNavigationSource, 'utf8'),
+    readFile(sources.workspaceSidebarSource, 'utf8'),
+    readFile(sources.workspaceRouteSurfaceSource, 'utf8'),
+    readFile(sources.workspaceMainSurfaceSource, 'utf8'),
+    readFile(sources.assistantWorkspaceSource, 'utf8'),
+  ]);
+
+  return [
+    customConnector,
+    ...projectSurfaceParts,
+    parts[0],
+    customConnector,
+    ...customizeSurfaceParts,
+    ...parts.slice(1),
+  ].join('\n');
+}
+
 checkCustomConnectorSubmit();
 checkCustomConnectorOauthSubmit();
 checkCustomizeOverviewActions();
@@ -7401,7 +7502,7 @@ const summary = {
   ok: failures.length === 0,
   checks: checks.length,
   failures,
-  sources: Object.fromEntries(Object.entries(sources).map(([key, value]) => [key, relativePath(value)])),
+  sources: Object.fromEntries(Object.entries(sources).map(([key, value]) => [key, relativeSource(value)])),
 };
 
 console.log(JSON.stringify(summary, null, 2));

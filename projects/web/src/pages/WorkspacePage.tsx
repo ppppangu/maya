@@ -42,9 +42,7 @@ import {
   workspaceSidebarPreferenceFromBoolean,
   workspaceSidebarPreferenceStorageKey,
 } from '@maya/assistant-ui/routes';
-import { HttpChatBackendAdapter } from '../adapters/chatBackend';
 import {
-  HttpWorkspaceBackendAdapter,
   type AttachmentDownloadPayload,
   type AttachmentSummary,
   type ArtifactDownloadPayload,
@@ -56,37 +54,23 @@ import {
   type DataExportPayload,
   type ProjectKnowledgeStatsSummary,
   type ProjectKnowledgeSummary,
-  type ProjectOrderBy,
   type ProjectSummary,
   type SharedChatSummary,
   type PluginSummary,
   type SkillSummary,
   type StoredMessage,
   type WorkspaceSnapshot,
-} from '../adapters/workspaceBackend';
-import {
-  chatClientContext,
-  githubSyncCreateRequestFromUrl,
-  isConnectorStatus,
-  isPluginStatus,
-  isSkillStatus,
-  mergeWorkspaceStreamMetadata,
-  projectDirectoryConnectorSyncCreateRequest,
-  renderingModeForRoute,
-  toBackendSettingsActionId,
-  toBackendSettingsState,
-  toProjectAccessSummary,
-  toProjectSyncSourceItem,
-  toWorkspaceProjectAccess,
-  toSettingsSummary,
-  toWorkspaceMessage,
-  toWorkspaceSettingsActionReceipt,
-  workspaceDefaultModels,
-  workspaceDefaultSessionCapabilities,
-  workspaceDefaultSettingsState,
-  workspaceStreamDeltaText,
-  workspaceStreamHasMetadata,
-} from '../adapters/workspaceUiMapper';
+  useWorkspaceRuntimeController,
+  workspaceRuntimeUi,
+  type WorkspaceProjectDetailBundle,
+} from '../workspace/controllers/workspaceRuntimeController';
+import { createWorkspaceSendCommand } from '../workspace/runtime/commands';
+import { latestAssistantLeafMessageId, latestAssistantLeafMessageIdFromStored } from '../workspace/runtime/messageSelectors';
+import { nextWorkspaceReadbackVersion, isCurrentWorkspaceReadbackVersion } from '../workspace/runtime/readback';
+import { isWorkspaceAbortError } from '../workspace/runtime/requests';
+import { conversationIdFromPath, incognitoFromLocationPath, projectIdFromLocationPath, projectOrderByFromSortMode } from '../workspace/runtime/routeSelectors';
+import { createWorkspaceSendLifecycle } from '../workspace/runtime/sendLifecycle';
+import { reduceWorkspaceStreamMessage } from '../workspace/runtime/streamReducer';
 import { readLocalStorage, writeLocalStorage } from '../utils/browserStorage';
 
 interface WorkspacePageProps {
@@ -108,27 +92,23 @@ const maxAttachmentBytes = 5 * 1024 * 1024;
 const projectSyncInProgressStates = new Set(['created', 'pending', 'updating']);
 
 type AttachmentUploadSource = File | AttachmentInput;
-type ActiveSendState = {
-  id: string;
-  controller: AbortController;
-  assistantMessageId: string;
-};
 type RefreshWorkspaceOptions = {
   isCurrent?: () => boolean;
   updateLoading?: boolean;
 };
 
 export function WorkspacePage({ route, locationPath, onRouteChange }: WorkspacePageProps) {
-  const chatAdapter = useMemo(() => new HttpChatBackendAdapter(), []);
-  const workspaceAdapter = useMemo(() => new HttpWorkspaceBackendAdapter(), []);
+  const { chatAdapter, workspaceAdapter, ui: workspaceUi } = useWorkspaceRuntimeController();
   const uploadSourcesRef = useRef(new Map<string, AttachmentUploadSource>());
   const uploadControllersRef = useRef(new Map<string, AbortController>());
-  const activeSendRef = useRef<ActiveSendState | null>(null);
-  const latestSendIdRef = useRef<string | null>(null);
+  const sendLifecycleRef = useRef(createWorkspaceSendLifecycle());
   const chatDetailPrefetchKeyRef = useRef('');
   const projectDetailPrefetchKeyRef = useRef('');
   const projectsRoutePrefetchKeyRef = useRef<string | null>(null);
   const projectsRouteListKeyRef = useRef<string | null>(null);
+  const projectsRouteListSeqRef = useRef(0);
+  const workspaceRefreshSeqRef = useRef(0);
+  const conversationReadbackSeqRef = useRef(0);
   const customizeRoutePrefetchKeyRef = useRef<string | null>(null);
   const customizeView = customizeViewFromPath(locationPath);
   const initialProjectId = projectIdFromLocationPath(`${window.location.pathname}${window.location.search}`);
@@ -164,33 +144,14 @@ export function WorkspacePage({ route, locationPath, onRouteChange }: WorkspaceP
   const isIncognito = route === 'new' && incognitoFromLocationPath(locationPath);
   const previousIncognitoRef = useRef(isIncognito);
 
-  const isLatestSend = useCallback((sendId: string) => latestSendIdRef.current === sendId, []);
-
   const invalidateCompletedSend = useCallback(() => {
-    if (!activeSendRef.current) {
-      latestSendIdRef.current = null;
-      setIsSending(false);
-    }
-  }, []);
-
-  const finishActiveSend = useCallback((sendId: string) => {
-    if (activeSendRef.current?.id === sendId) {
-      activeSendRef.current = null;
-    }
-
-    if (latestSendIdRef.current === sendId) {
+    if (sendLifecycleRef.current.invalidateCompletedSend()) {
       setIsSending(false);
     }
   }, []);
 
   const cancelActiveSend = useCallback((releaseSending = true, markCancelled = false) => {
-    const activeSend = activeSendRef.current;
-    if (activeSend && !activeSend.controller.signal.aborted) {
-      activeSend.controller.abort();
-    }
-
-    activeSendRef.current = null;
-    latestSendIdRef.current = null;
+    const activeSend = sendLifecycleRef.current.cancelActiveSend();
 
     if (markCancelled && activeSend) {
       setMessages((current) =>
@@ -200,7 +161,7 @@ export function WorkspacePage({ route, locationPath, onRouteChange }: WorkspaceP
                 ...message,
                 content: message.content || 'Request cancelled.',
                 status: 'error',
-                errorCode: 'backend_error',
+                errorCode: 'backendError',
                 recoverable: true,
               }
             : message,
@@ -212,7 +173,8 @@ export function WorkspacePage({ route, locationPath, onRouteChange }: WorkspaceP
   }, []);
 
   const interruptSendForNavigation = useCallback(() => {
-    if (activeSendRef.current) {
+    conversationReadbackSeqRef.current = nextWorkspaceReadbackVersion(conversationReadbackSeqRef.current);
+    if (sendLifecycleRef.current.hasActiveSend()) {
       cancelActiveSend(true, true);
     } else {
       invalidateCompletedSend();
@@ -223,23 +185,27 @@ export function WorkspacePage({ route, locationPath, onRouteChange }: WorkspaceP
 
   const refreshWorkspace = useCallback(async (options: RefreshWorkspaceOptions = {}) => {
     const isCurrent = options.isCurrent ?? (() => true);
+    const requestSeq = nextWorkspaceReadbackVersion(workspaceRefreshSeqRef.current);
+    workspaceRefreshSeqRef.current = requestSeq;
+    const isLatestRefresh = () => isCurrentWorkspaceReadbackVersion(workspaceRefreshSeqRef.current, requestSeq) && isCurrent();
     const updateLoading = options.updateLoading ?? true;
     if (updateLoading) setIsWorkspaceLoading(true);
 
     try {
       const snapshot = await workspaceAdapter.snapshot(fullWorkspaceSearchQuery, fullWorkspaceProjectOrderBy);
-      if (!isCurrent()) return;
+      if (!isLatestRefresh()) return;
       setWorkspace(snapshot);
       setWorkspaceError(undefined);
     } catch (error) {
-      if (!isCurrent()) return;
+      if (!isLatestRefresh()) return;
       setWorkspaceError(error instanceof Error ? error.message : 'Workspace request failed.');
     } finally {
-      if (isCurrent() && updateLoading) setIsWorkspaceLoading(false);
+      if (isLatestRefresh() && updateLoading) setIsWorkspaceLoading(false);
     }
   }, [fullWorkspaceProjectOrderBy, fullWorkspaceSearchQuery, workspaceAdapter]);
 
   const resetNewChatState = (nextProjectId?: string) => {
+    conversationReadbackSeqRef.current = nextWorkspaceReadbackVersion(conversationReadbackSeqRef.current);
     cancelActiveSend();
     setConversationId(undefined);
     setCurrentLeafMessageId(undefined);
@@ -386,27 +352,6 @@ export function WorkspacePage({ route, locationPath, onRouteChange }: WorkspaceP
   }, [customizeView, route, workspaceAdapter]);
 
   useEffect(() => {
-    if (route !== 'code') return;
-
-    let active = true;
-    void workspaceAdapter
-      .getCodeRoute()
-      .then((snapshot) => {
-        if (!active) return;
-        setCodeRouteSnapshot(snapshot);
-        setWorkspaceError(undefined);
-      })
-      .catch((error) => {
-        if (!active) return;
-        setWorkspaceError(error instanceof Error ? error.message : 'Code route request failed.');
-      });
-
-    return () => {
-      active = false;
-    };
-  }, [route, workspaceAdapter]);
-
-  useEffect(() => {
     if (!settingsModalOpen) return;
 
     void workspaceAdapter.prefetchSettingsSection(settingsModalSection).catch(() => {
@@ -440,18 +385,25 @@ export function WorkspacePage({ route, locationPath, onRouteChange }: WorkspaceP
 
     let active = true;
 
-    void workspaceAdapter.getConversation(pathConversationId).then((detail) => {
-      if (!active) return;
-      setConversationId(detail.id);
-      setCurrentLeafMessageId(detail.currentLeafMessageId ?? latestAssistantLeafMessageIdFromStored(detail.messages));
-      setActiveProjectId(detail.projectId);
-      setMessages(detail.messages.map(toWorkspaceMessage));
-    });
+    void workspaceAdapter
+      .getConversation(pathConversationId)
+      .then((detail) => {
+        if (!active) return;
+        setConversationId(detail.id);
+        setCurrentLeafMessageId(detail.currentLeafMessageId ?? latestAssistantLeafMessageIdFromStored(detail.messages));
+        setActiveProjectId(detail.projectId);
+        setMessages(detail.messages.map(workspaceUi.toWorkspaceMessage));
+        setWorkspaceError(undefined);
+      })
+      .catch((error) => {
+        if (!active) return;
+        setWorkspaceError(error instanceof Error ? error.message : 'Conversation request failed.');
+      });
 
     return () => {
       active = false;
     };
-  }, [conversationId, route, workspace?.artifacts, workspaceAdapter]);
+  }, [conversationId, route, workspace?.artifacts, workspaceAdapter, workspaceUi]);
 
   useEffect(() => {
     const nextProjectId = projectIdFromLocationPath(locationPath);
@@ -543,48 +495,54 @@ export function WorkspacePage({ route, locationPath, onRouteChange }: WorkspaceP
     if (projectsRouteListKeyRef.current === listKey) return;
 
     projectsRouteListKeyRef.current = listKey;
+    const requestSeq = nextWorkspaceReadbackVersion(projectsRouteListSeqRef.current);
+    projectsRouteListSeqRef.current = requestSeq;
+    let active = true;
     void workspaceAdapter
       .listProjects(query, 'active', orderBy)
       .then((projects) => {
+        if (!active || !isCurrentWorkspaceReadbackVersion(projectsRouteListSeqRef.current, requestSeq) || projectsRouteListKeyRef.current !== listKey) return;
         setWorkspace((current) => (current ? { ...current, projects } : current));
         setWorkspaceError(undefined);
       })
       .catch((error) => {
+        if (!active || !isCurrentWorkspaceReadbackVersion(projectsRouteListSeqRef.current, requestSeq) || projectsRouteListKeyRef.current !== listKey) return;
         setWorkspaceError(error instanceof Error ? error.message : 'Projects request failed.');
       });
+    return () => {
+      active = false;
+    };
   }, [activeProjectId, projectSortMode, route, searchQuery, workspace, workspaceAdapter]);
 
   const sendMessage = async () => {
     const prompt = composerValue.trim();
     if (!prompt) return;
     if (attachmentUploads.some((upload) => upload.status === 'uploading')) return;
-    if (activeSendRef.current) {
+    if (sendLifecycleRef.current.hasActiveSend()) {
       cancelActiveSend(true, true);
     } else if (isSending) {
       return;
     }
 
     const attachmentsAtSend = pendingAttachments;
-    const sendId = createRequestId();
-    const sendController = new AbortController();
     const privacySnapshot = {
       dataTrainingEnabled: settings.dataTrainingEnabled,
-      retentionDays: settings.dataRetentionDays ?? workspaceDefaultSettingsState.dataRetentionDays,
+      retentionDays: settings.dataRetentionDays ?? workspaceUi.workspaceDefaultSettingsState.dataRetentionDays,
       attachmentCount: attachmentsAtSend.length,
       submittedAt: new Date().toISOString(),
     };
     const parentMessageId = conversationId ? currentLeafMessageId ?? latestAssistantLeafMessageId(messages) : undefined;
+    const localMessageStamp = Date.now();
+    const assistantId = `assistant-${localMessageStamp}`;
+    const sendRun = sendLifecycleRef.current.beginSend({ assistantMessageId: assistantId });
     const userMessage: WorkspaceMessage = {
-      id: `user-${Date.now()}`,
+      id: `user-${localMessageStamp}`,
       role: 'user',
       content: prompt,
       status: 'complete',
       attachments: attachmentsAtSend,
       privacy: privacySnapshot,
     };
-    const assistantId = `assistant-${Date.now()}`;
-    latestSendIdRef.current = sendId;
-    activeSendRef.current = { id: sendId, controller: sendController, assistantMessageId: assistantId };
 
     setMessages((current) => [
       ...current,
@@ -598,10 +556,19 @@ export function WorkspacePage({ route, locationPath, onRouteChange }: WorkspaceP
     const incognitoAtSend = isIncognito;
     const projectIdAtSend = incognitoAtSend ? undefined : activeProjectId;
     const routeAtSend = incognitoAtSend ? 'new' : route;
+    const sendCommand = createWorkspaceSendCommand({
+      requestId: sendRun.requestId,
+      prompt,
+      conversationId,
+      parentMessageId,
+      currentLeafMessageId: parentMessageId,
+      projectId: projectIdAtSend,
+      isTemporary: incognitoAtSend,
+      route: routeAtSend,
+      createdAt: privacySnapshot.submittedAt,
+    });
     let routedNewConversation = false;
     let streamAssistantMessageId: string | undefined;
-    let streamCompleted = false;
-    let streamHadError = false;
     let pendingStreamFrame: number | undefined;
     let pendingAssistantPatch: ((message: WorkspaceMessage) => WorkspaceMessage) | undefined;
     const flushAssistantPatch = () => {
@@ -613,7 +580,7 @@ export function WorkspacePage({ route, locationPath, onRouteChange }: WorkspaceP
       const patch = pendingAssistantPatch;
       pendingAssistantPatch = undefined;
       if (!patch) return;
-      if (!isLatestSend(sendId)) return;
+      if (!sendRun.isCurrent()) return;
 
       setMessages((current) => current.map((message) => (message.id === assistantId ? patch(message) : message)));
     };
@@ -624,7 +591,7 @@ export function WorkspacePage({ route, locationPath, onRouteChange }: WorkspaceP
 
       pendingStreamFrame = window.requestAnimationFrame(() => {
         pendingStreamFrame = undefined;
-        if (!isLatestSend(sendId)) {
+        if (!sendRun.isCurrent()) {
           pendingAssistantPatch = undefined;
           return;
         }
@@ -632,55 +599,55 @@ export function WorkspacePage({ route, locationPath, onRouteChange }: WorkspaceP
       });
     };
     const finalizeCompletedSend = async (completedConversationId?: string) => {
-      if (!completedConversationId || !isLatestSend(sendId)) return;
+      if (!completedConversationId || !sendRun.isCurrent()) return;
 
       try {
         await workspaceAdapter.prefetchPostCompletion(completedConversationId, { projectId: projectIdAtSend }).catch(() => {
           // Post-completion fan-out mirrors official refresh requests; final transcript state is still read from conversation detail.
         });
-        if (!isLatestSend(sendId)) return;
+        if (!sendRun.isCurrent()) return;
 
         if (isStartingConversation) {
           await workspaceAdapter
             .createConversationTitle(completedConversationId, {
-              messageContent: prompt,
+              messageContent: sendCommand.prompt,
               recentTitles: (workspace?.conversations ?? []).slice(0, 20).map((conversation) => conversation.title),
             })
             .catch(() => undefined);
         }
-        if (!isLatestSend(sendId)) return;
+        if (!sendRun.isCurrent()) return;
 
         const eventualDetail = await workspaceAdapter.getConversation(completedConversationId, 'eventual').catch((error) => {
-          if (isLatestSend(sendId)) {
+          if (sendRun.isCurrent()) {
             setWorkspaceError(error instanceof Error ? error.message : 'Conversation readback failed.');
           }
           return undefined;
         });
-        if (!isLatestSend(sendId)) return;
+        if (!sendRun.isCurrent()) return;
         if (eventualDetail) {
           setActiveProjectId(incognitoAtSend ? undefined : eventualDetail.projectId);
           setCurrentLeafMessageId(eventualDetail.currentLeafMessageId ?? latestAssistantLeafMessageIdFromStored(eventualDetail.messages));
-          setMessages(eventualDetail.messages.map(toWorkspaceMessage));
+          setMessages(eventualDetail.messages.map(workspaceUi.toWorkspaceMessage));
         }
 
         const strongDetail = eventualDetail
           ? await workspaceAdapter.getConversation(completedConversationId, 'strong').catch(() => undefined)
           : undefined;
-        if (!isLatestSend(sendId)) return;
+        if (!sendRun.isCurrent()) return;
         if (strongDetail) {
           setActiveProjectId(incognitoAtSend ? undefined : strongDetail.projectId);
           setCurrentLeafMessageId(strongDetail.currentLeafMessageId ?? latestAssistantLeafMessageIdFromStored(strongDetail.messages));
-          setMessages(strongDetail.messages.map(toWorkspaceMessage));
+          setMessages(strongDetail.messages.map(workspaceUi.toWorkspaceMessage));
         }
 
         if (isStartingConversation && !routedNewConversation && !incognitoAtSend) {
           onRouteChange('chats', `/chat/${encodeURIComponent(completedConversationId)}`);
         }
 
-        if (!isLatestSend(sendId)) return;
-        await refreshWorkspace({ isCurrent: () => isLatestSend(sendId), updateLoading: false });
+        if (!sendRun.isCurrent()) return;
+        await refreshWorkspace({ isCurrent: sendRun.isCurrent, updateLoading: false });
       } catch (error) {
-        if (isLatestSend(sendId)) {
+        if (sendRun.isCurrent()) {
           setWorkspaceError(error instanceof Error ? error.message : 'Workspace refresh failed.');
         }
       }
@@ -689,22 +656,23 @@ export function WorkspacePage({ route, locationPath, onRouteChange }: WorkspaceP
     try {
       for await (const chunk of chatAdapter.sendMessage(
         {
-          conversationId,
-          parentMessageId,
-          currentLeafMessageId: parentMessageId,
-          isTemporary: incognitoAtSend,
-          projectId: projectIdAtSend,
+          conversationId: sendCommand.conversationId,
+          parentMessageId: sendCommand.parentMessageId,
+          currentLeafMessageId: sendCommand.currentLeafMessageId,
+          isTemporary: sendCommand.isTemporary,
+          projectId: sendCommand.projectId,
           model: settings.selectedModel,
-          prompt,
-          client: chatClientContext(routeAtSend, projectIdAtSend),
+          prompt: sendCommand.prompt,
+          client: workspaceUi.chatClientContext(routeAtSend, projectIdAtSend),
           request: {
-            id: sendId,
-            createdAt: privacySnapshot.submittedAt,
+            id: sendCommand.requestId,
+            assistantMessageId: sendRun.assistantTurnMessageId,
+            createdAt: sendCommand.createdAt,
             source: 'composer',
-            ...(parentMessageId ? { parentMessageId, currentLeafMessageId: parentMessageId } : {}),
+            ...(sendCommand.parentMessageId ? { parentMessageId: sendCommand.parentMessageId, currentLeafMessageId: sendCommand.currentLeafMessageId } : {}),
           },
           rendering: {
-            mode: renderingModeForRoute(routeAtSend),
+            mode: workspaceUi.renderingModeForRoute(routeAtSend),
             responseFormat: 'markdown',
             artifacts:
               incognitoAtSend || (routeAtSend !== 'code' && routeAtSend !== 'design' && settings.artifactsEnabled)
@@ -719,9 +687,9 @@ export function WorkspacePage({ route, locationPath, onRouteChange }: WorkspaceP
             privacy: privacySnapshot,
           },
         },
-        { signal: sendController.signal },
+        { signal: sendRun.signal },
       )) {
-        if (!isLatestSend(sendId)) break;
+        if (!sendRun.isCurrent()) break;
 
         if (chunk.type === 'message_start' && chunk.messageId) {
           streamAssistantMessageId = chunk.messageId;
@@ -739,91 +707,126 @@ export function WorkspacePage({ route, locationPath, onRouteChange }: WorkspaceP
           }
         }
 
-        const deltaText = workspaceStreamDeltaText(chunk);
+        const deltaText = workspaceUi.workspaceStreamDeltaText(chunk);
 
         if (chunk.type === 'content_block_delta' && deltaText) {
-          enqueueAssistantPatch((message) => ({
-            ...mergeWorkspaceStreamMetadata(message, chunk),
-            content: message.content + deltaText,
-            status: 'streaming',
-          }));
-        } else if (workspaceStreamHasMetadata(chunk)) {
-          enqueueAssistantPatch((message) => mergeWorkspaceStreamMetadata(message, chunk));
+          enqueueAssistantPatch((message) =>
+            reduceWorkspaceStreamMessage(
+              message,
+              { type: 'delta', text: deltaText, metadata: chunk },
+              { mergeMetadata: workspaceUi.mergeWorkspaceStreamMetadata },
+            ),
+          );
+        } else if (workspaceUi.workspaceStreamHasMetadata(chunk)) {
+          enqueueAssistantPatch((message) =>
+            reduceWorkspaceStreamMessage(message, { type: 'metadata', metadata: chunk }, { mergeMetadata: workspaceUi.mergeWorkspaceStreamMetadata }),
+          );
         }
 
         if (chunk.type === 'message_stop') {
+          const terminalClaim = sendRun.claimTerminal('message_stop');
+          if (!terminalClaim.accepted) break;
           flushAssistantPatch();
           if (streamAssistantMessageId) {
             setCurrentLeafMessageId(streamAssistantMessageId);
           }
           setMessages((current) =>
             current.map((message) =>
-              message.id === assistantId ? { ...mergeWorkspaceStreamMetadata(message, chunk), status: 'complete' } : message,
+              message.id === assistantId
+                ? reduceWorkspaceStreamMessage(message, { type: 'message_stop', metadata: chunk }, { mergeMetadata: workspaceUi.mergeWorkspaceStreamMetadata })
+                : message,
             ),
           );
+          break;
         }
 
         if (chunk.type === 'error') {
-          streamHadError = true;
+          const terminalClaim = sendRun.claimTerminal('error');
+          if (!terminalClaim.accepted) break;
           flushAssistantPatch();
           setMessages((current) =>
             current.map((message) =>
               message.id === assistantId
-                ? {
-                    ...mergeWorkspaceStreamMetadata(message, chunk),
-                    content: chunk.error ?? 'Backend stream failed.',
-                    status: 'error',
-                    errorCode: chunk.code,
-                    retryAfterMs: chunk.retryAfterMs,
-                    recoverable: chunk.recoverable,
-                  }
+                ? reduceWorkspaceStreamMessage(
+                    message,
+                    {
+                      type: 'error',
+                      error: chunk.error,
+                      code: chunk.code,
+                      retryAfterMs: chunk.retryAfterMs,
+                      recoverable: chunk.recoverable,
+                      metadata: chunk,
+                    },
+                    { mergeMetadata: workspaceUi.mergeWorkspaceStreamMetadata },
+                  )
                 : message,
             ),
           );
+          break;
         }
       }
-      streamCompleted = true;
     } catch (error) {
-      if (sendController.signal.aborted || isAbortError(error) || !isLatestSend(sendId)) return;
+      if (sendRun.isAbortError(error)) return;
 
       flushAssistantPatch();
       setMessages((current) =>
         current.map((message) =>
           message.id === assistantId
-            ? {
-                ...message,
-                content: error instanceof Error ? error.message : 'Backend stream failed.',
-                status: 'error',
-                errorCode: 'backend_error',
+            ? reduceWorkspaceStreamMessage(message, {
+                type: 'error',
+                error: error instanceof Error ? error.message : 'Backend stream failed.',
+                code: 'backendError',
                 recoverable: true,
-              }
+              })
             : message,
         ),
       );
     } finally {
       flushAssistantPatch();
-      if (isLatestSend(sendId)) {
+      if (!sendRun.sawTerminal() && sendRun.isCurrent() && !sendRun.signal.aborted) {
+        setMessages((current) =>
+          current.map((message) =>
+            message.id === assistantId && message.status === 'streaming'
+              ? reduceWorkspaceStreamMessage(message, {
+                  type: 'incomplete',
+                  fallbackContent: 'Backend stream ended before completion.',
+                })
+              : message,
+          ),
+        );
+      }
+      if (sendRun.isCurrent()) {
         setPendingAttachments([]);
       }
-      finishActiveSend(sendId);
+      if (sendRun.finish()) setIsSending(false);
     }
 
-    if (streamCompleted && !streamHadError && isLatestSend(sendId)) {
+    if (sendRun.terminalType() === 'message_stop' && sendRun.isCurrent()) {
       void finalizeCompletedSend(nextConversationId);
     }
   };
 
   const selectConversation = async (nextConversationId: string) => {
     interruptSendForNavigation();
-    const detail = await workspaceAdapter.getConversation(nextConversationId);
-    setConversationId(nextConversationId);
-    setCurrentLeafMessageId(detail.currentLeafMessageId ?? latestAssistantLeafMessageIdFromStored(detail.messages));
-    setActiveProjectId(detail.projectId);
-    setMessages(detail.messages.map(toWorkspaceMessage));
-    setComposerValue('');
-    setPendingAttachments([]);
-    setActiveMenu(null);
-    onRouteChange('chats', `/chat/${encodeURIComponent(nextConversationId)}`);
+    const requestSeq = nextWorkspaceReadbackVersion(conversationReadbackSeqRef.current);
+    conversationReadbackSeqRef.current = requestSeq;
+    const isLatestConversationReadback = () => isCurrentWorkspaceReadbackVersion(conversationReadbackSeqRef.current, requestSeq);
+    try {
+      const detail = await workspaceAdapter.getConversation(nextConversationId);
+      if (!isLatestConversationReadback()) return;
+      setConversationId(nextConversationId);
+      setCurrentLeafMessageId(detail.currentLeafMessageId ?? latestAssistantLeafMessageIdFromStored(detail.messages));
+      setActiveProjectId(detail.projectId);
+      setMessages(detail.messages.map(workspaceUi.toWorkspaceMessage));
+      setComposerValue('');
+      setPendingAttachments([]);
+      setActiveMenu(null);
+      setWorkspaceError(undefined);
+      onRouteChange('chats', `/chat/${encodeURIComponent(nextConversationId)}`);
+    } catch (error) {
+      if (!isLatestConversationReadback()) return;
+      setWorkspaceError(error instanceof Error ? error.message : 'Conversation request failed.');
+    }
   };
 
   const updateMessageMetadata = async (
@@ -834,7 +837,7 @@ export function WorkspacePage({ route, locationPath, onRouteChange }: WorkspaceP
 
     const message = await workspaceAdapter.updateMessage(conversationId, messageId, update);
     setMessages((current) =>
-      current.map((item) => (item.id === message.id ? toWorkspaceMessage(message) : item)),
+      current.map((item) => (item.id === message.id ? workspaceUi.toWorkspaceMessage(message) : item)),
     );
   };
 
@@ -912,7 +915,7 @@ export function WorkspacePage({ route, locationPath, onRouteChange }: WorkspaceP
   };
 
   const importProjectGitHubUrl = async (projectId: string, url: string) => {
-    const request = githubSyncCreateRequestFromUrl(url);
+    const request = workspaceUi.githubSyncCreateRequestFromUrl(url);
     await workspaceAdapter.createProjectSyncSource(projectId, request);
     const detail = await workspaceAdapter.getProjectDetail(projectId);
     setWorkspace((current) => (current ? mergeProjectDetailBundle(current, detail) : current));
@@ -921,7 +924,7 @@ export function WorkspacePage({ route, locationPath, onRouteChange }: WorkspaceP
   };
 
   const createProjectDirectoryConnectorSync = async (projectId: string, input: WorkspaceProjectDirectoryConnectorCreateInput) => {
-    const request = projectDirectoryConnectorSyncCreateRequest(input);
+    const request = workspaceUi.projectDirectoryConnectorSyncCreateRequest(input);
     if (!request) return;
 
     await workspaceAdapter.createProjectSyncSource(projectId, request);
@@ -1354,7 +1357,7 @@ export function WorkspacePage({ route, locationPath, onRouteChange }: WorkspaceP
 
   const saveSettings = async (nextSettings: WorkspaceSettingsSummary) => {
     try {
-      const settings = await workspaceAdapter.updateSettings(toBackendSettingsState(nextSettings, workspace?.session.settings ?? workspaceDefaultSettingsState));
+      const settings = await workspaceAdapter.updateSettings(workspaceUi.toBackendSettingsState(nextSettings, workspace?.session.settings ?? workspaceUi.workspaceDefaultSettingsState));
       setWorkspace((current) =>
         current
           ? {
@@ -1399,7 +1402,7 @@ export function WorkspacePage({ route, locationPath, onRouteChange }: WorkspaceP
   };
 
   const performSettingsAction = async (action: WorkspaceSettingsActionId) => {
-    return toWorkspaceSettingsActionReceipt(await workspaceAdapter.performSettingsAction(toBackendSettingsActionId(action)));
+    return workspaceUi.toWorkspaceSettingsActionReceipt(await workspaceAdapter.performSettingsAction(workspaceUi.toBackendSettingsActionId(action)));
   };
 
   const downloadAttachment = async (attachmentId: string) => {
@@ -1412,7 +1415,7 @@ export function WorkspacePage({ route, locationPath, onRouteChange }: WorkspaceP
   };
 
   const updateConnectorStatus = async (connectorId: string, status: string) => {
-    if (!isConnectorStatus(status)) return;
+    if (!workspaceUi.isConnectorStatus(status)) return;
 
     try {
       const connector = await workspaceAdapter.updateConnector(connectorId, { status });
@@ -1442,7 +1445,7 @@ export function WorkspacePage({ route, locationPath, onRouteChange }: WorkspaceP
           : current,
       );
       setWorkspaceError(undefined);
-      return connector;
+      return workspaceUi.toWorkspaceConnector(connector);
     } catch (error) {
       const message = error instanceof Error ? error.message : 'Connector request failed.';
       setWorkspaceError(message);
@@ -1471,7 +1474,7 @@ export function WorkspacePage({ route, locationPath, onRouteChange }: WorkspaceP
   };
 
   const updateSkillStatus = async (skillId: string, status: string) => {
-    if (!isSkillStatus(status)) return;
+    if (!workspaceUi.isSkillStatus(status)) return;
 
     try {
       const skill = await workspaceAdapter.updateSkill(skillId, { status });
@@ -1510,7 +1513,7 @@ export function WorkspacePage({ route, locationPath, onRouteChange }: WorkspaceP
   };
 
   const updatePluginStatus = async (pluginId: string, status: string) => {
-    if (!isPluginStatus(status)) return;
+    if (!workspaceUi.isPluginStatus(status)) return;
 
     try {
       const plugin = await workspaceAdapter.updatePlugin(pluginId, { status });
@@ -1574,19 +1577,47 @@ export function WorkspacePage({ route, locationPath, onRouteChange }: WorkspaceP
   const projectConversations = (workspace?.projectConversations ?? []).map((conversation) => toConversationItem(conversation, projectNameById));
   const projectKnowledge = (workspace?.projectKnowledge ?? []).map(toProjectKnowledgeItem);
   const projectKnowledgeStats = (workspace?.projectKnowledgeStats ?? []).map(toWorkspaceProjectKnowledgeStats);
-  const projectSyncSources = (workspace?.projectSyncSources ?? []).map(toProjectSyncSourceItem);
-  const projectAccess = (workspace?.projectAccess ?? []).map(toWorkspaceProjectAccess);
+  const projectSyncSources = (workspace?.projectSyncSources ?? []).map(workspaceUi.toProjectSyncSourceItem);
+  const projectAccess = (workspace?.projectAccess ?? []).map(workspaceUi.toWorkspaceProjectAccess);
   const artifacts = (workspace?.artifacts ?? []).map(toArtifactItem);
-  const connectors = workspace?.connectors ?? [];
+  const connectors = (workspace?.connectors ?? []).map(workspaceUi.toWorkspaceConnector);
   const skills = (workspace?.skills ?? []).map(toSkillItem);
   const plugins = (workspace?.plugins ?? []).map(toPluginItem);
   const sharedChats = (workspace?.sharedChats ?? []).map(toWorkspaceSharedChat);
-  const settings = toSettingsSummary(workspace?.session.settings ?? workspaceDefaultSettingsState);
-  const models = workspace?.session.models ?? workspaceDefaultModels;
+  const settings = workspaceUi.toSettingsSummary(workspace?.session.settings ?? workspaceUi.workspaceDefaultSettingsState);
+  const models = workspace?.session.models ?? workspaceUi.workspaceDefaultModels;
   const accountSessions = workspace?.session.accountSessions ?? [];
-  const capabilities = workspace?.session.capabilities ?? workspaceDefaultSessionCapabilities;
+  const capabilities = workspace?.session.capabilities ?? workspaceUi.workspaceDefaultSessionCapabilities;
+  const workspaceReady = Boolean(workspace && !isWorkspaceLoading);
+  const codeRouteEnabled = workspaceRouteEnabledByCapabilities('code', capabilities);
   const codeRepositories = codeRouteSnapshot?.repositories ?? defaultCodeRepositories();
   const codeBranches = codeRouteSnapshot?.branches ?? defaultCodeBranches(codeRepositories);
+
+  useEffect(() => {
+    if (route !== 'code') return;
+    if (!workspaceReady) return;
+    if (!codeRouteEnabled) {
+      setCodeRouteSnapshot(undefined);
+      return;
+    }
+
+    let active = true;
+    void workspaceAdapter
+      .getCodeRoute()
+      .then((snapshot) => {
+        if (!active) return;
+        setCodeRouteSnapshot(snapshot);
+        setWorkspaceError(undefined);
+      })
+      .catch((error) => {
+        if (!active) return;
+        setWorkspaceError(error instanceof Error ? error.message : 'Code route request failed.');
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [codeRouteEnabled, route, workspaceAdapter, workspaceReady]);
 
   useEffect(() => {
     if (!workspace || isWorkspaceLoading) return;
@@ -1662,6 +1693,7 @@ export function WorkspacePage({ route, locationPath, onRouteChange }: WorkspaceP
         projectKnowledgeStats,
         projectSyncSources,
         projectAccess,
+        projectDirectoryCardsBySection: workspaceUi.workspaceProjectDirectoryCardsBySection,
         projectSortMode,
         codeRepositories,
         codeBranches,
@@ -1798,7 +1830,6 @@ function mergeWorkspaceItems(primary: WorkspaceListItem[], secondary: WorkspaceL
   return [...byId.values()];
 }
 
-type WorkspaceProjectDetailBundle = Awaited<ReturnType<HttpWorkspaceBackendAdapter['getProjectDetail']>>;
 
 function mergeProjectDetailBundle(current: WorkspaceSnapshot, detail: WorkspaceProjectDetailBundle): WorkspaceSnapshot {
   const projectId = detail.project.id;
@@ -1824,7 +1855,7 @@ function mergeProjectDetailBundle(current: WorkspaceSnapshot, detail: WorkspaceP
       current.projectKnowledge.filter((item) => item.projectId !== projectId),
     ),
     projectAccess: [
-      toProjectAccessSummary(projectId, detail),
+      workspaceRuntimeUi.toProjectAccessSummary(projectId, detail),
       ...current.projectAccess.filter((item) => item.projectId !== projectId),
     ],
     projectKnowledgeStats: [
@@ -2091,12 +2122,8 @@ function throwIfAborted(signal?: AbortSignal) {
 }
 
 function errorMessage(error: unknown) {
-  if (isAbortError(error)) return 'Upload cancelled';
+  if (isWorkspaceAbortError(error)) return 'Upload cancelled';
   return error instanceof Error ? error.message : 'Attachment upload failed.';
-}
-
-function isAbortError(error: unknown) {
-  return error instanceof Error && error.name === 'AbortError';
 }
 
 function createUploadId() {
@@ -2143,40 +2170,6 @@ function formatDate(value: string) {
   return date.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
 }
 
-function projectOrderByFromSortMode(sortMode: WorkspaceProjectSortMode): ProjectOrderBy {
-  return sortMode === 'Date created' ? 'created_at' : 'updated_at';
-}
-
-function conversationIdFromPath(pathname: string) {
-  const match = pathname.match(/^\/(?:chats|chat)\/([^/]+)/);
-  return match ? decodeURIComponent(match[1]) : undefined;
-}
-
-function projectIdFromLocationPath(locationPath: string) {
-  const [pathname, rawSearch] = locationPath.split('?');
-  return projectIdFromPath(pathname) ?? projectIdFromSearch(rawSearch ? `?${rawSearch}` : '');
-}
-
-function incognitoFromLocationPath(locationPath: string) {
-  const [pathname, rawSearch] = locationPath.split('?');
-  if (pathname !== '/new') return false;
-  if (rawSearch === undefined) return false;
-  return new URLSearchParams(`?${rawSearch}`).has('incognito');
-}
-
-function projectIdFromPath(pathname: string) {
-  const match = pathname.match(/^\/project\/([^/?#]+)/);
-  return match ? decodeURIComponent(match[1]) : undefined;
-}
-
-function projectIdFromSearch(search: string) {
-  if (!search) return undefined;
-
-  const query = search.startsWith('?') ? search : `?${search}`;
-  const projectId = new URLSearchParams(query).get('projectId');
-  return projectId || undefined;
-}
-
 function customizeViewFromPath(pathname: string): WorkspaceCustomizeView {
   return workspaceCustomizeViewFromPath(pathname);
 }
@@ -2197,28 +2190,4 @@ function readWorkspaceSidebarPreference(): WorkspaceSidebarPreference | undefine
   const value = readLocalStorage(workspaceSidebarPreferenceStorageKey);
   if (value === 'open' || value === 'closed') return value;
   return undefined;
-}
-
-function latestAssistantLeafMessageId(messages: WorkspaceMessage[]) {
-  return [...messages]
-    .reverse()
-    .find((message) => message.role === 'assistant' && message.status !== 'streaming' && !isLocalPlaceholderMessageId(message.id))?.id;
-}
-
-function latestAssistantLeafMessageIdFromStored(messages: StoredMessage[]) {
-  return [...messages]
-    .reverse()
-    .find((message) => message.role === 'assistant' && !isLocalPlaceholderMessageId(message.id))?.id;
-}
-
-function isLocalPlaceholderMessageId(messageId: string) {
-  return messageId.startsWith('assistant-') || messageId.startsWith('user-');
-}
-
-function createRequestId() {
-  if (typeof crypto !== 'undefined' && 'randomUUID' in crypto) {
-    return crypto.randomUUID();
-  }
-
-  return `req-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
 }

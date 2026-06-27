@@ -1,0 +1,124 @@
+.aui-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.aui-suggestions button {
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid var(--aui-color-border);
+  border-radius: 9px;
+  padding: 0 12px;
+  color: var(--aui-color-muted-strong);
+  background: var(--aui-color-surface);
+  font-size: 14px;
+  box-shadow: var(--aui-shadow-soft);
+}
+
+.aui-popover {
+  position: absolute;
+  z-index: 30;
+  min-width: 246px;
+  border: 1px solid var(--aui-color-border);
+  border-radius: 13px;
+  padding: 7px;
+  background: var(--aui-color-surface);
+  box-shadow: var(--aui-shadow-panel);
+}
+
+.aui-add-menu {
+  left: 0;
+  bottom: 38px;
+}
+
+.aui-model-menu {
+  right: 0;
+  bottom: 38px;
+  width: 270px;
+}
+
+.aui-popover button {
+  width: 100%;
+  min-height: 34px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 8px;
+  padding: 7px 8px;
+  color: var(--aui-color-ink);
+  font-size: 14px;
+  line-height: 20px;
+  text-align: left;
+}
+
+.aui-model-menu > button[role="menuitemradio"] {
+  min-height: 49.5px;
+  padding: 6px 10px 7.5px;
+}
+
+.aui-model-menu > button[role="menuitem"],
+.aui-model-menu > button[role="menuitemcheckbox"] {
+  min-height: 32px;
+  padding: 6px 10px;
+}
+
+.aui-popover button:hover,
+.aui-popover button:focus-visible {
+  background: var(--aui-color-hover);
+}
+
+.aui-popover button[aria-disabled="true"] {
+  cursor: default;
+}
+
+.aui-popover button[aria-disabled="true"]:hover,
+.aui-popover button[aria-disabled="true"]:focus-visible {
+  background: transparent;
+}
+
+.aui-popover button span:first-child {
+  flex: 1;
+}
+
+.aui-popover small {
+  display: block;
+  margin-top: 2px;
+  color: var(--aui-color-muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.aui-popover .aui-model-disabled-reason {
+  color: var(--aui-color-muted-strong);
+}
+
+.aui-popover-divider {
+  height: 1px;
+  margin: 5px 6px;
+  background: var(--aui-color-border);
+}
+
+.aui-check {
+  margin-left: auto;
+  color: var(--aui-color-accent);
+}
+
+.aui-rotate-left {
+  margin-left: auto;
+  transform: rotate(-90deg);
+}
+
+.aui-model-more-panel {
+  max-height: 188px;
+  margin-top: 4px;
+  overflow: hidden auto;
+}
+
+.aui-model-more-panel button {
+  min-height: 42px;
+}

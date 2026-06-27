@@ -7,7 +7,7 @@ import {
   chatMockExpectedCardsForScenario,
   chatMockScenarioEvidenceMap,
   defaultOfficialToolManifest,
-} from '../projects/claude-protocol/src/index.ts';
+} from '../projects/claude-protocol/src/official.ts';
 import { chatCompletionRequestBody, officialEvidenceCompletionHeaders } from './protocol-request-helpers.mjs';
 
 const workspace = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');

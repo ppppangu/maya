@@ -1,0 +1,232 @@
+.aui-workspace-main {
+  grid-column: 2;
+  position: relative;
+  min-width: 0;
+  min-height: 100vh;
+  background: var(--aui-color-canvas);
+}
+
+.aui-workspace-status {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  z-index: 12;
+  transform: translateX(-50%);
+  min-height: 32px;
+  border: 1px solid var(--aui-color-border);
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 12px;
+  color: var(--aui-sidebar-text);
+  background: var(--aui-color-surface);
+  box-shadow: var(--aui-shadow-status);
+  font-size: 13px;
+}
+
+.aui-incognito {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  color: var(--aui-sidebar-text);
+  background: transparent;
+  padding: 0;
+}
+
+.aui-incognito:hover {
+  background: color-mix(in srgb, var(--aui-color-ink) 8%, transparent);
+}
+
+.aui-incognito:focus-visible {
+  outline: 2px solid var(--aui-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.aui-incognito[data-state="active"] {
+  color: var(--aui-color-ink);
+}
+
+.aui-incognito-glyph {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.aui-new-chat {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 42px 24px 110px;
+}
+
+.aui-new-chat.has-messages {
+  justify-content: flex-end;
+  gap: 24px;
+  padding-top: 64px;
+  padding-bottom: 32px;
+}
+
+.aui-chat-detail-topbar {
+  position: fixed;
+  top: 0;
+  left: 288px;
+  right: 0;
+  z-index: 34;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 22px 10px 12px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--aui-color-canvas) 96%, transparent),
+    color-mix(in srgb, var(--aui-color-canvas) 78%, transparent)
+  );
+  backdrop-filter: blur(8px);
+}
+
+.aui-workspace:not(.is-sidebar-open) .aui-chat-detail-topbar {
+  left: 64px;
+}
+
+.aui-chat-title-button,
+.aui-chat-detail-topbar input[data-testid="name-chat"] {
+  max-width: min(420px, calc(100vw - 548px));
+  height: 28px;
+  border: 0;
+  border-radius: 7px;
+  padding: 0 10px;
+  color: var(--aui-color-ink);
+  background: transparent;
+  font-size: 14px;
+  font-weight: 640;
+}
+
+.aui-chat-detail-topbar input[data-testid="name-chat"] {
+  width: 135px;
+  max-width: min(135px, calc(100vw - 548px));
+  height: 20px;
+  padding: 0 6px;
+}
+
+.aui-chat-title-button {
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.aui-chat-title-button:hover,
+.aui-chat-detail-topbar input[data-testid="name-chat"]:focus {
+  background: var(--aui-color-hover);
+  outline: 0;
+}
+
+.aui-chat-topbar-menu-anchor {
+  position: relative;
+}
+
+.aui-chat-topbar-icon,
+.aui-chat-share-button {
+  height: 28px;
+  border: 0;
+  border-radius: 7px;
+  color: var(--aui-color-muted-strong);
+  background: transparent;
+}
+
+.aui-chat-topbar-icon {
+  width: 28px;
+  display: grid;
+  place-items: center;
+}
+
+.aui-chat-share-button {
+  margin-left: auto;
+  padding: 0 12px;
+  color: var(--aui-color-primary-text);
+  background: var(--aui-color-primary);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.aui-chat-topbar-icon:hover,
+.aui-chat-topbar-icon[aria-expanded="true"] {
+  background: var(--aui-color-hover);
+}
+
+.aui-chat-topbar-menu {
+  position: absolute;
+  top: 34px;
+  right: 0;
+  z-index: 44;
+  width: 151px;
+  height: 145px;
+  border: 1px solid var(--aui-color-border);
+  border-radius: 11px;
+  padding: 6px;
+  background: var(--aui-color-surface);
+  box-shadow: var(--aui-shadow-panel);
+}
+
+.aui-chat-topbar-menu button {
+  width: 100%;
+  height: 32px;
+  border: 0;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 10px;
+  color: var(--aui-color-ink);
+  background: transparent;
+  font-size: 13px;
+  font-weight: 560;
+  text-align: left;
+}
+
+.aui-chat-topbar-menu button:hover,
+.aui-chat-topbar-menu button[aria-current="true"] {
+  background: var(--aui-color-hover);
+}
+
+.aui-chat-topbar-menu button[data-testid="delete-chat-trigger"] {
+  position: relative;
+  margin-top: 5px;
+  color: var(--aui-color-danger);
+}
+
+.aui-chat-topbar-menu button[data-testid="delete-chat-trigger"]::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 8px;
+  right: 8px;
+  height: 1px;
+  background: var(--aui-color-border);
+}
+
+.aui-new-chat h1 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 36px;
+  color: var(--aui-color-ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 45px;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.05;
+}
+
+.aui-new-chat.is-incognito h1 {
+  margin-bottom: 42px;
+}

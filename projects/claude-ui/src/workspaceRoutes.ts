@@ -1,21 +1,12 @@
+import type { AssistantCustomizeView, AssistantSettingsSection } from './types/shared';
+
 export type WorkspaceRoute = 'new' | 'chats' | 'projects' | 'artifacts' | 'customize' | 'code' | 'design';
 
 export type WorkspaceRouteCapabilityKey = 'artifacts' | 'code' | 'design';
 export type WorkspaceRouteCapabilities = Record<WorkspaceRouteCapabilityKey, boolean>;
 export type WorkspaceSidebarSection = 'primary' | 'product';
-export type WorkspaceCustomizeView = 'overview' | 'skills' | 'connectors';
-export type WorkspaceSettingsRouteSection =
-  | 'general'
-  | 'account'
-  | 'privacy'
-  | 'billing'
-  | 'usage'
-  | 'capabilities'
-  | 'skills'
-  | 'connectors'
-  | 'plugins'
-  | 'developer'
-  | 'experience';
+export type WorkspaceCustomizeView = AssistantCustomizeView;
+export type WorkspaceSettingsRouteSection = AssistantSettingsSection;
 
 export type WorkspaceRouteMeta = {
   href: string;

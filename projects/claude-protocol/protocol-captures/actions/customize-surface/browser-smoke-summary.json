@@ -1,8 +1,8 @@
 {
   "ok": true,
-  "runId": "customize-mqthg1v7-edb38aa0",
+  "runId": "customize-mquydph7-c5124697",
   "source": "local-controlled-customize-surface",
-  "generatedAt": "2026-06-25T12:34:07.279Z",
+  "generatedAt": "2026-06-26T13:20:31.551Z",
   "routes": [
     "/customize",
     "/customize/connectors",
@@ -16,7 +16,7 @@
   "derivedFrom": {
     "actionId": "projects-list-detail",
     "source": "local-controlled-projects-browser-smoke",
-    "runId": "mqthg1v7-edb38aa0",
+    "runId": "mquydph7-c5124697",
     "summaryPath": "projects/claude-protocol/protocol-captures/actions/projects-list-detail/browser-smoke-summary.json",
     "reuseMode": "existing-projects-smoke-summary",
     "reason": "Customize interactions are walked once by smoke-projects-browser.mjs and extracted here to avoid duplicate browser-interaction truth sources."
@@ -136,6 +136,14 @@
       "connectAppsNavigation": {
         "location": "/customize/connectors",
         "heading": "Connectors",
+        "surface": {
+          "present": true,
+          "text": "CustomizeSkillsConnectorsPersonal pluginsGive Claude role-level expertise with pluginsBrowse pluginsConnectorsAllWebGitHub IntegrationConnectedGoogle DriveNot connectedGitHub IntegrationDisconnectConnect your GitHub account to give Claude access to your repositories across Claude's products.Chat - Attach files directly from a repo when asking Claude a question.Projects - Sync repository files into a Project so Claude always has your codebase as context.Claude Code - Select repositories, browse branches, and track pull requests in remote sessions.And more - Power repository selection across code review, admin settings, and other GitHub-backed features.StatusConnectedAuth modeOAuthScopesRepository picker, Branches, Pull requests",
+          "ariaLabel": "Customize connectors",
+          "ariaCurrent": null,
+          "ariaSelected": null,
+          "disabled": false
+        },
         "activeCustomizeLink": {
           "present": true,
           "text": "Connectors",
@@ -148,6 +156,14 @@
       "createSkillsNavigation": {
         "location": "/customize/skills",
         "heading": "Skills",
+        "surface": {
+          "present": true,
+          "text": "CustomizeSkillsConnectorsPersonal pluginsGive Claude role-level expertise with pluginsBrowse pluginsSkillsAllDevelopmentWritingCode reviewEnabledWriting styleEnabledskill-creatorEnabledCode reviewDisablePrioritize behavioral regressions, missing tests, and protocol mismatches.InstructionsWhen reviewing code, lead with concrete findings, severity, and file references.Review this changeFind regressionsCheck the protocol pathStatusEnabledCategoryDevelopmentUpdatedJun 26",
+          "ariaLabel": "Customize skills",
+          "ariaCurrent": null,
+          "ariaSelected": null,
+          "disabled": false
+        },
         "activeCustomizeLink": {
           "present": true,
           "text": "Skills",
@@ -490,7 +506,7 @@
           },
           "responseBody": {
             "plugin": {
-              "id": "plugin-mqthgv4q-vpd9w6",
+              "id": "plugin-mquyf6pi-m9atmj",
               "name": "Carta investors",
               "description": "Carta Investors plugin — skills for querying investors data, performance benchmarks, regulatory reporting, AGM deck generation, brand extraction, and more via the Carta MCP server",
               "category": "Finance",
@@ -502,7 +518,7 @@
                 "benchmark performance",
                 "generate agm deck"
               ],
-              "updatedAt": "2026-06-25T12:33:30.266Z",
+              "updatedAt": "2026-06-26T13:15:51.606Z",
               "featured": false,
               "directoryUrl": "https://claude.ai/directory/carta-investors"
             }
@@ -516,7 +532,7 @@
         },
         {
           "method": "PATCH",
-          "path": "/api/organizations/00000000-0000-4000-8000-000000000000/plugins/plugin-mqthgv4q-vpd9w6",
+          "path": "/api/organizations/00000000-0000-4000-8000-000000000000/plugins/plugin-mquyf6pi-m9atmj",
           "status": 200,
           "requestBody": {
             "status": "disabled"
@@ -529,7 +545,7 @@
           },
           "responseBody": {
             "plugin": {
-              "id": "plugin-mqthgv4q-vpd9w6",
+              "id": "plugin-mquyf6pi-m9atmj",
               "name": "Carta investors",
               "description": "Carta Investors plugin — skills for querying investors data, performance benchmarks, regulatory reporting, AGM deck generation, brand extraction, and more via the Carta MCP server",
               "category": "Finance",
@@ -541,7 +557,7 @@
                 "benchmark performance",
                 "generate agm deck"
               ],
-              "updatedAt": "2026-06-25T12:33:30.326Z",
+              "updatedAt": "2026-06-26T13:15:51.749Z",
               "featured": false,
               "directoryUrl": "https://claude.ai/directory/carta-investors"
             }
@@ -555,7 +571,7 @@
         },
         {
           "method": "PATCH",
-          "path": "/api/organizations/00000000-0000-4000-8000-000000000000/plugins/plugin-mqthgv4q-vpd9w6",
+          "path": "/api/organizations/00000000-0000-4000-8000-000000000000/plugins/plugin-mquyf6pi-m9atmj",
           "status": 200,
           "requestBody": {
             "status": "enabled"
@@ -568,7 +584,7 @@
           },
           "responseBody": {
             "plugin": {
-              "id": "plugin-mqthgv4q-vpd9w6",
+              "id": "plugin-mquyf6pi-m9atmj",
               "name": "Carta investors",
               "description": "Carta Investors plugin — skills for querying investors data, performance benchmarks, regulatory reporting, AGM deck generation, brand extraction, and more via the Carta MCP server",
               "category": "Finance",
@@ -580,7 +596,7 @@
                 "benchmark performance",
                 "generate agm deck"
               ],
-              "updatedAt": "2026-06-25T12:33:30.388Z",
+              "updatedAt": "2026-06-26T13:15:51.915Z",
               "featured": false,
               "directoryUrl": "https://claude.ai/directory/carta-investors"
             }
@@ -594,7 +610,7 @@
         },
         {
           "method": "PATCH",
-          "path": "/api/organizations/00000000-0000-4000-8000-000000000000/plugins/plugin-mqthgv4q-vpd9w6",
+          "path": "/api/organizations/00000000-0000-4000-8000-000000000000/plugins/plugin-mquyf6pi-m9atmj",
           "status": 200,
           "requestBody": {
             "status": "disabled"
@@ -607,7 +623,7 @@
           },
           "responseBody": {
             "plugin": {
-              "id": "plugin-mqthgv4q-vpd9w6",
+              "id": "plugin-mquyf6pi-m9atmj",
               "name": "Carta investors",
               "description": "Carta Investors plugin — skills for querying investors data, performance benchmarks, regulatory reporting, AGM deck generation, brand extraction, and more via the Carta MCP server",
               "category": "Finance",
@@ -619,7 +635,7 @@
                 "benchmark performance",
                 "generate agm deck"
               ],
-              "updatedAt": "2026-06-25T12:33:30.440Z",
+              "updatedAt": "2026-06-26T13:15:52.063Z",
               "featured": false,
               "directoryUrl": "https://claude.ai/directory/carta-investors"
             }
@@ -1089,22 +1105,6 @@
       "fetchEvents": [
         {
           "method": "GET",
-          "path": "/api/organizations/00000000-0000-4000-8000-000000000000/marketplaces/list-account-marketplaces",
-          "status": 200,
-          "requestBody": null,
-          "requestBodyShape": null,
-          "responseBody": {
-            "marketplaces": []
-          },
-          "responseBodyShape": {
-            "type": "object",
-            "keys": [
-              "marketplaces"
-            ]
-          }
-        },
-        {
-          "method": "GET",
           "path": "/api/organizations/00000000-0000-4000-8000-000000000000/marketplaces/list-default-marketplaces",
           "status": 200,
           "requestBody": null,
@@ -1120,8 +1120,8 @@
                 "source_url": "https://github.com",
                 "sync_status": "idle",
                 "is_default": true,
-                "created_at": "2026-06-25T12:33:34.477Z",
-                "updated_at": "2026-06-25T12:33:34.477Z",
+                "created_at": "2026-06-26T13:15:57.046Z",
+                "updated_at": "2026-06-26T13:15:57.046Z",
                 "sync_started_at": null,
                 "sync_ended_at": null,
                 "last_synced_sha": null,
@@ -1138,6 +1138,75 @@
             "type": "object",
             "keys": [
               "marketplaces"
+            ]
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/organizations/00000000-0000-4000-8000-000000000000/marketplaces/list-account-marketplaces",
+          "status": 200,
+          "requestBody": null,
+          "requestBodyShape": null,
+          "responseBody": {
+            "marketplaces": []
+          },
+          "responseBodyShape": {
+            "type": "object",
+            "keys": [
+              "marketplaces"
+            ]
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/organizations/00000000-0000-4000-8000-000000000000/plugins/list-plugins?enabled_only=true",
+          "status": 200,
+          "requestBody": null,
+          "requestBodyShape": null,
+          "responseBody": {
+            "plugins": [
+              {
+                "id": "plugin-code-review",
+                "name": "Code review",
+                "description": "Give Claude review context for regressions, protocol drift, and missing tests.",
+                "category": "Development",
+                "status": "enabled",
+                "provider": "Anthropic",
+                "prompt": "Review changes for behavioral regressions, protocol mismatches, and missing verification.",
+                "triggerExamples": [
+                  "review this diff",
+                  "check protocol parity",
+                  "find missing tests"
+                ],
+                "updatedAt": "2026-06-26T13:14:54.237Z",
+                "featured": true
+              },
+              {
+                "id": "plugin-writing",
+                "name": "Writing style",
+                "description": "Keep long-form responses concise, structured, and consistent with the workspace voice.",
+                "category": "Writing",
+                "status": "enabled",
+                "provider": "Anthropic",
+                "prompt": "Keep copy clear, grounded, and ready to use.",
+                "triggerExamples": [
+                  "polish this",
+                  "make it clearer",
+                  "draft a response"
+                ],
+                "updatedAt": "2026-06-26T13:14:54.237Z",
+                "featured": true
+              }
+            ],
+            "has_more": false,
+            "next_page": null
+          },
+          "responseBodyShape": {
+            "type": "object",
+            "keys": [
+              "has_more",
+              "next_page",
+              "plugins"
             ]
           }
         },
@@ -1168,11 +1237,11 @@
                   "Claude Code - Select repositories, browse branches, and track pull requests in remote sessions.",
                   "And more - Power repository selection across code review, admin settings, and other GitHub-backed features."
                 ],
-                "updatedAt": "2026-06-25T12:32:54.411Z",
+                "updatedAt": "2026-06-26T13:14:54.237Z",
                 "featured": true
               },
               {
-                "id": "connector-mqthgng1-4d2tb8",
+                "id": "connector-mquyeuve-7bwe84",
                 "name": "Google Drive",
                 "provider": "Google",
                 "category": "Web",
@@ -1188,7 +1257,7 @@
                   "Projects - Reference this source as project knowledge when an integration is added.",
                   "Settings - Manage connection state from this workspace."
                 ],
-                "updatedAt": "2026-06-25T12:33:20.366Z",
+                "updatedAt": "2026-06-26T13:15:36.691Z",
                 "featured": false
               }
             ]
@@ -1197,59 +1266,6 @@
             "type": "object",
             "keys": [
               "connectors"
-            ]
-          }
-        },
-        {
-          "method": "GET",
-          "path": "/api/organizations/00000000-0000-4000-8000-000000000000/plugins/list-plugins?enabled_only=true",
-          "status": 200,
-          "requestBody": null,
-          "requestBodyShape": null,
-          "responseBody": {
-            "plugins": [
-              {
-                "id": "plugin-code-review",
-                "name": "Code review",
-                "description": "Give Claude review context for regressions, protocol drift, and missing tests.",
-                "category": "Development",
-                "status": "enabled",
-                "provider": "Anthropic",
-                "prompt": "Review changes for behavioral regressions, protocol mismatches, and missing verification.",
-                "triggerExamples": [
-                  "review this diff",
-                  "check protocol parity",
-                  "find missing tests"
-                ],
-                "updatedAt": "2026-06-25T12:32:54.411Z",
-                "featured": true
-              },
-              {
-                "id": "plugin-writing",
-                "name": "Writing style",
-                "description": "Keep long-form responses concise, structured, and consistent with the workspace voice.",
-                "category": "Writing",
-                "status": "enabled",
-                "provider": "Anthropic",
-                "prompt": "Keep copy clear, grounded, and ready to use.",
-                "triggerExamples": [
-                  "polish this",
-                  "make it clearer",
-                  "draft a response"
-                ],
-                "updatedAt": "2026-06-25T12:32:54.411Z",
-                "featured": true
-              }
-            ],
-            "has_more": false,
-            "next_page": null
-          },
-          "responseBodyShape": {
-            "type": "object",
-            "keys": [
-              "has_more",
-              "next_page",
-              "plugins"
             ]
           }
         },
@@ -1280,11 +1296,11 @@
                   "Claude Code - Select repositories, browse branches, and track pull requests in remote sessions.",
                   "And more - Power repository selection across code review, admin settings, and other GitHub-backed features."
                 ],
-                "updatedAt": "2026-06-25T12:32:54.411Z",
+                "updatedAt": "2026-06-26T13:14:54.237Z",
                 "featured": true
               },
               {
-                "id": "connector-mqthgng1-4d2tb8",
+                "id": "connector-mquyeuve-7bwe84",
                 "name": "Google Drive",
                 "provider": "Google",
                 "category": "Web",
@@ -1300,7 +1316,7 @@
                   "Projects - Reference this source as project knowledge when an integration is added.",
                   "Settings - Manage connection state from this workspace."
                 ],
-                "updatedAt": "2026-06-25T12:33:20.366Z",
+                "updatedAt": "2026-06-26T13:15:36.691Z",
                 "featured": false
               },
               {
@@ -1320,7 +1336,7 @@
                   "Projects - Reference this source as project knowledge when an integration is added.",
                   "Settings - Manage connection state from this workspace."
                 ],
-                "updatedAt": "2026-06-25T12:33:34.479Z",
+                "updatedAt": "2026-06-26T13:15:57.058Z",
                 "featured": false
               }
             ],
@@ -1337,7 +1353,7 @@
                   "Find regressions",
                   "Check the protocol path"
                 ],
-                "updatedAt": "2026-06-25T12:32:54.411Z",
+                "updatedAt": "2026-06-26T13:14:54.237Z",
                 "featured": true
               },
               {
@@ -1352,11 +1368,11 @@
                   "Rewrite this note",
                   "Make this clearer"
                 ],
-                "updatedAt": "2026-06-25T12:32:54.411Z",
+                "updatedAt": "2026-06-26T13:14:54.237Z",
                 "featured": true
               },
               {
-                "id": "skill-mqthgnab-2esr6n",
+                "id": "skill-mquyeuj8-d1hxx9",
                 "name": "skill-creator",
                 "description": "Create reusable Claude skills with instructions, scripts, and assets for repeated workflows.",
                 "category": "Development",
@@ -1366,7 +1382,7 @@
                   "Create a skill",
                   "Package this workflow as a skill"
                 ],
-                "updatedAt": "2026-06-25T12:33:20.202Z",
+                "updatedAt": "2026-06-26T13:15:36.075Z",
                 "featured": false
               }
             ]
@@ -1405,7 +1421,7 @@
           },
           "responseBody": {
             "connector": {
-              "id": "connector-mqthgyf6-2h1fh9",
+              "id": "connector-mquyfb0n-ji76gg",
               "name": "Slack",
               "provider": "Slack",
               "category": "Web",
@@ -1421,7 +1437,7 @@
                 "Projects - Reference this source as project knowledge when an integration is added.",
                 "Settings - Manage connection state from this workspace."
               ],
-              "updatedAt": "2026-06-25T12:33:34.530Z",
+              "updatedAt": "2026-06-26T13:15:57.191Z",
               "featured": false
             }
           },
@@ -1434,7 +1450,7 @@
         },
         {
           "method": "PATCH",
-          "path": "/api/organizations/00000000-0000-4000-8000-000000000000/mcp/v2/connectors/connector-mqthgyf6-2h1fh9",
+          "path": "/api/organizations/00000000-0000-4000-8000-000000000000/mcp/v2/connectors/connector-mquyfb0n-ji76gg",
           "status": 200,
           "requestBody": {
             "status": "connected"
@@ -1447,7 +1463,7 @@
           },
           "responseBody": {
             "connector": {
-              "id": "connector-mqthgyf6-2h1fh9",
+              "id": "connector-mquyfb0n-ji76gg",
               "name": "Slack",
               "provider": "Slack",
               "category": "Web",
@@ -1463,7 +1479,7 @@
                 "Projects - Reference this source as project knowledge when an integration is added.",
                 "Settings - Manage connection state from this workspace."
               ],
-              "updatedAt": "2026-06-25T12:33:34.534Z",
+              "updatedAt": "2026-06-26T13:15:57.219Z",
               "featured": false
             }
           },
@@ -1476,7 +1492,7 @@
         },
         {
           "method": "PATCH",
-          "path": "/api/organizations/00000000-0000-4000-8000-000000000000/mcp/v2/connectors/connector-mqthgyf6-2h1fh9",
+          "path": "/api/organizations/00000000-0000-4000-8000-000000000000/mcp/v2/connectors/connector-mquyfb0n-ji76gg",
           "status": 200,
           "requestBody": {
             "status": "available"
@@ -1489,7 +1505,7 @@
           },
           "responseBody": {
             "connector": {
-              "id": "connector-mqthgyf6-2h1fh9",
+              "id": "connector-mquyfb0n-ji76gg",
               "name": "Slack",
               "provider": "Slack",
               "category": "Web",
@@ -1505,7 +1521,7 @@
                 "Projects - Reference this source as project knowledge when an integration is added.",
                 "Settings - Manage connection state from this workspace."
               ],
-              "updatedAt": "2026-06-25T12:33:34.582Z",
+              "updatedAt": "2026-06-26T13:15:57.457Z",
               "featured": false
             }
           },
@@ -2096,9 +2112,9 @@
           "POST /api/organizations/00000000-0000-4000-8000-000000000000/mcp/remote_servers",
           "GET /api/organizations/00000000-0000-4000-8000-000000000000/mcp/remote_servers",
           "GET /api/organizations/00000000-0000-4000-8000-000000000000/mcp/v2/bootstrap",
-          "GET /api/organizations/00000000-0000-4000-8000-000000000000/mcp/remote_servers",
           "GET /api/organizations/00000000-0000-4000-8000-000000000000/mcp/v2/connectors",
-          "DELETE /api/organizations/00000000-0000-4000-8000-000000000000/mcp/remote_servers/91500056-4767-4dd5-9265-156a29a473be",
+          "GET /api/organizations/00000000-0000-4000-8000-000000000000/mcp/remote_servers",
+          "DELETE /api/organizations/00000000-0000-4000-8000-000000000000/mcp/remote_servers/9fdc4f74-56d1-4069-a034-d132b13c74dc",
           "GET /api/organizations/00000000-0000-4000-8000-000000000000/mcp/remote_servers"
         ],
         "dialogBeforeSubmit": {
@@ -2190,7 +2206,7 @@
         "listStatus": 200,
         "bootstrapStatus": 200,
         "connectorsListStatus": 200,
-        "remoteServerId": "91500056-4767-4dd5-9265-156a29a473be",
+        "remoteServerId": "9fdc4f74-56d1-4069-a034-d132b13c74dc",
         "postRequestKeys": [
           "attestations",
           "id_jag_config",
@@ -2220,11 +2236,11 @@
           "attestations": []
         },
         "postResponseBody": {
-          "uuid": "91500056-4767-4dd5-9265-156a29a473be",
+          "uuid": "9fdc4f74-56d1-4069-a034-d132b13c74dc",
           "name": "Customize smoke connector",
           "url": "https://example.invalid/customize-mcp",
-          "created_at": "2026-06-25T12:33:36.918Z",
-          "updated_at": "2026-06-25T12:33:36.918Z",
+          "created_at": "2026-06-26T13:16:00.277Z",
+          "updated_at": "2026-06-26T13:16:00.277Z",
           "mcp_directory_server_uuid": null,
           "custom_oauth_client_id": null,
           "has_custom_oauth_credentials": false,
@@ -2256,11 +2272,11 @@
           ]
         },
         "listItem": {
-          "uuid": "91500056-4767-4dd5-9265-156a29a473be",
+          "uuid": "9fdc4f74-56d1-4069-a034-d132b13c74dc",
           "name": "Customize smoke connector",
           "url": "https://example.invalid/customize-mcp",
-          "created_at": "2026-06-25T12:33:36.918Z",
-          "updated_at": "2026-06-25T12:33:36.918Z",
+          "created_at": "2026-06-26T13:16:00.277Z",
+          "updated_at": "2026-06-26T13:16:00.277Z",
           "mcp_directory_server_uuid": null,
           "custom_oauth_client_id": null,
           "has_custom_oauth_credentials": false,
@@ -2278,7 +2294,7 @@
           "completed"
         ],
         "bootstrapServerListItem": {
-          "uuid": "91500056-4767-4dd5-9265-156a29a473be",
+          "uuid": "9fdc4f74-56d1-4069-a034-d132b13c74dc",
           "name": "Customize smoke connector",
           "url": "https://example.invalid/customize-mcp",
           "custom_oauth_client_id": null,
@@ -2292,7 +2308,7 @@
           ]
         },
         "bootstrapServerBase": {
-          "uuid": "91500056-4767-4dd5-9265-156a29a473be",
+          "uuid": "9fdc4f74-56d1-4069-a034-d132b13c74dc",
           "name": "Customize smoke connector",
           "url": "https://example.invalid/customize-mcp",
           "custom_oauth_client_id": null,
@@ -2336,7 +2352,7 @@
           "GET /api/organizations/00000000-0000-4000-8000-000000000000/mcp/v2/bootstrap",
           "GET /api/organizations/00000000-0000-4000-8000-000000000000/mcp/v2/connectors",
           "GET /api/organizations/00000000-0000-4000-8000-000000000000/mcp/remote_servers",
-          "DELETE /api/organizations/00000000-0000-4000-8000-000000000000/mcp/remote_servers/ab348437-3a11-419e-9a0a-03dc8f6771aa",
+          "DELETE /api/organizations/00000000-0000-4000-8000-000000000000/mcp/remote_servers/ac07d2ee-a07c-4617-a95d-037fd4e2bf83",
           "GET /api/organizations/00000000-0000-4000-8000-000000000000/mcp/remote_servers"
         ],
         "dialogBeforeSubmit": {
@@ -2428,7 +2444,7 @@
         "listStatus": 200,
         "bootstrapStatus": 200,
         "connectorsListStatus": 200,
-        "remoteServerId": "ab348437-3a11-419e-9a0a-03dc8f6771aa",
+        "remoteServerId": "ac07d2ee-a07c-4617-a95d-037fd4e2bf83",
         "postRequestKeys": [
           "attestations",
           "custom_oauth_client_id",
@@ -2462,11 +2478,11 @@
           "attestations": []
         },
         "postResponseBody": {
-          "uuid": "ab348437-3a11-419e-9a0a-03dc8f6771aa",
+          "uuid": "ac07d2ee-a07c-4617-a95d-037fd4e2bf83",
           "name": "Customize OAuth smoke connector",
           "url": "https://example.invalid/customize-oauth-mcp",
-          "created_at": "2026-06-25T12:33:37.098Z",
-          "updated_at": "2026-06-25T12:33:37.098Z",
+          "created_at": "2026-06-26T13:16:00.843Z",
+          "updated_at": "2026-06-26T13:16:00.843Z",
           "mcp_directory_server_uuid": null,
           "custom_oauth_client_id": ":testClientId",
           "has_custom_oauth_credentials": true,
@@ -2498,11 +2514,11 @@
           ]
         },
         "listItem": {
-          "uuid": "ab348437-3a11-419e-9a0a-03dc8f6771aa",
+          "uuid": "ac07d2ee-a07c-4617-a95d-037fd4e2bf83",
           "name": "Customize OAuth smoke connector",
           "url": "https://example.invalid/customize-oauth-mcp",
-          "created_at": "2026-06-25T12:33:37.098Z",
-          "updated_at": "2026-06-25T12:33:37.098Z",
+          "created_at": "2026-06-26T13:16:00.843Z",
+          "updated_at": "2026-06-26T13:16:00.843Z",
           "mcp_directory_server_uuid": null,
           "custom_oauth_client_id": null,
           "has_custom_oauth_credentials": true,
@@ -2520,7 +2536,7 @@
           "completed"
         ],
         "bootstrapServerListItem": {
-          "uuid": "ab348437-3a11-419e-9a0a-03dc8f6771aa",
+          "uuid": "ac07d2ee-a07c-4617-a95d-037fd4e2bf83",
           "name": "Customize OAuth smoke connector",
           "url": "https://example.invalid/customize-oauth-mcp",
           "custom_oauth_client_id": null,
@@ -2534,7 +2550,7 @@
           ]
         },
         "bootstrapServerBase": {
-          "uuid": "ab348437-3a11-419e-9a0a-03dc8f6771aa",
+          "uuid": "ac07d2ee-a07c-4617-a95d-037fd4e2bf83",
           "name": "Customize OAuth smoke connector",
           "url": "https://example.invalid/customize-oauth-mcp",
           "custom_oauth_client_id": null,
@@ -2608,11 +2624,11 @@
             ]
           },
           "responseBody": {
-            "uuid": "91500056-4767-4dd5-9265-156a29a473be",
+            "uuid": "9fdc4f74-56d1-4069-a034-d132b13c74dc",
             "name": "Customize smoke connector",
             "url": "https://example.invalid/customize-mcp",
-            "created_at": "2026-06-25T12:33:36.918Z",
-            "updated_at": "2026-06-25T12:33:36.918Z",
+            "created_at": "2026-06-26T13:16:00.277Z",
+            "updated_at": "2026-06-26T13:16:00.277Z",
             "mcp_directory_server_uuid": null,
             "custom_oauth_client_id": null,
             "has_custom_oauth_credentials": false,
@@ -2654,11 +2670,11 @@
           },
           "responseBody": [
             {
-              "uuid": "91500056-4767-4dd5-9265-156a29a473be",
+              "uuid": "9fdc4f74-56d1-4069-a034-d132b13c74dc",
               "name": "Customize smoke connector",
               "url": "https://example.invalid/customize-mcp",
-              "created_at": "2026-06-25T12:33:36.918Z",
-              "updated_at": "2026-06-25T12:33:36.918Z",
+              "created_at": "2026-06-26T13:16:00.277Z",
+              "updated_at": "2026-06-26T13:16:00.277Z",
               "mcp_directory_server_uuid": null,
               "custom_oauth_client_id": null,
               "has_custom_oauth_credentials": false,
@@ -2700,7 +2716,7 @@
             ],
             "serverListServers": [
               {
-                "uuid": "91500056-4767-4dd5-9265-156a29a473be",
+                "uuid": "9fdc4f74-56d1-4069-a034-d132b13c74dc",
                 "name": "Customize smoke connector",
                 "url": "https://example.invalid/customize-mcp",
                 "custom_oauth_client_id": null,
@@ -2716,7 +2732,7 @@
             ],
             "serverBases": [
               {
-                "uuid": "91500056-4767-4dd5-9265-156a29a473be",
+                "uuid": "9fdc4f74-56d1-4069-a034-d132b13c74dc",
                 "name": "Customize smoke connector",
                 "url": "https://example.invalid/customize-mcp",
                 "custom_oauth_client_id": null,
@@ -2745,53 +2761,6 @@
               }
             ]
           }
-        },
-        {
-          "method": "GET",
-          "url": "http://127.0.0.1:8997/api/organizations/00000000-0000-4000-8000-000000000000/mcp/remote_servers",
-          "path": "/api/organizations/00000000-0000-4000-8000-000000000000/mcp/remote_servers",
-          "status": 200,
-          "contentType": "application/json; charset=utf-8",
-          "requestBody": null,
-          "requestBodyShape": null,
-          "responseBodyShape": {
-            "type": "array",
-            "length": 1,
-            "itemKeys": [
-              "created_at",
-              "custom_oauth_client_id",
-              "custom_oauth_client_secret_mask",
-              "has_custom_oauth_credentials",
-              "id_jag_config",
-              "install_inputs",
-              "install_summary",
-              "mcp_directory_server_uuid",
-              "name",
-              "sensitive_data_types",
-              "updated_at",
-              "url",
-              "uuid",
-              "warnings"
-            ]
-          },
-          "responseBody": [
-            {
-              "uuid": "91500056-4767-4dd5-9265-156a29a473be",
-              "name": "Customize smoke connector",
-              "url": "https://example.invalid/customize-mcp",
-              "created_at": "2026-06-25T12:33:36.918Z",
-              "updated_at": "2026-06-25T12:33:36.918Z",
-              "mcp_directory_server_uuid": null,
-              "custom_oauth_client_id": null,
-              "has_custom_oauth_credentials": false,
-              "custom_oauth_client_secret_mask": null,
-              "sensitive_data_types": null,
-              "id_jag_config": null,
-              "install_summary": null,
-              "install_inputs": null,
-              "warnings": []
-            }
-          ]
         },
         {
           "method": "GET",
@@ -2828,11 +2797,11 @@
                   "Claude Code - Select repositories, browse branches, and track pull requests in remote sessions.",
                   "And more - Power repository selection across code review, admin settings, and other GitHub-backed features."
                 ],
-                "updatedAt": "2026-06-25T12:32:54.411Z",
+                "updatedAt": "2026-06-26T13:14:54.237Z",
                 "featured": true
               },
               {
-                "id": "connector-mqthgng1-4d2tb8",
+                "id": "connector-mquyeuve-7bwe84",
                 "name": "Google Drive",
                 "provider": "Google",
                 "category": "Web",
@@ -2848,11 +2817,11 @@
                   "Projects - Reference this source as project knowledge when an integration is added.",
                   "Settings - Manage connection state from this workspace."
                 ],
-                "updatedAt": "2026-06-25T12:33:20.366Z",
+                "updatedAt": "2026-06-26T13:15:36.691Z",
                 "featured": false
               },
               {
-                "id": "connector-mqthgyf6-2h1fh9",
+                "id": "connector-mquyfb0n-ji76gg",
                 "name": "Slack",
                 "provider": "Slack",
                 "category": "Web",
@@ -2868,16 +2837,63 @@
                   "Projects - Reference this source as project knowledge when an integration is added.",
                   "Settings - Manage connection state from this workspace."
                 ],
-                "updatedAt": "2026-06-25T12:33:34.582Z",
+                "updatedAt": "2026-06-26T13:15:57.457Z",
                 "featured": false
               }
             ]
           }
         },
         {
+          "method": "GET",
+          "url": "http://127.0.0.1:8997/api/organizations/00000000-0000-4000-8000-000000000000/mcp/remote_servers",
+          "path": "/api/organizations/00000000-0000-4000-8000-000000000000/mcp/remote_servers",
+          "status": 200,
+          "contentType": "application/json; charset=utf-8",
+          "requestBody": null,
+          "requestBodyShape": null,
+          "responseBodyShape": {
+            "type": "array",
+            "length": 1,
+            "itemKeys": [
+              "created_at",
+              "custom_oauth_client_id",
+              "custom_oauth_client_secret_mask",
+              "has_custom_oauth_credentials",
+              "id_jag_config",
+              "install_inputs",
+              "install_summary",
+              "mcp_directory_server_uuid",
+              "name",
+              "sensitive_data_types",
+              "updated_at",
+              "url",
+              "uuid",
+              "warnings"
+            ]
+          },
+          "responseBody": [
+            {
+              "uuid": "9fdc4f74-56d1-4069-a034-d132b13c74dc",
+              "name": "Customize smoke connector",
+              "url": "https://example.invalid/customize-mcp",
+              "created_at": "2026-06-26T13:16:00.277Z",
+              "updated_at": "2026-06-26T13:16:00.277Z",
+              "mcp_directory_server_uuid": null,
+              "custom_oauth_client_id": null,
+              "has_custom_oauth_credentials": false,
+              "custom_oauth_client_secret_mask": null,
+              "sensitive_data_types": null,
+              "id_jag_config": null,
+              "install_summary": null,
+              "install_inputs": null,
+              "warnings": []
+            }
+          ]
+        },
+        {
           "method": "DELETE",
-          "url": "http://127.0.0.1:8997/api/organizations/00000000-0000-4000-8000-000000000000/mcp/remote_servers/91500056-4767-4dd5-9265-156a29a473be",
-          "path": "/api/organizations/00000000-0000-4000-8000-000000000000/mcp/remote_servers/91500056-4767-4dd5-9265-156a29a473be",
+          "url": "http://127.0.0.1:8997/api/organizations/00000000-0000-4000-8000-000000000000/mcp/remote_servers/9fdc4f74-56d1-4069-a034-d132b13c74dc",
+          "path": "/api/organizations/00000000-0000-4000-8000-000000000000/mcp/remote_servers/9fdc4f74-56d1-4069-a034-d132b13c74dc",
           "status": 204,
           "contentType": "",
           "requestBody": null,
@@ -2945,11 +2961,11 @@
             ]
           },
           "responseBody": {
-            "uuid": "ab348437-3a11-419e-9a0a-03dc8f6771aa",
+            "uuid": "ac07d2ee-a07c-4617-a95d-037fd4e2bf83",
             "name": "Customize OAuth smoke connector",
             "url": "https://example.invalid/customize-oauth-mcp",
-            "created_at": "2026-06-25T12:33:37.098Z",
-            "updated_at": "2026-06-25T12:33:37.098Z",
+            "created_at": "2026-06-26T13:16:00.843Z",
+            "updated_at": "2026-06-26T13:16:00.843Z",
             "mcp_directory_server_uuid": null,
             "custom_oauth_client_id": ":testClientId",
             "has_custom_oauth_credentials": true,
@@ -2991,11 +3007,11 @@
           },
           "responseBody": [
             {
-              "uuid": "ab348437-3a11-419e-9a0a-03dc8f6771aa",
+              "uuid": "ac07d2ee-a07c-4617-a95d-037fd4e2bf83",
               "name": "Customize OAuth smoke connector",
               "url": "https://example.invalid/customize-oauth-mcp",
-              "created_at": "2026-06-25T12:33:37.098Z",
-              "updated_at": "2026-06-25T12:33:37.098Z",
+              "created_at": "2026-06-26T13:16:00.843Z",
+              "updated_at": "2026-06-26T13:16:00.843Z",
               "mcp_directory_server_uuid": null,
               "custom_oauth_client_id": null,
               "has_custom_oauth_credentials": true,
@@ -3037,7 +3053,7 @@
             ],
             "serverListServers": [
               {
-                "uuid": "ab348437-3a11-419e-9a0a-03dc8f6771aa",
+                "uuid": "ac07d2ee-a07c-4617-a95d-037fd4e2bf83",
                 "name": "Customize OAuth smoke connector",
                 "url": "https://example.invalid/customize-oauth-mcp",
                 "custom_oauth_client_id": null,
@@ -3053,7 +3069,7 @@
             ],
             "serverBases": [
               {
-                "uuid": "ab348437-3a11-419e-9a0a-03dc8f6771aa",
+                "uuid": "ac07d2ee-a07c-4617-a95d-037fd4e2bf83",
                 "name": "Customize OAuth smoke connector",
                 "url": "https://example.invalid/customize-oauth-mcp",
                 "custom_oauth_client_id": null,
@@ -3118,11 +3134,11 @@
                   "Claude Code - Select repositories, browse branches, and track pull requests in remote sessions.",
                   "And more - Power repository selection across code review, admin settings, and other GitHub-backed features."
                 ],
-                "updatedAt": "2026-06-25T12:32:54.411Z",
+                "updatedAt": "2026-06-26T13:14:54.237Z",
                 "featured": true
               },
               {
-                "id": "connector-mqthgng1-4d2tb8",
+                "id": "connector-mquyeuve-7bwe84",
                 "name": "Google Drive",
                 "provider": "Google",
                 "category": "Web",
@@ -3138,11 +3154,11 @@
                   "Projects - Reference this source as project knowledge when an integration is added.",
                   "Settings - Manage connection state from this workspace."
                 ],
-                "updatedAt": "2026-06-25T12:33:20.366Z",
+                "updatedAt": "2026-06-26T13:15:36.691Z",
                 "featured": false
               },
               {
-                "id": "connector-mqthgyf6-2h1fh9",
+                "id": "connector-mquyfb0n-ji76gg",
                 "name": "Slack",
                 "provider": "Slack",
                 "category": "Web",
@@ -3158,7 +3174,7 @@
                   "Projects - Reference this source as project knowledge when an integration is added.",
                   "Settings - Manage connection state from this workspace."
                 ],
-                "updatedAt": "2026-06-25T12:33:34.582Z",
+                "updatedAt": "2026-06-26T13:15:57.457Z",
                 "featured": false
               }
             ]
@@ -3194,11 +3210,11 @@
           },
           "responseBody": [
             {
-              "uuid": "ab348437-3a11-419e-9a0a-03dc8f6771aa",
+              "uuid": "ac07d2ee-a07c-4617-a95d-037fd4e2bf83",
               "name": "Customize OAuth smoke connector",
               "url": "https://example.invalid/customize-oauth-mcp",
-              "created_at": "2026-06-25T12:33:37.098Z",
-              "updated_at": "2026-06-25T12:33:37.098Z",
+              "created_at": "2026-06-26T13:16:00.843Z",
+              "updated_at": "2026-06-26T13:16:00.843Z",
               "mcp_directory_server_uuid": null,
               "custom_oauth_client_id": null,
               "has_custom_oauth_credentials": true,
@@ -3213,8 +3229,8 @@
         },
         {
           "method": "DELETE",
-          "url": "http://127.0.0.1:8997/api/organizations/00000000-0000-4000-8000-000000000000/mcp/remote_servers/ab348437-3a11-419e-9a0a-03dc8f6771aa",
-          "path": "/api/organizations/00000000-0000-4000-8000-000000000000/mcp/remote_servers/ab348437-3a11-419e-9a0a-03dc8f6771aa",
+          "url": "http://127.0.0.1:8997/api/organizations/00000000-0000-4000-8000-000000000000/mcp/remote_servers/ac07d2ee-a07c-4617-a95d-037fd4e2bf83",
+          "path": "/api/organizations/00000000-0000-4000-8000-000000000000/mcp/remote_servers/ac07d2ee-a07c-4617-a95d-037fd4e2bf83",
           "status": 204,
           "contentType": "",
           "requestBody": null,
@@ -3293,7 +3309,7 @@
       "skillCategory": "Research",
       "rowVisible": true,
       "rowText": "Smoke research synthesisEnabled",
-      "detailText": "Smoke research synthesisDisableCondense project interviews into sourced findings and open questions.InstructionsPreserve source boundaries, call out uncertainty, and separate findings from recommendations.Synthesize interviewsDraft findingsStatusEnabledCategoryResearchUpdatedJun 25",
+      "detailText": "Smoke research synthesisDisableCondense project interviews into sourced findings and open questions.InstructionsPreserve source boundaries, call out uncertainty, and separate findings from recommendations.Synthesize interviewsDraft findingsStatusEnabledCategoryResearchUpdatedJun 26",
       "afterDisableButton": {
         "present": true,
         "text": "Enable",
@@ -3362,7 +3378,7 @@
           },
           "responseBody": {
             "skill": {
-              "id": "skill-mqthh1gs-m0gy9f",
+              "id": "skill-mquyffkv-x5u329",
               "name": "Smoke research synthesis",
               "description": "Condense project interviews into sourced findings and open questions.",
               "category": "Research",
@@ -3372,7 +3388,7 @@
                 "Synthesize interviews",
                 "Draft findings"
               ],
-              "updatedAt": "2026-06-25T12:33:38.476Z",
+              "updatedAt": "2026-06-26T13:16:03.103Z",
               "featured": false
             }
           },
@@ -3385,7 +3401,7 @@
         },
         {
           "method": "PATCH",
-          "path": "/api/organizations/00000000-0000-4000-8000-000000000000/skills/skill-mqthh1gs-m0gy9f",
+          "path": "/api/organizations/00000000-0000-4000-8000-000000000000/skills/skill-mquyffkv-x5u329",
           "status": 200,
           "requestBody": {
             "status": "disabled"
@@ -3398,7 +3414,7 @@
           },
           "responseBody": {
             "skill": {
-              "id": "skill-mqthh1gs-m0gy9f",
+              "id": "skill-mquyffkv-x5u329",
               "name": "Smoke research synthesis",
               "description": "Condense project interviews into sourced findings and open questions.",
               "category": "Research",
@@ -3408,7 +3424,7 @@
                 "Synthesize interviews",
                 "Draft findings"
               ],
-              "updatedAt": "2026-06-25T12:33:38.537Z",
+              "updatedAt": "2026-06-26T13:16:03.255Z",
               "featured": false
             }
           },
@@ -3421,7 +3437,7 @@
         },
         {
           "method": "PATCH",
-          "path": "/api/organizations/00000000-0000-4000-8000-000000000000/skills/skill-mqthh1gs-m0gy9f",
+          "path": "/api/organizations/00000000-0000-4000-8000-000000000000/skills/skill-mquyffkv-x5u329",
           "status": 200,
           "requestBody": {
             "status": "enabled"
@@ -3434,7 +3450,7 @@
           },
           "responseBody": {
             "skill": {
-              "id": "skill-mqthh1gs-m0gy9f",
+              "id": "skill-mquyffkv-x5u329",
               "name": "Smoke research synthesis",
               "description": "Condense project interviews into sourced findings and open questions.",
               "category": "Research",
@@ -3444,7 +3460,7 @@
                 "Synthesize interviews",
                 "Draft findings"
               ],
-              "updatedAt": "2026-06-25T12:33:38.596Z",
+              "updatedAt": "2026-06-26T13:16:03.337Z",
               "featured": false
             }
           },

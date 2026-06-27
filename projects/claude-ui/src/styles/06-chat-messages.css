@@ -1,0 +1,480 @@
+.aui-message-transcript {
+  width: min(820px, 100%);
+  max-height: calc(100vh - 252px);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  overflow: auto;
+  padding: 4px 8px 8px;
+}
+
+.aui-scroll-bottom {
+  position: fixed;
+  left: 50%;
+  bottom: 184px;
+  z-index: 32;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--aui-color-border);
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  color: var(--aui-color-muted-strong);
+  background: var(--aui-color-surface);
+  box-shadow: var(--aui-shadow-soft);
+  transform: translateX(calc(-50% + 144px));
+}
+
+.aui-workspace:not(.is-sidebar-open) .aui-scroll-bottom {
+  transform: translateX(calc(-50% + 32px));
+}
+
+.aui-scroll-bottom:hover {
+  background: var(--aui-color-hover);
+}
+
+.aui-message {
+  display: block;
+  width: min(100%, 720px);
+}
+
+.aui-message[data-role="user"] {
+  align-self: flex-end;
+}
+
+.aui-message-body {
+  min-width: 0;
+  padding: 0;
+  color: var(--aui-color-ink);
+  background: transparent;
+  box-shadow: none;
+}
+
+.aui-message[data-role="assistant"] .aui-message-body {
+  width: 100%;
+}
+
+.aui-message p {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+
+.aui-message-markdown {
+  display: grid;
+  gap: 12px;
+}
+
+.aui-markdown-code {
+  width: min(100%, 640px);
+  overflow: hidden;
+  border: 1px solid var(--aui-color-border);
+  border-radius: 9px;
+  background: var(--aui-color-code-bg);
+  box-shadow: 0 1px 0 var(--aui-color-divider-subtle);
+}
+
+.aui-markdown-code header {
+  min-height: 34px;
+  border-bottom: 1px solid var(--aui-color-code-divider);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 10px 0 12px;
+  color: var(--aui-color-code-muted);
+  background: var(--aui-color-code-header-bg);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.aui-markdown-code header button {
+  min-height: 25px;
+  border: 0;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 8px;
+  color: var(--aui-color-code-muted);
+  background: transparent;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.aui-markdown-code header button:hover {
+  background: var(--aui-color-code-hover);
+}
+
+.aui-markdown-code pre {
+  margin: 0;
+  max-width: 100%;
+  overflow: auto;
+  padding: 13px 14px 15px;
+  color: var(--aui-color-code-text);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 13px;
+  line-height: 1.55;
+  tab-size: 2;
+}
+
+.aui-markdown-code code {
+  white-space: pre;
+}
+
+.aui-markdown-code.is-mermaid {
+  color: var(--aui-color-ink);
+  background: var(--aui-color-surface);
+}
+
+.aui-markdown-code.is-mermaid header {
+  color: var(--aui-color-muted-strong);
+  background: var(--aui-color-hover);
+  border-bottom-color: var(--aui-color-border);
+}
+
+.aui-markdown-code.is-mermaid header button {
+  color: var(--aui-color-muted-strong);
+}
+
+.aui-markdown-code.is-mermaid header button:hover {
+  background: var(--aui-color-active);
+}
+
+.aui-markdown-code.is-mermaid pre {
+  color: var(--aui-color-ink);
+}
+
+.aui-mermaid-preview {
+  min-height: 126px;
+  overflow: auto;
+  border-bottom: 1px solid var(--aui-color-border);
+  padding: 12px;
+  color: var(--aui-color-muted-strong);
+  background: var(--aui-color-panel);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.aui-mermaid-rendered {
+  min-width: 0;
+}
+
+.aui-mermaid-rendered svg {
+  width: 100%;
+  max-height: 360px;
+  display: block;
+}
+
+.aui-mermaid-fallback {
+  min-width: 0;
+}
+
+.aui-mermaid-svg {
+  width: 100%;
+  max-height: 320px;
+  display: block;
+}
+
+.aui-mermaid-canvas {
+  fill: var(--aui-color-surface);
+  stroke: var(--aui-color-border);
+}
+
+.aui-mermaid-edge {
+  fill: none;
+  stroke: color-mix(in srgb, var(--aui-color-accent) 65%, var(--aui-color-muted));
+  stroke-width: 1.6;
+}
+
+.aui-mermaid-svg marker path {
+  fill: color-mix(in srgb, var(--aui-color-accent) 65%, var(--aui-color-muted));
+}
+
+.aui-mermaid-node rect {
+  fill: var(--aui-color-panel);
+  stroke: var(--aui-color-border-strong);
+  stroke-width: 1;
+}
+
+.aui-mermaid-node text,
+.aui-mermaid-empty text {
+  fill: var(--aui-color-ink);
+  font-family: "Anthropic Sans", system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.aui-mermaid-empty {
+  color: var(--aui-color-muted);
+}
+
+.aui-markdown-table-wrap {
+  width: min(100%, 640px);
+  overflow: auto;
+  border: 1px solid var(--aui-color-border);
+  border-radius: 9px;
+  background: var(--aui-color-surface);
+}
+
+.aui-markdown-table {
+  width: 100%;
+  min-width: 360px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  color: var(--aui-color-ink);
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.aui-markdown-table th,
+.aui-markdown-table td {
+  border-bottom: 1px solid var(--aui-color-border);
+  padding: 9px 10px;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.aui-markdown-table th {
+  color: var(--aui-color-muted-strong);
+  background: var(--aui-color-panel);
+  font-weight: 750;
+}
+
+.aui-markdown-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.aui-message-file-stack,
+.aui-message-artifact-stack,
+.aui-message-protocol-stack {
+  display: grid;
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.aui-message-file-card,
+.aui-message-artifact-card,
+.aui-message-protocol-card {
+  width: min(100%, 414px);
+  border: 1px solid var(--aui-color-border);
+  border-radius: 9px;
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  align-items: center;
+  gap: 9px;
+  padding: 8px 9px;
+  color: var(--aui-color-ink);
+  background: var(--aui-color-surface);
+  text-align: left;
+  box-shadow: var(--aui-shadow-soft);
+}
+
+.aui-message-file-card {
+  border: 0;
+  grid-template-columns: 30px minmax(0, 1fr) auto;
+  background: var(--aui-color-hover);
+}
+
+.aui-message-artifact-card {
+  grid-template-columns: 30px minmax(0, 1fr) auto;
+}
+
+.aui-message-protocol-card {
+  background: var(--aui-color-panel);
+}
+
+.aui-message-file-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  color: var(--aui-color-accent);
+  background: color-mix(in srgb, var(--aui-color-accent) 12%, var(--aui-color-surface));
+}
+
+.aui-message-file-card strong,
+.aui-message-artifact-card strong,
+.aui-message-protocol-card strong {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--aui-color-ink);
+  font-size: 13px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.aui-message-file-card small,
+.aui-message-artifact-card small,
+.aui-message-protocol-card small {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--aui-color-muted);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.aui-message-artifact-card > div {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.aui-message-file-card button,
+.aui-message-artifact-card button,
+.aui-message-choice-chip,
+.aui-message-download-all {
+  min-height: 27px;
+  border: 0;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 8px;
+  color: var(--aui-color-muted-strong);
+  background: var(--aui-color-hover);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.aui-message-file-card button:hover,
+.aui-message-artifact-card button:hover,
+.aui-message-download-all:hover {
+  background: var(--aui-color-active);
+}
+
+.aui-message-choice-card > div {
+  grid-column: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.aui-message-download-all {
+  justify-self: start;
+}
+
+.aui-message-version-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.aui-message-version-controls button {
+  min-height: 26px;
+  border: 0;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 8px;
+  color: var(--aui-color-muted-strong);
+  background: transparent;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.aui-message-version-controls span {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.aui-message-version-controls button:hover {
+  background: var(--aui-color-hover);
+}
+
+.aui-message[data-status="streaming"] .aui-message-body::after {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-left: 4px;
+  border-radius: 50%;
+  background: var(--aui-color-accent);
+  animation: aui-pulse 1s infinite ease-in-out;
+}
+
+.aui-message[data-status="error"] .aui-message-body {
+  border: 1px solid color-mix(in srgb, var(--aui-color-danger) 30%, transparent);
+  background: color-mix(in srgb, var(--aui-color-danger) 10%, var(--aui-color-surface));
+}
+
+.aui-message-error-panel {
+  display: grid;
+  gap: 5px;
+}
+
+.aui-message-error-panel strong {
+  color: var(--aui-color-danger);
+  font-size: 14px;
+}
+
+.aui-message-error-panel small {
+  color: var(--aui-color-muted);
+  font-size: 12px;
+}
+
+.aui-message-actions {
+  width: fit-content;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  margin-top: 8px;
+  opacity: 0.72;
+}
+
+.aui-message[data-role="user"] .aui-message-actions {
+  margin-left: auto;
+}
+
+.aui-message-action-date {
+  min-height: 25px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 6px;
+  color: var(--aui-color-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.aui-message:hover .aui-message-actions,
+.aui-message-actions:focus-within {
+  opacity: 1;
+}
+
+.aui-message-actions button {
+  width: 25px;
+  min-height: 25px;
+  border: 0;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: var(--aui-color-muted-strong);
+  background: transparent;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.aui-message-actions button:hover {
+  background: var(--aui-color-hover);
+}
+
+.aui-message-actions button[aria-pressed="true"] {
+  color: var(--aui-color-ink);
+  background: var(--aui-color-active);
+}

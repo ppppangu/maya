@@ -3,7 +3,7 @@ import { mkdir, rm, stat, writeFile } from 'node:fs/promises';
 import { createServer } from 'node:net';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { officialResponsiveViewportMatrix } from '../projects/claude-protocol/src/index.ts';
+import { officialResponsiveViewportMatrix } from '../projects/claude-protocol/src/official.ts';
 
 const workspace = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const runId = Date.now().toString(36);

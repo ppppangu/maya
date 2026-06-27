@@ -1,0 +1,67 @@
+@font-face {
+  font-family: "Anthropicons-Variable";
+  src: url("../assets/fonts/c0f671921-BBxv-EyX.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: block;
+  unicode-range: U+E000-E122;
+}
+
+.aui-root {
+  color: var(--aui-color-ink);
+  background: var(--aui-color-canvas);
+  font-family: var(--aui-font-sans);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-width: 320px;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.aui-root,
+.aui-root * {
+  box-sizing: border-box;
+}
+
+.aui-root button,
+.aui-root input,
+.aui-root textarea {
+  font: inherit;
+}
+
+.aui-root button {
+  cursor: pointer;
+}
+
+.aui-root :where(button, a, input, textarea, select, [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 2px solid var(--aui-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.aui-root[data-motion="reduced"] :where(*, *::before, *::after) {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  scroll-behavior: auto !important;
+  transition-duration: 0.01ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aui-root[data-motion="system"] :where(*, *::before, *::after) {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.aui-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}

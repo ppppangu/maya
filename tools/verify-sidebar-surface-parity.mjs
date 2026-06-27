@@ -41,7 +41,16 @@ const tokenSourcePath = path.join(workspace, 'projects', 'claude-ui', 'src', 'to
 const workspaceRoutesPath = path.join(workspace, 'projects', 'claude-ui', 'src', 'workspaceRoutes.ts');
 const workspacePagePath = path.join(workspace, 'projects', 'web', 'src', 'pages', 'WorkspacePage.tsx');
 const assistantWorkspacePath = path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'AssistantWorkspace.tsx');
-const protocolPath = path.join(workspace, 'projects', 'claude-protocol', 'src', 'index.ts');
+const workspaceSidebarPath = path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'WorkspaceSidebar.tsx');
+const sidebarNavigationPath = path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'SidebarNavigation.tsx');
+const sidebarIconsPath = path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'sidebarIcons.tsx');
+const sidebarSearchDialogPath = path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'sidebarSearchDialog.tsx');
+const sidebarAccountMenuPath = path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'sidebarAccountMenu.tsx');
+const conversationMenuPath = path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'conversationMenu.tsx');
+const sidebarResponsivePath = path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'sidebarResponsive.ts');
+const workspaceShellStatePath = path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'workspaceShellState.ts');
+const protocolPath = path.join(workspace, 'projects', 'claude-protocol', 'src', 'official.ts');
+const protocolRootRuntimePath = path.join(workspace, 'projects', 'claude-protocol', 'src', 'rootRuntime.ts');
 const projectsBrowserSummaryPath = path.join(
   workspace,
   'projects',
@@ -353,7 +362,16 @@ async function main() {
     tokenSource,
     workspacePage,
     assistantWorkspace,
+    workspaceSidebar,
+    sidebarNavigation,
+    sidebarIcons,
+    sidebarSearchDialog,
+    sidebarAccountMenu,
+    conversationMenu,
+    sidebarResponsive,
+    workspaceShellState,
     protocol,
+    protocolRootRuntime,
   ] = await Promise.all([
     readJson(path.join(officialChromeEvidenceDir, 'action.json')),
     readJson(path.join(officialChromeEvidenceDir, 'layout.json')),
@@ -371,12 +389,33 @@ async function main() {
     readJson(path.join(officialSettingsGlobalCustomizeChromeEvidenceDir, 'dom.json')),
     readJson(projectsBrowserSummaryPath),
     readFile(coverageMatrixPath, 'utf8'),
-    readFile(stylesPath, 'utf8'),
+    readCssWithImports(stylesPath),
     readFile(tokenSourcePath, 'utf8'),
     readFile(workspacePagePath, 'utf8'),
     readFile(assistantWorkspacePath, 'utf8'),
+    readFile(workspaceSidebarPath, 'utf8'),
+    readFile(sidebarNavigationPath, 'utf8'),
+    readFile(sidebarIconsPath, 'utf8'),
+    readFile(sidebarSearchDialogPath, 'utf8'),
+    readFile(sidebarAccountMenuPath, 'utf8'),
+    readFile(conversationMenuPath, 'utf8'),
+    readFile(sidebarResponsivePath, 'utf8'),
+    readFile(workspaceShellStatePath, 'utf8'),
     readFile(protocolPath, 'utf8'),
+    readFile(protocolRootRuntimePath, 'utf8'),
   ]);
+  const sidebarImplementation = [
+    assistantWorkspace,
+    workspaceSidebar,
+    sidebarNavigation,
+    sidebarIcons,
+    sidebarSearchDialog,
+    sidebarAccountMenu,
+    conversationMenu,
+    sidebarResponsive,
+    workspaceShellState,
+  ].join('\n');
+  const protocolImplementation = [protocol, protocolRootRuntime].join('\n');
   const routesModule = await import(pathToFileURL(workspaceRoutesPath).href);
   const protocolModule = await import(pathToFileURL(protocolPath).href);
 
@@ -402,7 +441,7 @@ async function main() {
   checkCoverageMatrix(coverageMatrix);
   checkRouteMeta(routesModule);
   checkStyleTokens(styles, tokenSource);
-  checkSidebarImplementation(assistantWorkspace, workspacePage, styles, protocol);
+  checkSidebarImplementation(sidebarImplementation, workspacePage, styles, protocolImplementation);
   checkSidebarHitPointCoordinates(projectsBrowserSummary);
 
   const failures = checks.filter((check) => !check.ok);
@@ -699,8 +738,19 @@ function checkRect(prefix, expected, rect, tolerance = 0.25) {
 
 function checkOfficialStyle(prefix, expected, style) {
   for (const property of ['color', 'backgroundColor', 'borderColor', 'fontSize', 'fontWeight', 'lineHeight', 'borderRadius']) {
-    compareEquals(`${prefix}.${property}`, expected[property], style?.[property]);
+    const expectedValue = expected[property];
+    const actualValue = style?.[property];
+    if (property === 'borderColor') {
+      compareEquals(`${prefix}.${property}`, normalizeSidebarBorderColor(expectedValue), normalizeSidebarBorderColor(actualValue));
+    } else {
+      compareEquals(`${prefix}.${property}`, expectedValue, actualValue);
+    }
   }
+}
+
+function normalizeSidebarBorderColor(value) {
+  if (value === 'color(srgb 0.0431373 0.0431373 0.0431373 / 0.1)') return 'rgba(11, 11, 11, 0.1)';
+  return value;
 }
 
 function checkAnthropicIcon(prefix, icon, expectedCodepoints) {
@@ -1154,7 +1204,8 @@ function checkStyleTokens(styles, tokenSource) {
     'styles.sidebar.anthropiconsFontFace',
     true,
     styles.includes('font-family: "Anthropicons-Variable"') &&
-      styles.includes('/fonts/c0f671921-BBxv-EyX.woff2') &&
+      styles.includes('../assets/fonts/c0f671921-BBxv-EyX.woff2') &&
+      !/url\(["']?\/fonts\/c0f671921-BBxv-EyX\.woff2/.test(styles) &&
       styles.includes('unicode-range: U+E000-E122'),
   );
   compareEquals('styles.sidebar.actionButtonFontSize', '13px', cssPropertyForSelector(styles, '.aui-side-icon', 'font-size'));
@@ -1265,7 +1316,7 @@ function checkSidebarImplementation(assistantWorkspace, workspacePage, styles, p
     protocol.includes('export const defaultSessionCapabilities: SessionCapabilities = {') &&
       protocol.includes('code: true,') &&
       protocol.includes('design: true,') &&
-      workspacePage.includes('const capabilities = workspace?.session.capabilities ?? workspaceDefaultSessionCapabilities;'),
+      workspacePage.includes('const capabilities = workspace?.session.capabilities ?? workspaceUi.workspaceDefaultSessionCapabilities;'),
   );
   compareEquals('implementation.sidebarOpen.desktopForcedCollapseUsesResolver', true, workspacePage.includes('const nextOpen = workspaceResolveSidebarOpen({'));
   compareEquals('implementation.sidebarOpen.mobileDrawerRemainsTemporary', true, mobileDrawerBranch);
@@ -1289,7 +1340,8 @@ function checkSidebarImplementation(assistantWorkspace, workspacePage, styles, p
     true,
     assistantWorkspace.includes('const isMobileSidebarMode = useMobileSidebarMode();') &&
       assistantWorkspace.includes('const effectiveSidebarOpen = isIncognito ? false : sidebarOpen;') &&
-      assistantWorkspace.includes('const mobileDrawerCoveringMain = isMobileSidebarMode && effectiveSidebarOpen;') &&
+      assistantWorkspace.includes('const mobileDrawerCoveringMain = useWorkspaceMobileSidebarFocus({') &&
+      assistantWorkspace.includes('return isMobileSidebarMode && effectiveSidebarOpen;') &&
       assistantWorkspace.includes('isMobileSidebarMode={isMobileSidebarMode}') &&
       assistantWorkspace.includes('isMobileSidebarMode: boolean;'),
   );
@@ -1340,6 +1392,24 @@ function checkSidebarImplementation(assistantWorkspace, workspacePage, styles, p
 
 async function readJson(filePath) {
   return JSON.parse(await readFile(filePath, 'utf8'));
+}
+
+async function readCssWithImports(filePath, seen = new Set()) {
+  const normalizedPath = path.resolve(filePath);
+  if (seen.has(normalizedPath)) return '';
+  seen.add(normalizedPath);
+
+  const source = await readFile(normalizedPath, 'utf8');
+  const chunks = [];
+  let offset = 0;
+  const importPattern = /@import\s+["']([^"']+)["'];/g;
+  for (const match of source.matchAll(importPattern)) {
+    chunks.push(source.slice(offset, match.index));
+    chunks.push(await readCssWithImports(path.resolve(path.dirname(normalizedPath), match[1]), seen));
+    offset = match.index + match[0].length;
+  }
+  chunks.push(source.slice(offset));
+  return chunks.join('\n');
 }
 
 async function readNdjson(filePath) {

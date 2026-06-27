@@ -6,6 +6,7 @@ export {
   defaultSettingsState,
   defaultSessionCapabilities,
   defaultUsageViewState,
+  isSelectableClaudeModelId,
   chatCoverageEvidenceByRowId,
   chatMockCreateConversationOptionsForScenario,
   chatEvidenceScenarioByActionId,
@@ -19,6 +20,8 @@ export {
   expectedSettingsActionReceiptStatus,
   isChatMockStreamScenario,
   isSettingsActionId,
+  selectableClaudeModelIds,
+  selectableClaudeModels,
   officialChatEvidenceScenarios,
   officialArtifactDownloadBundleKeys,
   officialArtifactDownloadBundleRequestBody,
@@ -112,7 +115,7 @@ export {
   settingsActionIds,
   isOfficialSettingsSectionHash,
   isOfficialSettingsSectionKey,
-} from '@maya/assistant-protocol';
+} from '@maya/assistant-protocol/official';
 
 export type {
   ArtifactDownloadBundle,
@@ -318,4 +321,4 @@ export type {
   SkillSummary,
   StoredMessage,
   StoredMessageContentBlock,
-} from '@maya/assistant-protocol';
+} from '@maya/assistant-protocol/official';

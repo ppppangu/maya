@@ -1,4 +1,5 @@
 import type { AssistantCustomizeView, AssistantSettingsSection, MaybePromise } from '../shared';
+import type { AssistantUiColorTheme } from '../../tokens/theme';
 
 export type SettingsCustomizeView = AssistantCustomizeView;
 export type SettingsSection = AssistantSettingsSection;
@@ -61,7 +62,7 @@ export interface SettingsSummary {
   language: string;
   style: string;
   theme: 'system' | 'light' | 'dark';
-  colorTheme: 'buttery' | 'light' | 'dark';
+  colorTheme: AssistantUiColorTheme;
   density: 'normal' | 'compact' | 'comfortable';
   motion: 'system' | 'reduced';
   avatarColor: string;

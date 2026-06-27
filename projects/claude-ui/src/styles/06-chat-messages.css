@@ -8,6 +8,39 @@
   padding: 4px 8px 8px;
 }
 
+.aui-message-log {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.aui-transcript-history-control {
+  width: min(100%, 340px);
+  min-height: 34px;
+  margin: 0 auto;
+  border: 1px solid var(--aui-color-border);
+  border-radius: var(--aui-radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 12px;
+  color: var(--aui-color-muted-strong);
+  background: var(--aui-color-panel);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.aui-transcript-history-control span {
+  color: var(--aui-color-muted);
+  font-size: 12px;
+  font-weight: 550;
+}
+
+.aui-transcript-history-control:hover {
+  background: var(--aui-color-hover);
+}
+
 .aui-scroll-bottom {
   position: fixed;
   left: 50%;
@@ -31,6 +64,19 @@
 
 .aui-scroll-bottom:hover {
   background: var(--aui-color-hover);
+}
+
+.aui-message-empty {
+  width: min(100%, 520px);
+  margin: 32px auto;
+  border: 1px dashed var(--aui-color-border);
+  border-radius: var(--aui-radius-md);
+  padding: 16px 18px;
+  color: var(--aui-color-muted-strong);
+  background: var(--aui-color-panel);
+  font-size: 14px;
+  line-height: 1.45;
+  text-align: center;
 }
 
 .aui-message {
@@ -202,7 +248,7 @@
 .aui-mermaid-node text,
 .aui-mermaid-empty text {
   fill: var(--aui-color-ink);
-  font-family: "Anthropic Sans", system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: var(--aui-font-sans);
   font-size: 13px;
   font-weight: 700;
 }
@@ -310,6 +356,12 @@
   white-space: nowrap;
 }
 
+.aui-message-protocol-card a {
+  color: var(--aui-color-link);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
 .aui-message-file-card small,
 .aui-message-artifact-card small,
 .aui-message-protocol-card small {
@@ -348,8 +400,29 @@
 
 .aui-message-file-card button:hover,
 .aui-message-artifact-card button:hover,
+.aui-message-activity-action:not(:disabled):hover,
 .aui-message-download-all:hover {
   background: var(--aui-color-active);
+}
+
+.aui-message-activity-action {
+  cursor: pointer;
+  font: inherit;
+}
+
+.aui-message-activity-action:disabled {
+  cursor: not-allowed;
+  opacity: 0.62;
+}
+
+.aui-message-activity-action.is-primary {
+  color: var(--aui-color-primary-text);
+  background: var(--aui-color-primary);
+}
+
+.aui-message-activity-action.is-danger {
+  color: var(--aui-color-danger);
+  background: color-mix(in srgb, var(--aui-color-danger) 12%, var(--aui-color-surface));
 }
 
 .aui-message-choice-card > div {

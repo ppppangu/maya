@@ -38,20 +38,22 @@ import type {
   WorkspaceSettingsActionReceipt,
   WorkspaceSettingsSection,
   WorkspaceSettingsSummary,
-  WorkspaceStreamCitation,
-  WorkspaceStreamToolResult,
+  WorkspaceCitation,
+  WorkspaceToolResult,
 } from '@maya/assistant-ui/workspace';
 import type { WorkspaceRoute } from '@maya/assistant-ui/routes';
 import type { ProjectAccessSummary } from '../domainTypes';
 import {
   toWorkspaceMessage,
-  toWorkspaceStopReason,
-  toWorkspaceStreamArtifact,
-  toWorkspaceStreamCitation,
-  toWorkspaceStreamInteraction,
-  toWorkspaceStreamMessageLimit,
-  toWorkspaceStreamToolResult,
-  toWorkspaceStreamToolUse,
+  toWorkspaceArtifactPreview,
+  toWorkspaceActivityFromToolCall,
+  toWorkspaceActivityFromToolResult,
+  toWorkspaceCitation,
+  toWorkspaceCompletionReason,
+  toWorkspaceInteraction,
+  toWorkspaceToolCall,
+  toWorkspaceToolResult,
+  toWorkspaceUsageNotice,
 } from './messageMapper';
 
 export { toWorkspaceMessage } from './messageMapper';
@@ -104,44 +106,48 @@ export function mergeWorkspaceStreamMetadata(message: WorkspaceMessage, chunk: C
   let next = message;
 
   if (chunk.tool_use) {
+    const activity = toWorkspaceActivityFromToolCall(chunk.tool_use);
     next = {
       ...next,
-      streamTools: upsertStreamItem(next.streamTools, toWorkspaceStreamToolUse(chunk.tool_use)),
+      toolCalls: upsertStreamItem(next.toolCalls, toWorkspaceToolCall(chunk.tool_use)),
+      ...(activity ? { activity: upsertStreamItem(next.activity, activity) } : {}),
     };
   }
 
   if (chunk.tool_result) {
+    const activity = toWorkspaceActivityFromToolResult(chunk.tool_result);
     next = {
       ...next,
-      streamToolResults: upsertToolResultItem(next.streamToolResults, toWorkspaceStreamToolResult(chunk.tool_result)),
+      toolResults: upsertToolResultItem(next.toolResults, toWorkspaceToolResult(chunk.tool_result)),
+      ...(activity && next.activity?.some((item) => item.id === activity.id) ? { activity: upsertStreamItem(next.activity, activity) } : {}),
     };
   }
 
   if (chunk.artifact) {
     next = {
       ...next,
-      streamArtifacts: upsertStreamItem(next.streamArtifacts, toWorkspaceStreamArtifact(chunk.artifact)),
+      artifactPreviews: upsertStreamItem(next.artifactPreviews, toWorkspaceArtifactPreview(chunk.artifact)),
     };
   }
 
   if (chunk.interaction) {
     next = {
       ...next,
-      streamInteraction: toWorkspaceStreamInteraction(chunk.interaction),
+      interaction: toWorkspaceInteraction(chunk.interaction),
     };
   }
 
   if (chunk.citation) {
     next = {
       ...next,
-      streamCitations: upsertCitationItem(next.streamCitations, toWorkspaceStreamCitation(chunk.citation)),
+      citations: upsertCitationItem(next.citations, toWorkspaceCitation(chunk.citation)),
     };
   }
 
   if (chunk.message_limit) {
     next = {
       ...next,
-      messageLimit: toWorkspaceStreamMessageLimit(chunk.message_limit),
+      usageNotice: toWorkspaceUsageNotice(chunk.message_limit),
     };
   }
 
@@ -149,7 +155,7 @@ export function mergeWorkspaceStreamMetadata(message: WorkspaceMessage, chunk: C
   if (stopReason) {
     next = {
       ...next,
-      stopReason: toWorkspaceStopReason(stopReason),
+      completionReason: toWorkspaceCompletionReason(stopReason),
     };
   }
 
@@ -168,9 +174,9 @@ function upsertStreamItem<T extends { id: string }>(items: T[] | undefined, next
   return nextItems;
 }
 
-function upsertToolResultItem(items: WorkspaceStreamToolResult[] | undefined, nextItem: WorkspaceStreamToolResult): WorkspaceStreamToolResult[] {
+function upsertToolResultItem(items: WorkspaceToolResult[] | undefined, nextItem: WorkspaceToolResult): WorkspaceToolResult[] {
   const nextItems = [...(items ?? [])];
-  const existingIndex = nextItem.toolUseId === undefined ? -1 : nextItems.findIndex((item) => item.toolUseId === nextItem.toolUseId);
+  const existingIndex = nextItem.toolCallId === undefined ? -1 : nextItems.findIndex((item) => item.toolCallId === nextItem.toolCallId);
   if (existingIndex === -1) return [...nextItems, nextItem];
 
   nextItems[existingIndex] = {
@@ -180,7 +186,7 @@ function upsertToolResultItem(items: WorkspaceStreamToolResult[] | undefined, ne
   return nextItems;
 }
 
-function upsertCitationItem(items: WorkspaceStreamCitation[] | undefined, nextItem: WorkspaceStreamCitation): WorkspaceStreamCitation[] {
+function upsertCitationItem(items: WorkspaceCitation[] | undefined, nextItem: WorkspaceCitation): WorkspaceCitation[] {
   const nextItems = [...(items ?? [])];
   const existingIndex = nextItems.findIndex((item) => item.id === nextItem.id);
   if (existingIndex === -1) return [...nextItems, nextItem];

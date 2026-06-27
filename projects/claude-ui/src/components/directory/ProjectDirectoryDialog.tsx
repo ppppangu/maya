@@ -17,6 +17,13 @@ import type {
 } from '../../types/workspace/inputs';
 import { KeyboardMenu } from '../primitives/KeyboardMenu';
 import { runAsyncAction, useModalDialog } from '../primitives/interaction';
+import { ProjectDirectoryStatus } from './ProjectDirectoryStatus';
+import {
+  directoryActionErrorMessage,
+  directoryBusyMessage,
+  directorySuccessMessage,
+  type DirectoryActionState,
+} from './projectDirectoryActionState';
 import { matchesTextQuery, normalizeDirectoryMatchText } from './search';
 
 type ProjectDirectoryCard = WorkspaceProjectDirectoryCard;
@@ -62,6 +69,7 @@ export function ProjectDirectoryDialog({
   const [pendingConnectorTitle, setPendingConnectorTitle] = useState<string | null>(null);
   const [pendingSkillTitle, setPendingSkillTitle] = useState<string | null>(null);
   const [pendingPluginTitle, setPendingPluginTitle] = useState<string | null>(null);
+  const [actionState, setActionState] = useState<DirectoryActionState>({ status: 'idle' });
   const dialogRef = useRef<HTMLElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const filterButtonRef = useRef<HTMLButtonElement | null>(null);
@@ -102,6 +110,7 @@ export function ProjectDirectoryDialog({
     if (activeSection !== 'Connectors') return;
 
     setPendingConnectorTitle(card.title);
+    setActionState({ status: 'busy', message: directoryBusyMessage(isDirectoryCardInstalled(card), card.title) });
     try {
       const existingConnector = connectorForCard(card);
       if (existingConnector) {
@@ -123,6 +132,9 @@ export function ProjectDirectoryDialog({
           await onProjectConnectorSyncCreate(projectId, projectConnectorSyncInput(card));
         }
       }
+      setActionState({ status: 'success', message: directorySuccessMessage(isDirectoryCardInstalled(card), card.title) });
+    } catch (error) {
+      setActionState({ status: 'error', message: directoryActionErrorMessage(card.title, error) });
     } finally {
       setPendingConnectorTitle(null);
     }
@@ -131,6 +143,7 @@ export function ProjectDirectoryDialog({
     if (activeSection !== 'Skills') return;
 
     setPendingSkillTitle(card.title);
+    setActionState({ status: 'busy', message: directoryBusyMessage(isDirectoryCardInstalled(card), card.title) });
     try {
       const existingSkill = skillForCard(card);
       if (existingSkill) {
@@ -144,6 +157,9 @@ export function ProjectDirectoryDialog({
           triggerExamples: card.triggerExamples ?? [card.title],
         });
       }
+      setActionState({ status: 'success', message: directorySuccessMessage(isDirectoryCardInstalled(card), card.title) });
+    } catch (error) {
+      setActionState({ status: 'error', message: directoryActionErrorMessage(card.title, error) });
     } finally {
       setPendingSkillTitle(null);
     }
@@ -152,6 +168,7 @@ export function ProjectDirectoryDialog({
     if (activeSection !== 'Plugins') return;
 
     setPendingPluginTitle(card.title);
+    setActionState({ status: 'busy', message: directoryBusyMessage(isDirectoryCardInstalled(card), card.title) });
     try {
       const existingPlugin = pluginForCard(card);
       if (existingPlugin) {
@@ -167,6 +184,9 @@ export function ProjectDirectoryDialog({
           directoryUrl: card.directoryUrl,
         });
       }
+      setActionState({ status: 'success', message: directorySuccessMessage(isDirectoryCardInstalled(card), card.title) });
+    } catch (error) {
+      setActionState({ status: 'error', message: directoryActionErrorMessage(card.title, error) });
     } finally {
       setPendingPluginTitle(null);
     }
@@ -271,6 +291,7 @@ export function ProjectDirectoryDialog({
               </KeyboardMenu>
             ) : null}
           </div>
+          <ProjectDirectoryStatus actionState={actionState} />
           <div className="aui-project-directory-grid" aria-label={activeSection}>
             {cards.map((card) => {
               const installed = isDirectoryCardInstalled(card);

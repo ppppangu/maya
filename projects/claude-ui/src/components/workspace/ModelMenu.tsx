@@ -1,5 +1,5 @@
 import { ChevronDown } from 'lucide-react';
-import { useRef, useState } from 'react';
+import { useRef, useState, type RefObject } from 'react';
 import type { MaybePromise } from '../../types/shared';
 import type { WorkspaceModel, WorkspaceSettingsSummary } from '../../types/workspace/domain/index';
 import { KeyboardMenu } from '../primitives/KeyboardMenu';
@@ -8,16 +8,20 @@ import { defaultEffortForModel } from './viewMetadata';
 
 export function ModelMenu({
   models,
+  onClose,
+  restoreFocusRef,
   settings,
   onSettingsPatch,
 }: {
   models: WorkspaceModel[];
+  onClose: () => void;
+  restoreFocusRef?: RefObject<HTMLElement | null>;
   settings: WorkspaceSettingsSummary;
   onSettingsPatch: (settings: Partial<WorkspaceSettingsSummary>) => MaybePromise<void>;
 }) {
   const [moreModelsOpen, setMoreModelsOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement | null>(null);
-  useMenuKeyboard(menuRef);
+  useMenuKeyboard(menuRef, { onEscape: onClose, restoreFocusRef });
 
   const selectModel = (modelId: string) => {
     const model = models.find((item) => item.id === modelId);
@@ -49,11 +53,7 @@ export function ModelMenu({
               {model.disabledReason ? <small className="aui-model-disabled-reason">{model.disabledReason}</small> : null}
               <small>{model.description}</small>
             </span>
-            {settings.selectedModel === model.id ? (
-              <span className="aui-check" aria-hidden="true">
-                ✓
-              </span>
-            ) : null}
+            {settings.selectedModel === model.id ? <span className="aui-check" aria-hidden="true">✓</span> : null}
           </button>
         );
       })}
@@ -64,17 +64,13 @@ export function ModelMenu({
         aria-checked={settings.effort === 'max'}
         onClick={() => runAsyncAction(() => onSettingsPatch({ effort: settings.effort === 'max' ? 'default' : 'max' }))}
       >
-        <span>
-          <strong>Effort</strong>
-        </span>
+        <span><strong>Effort</strong></span>
         <span>{settings.effort === 'max' ? 'Max' : 'Default'}</span>
         <ChevronDown size={14} className="aui-rotate-left" />
       </button>
       <div className="aui-popover-divider" />
       <button type="button" role="menuitem" aria-expanded={moreModelsOpen} aria-haspopup="menu" onClick={() => setMoreModelsOpen((open) => !open)}>
-        <span>
-          <strong>More models</strong>
-        </span>
+        <span><strong>More models</strong></span>
         <ChevronDown size={14} className="aui-rotate-left" />
       </button>
       {moreModelsOpen ? (
@@ -95,11 +91,7 @@ export function ModelMenu({
                   {model.disabledReason ? <small className="aui-model-disabled-reason">{model.disabledReason}</small> : null}
                   <small>{model.description}</small>
                 </span>
-                {settings.selectedModel === model.id ? (
-                  <span className="aui-check" aria-hidden="true">
-                    ✓
-                  </span>
-                ) : null}
+                {settings.selectedModel === model.id ? <span className="aui-check" aria-hidden="true">✓</span> : null}
               </button>
             );
           })}

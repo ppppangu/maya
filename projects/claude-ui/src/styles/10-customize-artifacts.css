@@ -76,7 +76,7 @@
 
 .aui-route-header h1 {
   margin: 0;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--aui-font-display);
   font-size: 38px;
   font-weight: 500;
 }
@@ -584,4 +584,3 @@
 .aui-artifact-save:disabled {
   opacity: 0.45;
 }
-

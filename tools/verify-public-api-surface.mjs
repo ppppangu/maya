@@ -1,4 +1,4 @@
-import { access, readFile, readdir } from 'node:fs/promises';
+import { access, mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { constants } from 'node:fs';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
@@ -8,6 +8,7 @@ import ts from 'typescript';
 
 const workspace = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const checks = [];
+const updateUiDtsContract = process.argv.includes('--update-ui-dts-contract');
 
 const packages = [
   {
@@ -171,11 +172,13 @@ const packages = [
       ],
       './share': ['AssistantSharedChatPage', 'AssistantSharedChatPageProps', 'WorkspaceMessage', 'WorkspaceSharedChat'],
       './tokens': [
+        'AssistantUiColorTheme',
         'AssistantUiTokenCategory',
         'AssistantUiTokenManifestEntry',
         'AssistantUiTokenMetadata',
         'AssistantUiTokenVisibility',
         'AssistantUiTokens',
+        'assistantUiColorThemes',
         'tokenManifest',
         'tokenMetadata',
         'tokens',
@@ -206,9 +209,16 @@ const packages = [
         'WorkspaceConnectorCreateInput',
         'WorkspaceDataExportReceipt',
         'WorkspaceListItem',
+        'WorkspaceActivity',
+        'WorkspaceActivityAction',
         'WorkspaceMessage',
         'WorkspaceMessageErrorCode',
         'WorkspaceMessageVersion',
+        'WorkspaceArtifactPreview',
+        'WorkspaceCitation',
+        'WorkspaceCitationSource',
+        'WorkspaceCompletionReason',
+        'WorkspaceInteraction',
         'WorkspaceModel',
         'WorkspacePlugin',
         'WorkspacePluginCreateInput',
@@ -236,15 +246,9 @@ const packages = [
         'WorkspaceSharedChat',
         'WorkspaceSkill',
         'WorkspaceSkillCreateInput',
-        'WorkspaceStreamArtifact',
-        'WorkspaceStreamCitation',
-        'WorkspaceStreamCitationDetail',
-        'WorkspaceStreamCitationSource',
-        'WorkspaceStreamInteraction',
-        'WorkspaceStreamMessageLimit',
-        'WorkspaceStreamStopReason',
-        'WorkspaceStreamToolResult',
-        'WorkspaceStreamToolUse',
+        'WorkspaceToolCall',
+        'WorkspaceToolResult',
+        'WorkspaceUsageNotice',
       ],
     },
     forbiddenDeclarationPatterns: [
@@ -259,6 +263,10 @@ const packages = [
       { name: 'wire-uuid-name', pattern: /\b\w*Uuid\w*\b/ },
       { name: 'snake-case-wire-field', pattern: /^\s+[a-z][a-z0-9]*_[a-z0-9_]*\??:/m },
       { name: 'snake-case-string-literal', pattern: /['"`][^'"`]*[a-z0-9]+_[a-z0-9_]*[^'"`]*['"`]/ },
+      { name: 'ui-stream-type-name', pattern: /\b(?:Transcript|Workspace)Stream[A-Z]\w*/ },
+      { name: 'ui-stream-field-name', pattern: /\bstream(?:Tools|ToolResults|Artifacts|Interaction|Citations)\??:/ },
+      { name: 'ui-wire-stop-field-name', pattern: /\bstopReason\??:/ },
+      { name: 'ui-wire-limit-field-name', pattern: /\bmessageLimit\??:/ },
     ],
     forbiddenExportNamePatterns: {
       '.': uiWireExportNamePatterns(),
@@ -292,6 +300,7 @@ const packages = [
       './settings-dialog': [/@maya\/assistant-protocol/, /types\/workspace/, /workspaceRoutes/],
     },
     verifyTokenApiShape: true,
+    declarationContractPath: path.join(workspace, 'projects', 'claude-ui', 'api-contract', 'public-dts-contract.json'),
     requiredExportNames: {
       '.': [
         'AssistantSharedChatPage',
@@ -363,6 +372,7 @@ async function verifyPackage(packageConfig) {
   );
   const forbiddenSourcePaths = [];
   const forbiddenSourceMatches = [];
+  const publicDeclarationContractFiles = [];
 
   check(`${packageConfig.name}.package-name`, packageJson.name === packageConfig.name, {
     actual: packageJson.name,
@@ -471,6 +481,7 @@ async function verifyPackage(packageConfig) {
     check(`${packageConfig.name}.${subpath}.import-file-exists`, Boolean(importPath) && (await fileExists(importPath)), {
       target: normalized.import,
     });
+    if (typesPath) publicDeclarationContractFiles.push(typesPath);
 
     const exportedNames = typesPath && (await fileExists(typesPath)) ? await collectDeclarationExports(typesPath, declarationIssues) : new Set();
     const declaredValueNames = typesPath && (await fileExists(typesPath)) ? await collectDeclarationValueExports(typesPath, declarationIssues) : new Set();
@@ -590,6 +601,9 @@ async function verifyPackage(packageConfig) {
   if (packageConfig.verifyTokenApiShape) {
     await verifyAssistantUiTokenApiShape(packageConfig);
   }
+  if (packageConfig.declarationContractPath) {
+    await verifyPublicDeclarationContract(packageConfig, publicDeclarationContractFiles);
+  }
 
   return {
     name: packageConfig.name,
@@ -598,6 +612,87 @@ async function verifyPackage(packageConfig) {
     declarationFiles: declarationFiles.map(relativePath).sort(),
     publicEntries,
   };
+}
+
+async function verifyPublicDeclarationContract(packageConfig, files) {
+  const nextContract = await buildPublicDeclarationContract(packageConfig, files);
+
+  if (updateUiDtsContract) {
+    await mkdir(path.dirname(packageConfig.declarationContractPath), { recursive: true });
+    await writeFile(packageConfig.declarationContractPath, `${JSON.stringify(nextContract, null, 2)}\n`);
+  }
+
+  const snapshotSource = await tryReadFile(packageConfig.declarationContractPath);
+  let snapshot;
+  let parseError;
+  if (snapshotSource) {
+    try {
+      snapshot = JSON.parse(snapshotSource);
+    } catch (error) {
+      parseError = error instanceof Error ? error.message : String(error);
+    }
+  }
+
+  check(`${packageConfig.name}.public-dts-contract.exists`, Boolean(snapshotSource) && !parseError, {
+    contract: relativePath(packageConfig.declarationContractPath),
+    parseError,
+  });
+  if (!snapshot || parseError) return;
+
+  check(`${packageConfig.name}.public-dts-contract.schema`, snapshot.schemaVersion === nextContract.schemaVersion, {
+    actual: snapshot.schemaVersion,
+    expected: nextContract.schemaVersion,
+  });
+  check(`${packageConfig.name}.public-dts-contract.generated-from`, snapshot.generatedFrom === nextContract.generatedFrom, {
+    actual: snapshot.generatedFrom,
+    expected: nextContract.generatedFrom,
+  });
+  check(`${packageConfig.name}.public-dts-contract.sha256`, snapshot.sha256 === nextContract.sha256, {
+    actual: nextContract.sha256,
+    expected: snapshot.sha256,
+    changedFiles: changedContractFiles(snapshot.files ?? [], nextContract.files),
+  });
+  check(`${packageConfig.name}.public-dts-contract.files`, JSON.stringify(snapshot.files) === JSON.stringify(nextContract.files), {
+    actual: nextContract.files,
+    expected: snapshot.files,
+  });
+}
+
+async function buildPublicDeclarationContract(packageConfig, files) {
+  const uniqueFiles = [...new Set(files.map((file) => path.normalize(file)))].sort((a, b) => a.localeCompare(b));
+  const contractFiles = [];
+
+  for (const filePath of uniqueFiles) {
+    const text = (await readFile(filePath, 'utf8')).replace(/\r\n/g, '\n');
+    contractFiles.push({
+      file: path.relative(packageConfig.root, filePath).replaceAll(path.sep, '/'),
+      bytes: Buffer.byteLength(text, 'utf8'),
+      sha256: hashString(text),
+    });
+  }
+
+  return {
+    schemaVersion: 1,
+    generatedFrom: 'projects/claude-ui/dist public entry declaration files',
+    policy: [
+      'Package exports and public .d.ts files are the UI ABI.',
+      'Update this snapshot only for an intentional public type contract change.',
+    ],
+    fileCount: contractFiles.length,
+    sha256: hashString(JSON.stringify(contractFiles)),
+    files: contractFiles,
+  };
+}
+
+function changedContractFiles(left, right) {
+  const rightByFile = new Map(right.map((entry) => [entry.file, entry]));
+  return left
+    .filter((entry) => {
+      const next = rightByFile.get(entry.file);
+      return !next || next.sha256 !== entry.sha256 || next.bytes !== entry.bytes;
+    })
+    .map((entry) => entry.file)
+    .sort();
 }
 
 async function verifyAssistantUiTokenApiShape(packageConfig) {
@@ -1030,6 +1125,10 @@ function hashExportNames(names) {
   return createHash('sha256').update(JSON.stringify([...names].sort())).digest('hex');
 }
 
+function hashString(value) {
+  return createHash('sha256').update(String(value)).digest('hex');
+}
+
 function uiWireExportNamePatterns() {
   return [
     { name: 'payload-suffix', pattern: /Payload$/ },
@@ -1037,6 +1136,7 @@ function uiWireExportNamePatterns() {
     { name: 'dto-name', pattern: /Dto|DTO/ },
     { name: 'protocol-name', pattern: /Protocol/ },
     { name: 'chunk-name', pattern: /Chunk/ },
+    { name: 'ui-stream-name', pattern: /^(?:Transcript|Workspace)Stream[A-Z]/ },
     { name: 'official-name', pattern: /^Official[A-Z]/ },
     { name: 'stored-message-storage-type', pattern: /^StoredMessage$/ },
   ];

@@ -9,7 +9,7 @@ import {
   startStaticServer,
   storybookStoryUrl,
 } from './storybook-playwright-helpers.mjs';
-import { loadAssistantUiStoryMetadata as loadMetadata, storyIdsForEntry } from './storybook-metadata-helpers.mjs';
+import { loadAssistantUiStoryMetadata as loadMetadata, storyIdsForEntry, storyIdsForNames } from './storybook-metadata-helpers.mjs';
 
 const workspaceRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const storybookRoot = path.join(workspaceRoot, '.tmp', 'storybook', 'assistant-ui');
@@ -60,7 +60,8 @@ try {
   const metadata = await loadMetadata(workspaceRoot);
   const index = await readStorybookIndex(storybookRoot);
   const metadataScenarios = visualScenariosFromMetadata(index, metadata.publicStoryCoverage ?? []);
-  scenarios = uniqueScenarios([...metadataScenarios, ...specialScenarios]);
+  const scenarioGroupScenarios = visualScenariosFromGroups(index, metadata.scenarioGroups ?? []);
+  scenarios = uniqueScenarios([...metadataScenarios, ...scenarioGroupScenarios, ...specialScenarios]);
   const requiredStories = [...new Set(scenarios.map((scenario) => scenario.storyId))];
 
   for (const storyId of requiredStories) {
@@ -151,11 +152,24 @@ function visualScenariosFromMetadata(index, coverage) {
   return coverage
     .filter((entry) => entry.gates?.includes('visual'))
     .flatMap((entry) =>
-      storyIdsForEntry(index, entry).slice(0, 1).map((storyId) => ({
+      storyIdsForEntry(index, entry).map((storyId) => ({
         globals: globalsForEntry(entry),
-        name: `metadata-${slug(entry.specifier)}`,
+        name: `metadata-${slug(entry.specifier)}-${slug(storyId)}`,
         storyId,
         viewport: viewportForEntry(entry),
+      })),
+    );
+}
+
+function visualScenariosFromGroups(index, groups) {
+  return groups
+    .filter((group) => group.gates?.includes('visual'))
+    .flatMap((group) =>
+      storyIdsForNames(index, group.stories ?? []).map((storyId) => ({
+        globals: globalsForGroup(group),
+        name: `group-${slug(group.id)}-${slug(storyId)}`,
+        storyId,
+        viewport: viewportForGroup(group),
       })),
     );
 }
@@ -165,15 +179,31 @@ function globalsForEntry(entry) {
   return { theme: 'light' };
 }
 
+function globalsForGroup(group) {
+  if (group.id === 'theming-contract') return { highContrastDark: true, reducedMotion: true, theme: 'dark' };
+  if (group.id === 'workspace-durability') return { reducedMotion: true, theme: 'system' };
+  return { theme: 'light' };
+}
+
 function viewportForEntry(entry) {
   if (entry.specifier === '@maya/assistant-ui/auth' || entry.specifier === '@maya/assistant-ui/share') return { width: 390, height: 844 };
+  return { width: 1280, height: 900 };
+}
+
+function viewportForGroup(group) {
+  if (group.id === 'workspace-durability') return { width: 1440, height: 960 };
+  if (group.id === 'auth-share-boundary') return { width: 390, height: 844 };
   return { width: 1280, height: 900 };
 }
 
 function uniqueScenarios(scenarios) {
   const seen = new Set();
   return scenarios.filter((scenario) => {
-    const key = `${scenario.name}:${scenario.storyId}`;
+    const key = [
+      scenario.storyId,
+      JSON.stringify(scenario.viewport ?? {}),
+      JSON.stringify(scenario.globals ?? {}),
+    ].join(':');
     if (seen.has(key)) return false;
     seen.add(key);
     return true;

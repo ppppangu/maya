@@ -1,8 +1,9 @@
 import { ChevronDown, ChevronUp, CircleAlert, X } from 'lucide-react';
-import { useRef, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import type { MaybePromise } from '../../types/shared';
 import type { WorkspaceProjectCustomConnectorCreateInput } from '../../types/workspace/inputs';
 import { useModalDialog } from '../primitives/interaction';
+import { projectCustomConnectorIds, projectCustomConnectorInput } from './projectCustomConnectorForm';
 
 export function ProjectCustomConnectorDialog({
   onClose,
@@ -17,6 +18,7 @@ export function ProjectCustomConnectorDialog({
   const [oauthClientSecret, setOauthClientSecret] = useState('');
   const [advancedOpen, setAdvancedOpen] = useState(true);
   const [submitState, setSubmitState] = useState<{ status: 'idle' | 'saving' | 'error'; message?: string }>({ status: 'idle' });
+  const ids = projectCustomConnectorIds(useId());
   const trimmedRemoteUrl = remoteUrl.trim();
   const hasUrlError = Boolean(trimmedRemoteUrl) && !trimmedRemoteUrl.startsWith('https');
   const canSubmit = Boolean(name.trim()) && Boolean(trimmedRemoteUrl) && !hasUrlError && submitState.status !== 'saving';
@@ -69,47 +71,66 @@ export function ProjectCustomConnectorDialog({
 
               setSubmitState({ status: 'saving' });
               try {
-                const trimmedOauthClientId = oauthClientId.trim();
-                const trimmedOauthClientSecret = oauthClientSecret.trim();
-                await onSubmit({
-                  name: name.trim(),
-                  url: trimmedRemoteUrl,
-                  ...(trimmedOauthClientId ? { oauthClientId: trimmedOauthClientId } : {}),
-                  ...(trimmedOauthClientSecret ? { oauthClientSecret: trimmedOauthClientSecret } : {}),
-                });
+                await onSubmit(projectCustomConnectorInput({ name, oauthClientId, oauthClientSecret, remoteUrl }));
                 onClose();
               } catch (error) {
                 setSubmitState({ status: 'error', message: error instanceof Error ? error.message : 'Connector request failed.' });
               }
             }}
           >
-            <input ref={nameInputRef} placeholder="Name" type="text" value={name} onChange={(event) => setName(event.target.value)} />
             <input
+              ref={nameInputRef}
+              id={ids.nameInput}
+              aria-label="Connector name"
+              autoComplete="off"
+              placeholder="Name"
+              type="text"
+              value={name}
+              onChange={(event) => setName(event.target.value)}
+            />
+            <input
+              id={ids.remoteUrlInput}
+              aria-label="Remote MCP server URL"
+              aria-describedby={hasUrlError ? ids.remoteUrlError : undefined}
+              aria-errormessage={hasUrlError ? ids.remoteUrlError : undefined}
               aria-invalid={hasUrlError ? 'true' : undefined}
+              autoComplete="url"
+              inputMode="url"
               placeholder="Remote MCP server URL"
               type="text"
               value={remoteUrl}
               onChange={(event) => setRemoteUrl(event.target.value)}
             />
             {hasUrlError ? (
-              <div className="aui-project-custom-url-error">
+              <div id={ids.remoteUrlError} className="aui-project-custom-url-error" role="alert">
                 <CircleAlert size={16} />
                 <span>URL must start with 'https'</span>
               </div>
             ) : null}
             <div className="aui-project-custom-advanced">
-              <button type="button" onClick={() => setAdvancedOpen((isOpen) => !isOpen)}>
+              <button
+                type="button"
+                aria-controls={ids.advancedFields}
+                aria-expanded={advancedOpen}
+                onClick={() => setAdvancedOpen((isOpen) => !isOpen)}
+              >
                 {advancedOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
                 Advanced settings
               </button>
-              <div className="aui-project-custom-advanced-fields">
+              <div id={ids.advancedFields} className="aui-project-custom-advanced-fields" hidden={!advancedOpen}>
                 <input
+                  id={ids.oauthClientIdInput}
+                  aria-label="OAuth Client ID"
+                  autoComplete="off"
                   placeholder="OAuth Client ID (optional)"
                   type="text"
                   value={oauthClientId}
                   onChange={(event) => setOauthClientId(event.target.value)}
                 />
                 <input
+                  id={ids.oauthClientSecretInput}
+                  aria-label="OAuth Client Secret"
+                  autoComplete="off"
                   placeholder="OAuth Client Secret (optional)"
                   type="password"
                   value={oauthClientSecret}
@@ -127,7 +148,11 @@ export function ProjectCustomConnectorDialog({
                 Report issues and subscribe to updates here
               </a>
             </p>
-            {submitState.status === 'error' ? <p className="aui-project-custom-submit-error">{submitState.message}</p> : null}
+            {submitState.status === 'error' ? (
+              <p id={ids.submitError} className="aui-project-custom-submit-error" role="alert" aria-live="assertive">
+                {submitState.message}
+              </p>
+            ) : null}
             <footer>
               <button type="button" onClick={onClose}>
                 Cancel

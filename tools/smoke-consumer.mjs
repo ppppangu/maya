@@ -256,6 +256,7 @@ async function checkPackedProtocol(packSummary, manifest) {
     'dist/requestBody.js',
     'dist/rootRuntime.d.ts',
     'dist/rootRuntime.js',
+    'LICENSE',
     'package.json',
   ]);
   checkNoSourcePayload(packSummary, '@maya/assistant-protocol');
@@ -317,6 +318,7 @@ async function checkPackedUi(packSummary, manifest, protocolManifest) {
     'dist/transcript.js',
     'dist/workspace.d.ts',
     'dist/workspace.js',
+    'LICENSE',
     'package.json',
   ]);
   checkNoSourcePayload(packSummary, '@maya/assistant-ui');
@@ -415,7 +417,10 @@ async function checkPackedUiCss(packSummary) {
   assert(stylesCss.includes('.aui-root {'), 'dist/styles.css must include generated .aui-root token variables');
   assert(stylesCss.includes('.aui-root[data-theme="dark"]'), 'dist/styles.css must include generated dark theme variables');
   assert(stylesCss.includes('.aui-root[data-color-theme="buttery"]'), 'dist/styles.css must include generated color theme variables');
-  assert(stylesCss.includes('.aui-root[data-high-contrast-dark="true"][data-resolved-theme="dark"]'), 'dist/styles.css must include generated high-contrast dark variables');
+  assert(
+    stylesCss.includes('.aui-root[data-high-contrast-dark="true"][data-theme="system"][data-resolved-theme="dark"]'),
+    'dist/styles.css must include generated high-contrast dark variables',
+  );
   assert(
     /(?:color|background):\s*var\(--aui-color-accent(?:-text)?\)/.test(stylesCss),
     'dist/styles.css must consume generated accent variables, not only declare them',
@@ -427,7 +432,10 @@ async function checkPackedUiCss(packSummary) {
   assert(tokensCss.includes('.aui-root {'), 'dist/tokens.css must expose .aui-root variables');
   assert(tokensCss.includes('.aui-root[data-theme="dark"]'), 'dist/tokens.css must expose dark theme variables');
   assert(tokensCss.includes('.aui-root[data-color-theme="buttery"]'), 'dist/tokens.css must expose color theme variables');
-  assert(tokensCss.includes('.aui-root[data-high-contrast-dark="true"][data-resolved-theme="dark"]'), 'dist/tokens.css must expose high-contrast dark variables');
+  assert(
+    tokensCss.includes('.aui-root[data-high-contrast-dark="true"][data-theme="system"][data-resolved-theme="dark"]'),
+    'dist/tokens.css must expose high-contrast dark variables',
+  );
   assert(!/(^|\n)\s*:root\s*{/.test(tokensCss), 'dist/tokens.css must not publish global :root token selectors');
   for (const { name, value } of generatedTokenAssertions(tokenManifest)) {
     const declaration = `${name}: ${value};`;
@@ -1107,9 +1115,9 @@ async function smokeUiConsumerVariant({ uiTarball, protocolTarball, rootPackage,
   });
 
   await runPnpm(['install', '--ignore-scripts', '--no-frozen-lockfile'], { cwd: consumerDir });
-  await runPnpm(['exec', 'tsc', '--noEmit', '-p', 'tsconfig.json'], { cwd: consumerDir });
-  await runPnpm(['exec', 'tsc', '--noEmit', '-p', 'tsconfig.nodenext.json'], { cwd: consumerDir });
-  await runPnpm(['exec', 'vite', 'build'], { cwd: consumerDir });
+  await runConsumerTsc(consumerDir, ['--noEmit', '-p', 'tsconfig.json']);
+  await runConsumerTsc(consumerDir, ['--noEmit', '-p', 'tsconfig.nodenext.json']);
+  await runConsumerVite(consumerDir, ['build']);
   await assertUiPrivateSubpathsBlocked(consumerDir, srcDir);
 
   return {
@@ -1138,10 +1146,9 @@ async function assertUiPrivateSubpathsBlocked(consumerDir, srcDir) {
     await writeFile(path.join(srcDir, fileName), `import '${specifier}';\n`);
 
     try {
-      await runPnpm(
+      await runConsumerTsc(
+        consumerDir,
         [
-          'exec',
-          'tsc',
           '--ignoreConfig',
           '--noEmit',
           '--module',
@@ -1154,7 +1161,6 @@ async function assertUiPrivateSubpathsBlocked(consumerDir, srcDir) {
           'react-jsx',
           `src/${fileName}`,
         ],
-        { cwd: consumerDir },
       );
     } catch (error) {
       const message = String(error?.message ?? error);
@@ -1237,9 +1243,9 @@ async function smokeProtocolConsumer({ protocolTarball, rootPackage }) {
   ].join('\n'));
 
   await runPnpm(['install', '--ignore-scripts', '--no-frozen-lockfile'], { cwd: consumerDir });
-  await runPnpm(['exec', 'tsc', '--noEmit', '-p', 'tsconfig.json'], { cwd: consumerDir });
-  await runPnpm(['exec', 'tsc', '-p', 'tsconfig.runtime.json'], { cwd: consumerDir });
-  await runPnpm(['exec', 'node', 'dist/main.js'], { cwd: consumerDir });
+  await runConsumerTsc(consumerDir, ['--noEmit', '-p', 'tsconfig.json']);
+  await runConsumerTsc(consumerDir, ['-p', 'tsconfig.runtime.json']);
+  await run(process.execPath, ['dist/main.js'], { cwd: consumerDir });
   await assertProtocolPrivateSubpathsBlocked(consumerDir, srcDir);
 
   return {
@@ -1258,9 +1264,9 @@ async function assertProtocolPrivateSubpathsBlocked(consumerDir, srcDir) {
   ].join('\n'));
 
   try {
-    await runPnpm(
-      ['exec', 'tsc', '--ignoreConfig', '--noEmit', '--module', 'NodeNext', '--moduleResolution', 'NodeNext', '--target', 'ES2022', 'src/forbidden-protocol-subpaths.ts'],
-      { cwd: consumerDir },
+    await runConsumerTsc(
+      consumerDir,
+      ['--ignoreConfig', '--noEmit', '--module', 'NodeNext', '--moduleResolution', 'NodeNext', '--target', 'ES2022', 'src/forbidden-protocol-subpaths.ts'],
     );
   } catch (error) {
     const message = String(error?.message ?? error);
@@ -1372,6 +1378,18 @@ function pathToPackageSpecifier(filePath, fromDir) {
 function runPnpm(args, options) {
   if (process.platform === 'win32') return run(process.execPath, [pnpmCliPath, ...args], options);
   return run('pnpm', args, options);
+}
+
+function runConsumerTsc(consumerDir, args) {
+  return runNodePackageBin(consumerDir, 'typescript', ['bin', 'tsc'], args);
+}
+
+function runConsumerVite(consumerDir, args) {
+  return runNodePackageBin(consumerDir, 'vite', ['bin', 'vite.js'], args);
+}
+
+function runNodePackageBin(consumerDir, packageName, binPathParts, args) {
+  return run(process.execPath, [path.join(consumerDir, 'node_modules', packageName, ...binPathParts), ...args], { cwd: consumerDir });
 }
 
 function run(command, args, options) {

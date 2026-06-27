@@ -9,6 +9,7 @@ import {
   Square,
 } from 'lucide-react';
 import { useState } from 'react';
+import type { RefObject } from 'react';
 import type { MaybePromise } from '../../types/shared';
 import type { WorkspaceSettingsSummary } from '../../types/workspace/domain/index';
 import { KeyboardMenu } from '../primitives/KeyboardMenu';
@@ -26,6 +27,7 @@ export type ProjectAddContextMenuProps = {
   onTakeScreenshot: () => void;
   onClose: () => void;
   onSettingsPatch: (settings: Partial<WorkspaceSettingsSummary>) => MaybePromise<void>;
+  restoreFocusRef?: RefObject<HTMLElement | null>;
 };
 
 export function ProjectAddContextMenu({
@@ -40,6 +42,7 @@ export function ProjectAddContextMenu({
   onTakeScreenshot,
   onClose,
   onSettingsPatch,
+  restoreFocusRef,
 }: ProjectAddContextMenuProps) {
   const [activeSubmenu, setActiveSubmenu] = useState<'skills' | 'connectors' | null>(null);
   const items = [
@@ -66,7 +69,7 @@ export function ProjectAddContextMenu({
   ] as const;
 
   return (
-    <KeyboardMenu className="aui-project-add-context-menu" onEscape={onClose} onMouseLeave={() => setActiveSubmenu(null)}>
+    <KeyboardMenu id="aui-project-add-context-menu" className="aui-project-add-context-menu" restoreFocusRef={restoreFocusRef} onEscape={onClose} onMouseLeave={() => setActiveSubmenu(null)}>
       {items.map((item, index) => (
         <button
           key={item.label}

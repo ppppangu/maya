@@ -44,6 +44,14 @@ export function storyIdsForEntry(index, entry) {
   return [...ids];
 }
 
+export function storyIdsForNames(index, storyNames) {
+  const suffixes = new Set((storyNames ?? []).map((storyName) => `--${toStorybookIdPart(storyName)}`));
+  return Object.values(index.entries ?? {})
+    .filter((entry) => [...suffixes].some((suffix) => entry.id.endsWith(suffix)))
+    .map((entry) => entry.id)
+    .sort();
+}
+
 export function toStorybookIdPart(value) {
   return value
     .replace(/([a-z0-9])([A-Z])/g, '$1-$2')

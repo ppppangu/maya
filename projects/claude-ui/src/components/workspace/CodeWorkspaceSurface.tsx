@@ -1,4 +1,5 @@
 import { Archive, ChevronDown, Github, Mic, Plus, Send, SlidersHorizontal } from 'lucide-react';
+import { useRef } from 'react';
 import { workspaceHrefForCustomizeView } from '../../workspaceRoutes';
 import { Transcript } from '../chat/Transcript';
 import { runAsyncAction } from '../primitives/interaction';
@@ -47,6 +48,7 @@ export function CodeWorkspaceSurface({
   onSendMessage,
   onSettingsPatch,
 }: ProductSurfaceProps) {
+  const modelMenuTriggerRef = useRef<HTMLButtonElement | null>(null);
   const hasLiveSession = Boolean(activeConversationId && messages.length);
   const canSend = Boolean(composerValue.trim()) && !isSending;
   const activeRepository = codeRepositories[0];
@@ -140,6 +142,7 @@ export function CodeWorkspaceSurface({
           <div>
             <div className="aui-menu-anchor">
               <button
+                ref={modelMenuTriggerRef}
                 type="button"
                 aria-label={`Model: ${modelLabel(settings.selectedModel, models)} ${settings.effort === 'max' ? 'High' : 'Default'}`}
                 aria-controls="aui-model-menu"
@@ -150,7 +153,15 @@ export function CodeWorkspaceSurface({
                 {modelShortLabel(settings.selectedModel, models)}
                 <ChevronDown size={13} />
               </button>
-              {activeMenu === 'model' ? <ModelMenu models={models} settings={settings} onSettingsPatch={onSettingsPatch} /> : null}
+              {activeMenu === 'model' ? (
+                <ModelMenu
+                  models={models}
+                  settings={settings}
+                  onClose={() => onMenuChange(null)}
+                  onSettingsPatch={onSettingsPatch}
+                  restoreFocusRef={modelMenuTriggerRef}
+                />
+              ) : null}
             </div>
             <button
               type="button"

@@ -9,6 +9,7 @@ import type {
   WorkspaceSettingsSummary,
 } from '../../types/workspace/domain/index';
 import { workspaceHrefForCustomizeView, type WorkspaceRoute } from '../../workspaceRoutes';
+import { avatarColorStyle } from '../settings/avatarStyle';
 import { initialsForName, settingsPlanHeading } from '../settings/labels';
 import { KeyboardMenu } from '../primitives/KeyboardMenu';
 import { defaultAccountEmail } from './viewMetadata';
@@ -79,6 +80,9 @@ export function SidebarAccountMenu({
   const accountName = settings.displayName || settings.fullName || 'Claude user';
   const accountEmail = settings.email || defaultAccountEmail;
   const accountPlanLabel = settingsPlanHeading(settings.plan);
+  const avatarStyle = avatarColorStyle(settings.avatarColor, {
+    useThemeColor: settings.highContrastDarkThemeEnabled && settings.theme !== 'light',
+  });
   const runAccountAction = async (action: WorkspaceSettingsActionId) => {
     setAccountActionState({ status: 'running' });
 
@@ -98,7 +102,7 @@ export function SidebarAccountMenu({
         aria-expanded={open}
         onClick={() => onOpenChange(!open)}
       >
-        <span style={{ background: settings.avatarColor }}>{initialsForName(accountName)}</span>
+        <span style={avatarStyle}>{initialsForName(accountName)}</span>
         {sidebarOpen ? (
           <>
             <strong>

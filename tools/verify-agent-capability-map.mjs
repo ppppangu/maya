@@ -9,7 +9,7 @@ const controllersTypesPath = path.join(workspace, 'projects', 'claude-ui', 'src'
 const capabilityMapPath = path.join(workspace, '.docs', 'agent-native', 'capability-map.md');
 const actionsRoot = path.join(workspace, 'projects', 'claude-protocol', 'protocol-captures', 'actions');
 const allowedStatuses = new Set(['implemented', 'local-ui', 'manual-boundary', 'deferred']);
-const verifierEvidenceIds = new Set(['sidebar-surface']);
+const verifierEvidenceIds = new Set(['sidebar-surface', 'ui-a11y', 'ui-stories']);
 const checks = [];
 
 await main();
@@ -76,7 +76,7 @@ function extractControllerCallbacks(source) {
   for (const match of source.matchAll(interfacePattern)) {
     const controller = match[1];
     const body = match[2];
-    for (const callbackMatch of body.matchAll(/\n\s+(on[A-Z][A-Za-z0-9]+):/g)) {
+    for (const callbackMatch of body.matchAll(/\n\s+(on[A-Z][A-Za-z0-9]+)\??:/g)) {
       callbacks.push({ controller, callback: callbackMatch[1] });
     }
   }

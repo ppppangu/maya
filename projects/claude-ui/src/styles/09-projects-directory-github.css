@@ -359,6 +359,22 @@
   background: var(--aui-color-popover-hover);
 }
 
+.aui-project-directory-status {
+  min-height: 20px;
+  margin: 8px 0 10px;
+  color: var(--aui-color-muted-strong);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.aui-project-directory-status.is-error {
+  color: var(--aui-color-danger);
+}
+
+.aui-project-directory-status.is-success {
+  color: var(--aui-color-success);
+}
+
 .aui-project-directory-grid {
   min-height: 0;
   display: grid;

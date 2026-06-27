@@ -27,6 +27,8 @@ for (const heading of [
   '## Peer Dependencies',
   '## CSS And Global Opt-In',
   '## Subentry Import Matrix',
+  '## Storybook Product Documentation',
+  '## Component Lifecycle',
   '## Grouped Controllers',
   '## Tokens And Theme',
   '## SSR, Vite, And Next',
@@ -65,15 +67,21 @@ for (const importToken of [
 const exportMap = packageJson.exports ?? {};
 const documentedEntries = [];
 const documentedSymbols = [];
+const documentedSubentryRows = parseMarkdownTable(docs, '## Subentry Import Matrix');
+const exportedSymbolsBySpecifier = new Map();
 for (const [exportKey, exportTarget] of Object.entries(exportMap)) {
   const specifier = packageSpecifier(packageJson.name, exportKey);
   check(`docs.export-entry.${specifier}`, hasCodeSpan(specifier), { specifier });
   documentedEntries.push(specifier);
 
-  if (exportKey.endsWith('.css') || exportKey === './package.json') continue;
+  if (exportKey.endsWith('.css') || exportKey === './package.json') {
+    exportedSymbolsBySpecifier.set(specifier, assetExportLabel(exportKey));
+    continue;
+  }
 
   const sourcePath = sourcePathForExportKey(exportKey);
   const exportedNames = await collectEntryExportNames(sourcePath);
+  exportedSymbolsBySpecifier.set(specifier, exportedNames.map(codeSpan).join(', '));
   check(`docs.export-entry.${specifier}.has-symbols`, exportedNames.length > 0, {
     specifier,
     sourcePath: relativePath(sourcePath),
@@ -87,6 +95,43 @@ for (const [exportKey, exportTarget] of Object.entries(exportMap)) {
     });
     documentedSymbols.push(exportedName);
   }
+}
+
+const expectedSubentryRows = Object.keys(exportMap).map((exportKey) => {
+  const specifier = packageSpecifier(packageJson.name, exportKey);
+  return {
+    specifier,
+    specifierCell: codeSpan(specifier),
+    symbolsCell: exportedSymbolsBySpecifier.get(specifier),
+  };
+});
+check('docs.subentry-matrix.row-count', documentedSubentryRows.length === expectedSubentryRows.length, {
+  actualRows: documentedSubentryRows.length,
+  expectedRows: expectedSubentryRows.length,
+});
+const documentedRowsBySpecifier = new Map();
+for (const [index, row] of documentedSubentryRows.entries()) {
+  const specifier = uncodeSpan(row[0] ?? '');
+  check(`docs.subentry-matrix.row.${index + 1}.shape`, row.length === 3, { row });
+  check(`docs.subentry-matrix.row.${index + 1}.specifier-code`, Boolean(specifier), { row });
+  if (specifier) {
+    check(`docs.subentry-matrix.row.${index + 1}.unique-specifier`, !documentedRowsBySpecifier.has(specifier), { specifier });
+    documentedRowsBySpecifier.set(specifier, row);
+  }
+}
+for (const [index, expectedRow] of expectedSubentryRows.entries()) {
+  const actualRow = documentedRowsBySpecifier.get(expectedRow.specifier) ?? [];
+  check(`docs.subentry-matrix.row.${index + 1}.${slug(expectedRow.specifier)}.specifier`, actualRow[0] === expectedRow.specifierCell, {
+    actualRow,
+    expectedCell: expectedRow.specifierCell,
+  });
+  check(`docs.subentry-matrix.row.${index + 1}.${slug(expectedRow.specifier)}.use`, typeof actualRow[1] === 'string' && actualRow[1].length > 12, {
+    actualRow,
+  });
+  check(`docs.subentry-matrix.row.${index + 1}.${slug(expectedRow.specifier)}.symbols`, actualRow[2] === expectedRow.symbolsCell, {
+    actualRow,
+    expectedCell: expectedRow.symbolsCell,
+  });
 }
 
 for (const { name, pattern } of forbiddenDocPatterns()) {
@@ -173,11 +218,18 @@ function packageSpecifier(packageName, exportKey) {
   return `${packageName}/${exportKey.slice(2)}`;
 }
 
+function assetExportLabel(exportKey) {
+  if (exportKey.endsWith('.css')) return 'CSS asset';
+  if (exportKey === './package.json') return 'Metadata asset';
+  throw new Error(`No asset label for ${exportKey}`);
+}
+
 function forbiddenDocPatterns() {
   return [
     { name: 'legacy-term', pattern: /\blegacy\b/i },
     { name: 'facade-term', pattern: /\bfacade\b/i },
     { name: 'compat-term', pattern: /\bcompat(?:ibility)?\b/i },
+    { name: 'flat-prop-term', pattern: /\bflat[-\s]?prop\b/i },
     { name: 'old-flat-props-name', pattern: /\bAssistantWorkspaceProps\b/ },
     { name: 'old-component-props-name', pattern: /\bAssistantWorkspaceComponentProps\b/ },
     { name: 'old-controller-alias-name', pattern: /\bAssistantWorkspaceControllerProps\b/ },
@@ -193,6 +245,35 @@ function hasCodeSpan(value) {
 
 function hasCodeSpanIn(content, value) {
   return new RegExp(`\`${escapeRegExp(value)}\``).test(content);
+}
+
+function codeSpan(value) {
+  return `\`${value}\``;
+}
+
+function uncodeSpan(value) {
+  return value.match(/^`([^`]+)`$/)?.[1] ?? '';
+}
+
+function parseMarkdownTable(content, heading) {
+  const headingIndex = content.indexOf(heading);
+  if (headingIndex === -1) return [];
+  const rest = content.slice(headingIndex + heading.length);
+  const nextHeadingIndex = rest.search(/\n##\s+/);
+  const section = nextHeadingIndex === -1 ? rest : rest.slice(0, nextHeadingIndex);
+  const tableLines = section
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => line.startsWith('|') && line.endsWith('|'));
+  if (tableLines.length < 2) return [];
+  return tableLines
+    .slice(2)
+    .filter((line) => !/^\|\s*:?-{3,}:?\s*(?:\|\s*:?-{3,}:?\s*)+\|$/.test(line))
+    .map((line) => line.slice(1, -1).split('|').map(normalizeMarkdownCell));
+}
+
+function normalizeMarkdownCell(value) {
+  return value.trim().replace(/\s+/g, ' ');
 }
 
 function snippetAround(value) {
@@ -219,6 +300,10 @@ function collectBindingNames(name, names) {
 
 function check(name, ok, details = {}) {
   checks.push({ name, ok: Boolean(ok), ...details });
+}
+
+function sameArray(actual, expected) {
+  return actual.length === expected.length && actual.every((value, index) => value === expected[index]);
 }
 
 function slug(value) {

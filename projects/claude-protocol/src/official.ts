@@ -817,8 +817,12 @@ export interface ChatResponseChunk {
     id: string;
     name: string;
     type?: string;
-      input?: unknown;
-      status?: 'pending' | 'running' | 'complete' | 'error';
+    input?: unknown;
+    status?: 'pending' | 'running' | 'complete' | 'error';
+    approval_key?: string | null;
+    approval_key_legacy?: string | null;
+    approval_options?: unknown;
+    message?: string | null;
   };
   tool_result?: {
     name: string;
@@ -1146,6 +1150,10 @@ export function chatStreamChunkFromOfficialPayload(
           type: payload.content_block.name,
           input: payload.content_block.input,
           status: 'running',
+          approval_key: payload.content_block.approval_key,
+          approval_key_legacy: payload.content_block.approval_key_legacy,
+          approval_options: payload.content_block.approval_options,
+          message: payload.content_block.message,
         },
       };
     }

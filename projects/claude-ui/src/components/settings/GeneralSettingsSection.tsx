@@ -9,6 +9,7 @@ import {
   settingVoiceStyle,
 } from './draft';
 import type { SettingsDraftSetter } from './types';
+import { avatarColorStyle } from './avatarStyle';
 
 export function GeneralSettingsSection({
   draft,
@@ -18,6 +19,9 @@ export function GeneralSettingsSection({
   setDraft: SettingsDraftSetter;
 }) {
   const appearanceRadioRefs = useRef(new Map<WorkspaceSettingsSummary['theme'], HTMLButtonElement>());
+  const avatarStyle = avatarColorStyle(draft.avatarColor, {
+    useThemeColor: draft.highContrastDarkThemeEnabled && draft.theme !== 'light',
+  });
 
   const setAppearanceTheme = (theme: WorkspaceSettingsSummary['theme']) => {
     setDraft((current) => ({ ...current, theme }));
@@ -48,7 +52,7 @@ export function GeneralSettingsSection({
     <section className="aui-settings-section" data-section="general">
       <h3>Profile</h3>
       <div className="aui-settings-avatar-row" role="group" aria-label="Avatar">
-        <div className="aui-settings-avatar" aria-hidden="true" style={{ background: draft.avatarColor }}>
+        <div className="aui-settings-avatar" aria-hidden="true" style={avatarStyle}>
           {initialsForName(draft.displayName || draft.fullName)}
         </div>
         <button

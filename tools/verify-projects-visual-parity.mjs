@@ -5552,12 +5552,12 @@ function checkSharedComposerSource() {
   const chatModelButtonSource = sourceSliceBetween(
     newChatSurfaceSource,
     'data-testid="model-selector-dropdown"',
-    "{activeMenu === 'model' ? <ModelMenu",
+    '</button>',
   );
   const projectModelButtonSource = sourceSliceBetween(
     projectSurfacesSource,
     'className="aui-project-model-pill"',
-    "{activeMenu === 'model' ? <ModelMenu",
+    '</button>',
   );
   compareString('projects.source.sharedComposerComponent', true, sharedComposerSource.includes('function SharedClaudeComposer'));
   compareString('projects.source.sharedComposerChatVariant', true, newChatSurfaceSource.includes('variant="chat"'));

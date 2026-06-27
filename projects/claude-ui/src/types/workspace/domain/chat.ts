@@ -3,18 +3,19 @@ import type {
   TranscriptAttachment,
   TranscriptAttachmentEncoding,
   TranscriptChatPrivacySnapshot,
+  TranscriptActivity,
+  TranscriptActivityAction,
+  TranscriptArtifactPreview,
+  TranscriptCitation,
+  TranscriptCitationSource,
+  TranscriptCompletionReason,
+  TranscriptInteraction,
   TranscriptMessage,
   TranscriptMessageErrorCode,
   TranscriptMessageVersion,
-  TranscriptStreamArtifact,
-  TranscriptStreamCitation,
-  TranscriptStreamCitationDetail,
-  TranscriptStreamCitationSource,
-  TranscriptStreamInteraction,
-  TranscriptStreamMessageLimit,
-  TranscriptStreamStopReason,
-  TranscriptStreamToolResult,
-  TranscriptStreamToolUse,
+  TranscriptToolCall,
+  TranscriptToolResult,
+  TranscriptUsageNotice,
 } from '../../components/transcript';
 
 export type WorkspaceArtifactVersion = TranscriptArtifactVersion;
@@ -24,15 +25,16 @@ export type WorkspaceChatPrivacySnapshot = TranscriptChatPrivacySnapshot;
 export type WorkspaceMessage = TranscriptMessage;
 export type WorkspaceMessageErrorCode = TranscriptMessageErrorCode;
 export type WorkspaceMessageVersion = TranscriptMessageVersion;
-export type WorkspaceStreamArtifact = TranscriptStreamArtifact;
-export type WorkspaceStreamCitation = TranscriptStreamCitation;
-export type WorkspaceStreamCitationDetail = TranscriptStreamCitationDetail;
-export type WorkspaceStreamCitationSource = TranscriptStreamCitationSource;
-export type WorkspaceStreamInteraction = TranscriptStreamInteraction;
-export type WorkspaceStreamMessageLimit = TranscriptStreamMessageLimit;
-export type WorkspaceStreamStopReason = TranscriptStreamStopReason;
-export type WorkspaceStreamToolResult = TranscriptStreamToolResult;
-export type WorkspaceStreamToolUse = TranscriptStreamToolUse;
+export type WorkspaceActivity = TranscriptActivity;
+export type WorkspaceActivityAction = TranscriptActivityAction;
+export type WorkspaceArtifactPreview = TranscriptArtifactPreview;
+export type WorkspaceCitation = TranscriptCitation;
+export type WorkspaceCitationSource = TranscriptCitationSource;
+export type WorkspaceCompletionReason = TranscriptCompletionReason;
+export type WorkspaceInteraction = TranscriptInteraction;
+export type WorkspaceToolCall = TranscriptToolCall;
+export type WorkspaceToolResult = TranscriptToolResult;
+export type WorkspaceUsageNotice = TranscriptUsageNotice;
 
 export interface WorkspaceAttachmentUpload {
   id: string;

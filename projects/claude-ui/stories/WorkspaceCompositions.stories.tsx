@@ -3,6 +3,7 @@ import { AssistantWorkspace, type WorkspaceListItem } from '@maya/assistant-ui/w
 import {
   createWorkspaceProps,
   longRouteItems,
+  baseMessages,
   messageStateMessages,
   settingsSummary,
   workspaceProjects,
@@ -25,6 +26,15 @@ const meta = {
 export default meta;
 
 type Story = StoryObj<typeof meta>;
+type WorkspacePlaygroundStory = StoryObj<WorkspacePlaygroundArgs>;
+type WorkspacePlaygroundArgs = {
+  colorTheme: 'buttery' | 'light' | 'dark';
+  messageMode: 'empty' | 'short' | 'heavy' | 'long';
+  route: 'new' | 'chats' | 'projects' | 'artifacts' | 'customize' | 'code' | 'design';
+  settingsOpen: boolean;
+  sidebarOpen: boolean;
+  theme: 'system' | 'light' | 'dark';
+};
 
 const longConversations: WorkspaceListItem[] = longRouteItems.map((item, index) => ({
   ...item,
@@ -35,6 +45,48 @@ const longConversations: WorkspaceListItem[] = longRouteItems.map((item, index) 
 
 export const NewChat: Story = {
   render: () => <AssistantWorkspace {...createWorkspaceProps()} />,
+};
+
+export const WorkspacePlayground: WorkspacePlaygroundStory = {
+  args: {
+    colorTheme: 'buttery',
+    messageMode: 'short',
+    route: 'chats',
+    settingsOpen: false,
+    sidebarOpen: true,
+    theme: 'system',
+  },
+  argTypes: {
+    colorTheme: { control: 'select', options: ['buttery', 'light', 'dark'] },
+    messageMode: { control: 'select', options: ['empty', 'short', 'heavy', 'long'] },
+    route: { control: 'select', options: ['new', 'chats', 'projects', 'artifacts', 'customize', 'code', 'design'] },
+    settingsOpen: { control: 'boolean' },
+    sidebarOpen: { control: 'boolean' },
+    theme: { control: 'select', options: ['system', 'light', 'dark'] },
+  },
+  render: ({ colorTheme, messageMode, route, settingsOpen, sidebarOpen, theme }) => (
+    <AssistantWorkspace
+      {...createWorkspaceProps({
+        chat: {
+          activeConversationId: messageMode === 'empty' || route === 'new' ? undefined : 'conversation-1',
+          messages: workspacePlaygroundMessages(messageMode),
+        },
+        settings: {
+          settings: {
+            ...settingsSummary,
+            colorTheme,
+            theme,
+          },
+          settingsModalOpen: settingsOpen,
+          settingsModalSection: settingsOpen ? 'general' : undefined,
+        },
+        shell: {
+          route,
+          sidebarOpen,
+        },
+      })}
+    />
+  ),
 };
 
 export const EmptyWorkspace: Story = {
@@ -208,3 +260,17 @@ export const ReducedMotionCodeWorkspace: Story = {
     />
   ),
 };
+
+function workspacePlaygroundMessages(messageMode: WorkspacePlaygroundArgs['messageMode']) {
+  if (messageMode === 'empty') return [];
+  if (messageMode === 'heavy') return messageStateMessages;
+  if (messageMode === 'long') {
+    return Array.from({ length: 96 }, (_, index) => ({
+      ...baseMessages[index % baseMessages.length],
+      id: `playground-message-${index}`,
+      content: `${baseMessages[index % baseMessages.length]?.content ?? 'Message'}\n\nTurn ${index + 1}`,
+    }));
+  }
+
+  return baseMessages;
+}

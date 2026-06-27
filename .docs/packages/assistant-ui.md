@@ -59,10 +59,10 @@ Prefer the lightest subentry that fits the use case. Public imports are exact; p
 | --- | --- | --- |
 | `@maya/assistant-ui` | Application shell wants the main public surface. | `AssistantSharedChatPage`, `AssistantSharedChatPageProps`, `AssistantWorkspace`, `AssistantWorkspaceArtifactsController`, `AssistantWorkspaceChatController`, `AssistantWorkspaceDirectoryController`, `AssistantWorkspaceGroupedProps`, `AssistantWorkspaceProjectsController`, `AssistantWorkspaceSettingsController`, `AssistantWorkspaceShellController`, `AuthEntry`, `AuthEntryProps` |
 | `@maya/assistant-ui/auth` | Render the auth entry screen. | `AuthEntry`, `AuthEntryProps` |
-| `@maya/assistant-ui/workspace` | Render the workspace shell or type grouped workspace controllers. | `AssistantWorkspace`, `AssistantWorkspaceArtifactsController`, `AssistantWorkspaceChatController`, `AssistantWorkspaceDirectoryController`, `AssistantWorkspaceGroupedProps`, `AssistantWorkspaceProjectsController`, `AssistantWorkspaceSettingsController`, `AssistantWorkspaceShellController`, `MaybePromise`, `Nullable`, `WorkspaceAccountSession`, `WorkspaceArtifactUpdateInput`, `WorkspaceArtifactVersion`, `WorkspaceAttachment`, `WorkspaceAttachmentEncoding`, `WorkspaceAttachmentUpload`, `WorkspaceCapabilities`, `WorkspaceChatPrivacySnapshot`, `WorkspaceCodeBranch`, `WorkspaceCodeRepository`, `WorkspaceConnector`, `WorkspaceConnectorCreateInput`, `WorkspaceDataExportReceipt`, `WorkspaceListItem`, `WorkspaceMessage`, `WorkspaceMessageErrorCode`, `WorkspaceMessageVersion`, `WorkspaceModel`, `WorkspacePlugin`, `WorkspacePluginCreateInput`, `WorkspaceProjectAccess`, `WorkspaceProjectAccessEntity`, `WorkspaceProjectAccessEntityKind`, `WorkspaceProjectCreateInput`, `WorkspaceProjectCustomConnectorCreateInput`, `WorkspaceProjectDirectoryCard`, `WorkspaceProjectDirectoryCardsBySection`, `WorkspaceProjectDirectoryConnectorCreateInput`, `WorkspaceProjectDirectorySection`, `WorkspaceProjectKnowledge`, `WorkspaceProjectKnowledgeCreateInput`, `WorkspaceProjectKnowledgeStats`, `WorkspaceProjectSortMode`, `WorkspaceProjectSyncSource`, `WorkspaceProjectSyncSourceType`, `WorkspaceProjectUpdateInput`, `WorkspaceSettingsActionId`, `WorkspaceSettingsActionReceipt`, `WorkspaceSettingsSection`, `WorkspaceSettingsSummary`, `WorkspaceSettingsUpdateInput`, `WorkspaceSharedChat`, `WorkspaceSkill`, `WorkspaceSkillCreateInput`, `WorkspaceStreamArtifact`, `WorkspaceStreamCitation`, `WorkspaceStreamCitationDetail`, `WorkspaceStreamCitationSource`, `WorkspaceStreamInteraction`, `WorkspaceStreamMessageLimit`, `WorkspaceStreamStopReason`, `WorkspaceStreamToolResult`, `WorkspaceStreamToolUse` |
+| `@maya/assistant-ui/workspace` | Render the workspace shell or type grouped workspace controllers. | `AssistantWorkspace`, `AssistantWorkspaceArtifactsController`, `AssistantWorkspaceChatController`, `AssistantWorkspaceDirectoryController`, `AssistantWorkspaceGroupedProps`, `AssistantWorkspaceProjectsController`, `AssistantWorkspaceSettingsController`, `AssistantWorkspaceShellController`, `MaybePromise`, `Nullable`, `WorkspaceAccountSession`, `WorkspaceActivity`, `WorkspaceActivityAction`, `WorkspaceArtifactPreview`, `WorkspaceArtifactUpdateInput`, `WorkspaceArtifactVersion`, `WorkspaceAttachment`, `WorkspaceAttachmentEncoding`, `WorkspaceAttachmentUpload`, `WorkspaceCapabilities`, `WorkspaceChatPrivacySnapshot`, `WorkspaceCitation`, `WorkspaceCitationSource`, `WorkspaceCodeBranch`, `WorkspaceCodeRepository`, `WorkspaceCompletionReason`, `WorkspaceConnector`, `WorkspaceConnectorCreateInput`, `WorkspaceDataExportReceipt`, `WorkspaceInteraction`, `WorkspaceListItem`, `WorkspaceMessage`, `WorkspaceMessageErrorCode`, `WorkspaceMessageVersion`, `WorkspaceModel`, `WorkspacePlugin`, `WorkspacePluginCreateInput`, `WorkspaceProjectAccess`, `WorkspaceProjectAccessEntity`, `WorkspaceProjectAccessEntityKind`, `WorkspaceProjectCreateInput`, `WorkspaceProjectCustomConnectorCreateInput`, `WorkspaceProjectDirectoryCard`, `WorkspaceProjectDirectoryCardsBySection`, `WorkspaceProjectDirectoryConnectorCreateInput`, `WorkspaceProjectDirectorySection`, `WorkspaceProjectKnowledge`, `WorkspaceProjectKnowledgeCreateInput`, `WorkspaceProjectKnowledgeStats`, `WorkspaceProjectSortMode`, `WorkspaceProjectSyncSource`, `WorkspaceProjectSyncSourceType`, `WorkspaceProjectUpdateInput`, `WorkspaceSettingsActionId`, `WorkspaceSettingsActionReceipt`, `WorkspaceSettingsSection`, `WorkspaceSettingsSummary`, `WorkspaceSettingsUpdateInput`, `WorkspaceSharedChat`, `WorkspaceSkill`, `WorkspaceSkillCreateInput`, `WorkspaceToolCall`, `WorkspaceToolResult`, `WorkspaceUsageNotice` |
 | `@maya/assistant-ui/routes` | Build workspace links, labels, route guards, and sidebar behavior outside the full workspace. | `WorkspaceCustomizeView`, `WorkspaceRoute`, `WorkspaceRouteCapabilities`, `WorkspaceRouteCapabilityKey`, `WorkspaceRouteMeta`, `WorkspaceSettingsRouteSection`, `WorkspaceSidebarPolicyContext`, `WorkspaceSidebarPreference`, `WorkspaceSidebarResolutionInput`, `WorkspaceSidebarSection`, `workspaceCustomizeViewFromPath`, `workspaceCustomizeViews`, `workspaceDesktopSidebarMinWidth`, `workspaceHasSettingsSectionLocation`, `workspaceHrefForCustomizeView`, `workspaceHrefForRoute`, `workspaceLabelForCustomizeView`, `workspaceLabelForRoute`, `workspaceMobileSidebarMaxWidth`, `workspaceMobileSidebarMediaQuery`, `workspacePrimaryRoutes`, `workspaceProductRoutes`, `workspaceResolveSidebarOpen`, `workspaceRouteEnabledByCapabilities`, `workspaceRouteFromPath`, `workspaceRouteMeta`, `workspaceRoutesForSidebarSection`, `workspaceSettingsPathForSection`, `workspaceSettingsRouteFromLocation`, `workspaceSettingsSectionFromLocation`, `workspaceSettingsSectionHashes`, `workspaceSettingsSectionRoutes`, `workspaceShouldCollapseSidebar`, `workspaceShouldForceClosedSidebar`, `workspaceSidebarCanPersistPreference`, `workspaceSidebarDefaultOpen`, `workspaceSidebarPreferenceFromBoolean`, `workspaceSidebarPreferenceStorageKey`, `workspaceSidebarPreferenceToBoolean` |
 | `@maya/assistant-ui/share` | Render a shared-chat page or type shared-chat data. | `AssistantSharedChatPage`, `AssistantSharedChatPageProps`, `WorkspaceMessage`, `WorkspaceSharedChat` |
-| `@maya/assistant-ui/tokens` | Read JavaScript token data or a generated token manifest. | `AssistantUiTokenCategory`, `AssistantUiTokenManifestEntry`, `AssistantUiTokenMetadata`, `AssistantUiTokenVisibility`, `AssistantUiTokens`, `tokenManifest`, `tokenMetadata`, `tokens` |
+| `@maya/assistant-ui/tokens` | Read JavaScript token data or a generated token manifest. | `AssistantUiColorTheme`, `AssistantUiTokenCategory`, `AssistantUiTokenManifestEntry`, `AssistantUiTokenMetadata`, `AssistantUiTokenVisibility`, `AssistantUiTokens`, `assistantUiColorThemes`, `tokenManifest`, `tokenMetadata`, `tokens` |
 | `@maya/assistant-ui/composer` | Use the standalone message composer. | `Composer`, `ComposerProps` |
 | `@maya/assistant-ui/transcript` | Use the standalone transcript renderer. | `Transcript`, `TranscriptProps` |
 | `@maya/assistant-ui/dialog` | Use the standalone dialog primitive. | `Dialog`, `DialogProps` |
@@ -89,6 +89,20 @@ The Storybook coverage matrix is machine-readable in `projects/claude-ui/stories
 | CSS entries | Explain scoped component CSS, generated token CSS, and global opt-in CSS behavior. |
 
 Storybook stories can use controls, `play` checks, visual scenarios, axe checks, and render budgets. Long-form installation, peer dependency, controller ownership, and package governance text should stay here so there is not a second prose source to keep in sync.
+
+## Component Lifecycle
+
+Every public Storybook surface has machine-readable lifecycle metadata in `projects/claude-ui/stories/storyMetadata.ts`: `status`, `introducedIn`, `releaseImpact`, `replacement`, `deprecatedSince`, and `removalTarget`.
+
+| Status | Meaning |
+| --- | --- |
+| `preview` | Available for feedback but not allowed in the stable public export map. |
+| `stable` | Part of the public component-library contract. |
+| `deprecated` | Still shipped, but has a documented replacement, deprecation version, and removal target. |
+| `removed` | No longer shipped; kept only in release history and migration notes. |
+| `internal-contract` | Used by package tooling or docs and not exported as public component API. |
+
+Public component changes follow the same release discipline as tokens. Value-only visual tuning that preserves semantics is `patch`; adding public props, states, subentries, or token hooks is `minor`; removing or repurposing public props, DOM landmarks, keyboard behavior, data attributes, CSS variables, or documented states is `major`. Deprecations require a reason, replacement, migration path, and target removal version before the old surface can be removed.
 
 ## Grouped Controllers
 
@@ -118,9 +132,11 @@ The UI package receives view models and emits callbacks. It does not fetch, pers
 
 ## Tokens And Theme
 
-`tokens/theme.ts` is the package token source and publishes these JavaScript exports through `@maya/assistant-ui/tokens`: `tokens`, `tokenManifest`, `tokenMetadata`, `AssistantUiTokens`, `AssistantUiTokenManifestEntry`, `AssistantUiTokenMetadata`, `AssistantUiTokenCategory`, and `AssistantUiTokenVisibility`.
+`tokens/theme.ts` is the package token source and publishes these JavaScript exports through `@maya/assistant-ui/tokens`: `tokens`, `tokenManifest`, `tokenMetadata`, `assistantUiColorThemes`, `AssistantUiColorTheme`, `AssistantUiTokens`, `AssistantUiTokenManifestEntry`, `AssistantUiTokenMetadata`, `AssistantUiTokenCategory`, and `AssistantUiTokenVisibility`.
 
 Use public CSS variables as semantic `--aui-*` values. Component-private exact values may exist inside package CSS, but host themes should target public semantic variables only.
+
+`tokens` contains the base light token object for ergonomic JavaScript access. Tooling that needs the full theme matrix, selector scope, `changeLevel`, or `themeAxis` should use `tokenManifest`.
 
 The package also builds `dist/token-manifest.json` for tooling inside the published tarball. The public JavaScript entry is still `@maya/assistant-ui/tokens`; the JSON file mirrors the generated manifest so smoke tests and documentation gates can verify package contents.
 
@@ -134,7 +150,7 @@ Token metadata is part of the package contract. Every manifest entry includes `n
 | `component` | Public but scoped by role | Stable component-region tokens such as sidebar colors. These are public only for the named component region. |
 | `theme` | Internal source-only | Reserved for raw appearance/color/contrast objects inside `tokens/theme.ts`. The published `tokenManifest` contains public `semantic` and `component` entries only until the gates explicitly add internal manifest support. |
 
-Public token names use `--aui-*` and are scoped to `.aui-root` or `.aui-root[...]` theme selectors. Host applications may override public semantic variables under their own `.aui-root` boundary, but should not override private selectors or create alternate unscoped `:root` definitions.
+Public token names use `--aui-*` and are scoped to `.aui-root` or `.aui-root[...]` theme selectors. Host applications may override public semantic variables under their own `.aui-root` boundary, but should not override private selectors, private `--_aui-*` component variables, or alternate unscoped `:root` definitions.
 
 Component CSS can keep exact private values for layout details that are not product theme API. Promote a value into `tokens/theme.ts` only when host applications are expected to theme it or when multiple public components need the same semantic role.
 
@@ -164,7 +180,7 @@ Initial public tokens are marked `minor` because they create stable theme API. L
 
 `changeLevel` describes the expected release impact for the current token entry. `themeAxis` identifies whether a value belongs to base variables, appearance, color theme, or contrast. `doNotUseFor` is required so consumers do not turn a narrow semantic token into a broad brand or layout escape hatch.
 
-Required gates verify `tokens.css`, `styles.css`, `token-manifest.json`, Storybook token catalog stories, and this documentation against `src/tokens/theme.ts`.
+Required gates verify explicit public token approval, release-impact classification, color-theme domain parity, `tokens.css`, `styles.css`, `token-manifest.json`, Storybook token catalog stories, and this documentation against `src/tokens/theme.ts`.
 
 ## SSR, Vite, And Next
 
@@ -213,7 +229,7 @@ Bundle and render budgets are enforced outside the package docs. Performance rep
 
 ## Migration
 
-For older source-only or flat-prop consumers:
+For source-path consumers migrating to the package boundary:
 
 1. Replace source-path imports with package subentries from the matrix above.
 2. Move protocol or backend payload conversion into the host application boundary.

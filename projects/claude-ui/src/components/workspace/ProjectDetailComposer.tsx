@@ -1,11 +1,8 @@
 import { ChevronDown, CircleAlert, Plus, Send, SlidersHorizontal, Square } from 'lucide-react';
+import { useRef } from 'react';
 import { workspaceHrefForCustomizeView, type WorkspaceRoute } from '../../workspaceRoutes';
 import type { MaybePromise } from '../../types/shared';
-import type {
-  WorkspaceModel,
-  WorkspaceProjectDirectorySection,
-  WorkspaceSettingsSummary,
-} from '../../types/workspace/domain/index';
+import type { WorkspaceModel, WorkspaceProjectDirectorySection, WorkspaceSettingsSummary } from '../../types/workspace/domain/index';
 import type { AssistantWorkspaceViewModel } from './workspaceViewModel';
 import { SharedClaudeComposer } from '../chat/SharedClaudeComposer';
 import { runAsyncAction } from '../primitives/interaction';
@@ -65,19 +62,17 @@ export function ProjectDetailComposer({
   onSettingsPatch,
   onVoiceSettingsToggle,
 }: ProjectDetailComposerProps) {
+  const addMenuTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const modelMenuTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const voiceSettingsTriggerRef = useRef<HTMLButtonElement | null>(null);
+
   return (
     <SharedClaudeComposer
       ariaLabel="Project prompt"
       disabled={projectArchived}
       footer={
         <>
-          <button
-            type="button"
-            aria-label="Add files"
-            aria-expanded={addMenuOpen}
-            disabled={!canEditProjectKnowledge}
-            onClick={onAddMenuToggle}
-          >
+          <button ref={addMenuTriggerRef} type="button" aria-label="Add files" aria-controls="aui-project-add-context-menu" aria-expanded={addMenuOpen} aria-haspopup="menu" disabled={!canEditProjectKnowledge} onClick={onAddMenuToggle}>
             <Plus size={20} />
           </button>
           {addMenuOpen ? (
@@ -97,11 +92,13 @@ export function ProjectDetailComposer({
               }}
               onClose={onAddMenuClose}
               onSettingsPatch={onSettingsPatch}
+              restoreFocusRef={addMenuTriggerRef}
             />
           ) : null}
           <span />
           <div className="aui-menu-anchor">
             <button
+              ref={modelMenuTriggerRef}
               className="aui-project-model-pill"
               type="button"
               aria-label={`Model: ${modelLabel(settings.selectedModel, models)} ${settings.effort === 'max' ? 'Max' : 'Default'}`}
@@ -113,13 +110,21 @@ export function ProjectDetailComposer({
               {modelLabel(settings.selectedModel, models)} {settings.effort === 'max' ? 'Max' : 'Default'}
               <ChevronDown size={14} />
             </button>
-            {activeMenu === 'model' ? <ModelMenu models={models} settings={settings} onSettingsPatch={onSettingsPatch} /> : null}
+            {activeMenu === 'model' ? (
+              <ModelMenu
+                models={models}
+                settings={settings}
+                onClose={onModelMenuToggle}
+                onSettingsPatch={onSettingsPatch}
+                restoreFocusRef={modelMenuTriggerRef}
+              />
+            ) : null}
           </div>
           <div className="aui-project-voice-anchor">
-            <button type="button" aria-label="Settings" aria-expanded={voiceSettingsOpen} onClick={onVoiceSettingsToggle}>
+            <button ref={voiceSettingsTriggerRef} type="button" aria-label="Settings" aria-controls="aui-project-voice-menu" aria-expanded={voiceSettingsOpen} aria-haspopup="menu" onClick={onVoiceSettingsToggle}>
               <SlidersHorizontal size={18} />
             </button>
-            {voiceSettingsOpen ? <ProjectVoiceSettingsMenu onClose={onVoiceSettingsToggle} /> : null}
+            {voiceSettingsOpen ? <ProjectVoiceSettingsMenu onClose={onVoiceSettingsToggle} restoreFocusRef={voiceSettingsTriggerRef} /> : null}
           </div>
           <button className="aui-send-button" type="button" aria-label="Send" disabled={!canSend} onClick={() => runAsyncAction(onSendMessage)}>
             <Send size={18} />

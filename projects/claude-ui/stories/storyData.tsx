@@ -192,13 +192,13 @@ export const baseMessages: TranscriptMessage[] = [
     status: 'complete',
     content:
       'The release checklist covers API boundaries, package artifacts, accessibility, theming, consumer smoke tests, and bundle budgets.\n\n| Area | Risk |\n| --- | --- |\n| Public API | accidental wire-type leakage |\n| CSS | host selector pollution |\n| Runtime | stale stream requests |',
-    messageLimit: {
+    usageNotice: {
       kind: 'model',
       claim: 'Within daily project limit.',
       remaining: 12,
       resetsAt: '2026-06-26T12:00:00.000Z',
     },
-    streamArtifacts: [
+    artifactPreviews: [
       {
         id: 'artifact-stream',
         title: 'Storybook release matrix',
@@ -206,13 +206,13 @@ export const baseMessages: TranscriptMessage[] = [
         preview: 'Public components, workspace compositions, visual states, and a11y flows.',
       },
     ],
-    streamCitations: [
+    citations: [
       {
         id: 'citation-1',
         title: 'Package boundary report',
         url: 'https://example.test/reports/package-boundary',
         sourceName: 'Release gate',
-        status: 'complete',
+        completed: true,
       },
     ],
     versions: [
@@ -266,22 +266,23 @@ export const messageStateMessages: TranscriptMessage[] = [
     role: 'assistant',
     status: 'streaming',
     content: 'Streaming package-boundary analysis',
-    streamTools: [
+    toolCalls: [
       {
         id: 'tool-1',
         name: 'verify-public-api-surface',
         status: 'running',
-        input: { packageName: '@maya/assistant-ui' },
+        category: 'verification',
       },
     ],
-    streamToolResults: [
+    toolResults: [
       {
         name: 'verify-source-boundaries',
-        toolUseId: 'tool-0',
-        content: { result: 'passed' },
+        toolCallId: 'tool-0',
+        status: 'complete',
+        summary: 'passed',
       },
     ],
-    streamInteraction: {
+    interaction: {
       id: 'interaction-1',
       kind: 'choice',
       prompt: 'Choose the next remediation area',
@@ -295,7 +296,7 @@ export const messageStateMessages: TranscriptMessage[] = [
     id: 'assistant-mermaid',
     role: 'assistant',
     content: '```mermaid\ngraph TD\n  API[Public API] --> Stories[Stories]\n  Stories --> Budgets[Budgets]\n  Budgets --> Release[Release gate]\n```',
-    stopReason: 'maxTokens',
+    completionReason: 'lengthLimit',
   },
   {
     id: 'assistant-error',
@@ -320,6 +321,11 @@ export const transcriptProps: TranscriptProps = {
   onMessageReadAloud: storyAction<[TranscriptMessage]>('message read aloud'),
   onMessageRetry: storyAction<[TranscriptMessage]>('message retry'),
   onMessageVersionChange: storyAction<[string, number]>('message version change'),
+  onActivityAction: storyAction<[
+    TranscriptMessage,
+    NonNullable<TranscriptMessage['activity']>[number],
+    NonNullable<NonNullable<TranscriptMessage['activity']>[number]['actions']>[number],
+  ]>('activity action'),
 };
 
 export const composerProps: ComposerProps = {

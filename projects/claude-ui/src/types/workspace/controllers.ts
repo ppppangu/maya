@@ -2,6 +2,8 @@ import type { WorkspaceCustomizeView, WorkspaceRoute } from '../routes';
 import type { MaybePromise, Nullable } from '../shared';
 import type {
   WorkspaceAccountSession,
+  WorkspaceActivity,
+  WorkspaceActivityAction,
   WorkspaceAttachment,
   WorkspaceAttachmentUpload,
   WorkspaceCapabilities,
@@ -95,6 +97,7 @@ export interface AssistantWorkspaceChatController {
   onMessageReadAloud: (message: WorkspaceMessage) => MaybePromise<void>;
   onMessageRetry: (message: WorkspaceMessage) => MaybePromise<void>;
   onMessageVersionChange: (messageId: string, versionIndex: number) => MaybePromise<void>;
+  onActivityAction?: (message: WorkspaceMessage, activity: WorkspaceActivity, action: WorkspaceActivityAction) => MaybePromise<void>;
 }
 
 export interface AssistantWorkspaceProjectsController {

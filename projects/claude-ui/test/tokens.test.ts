@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { readFile } from 'node:fs/promises';
+import { verifyPublicTokenContract } from '../../../tools/verify-ui-token-contract.mjs';
 import { tokenManifest, tokenMetadata, tokens } from '../src/tokens';
 
 describe('assistant UI tokens', () => {
@@ -50,6 +52,31 @@ describe('assistant UI tokens', () => {
     });
   });
 
+  it('uses explicit CSS property metadata for public semantic tokens', () => {
+    const metadataByName = new Map(tokenManifest.filter((entry) => entry.theme === 'light').map((entry) => [entry.name, entry]));
+
+    expect(metadataByName.get('--aui-color-primary')).toMatchObject({
+      cssProperty: 'background-color',
+      cssProperties: ['background-color'],
+    });
+    expect(metadataByName.get('--aui-color-primary-text')).toMatchObject({
+      cssProperty: 'color',
+      cssProperties: ['color'],
+    });
+    expect(metadataByName.get('--aui-color-popover')).toMatchObject({
+      cssProperty: 'background-color',
+      cssProperties: ['background-color'],
+    });
+    expect(metadataByName.get('--aui-color-popover-text')).toMatchObject({
+      cssProperty: 'color',
+      cssProperties: ['color'],
+    });
+    expect(metadataByName.get('--aui-color-focus-ring')).toMatchObject({
+      cssProperty: 'box-shadow',
+      cssProperties: ['box-shadow', 'outline-color'],
+    });
+  });
+
   it('represents theme overrides through manifest entries without exporting raw theme objects', () => {
     const darkThemeEntry = tokenManifest.find((entry) => entry.path.join('.') === 'color.border' && entry.theme === 'dark');
     const highContrastEntry = tokenManifest.find((entry) => entry.theme === 'high-contrast-dark' && entry.name === '--aui-color-border');
@@ -65,9 +92,20 @@ describe('assistant UI tokens', () => {
       visibility: 'public',
     });
     expect(highContrastEntry).toMatchObject({
-      selector: '.aui-root[data-high-contrast-dark="true"][data-resolved-theme="dark"]',
       theme: 'high-contrast-dark',
       themeAxis: 'contrast',
     });
+    expect(highContrastEntry?.selector).toContain('[data-high-contrast-dark="true"][data-theme="dark"]');
+    expect(highContrastEntry?.selector).toContain('[data-theme="system"][data-resolved-theme="dark"]');
+  });
+
+  it('matches the checked-in public token ABI contract', async () => {
+    const contractUrl = new URL('../token-contract/public-token-contract.json', import.meta.url);
+    const contract = JSON.parse(await readFile(contractUrl, 'utf8'));
+    const report = verifyPublicTokenContract({ contract, manifest: tokenManifest });
+
+    expect(report.ok).toBe(true);
+    expect(report.publicTokenCount).toBe(contract.publicTokenCount);
+    expect(report.hash).toBe(contract.hash);
   });
 });

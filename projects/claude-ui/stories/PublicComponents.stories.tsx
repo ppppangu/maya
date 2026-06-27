@@ -80,6 +80,8 @@ const settingsSectionOptions = [
 const settingsDialogArgTypes = {
   section: { control: 'select', options: settingsSectionOptions },
 } as const;
+const dialogKeyboardTriggerLabel = 'Open review dialog example';
+const menuKeyboardTriggerLabel = 'Open action menu example';
 
 function ComponentStage({ children, narrow = false }: { children: ReactNode; narrow?: boolean }) {
   return (
@@ -121,7 +123,7 @@ function DialogInteractionHarness() {
   return (
     <ComponentStage narrow>
       <button ref={triggerRef} type="button" onClick={() => setOpen(true)}>
-        Open review dialog
+        {dialogKeyboardTriggerLabel}
       </button>
       {open ? (
         <Dialog
@@ -151,7 +153,7 @@ function MenuInteractionHarness() {
   return (
     <ComponentStage narrow>
       <button ref={triggerRef} type="button" onClick={() => setOpen(true)}>
-        Open action menu
+        {menuKeyboardTriggerLabel}
       </button>
       {open ? (
         <Menu ariaLabel="Keyboard action menu" initialFocus onEscape={() => setOpen(false)} restoreFocusRef={triggerRef} role="menu">
@@ -304,7 +306,7 @@ export const DialogKeyboardInteractions: Story = {
   render: () => <DialogInteractionHarness />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const trigger = canvas.getByRole('button', { name: 'Open review dialog' });
+    const trigger = canvas.getByRole('button', { name: dialogKeyboardTriggerLabel });
     await userEvent.click(trigger);
     const dialog = await canvas.findByRole('dialog', { name: 'Keyboard dialog' });
     await expect(dialog).toBeVisible();
@@ -372,7 +374,7 @@ export const MenuKeyboardInteractions: Story = {
   render: () => <MenuInteractionHarness />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const trigger = canvas.getByRole('button', { name: 'Open action menu' });
+    const trigger = canvas.getByRole('button', { name: menuKeyboardTriggerLabel });
     await userEvent.click(trigger);
     const rename = await canvas.findByRole('menuitem', { name: 'Rename' });
     const share = canvas.getByRole('menuitem', { name: 'Share' });
@@ -434,7 +436,11 @@ export const ConversationRouteList: Story<RouteListStoryArgs> = {
 export const EmptyRouteList: Story = {
   render: () => (
     <ComponentStage>
-      <RouteList ariaLabel="Empty routes" emptyLabel="No conversations yet" items={[]} />
+      <RouteList
+        ariaLabel="Empty routes"
+        emptyLabel="No conversations yet. Start a new assistant thread or connect a project to populate this route list."
+        items={[]}
+      />
     </ComponentStage>
   ),
 };

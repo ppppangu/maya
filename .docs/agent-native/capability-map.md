@@ -43,6 +43,7 @@ Statuses:
 | AssistantWorkspaceChatController | onMessageReadAloud | `officialMessageUpdateRequestBody` with read-aloud timestamp | browser speech synthesis plus `PATCH messages/:messageId` | chat-message-actions | implemented |
 | AssistantWorkspaceChatController | onMessageRetry | retry-to-composer state contract | none: local composer focus and draft state | chat-stop-retry-stop, chat-stop-retry-version | local-ui |
 | AssistantWorkspaceChatController | onMessageVersionChange | `officialMessageUpdateRequestBody` with active version index | `PATCH chat_conversations/:id/messages/:messageId` | chat-stop-retry-version | implemented |
+| AssistantWorkspaceChatController | onActivityAction | tool approval activity view-model contract | none: local activity action state until a host endpoint is available | ui-stories, ui-a11y | local-ui |
 | AssistantWorkspaceProjectsController | onProjectCreate | `officialProjectMutationRequestBody` | `POST projects` | projects-list-detail | implemented |
 | AssistantWorkspaceProjectsController | onProjectCreateOpen | `OfficialStarterProjectPayload` | `GET starter_project` prefetch | projects-list-detail | implemented |
 | AssistantWorkspaceProjectsController | onProjectUpdate | `officialProjectMutationRequestBody` | `PUT projects/:projectId` | projects-list-detail | implemented |

@@ -1,7 +1,7 @@
 import { Square } from 'lucide-react';
-import type { TranscriptStreamStopReason } from '../../types/components/transcript';
+import type { TranscriptCompletionReason } from '../../types/components/transcript';
 
-export function renderStopReasonCard(reason: TranscriptStreamStopReason | undefined) {
+export function renderStopReasonCard(reason: TranscriptCompletionReason | undefined) {
   return (
     <article className="aui-message-protocol-card">
       <span className="aui-message-file-icon">
@@ -15,8 +15,8 @@ export function renderStopReasonCard(reason: TranscriptStreamStopReason | undefi
   );
 }
 
-function stopReasonTitle(reason: TranscriptStreamStopReason | undefined) {
-  if (reason === 'maxTokens') return 'Stopped at length limit';
+function stopReasonTitle(reason: TranscriptCompletionReason | undefined) {
+  if (reason === 'lengthLimit') return 'Stopped at length limit';
   if (reason === 'stopSequence') return 'Stopped by sequence';
   if (reason === 'error') return 'Stopped after error';
   return 'Stream stopped';

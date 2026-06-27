@@ -44,6 +44,7 @@ export function WorkspaceMainSurface({
     onAttachmentDownload,
     onAttachmentRemove,
     onAttachmentRetry,
+    onActivityAction,
     onComposerChange,
     onConnectorCreate,
     onConnectorDirectoryBrowse,
@@ -138,6 +139,7 @@ export function WorkspaceMainSurface({
           onArtifactSelect={onArtifactSelect}
           onArtifactDownload={onArtifactDownload}
           onArtifactsDownload={onArtifactsDownload}
+          onActivityAction={onActivityAction}
           onComposerChange={onComposerChange}
           onMenuChange={onMenuChange}
           onConnectorBrowse={() => onRouteChange('customize', workspaceHrefForCustomizeView('connectors'))}

@@ -538,7 +538,7 @@
   margin: 0;
   overflow: hidden;
   color: var(--aui-color-ink);
-  font-family: "Anthropic Sans", system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: var(--aui-font-sans);
   font-size: 24px;
   font-weight: 500;
   letter-spacing: 0;
@@ -608,7 +608,7 @@
   padding: 0;
   background: transparent;
   color: var(--aui-color-ink-strong);
-  font-family: "Anthropic Sans", system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: var(--aui-font-sans);
   font-size: 16px;
   font-weight: 430;
   line-height: 22.4px;

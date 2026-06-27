@@ -1,7 +1,7 @@
 import { RotateCcw } from 'lucide-react';
 import { memo, useMemo } from 'react';
 import type { MaybePromise } from '../../types/shared';
-import type { TranscriptArtifact, TranscriptMessage } from '../../types/components/transcript';
+import type { TranscriptArtifact, TranscriptMessage, TranscriptProps } from '../../types/components/transcript';
 import { MessageMarkdown } from './MessageMarkdown';
 import { MessageActions } from './MessageActions';
 import { MessageArtifactCards } from './MessageArtifactCards';
@@ -26,6 +26,7 @@ export const MessageRow = memo(function MessageRow({
   onMessageReadAloud,
   onMessageRetry,
   onMessageVersionChange,
+  onActivityAction,
 }: {
   artifacts: TranscriptArtifact[];
   message: TranscriptMessage;
@@ -40,6 +41,7 @@ export const MessageRow = memo(function MessageRow({
   onMessageReadAloud?: (message: TranscriptMessage) => MaybePromise<void>;
   onMessageRetry?: (message: TranscriptMessage) => MaybePromise<void>;
   onMessageVersionChange?: (messageId: string, versionIndex: number) => MaybePromise<void>;
+  onActivityAction?: NonNullable<TranscriptProps['onActivityAction']>;
 }) {
   const assistantArtifacts = useMemo(
     () => (message.role === 'assistant' ? messageArtifactsFor(message, artifacts) : emptyTranscriptArtifacts),
@@ -63,7 +65,7 @@ export const MessageRow = memo(function MessageRow({
         {message.role === 'user' && message.attachments?.length ? (
           <MessageAttachmentCards attachments={message.attachments} onAttachmentDownload={onAttachmentDownload} />
         ) : null}
-        {message.role === 'assistant' ? <MessageProtocolCards message={message} /> : null}
+        {message.role === 'assistant' ? <MessageProtocolCards message={message} onActivityAction={onActivityAction} /> : null}
         {message.role === 'assistant' && assistantArtifacts.length ? (
           <MessageArtifactCards
             artifacts={assistantArtifacts}
@@ -91,19 +93,19 @@ export const MessageRow = memo(function MessageRow({
 });
 
 function messageArtifactsFor(message: TranscriptMessage, artifacts: TranscriptArtifact[]) {
-  const streamArtifacts = message.streamArtifacts ?? [];
-  if (!streamArtifacts.length) return artifacts;
+  const artifactPreviews = message.artifactPreviews ?? [];
+  if (!artifactPreviews.length) return artifacts;
 
   const merged = [...artifacts];
   const existingKeys = new Set(artifacts.flatMap((artifact) => [artifact.id, artifact.title]));
 
-  for (const artifact of streamArtifacts) {
+  for (const artifact of artifactPreviews) {
     if (existingKeys.has(artifact.id) || existingKeys.has(artifact.title)) continue;
     merged.push({
       id: artifact.id,
       title: artifact.title,
-      subtitle: artifact.preview ?? 'Artifact metadata arrived through the response stream.',
-      meta: `${artifact.artifactType} · Stream`,
+      subtitle: artifact.preview ?? 'Artifact preview available.',
+      meta: `${artifact.artifactType} · Preview`,
       kind: artifact.artifactType === 'code' ? 'code' : artifact.artifactType === 'canvas' ? 'canvas' : 'document',
       content: artifact.preview,
     });

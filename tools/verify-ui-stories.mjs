@@ -39,13 +39,24 @@ const mainSource = readOptional(mainPath);
 const previewSource = readOptional(previewPath);
 const storyDataSource = readOptional(storyDataPath);
 const storySources = storyFiles.map((filePath) => ({ filePath, source: fs.readFileSync(filePath, 'utf8') }));
+const storyFixtureSources = [
+  ...storySources,
+  ...(storyDataSource ? [{ filePath: storyDataPath, source: storyDataSource }] : []),
+];
 const combinedStoryText = storySources.map((story) => story.source).join('\n');
 const metadata = await loadTypeScriptModule(metadataPath);
 const publicStoryCoverage = metadata.publicStoryCoverage ?? [];
 const storyExports = collectStoryExports(storySources);
 const storyIds = collectStoryIds(storySources);
 const packageSpecifiers = Object.keys(packageJson.exports ?? {}).map((exportKey) => packageSpecifier(packageJson.name, exportKey));
+const jsPackageSpecifiers = Object.entries(packageJson.exports ?? {})
+  .filter(([, exportTarget]) => hasJavaScriptExportTarget(exportTarget))
+  .map(([exportKey]) => packageSpecifier(packageJson.name, exportKey));
 const metadataSpecifiers = publicStoryCoverage.map((entry) => entry.specifier);
+const importedStoryFixtureSpecifiers = collectImportSpecifiers(storyFixtureSources).filter((specifier) =>
+  specifier === packageJson.name || specifier.startsWith(`${packageJson.name}/`),
+);
+const privateStoryFixtureSpecifiers = collectImportSpecifiers(storyFixtureSources).filter(isPrivateSourceImport);
 
 check('storybook.react-vite-configured', mainSource.includes("@storybook/react-vite") && mainSource.includes("stories"));
 check('storybook.autodocs-configured', previewSource.includes("tags: ['autodocs']") && previewSource.includes('toc: true'));
@@ -60,6 +71,13 @@ check('storybook.public-specifier-coverage', sameMembers(packageSpecifiers, meta
   expected: packageSpecifiers,
 });
 
+for (const specifier of jsPackageSpecifiers) {
+  check(`storybook.public-js-specifier-imported.${slug(specifier)}`, importedStoryFixtureSpecifiers.includes(specifier), {
+    specifier,
+    importedStoryFixtureSpecifiers,
+  });
+}
+
 for (const exportName of requiredFixtureExports) {
   check(`story-data.exports.${exportName}`, new RegExp(`export\\s+(?:const|function)\\s+${exportName}\\b`).test(storyDataSource));
 }
@@ -71,8 +89,61 @@ for (const entry of publicStoryCoverage) {
 
   check(`${entryPrefix}.story-file-exists`, Boolean(source), { storyFile: entry.storyFile });
   check(`${entryPrefix}.owner`, typeof entry.owner === 'string' && entry.owner.length > 0);
+  check(`${entryPrefix}.lifecycle.status`, ['preview', 'stable', 'deprecated', 'removed', 'internal-contract'].includes(entry.status), {
+    status: entry.status,
+  });
+  check(`${entryPrefix}.lifecycle.public-status`, entry.kind === 'helper' || entry.status === 'stable' || entry.status === 'deprecated', {
+    kind: entry.kind,
+    status: entry.status,
+  });
+  check(`${entryPrefix}.lifecycle.introduced-in`, semverLike(entry.introducedIn), { introducedIn: entry.introducedIn });
+  check(`${entryPrefix}.lifecycle.release-impact`, ['patch', 'minor', 'major', 'none'].includes(entry.releaseImpact), {
+    releaseImpact: entry.releaseImpact,
+  });
+  check(`${entryPrefix}.lifecycle.replacement-shape`, entry.replacement === null || nonEmptyString(entry.replacement), {
+    replacement: entry.replacement,
+  });
+  check(`${entryPrefix}.lifecycle.deprecated-since-shape`, entry.deprecatedSince === null || semverLike(entry.deprecatedSince), {
+    deprecatedSince: entry.deprecatedSince,
+  });
+  check(`${entryPrefix}.lifecycle.removal-target-shape`, entry.removalTarget === null || semverLike(entry.removalTarget), {
+    removalTarget: entry.removalTarget,
+  });
+  check(
+    `${entryPrefix}.lifecycle.deprecated-has-migration`,
+    entry.status !== 'deprecated' || (nonEmptyString(entry.replacement) && semverLike(entry.deprecatedSince) && semverLike(entry.removalTarget)),
+    {
+      deprecatedSince: entry.deprecatedSince,
+      removalTarget: entry.removalTarget,
+      replacement: entry.replacement,
+      status: entry.status,
+    },
+  );
+  check(
+    `${entryPrefix}.lifecycle.removed-has-history`,
+    entry.status !== 'removed' || (nonEmptyString(entry.replacement) && semverLike(entry.deprecatedSince) && semverLike(entry.removalTarget)),
+    {
+      deprecatedSince: entry.deprecatedSince,
+      removalTarget: entry.removalTarget,
+      replacement: entry.replacement,
+      status: entry.status,
+    },
+  );
   check(`${entryPrefix}.usage`, typeof entry.usage === 'string' && entry.usage.length > 16);
   check(`${entryPrefix}.host-responsibilities`, Array.isArray(entry.hostResponsibilities) && entry.hostResponsibilities.length > 0);
+  check(`${entryPrefix}.anatomy`, nonEmptyStringList(entry.anatomy), { anatomy: entry.anatomy });
+  check(`${entryPrefix}.accessibility-contract`, nonEmptyStringList(entry.accessibilityContract), {
+    accessibilityContract: entry.accessibilityContract,
+  });
+  check(`${entryPrefix}.keyboard-focus-contract`, nonEmptyStringList(entry.keyboardFocusContract), {
+    keyboardFocusContract: entry.keyboardFocusContract,
+  });
+  check(`${entryPrefix}.controlled-boundary`, nonEmptyStringList(entry.controlledBoundary), {
+    controlledBoundary: entry.controlledBoundary,
+  });
+  check(`${entryPrefix}.when-not-to-use`, nonEmptyStringList(entry.whenNotToUse), {
+    whenNotToUse: entry.whenNotToUse,
+  });
   check(`${entryPrefix}.states`, Array.isArray(entry.states) && entry.states.length >= minimumStateCount(entry.kind), {
     states: entry.states,
   });
@@ -97,8 +168,14 @@ for (const entry of publicStoryCoverage) {
       stories: entry.stories,
     });
   }
+  if (entry.gates?.includes('playground')) {
+    check(`${entryPrefix}.composition-playground-controls`, (entry.stories ?? []).some((storyName) => storyHasControls(source, storyName)), {
+      storyFile: entry.storyFile,
+      stories: entry.stories,
+    });
+  }
   if (entry.gates?.includes('interaction')) {
-    const storiesWithPlay = (entry.stories ?? []).filter((storyName) => storyHasPlay(source, storyName));
+    const storiesWithPlay = (entry.stories ?? []).filter((storyName) => storyHasExecutablePlay(source, storyName));
     check(`${entryPrefix}.interaction-play`, storiesWithPlay.length > 0, {
       storyFile: entry.storyFile,
       storiesWithPlay,
@@ -112,7 +189,7 @@ for (const entry of publicStoryCoverage) {
       state,
     });
     if (/(?:escape close|focus restore|keyboard roving)/i.test(state.label)) {
-      check(`${entryPrefix}.state.${slug(state.label)}.has-play`, storyHasPlay(source, state.story), {
+      check(`${entryPrefix}.state.${slug(state.label)}.has-play`, storyHasExecutablePlay(source, state.story), {
         storyFile: entry.storyFile,
         state,
       });
@@ -131,7 +208,7 @@ for (const group of metadata.scenarioGroups ?? []) {
   }
   if (group.gates?.includes('interaction')) {
     const storiesWithoutPlay = (group.stories ?? []).filter(
-      (storyName) => ![...storySources].some((story) => storyHasPlay(story.source, storyName)),
+      (storyName) => ![...storySources].some((story) => storyHasExecutablePlay(story.source, storyName)),
     );
     check(`${groupPrefix}.interaction-stories-have-play`, storiesWithoutPlay.length === 0, { storiesWithoutPlay });
   }
@@ -146,6 +223,22 @@ for (const entry of publicStoryCoverage) {
   });
 }
 
+const classifiedStoryNames = new Set([
+  ...publicStoryCoverage.flatMap((entry) => [
+    ...(entry.stories ?? []),
+    ...(entry.states ?? []).map((state) => state.story),
+  ]),
+  ...scenarioGroupStories,
+]);
+for (const [storyFile, exportsForFile] of storyExports) {
+  for (const storyName of exportsForFile) {
+    check(`storybook.export.${storyFile}.${storyName}.classified`, classifiedStoryNames.has(storyName), {
+      storyFile,
+      storyName,
+    });
+  }
+}
+
 check(
   'storybook.product-docs.describe-single-source',
   combinedStoryText.includes('Long-form') &&
@@ -153,15 +246,19 @@ check(
     metadata.canonicalAssistantUiDocsPath === '.docs/packages/assistant-ui.md',
 );
 check('storybook.token-platform.uses-manifest', readOptional(path.join(packageRoot, 'stories', 'TokenPlatform.stories.tsx')).includes('tokenManifest'));
-check('storybook.no-forbidden-legacy-docs', !/\b(public-types|components\/public|AssistantWorkspaceProps|facade|compat(?:ibility)?)\b/i.test(combinedStoryText));
-check('storybook.public-stories-dogfood-package-exports', !/from\s+['"]\.\.\/src\//.test(`${combinedStoryText}\n${storyDataSource}`));
+check('storybook.no-forbidden-legacy-docs', !/\b(public-types|components\/public|AssistantWorkspaceProps|flat[-\s]?prop|facade|compat(?:ibility)?)\b/i.test(combinedStoryText));
+check('storybook.public-stories-dogfood-package-exports', privateStoryFixtureSpecifiers.length === 0, {
+  privateStoryFixtureSpecifiers,
+});
 
 writeAndExit({
   schemaVersion: 2,
   ok: checks.every((item) => item.ok),
   storyFiles: storyFiles.map(relativeToRoot),
   publicSpecifiers: packageSpecifiers,
+  jsPublicSpecifiers: jsPackageSpecifiers,
   metadataSpecifiers,
+  importedStoryFixtureSpecifiers,
   requiredFixtureExports,
   checks,
 });
@@ -191,7 +288,7 @@ function collectStoryExports(stories) {
   const result = new Map();
   for (const story of stories) {
     const names = new Set();
-    for (const match of story.source.matchAll(/export\s+const\s+([A-Z][A-Za-z0-9_]*)\s*:/g)) {
+    for (const match of story.source.matchAll(/export\s+const\s+([A-Z][A-Za-z0-9_]*)\s*(?::|=)/g)) {
       names.add(match[1]);
     }
     result.set(path.basename(story.filePath), names);
@@ -204,11 +301,24 @@ function collectStoryIds(stories) {
   for (const story of stories) {
     const title = story.source.match(/title:\s*['"]([^'"]+)['"]/)?.[1];
     if (!title) continue;
-    for (const match of story.source.matchAll(/export\s+const\s+([A-Z][A-Za-z0-9_]*)\s*:/g)) {
+    for (const match of story.source.matchAll(/export\s+const\s+([A-Z][A-Za-z0-9_]*)\s*(?::|=)/g)) {
       result.add(`${toStorybookIdPart(title)}--${toStorybookIdPart(match[1])}`);
     }
   }
   return result;
+}
+
+function collectImportSpecifiers(sources) {
+  const result = new Set();
+  for (const story of sources) {
+    const sourceFile = ts.createSourceFile(story.filePath, story.source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+    for (const statement of sourceFile.statements) {
+      if (ts.isImportDeclaration(statement) && ts.isStringLiteral(statement.moduleSpecifier)) {
+        result.add(statement.moduleSpecifier.text);
+      }
+    }
+  }
+  return [...result].sort();
 }
 
 function storyHasControls(source, storyName) {
@@ -220,11 +330,27 @@ function storyHasPlay(source, storyName) {
   return /\bplay\s*:/.test(storyExportBlock(source, storyName));
 }
 
+function storyHasExecutablePlay(source, storyName) {
+  const block = storyExportBlock(source, storyName);
+  return /\bplay\s*:/.test(block) && /\b(?:await|expect\s*\(|userEvent\s*\.)/.test(block);
+}
+
 function storyExportBlock(source, storyName) {
-  const start = source.indexOf(`export const ${storyName}:`);
+  const startMatch = new RegExp(`export\\s+const\\s+${storyName}\\s*(?::|=)`).exec(source);
+  const start = startMatch?.index ?? -1;
   if (start < 0) return '';
   const next = source.indexOf('\nexport const ', start + 1);
   return source.slice(start, next < 0 ? source.length : next);
+}
+
+function isPrivateSourceImport(specifier) {
+  return (
+    specifier === '../src' ||
+    specifier.startsWith('../src/') ||
+    specifier.startsWith('../../src/') ||
+    specifier.includes('/projects/claude-ui/src/') ||
+    specifier.includes('/claude-ui/src/')
+  );
 }
 
 function minimumStateCount(kind) {
@@ -266,6 +392,22 @@ function sameMembers(actual, expected) {
 
 function sameArray(actual, expected) {
   return actual.length === expected.length && actual.every((value, index) => value === expected[index]);
+}
+
+function hasJavaScriptExportTarget(exportTarget) {
+  return typeof exportTarget === 'object' && exportTarget !== null && typeof exportTarget.import === 'string';
+}
+
+function nonEmptyStringList(value) {
+  return Array.isArray(value) && value.length > 0 && value.every((item) => typeof item === 'string' && item.trim().length > 0);
+}
+
+function nonEmptyString(value) {
+  return typeof value === 'string' && value.trim().length > 0;
+}
+
+function semverLike(value) {
+  return typeof value === 'string' && /^\d+\.\d+\.\d+(?:-[a-z0-9.-]+)?$/i.test(value);
 }
 
 function check(name, ok, details = {}) {

@@ -7,14 +7,25 @@ import { fileURLToPath } from 'node:url';
 const workspace = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const projectsRoot = path.join(workspace, 'projects');
 const lockfilePath = path.join(workspace, 'pnpm-lock.yaml');
+const nodeVersionPath = path.join(workspace, '.node-version');
 const supplyChainDocPath = path.join(workspace, '.docs', 'security', 'supply-chain.md');
-const releaseGateWorkflowPath = path.join(workspace, '.github', 'workflows', 'release-gate.yml');
+const workflowsRoot = path.join(workspace, '.github', 'workflows');
+const releaseGateWorkflowPath = path.join(workflowsRoot, 'release-gate.yml');
+const npmPublishWorkflowPath = path.join(workflowsRoot, 'npm-publish.yml');
 const licensePath = path.join(workspace, 'LICENSE');
 const reportPath = path.join(workspace, '.tmp', 'reports', 'supply-chain.json');
 const forbiddenDependencySpecPrefixes = /^(?:https?:|git:|git\+|github:|file:|link:)/i;
 const forbiddenInstallScripts = new Set(['preinstall', 'install', 'postinstall', 'prepare']);
-const allowedPublishFiles = ['dist'];
+const allowedPublishFiles = ['dist', 'LICENSE'];
 const dependencyFields = ['dependencies', 'devDependencies', 'peerDependencies', 'optionalDependencies'];
+const validSpdxLicenseIds = new Set([
+  'Apache-2.0',
+  'BSD-2-Clause',
+  'BSD-3-Clause',
+  'ISC',
+  'MIT',
+  'MPL-2.0',
+]);
 const checks = [];
 const hasLicenseFile = await fileExists(licensePath);
 
@@ -26,20 +37,34 @@ async function main() {
     listProjectPackages(),
     readFile(supplyChainDocPath, 'utf8'),
   ]);
-  const releaseGateWorkflow = await readFile(releaseGateWorkflowPath, 'utf8');
+  const workflowFiles = await listWorkflowFiles();
+  const workflowTexts = Object.fromEntries(await Promise.all(workflowFiles.map(async (filePath) => [filePath, await readFile(filePath, 'utf8')])));
+  const releaseGateWorkflow = workflowTexts[releaseGateWorkflowPath] ?? '';
+  const npmPublishWorkflow = workflowTexts[npmPublishWorkflowPath] ?? '';
+  const nodeVersion = (await readFile(nodeVersionPath, 'utf8')).trim();
+  const licenseText = hasLicenseFile ? await readFile(licensePath, 'utf8') : '';
 
   compareEquals('root.private', true, rootPackageJson.private);
   compareEquals('root.packageManager.pnpm', true, /^pnpm@\d+\.\d+\.\d+$/.test(rootPackageJson.packageManager ?? ''));
+  compareEquals('root.nodeVersion.pinned', true, /^\d+\.\d+\.\d+$/.test(nodeVersion));
   compareEquals('lockfile.exists', true, await fileExists(lockfilePath));
-  compareEquals('license.policy.documented', true, supplyChainDoc.includes('UNLICENSED'));
+  compareEquals('license.exists', true, hasLicenseFile);
+  compareEquals('license.mit', true, licenseText.includes('MIT License'));
+  compareEquals('license.policy.documented', true, supplyChainDoc.includes('valid SPDX license') && supplyChainDoc.includes('UNLICENSED'));
   compareEquals('docs.supplyChain.staticOffline', true, supplyChainDoc.includes('static and offline'));
   compareEquals('docs.supplyChain.noNetwork', true, supplyChainDoc.includes('network requests'));
   compareEquals('docs.supplyChain.noDuplicatePackageDocs', true, supplyChainDoc.includes('duplicate truth'));
   compareEquals('docs.supplyChain.reportArtifact', true, supplyChainDoc.includes('.tmp/reports/supply-chain.json'));
   compareEquals('docs.supplyChain.pinnedActions', true, supplyChainDoc.includes('GitHub Actions must be pinned to commit SHAs'));
+  compareEquals('docs.supplyChain.nodeVersion', true, supplyChainDoc.includes('.node-version'));
+  compareEquals('docs.supplyChain.publishProvenance', true, supplyChainDoc.includes('npm publish --provenance'));
   checkScripts('root', rootPackageJson.scripts ?? {});
   checkDependencySpecs('root', rootPackageJson);
-  checkPinnedWorkflowActions(releaseGateWorkflow);
+  for (const [workflowPath, workflow] of Object.entries(workflowTexts)) {
+    checkPinnedWorkflowActions(workflowPath, workflow);
+  }
+  compareEquals('workflow.releaseGate.nodeVersionFile', true, releaseGateWorkflow.includes('node-version-file: .node-version'));
+  checkNpmPublishWorkflow(npmPublishWorkflow);
 
   for (const packageInfo of projectPackages) {
     await checkProjectPackage(packageInfo);
@@ -59,18 +84,44 @@ async function main() {
   if (failures.length) process.exitCode = 1;
 }
 
-function checkPinnedWorkflowActions(workflow) {
+async function listWorkflowFiles() {
+  const workflowEntries = await readdir(workflowsRoot, { withFileTypes: true });
+  return workflowEntries
+    .filter((entry) => entry.isFile() && entry.name.endsWith('.yml'))
+    .map((entry) => path.join(workflowsRoot, entry.name))
+    .sort((a, b) => a.localeCompare(b));
+}
+
+function checkPinnedWorkflowActions(workflowPath, workflow) {
   const usesLines = workflow
     .split(/\r?\n/)
     .map((line, index) => ({ line: line.trim(), lineNumber: index + 1 }))
     .filter((entry) => entry.line.startsWith('uses: '));
 
-  compareAtLeast('workflow.releaseGate.uses.count', usesLines.length, 1);
+  const prefix = `workflow.${path.basename(workflowPath, '.yml')}`;
+  compareAtLeast(`${prefix}.uses.count`, usesLines.length, 1);
   for (const entry of usesLines) {
     const spec = entry.line.slice('uses: '.length).trim();
     if (spec.startsWith('./') || spec.startsWith('../')) continue;
-    compareEquals(`workflow.releaseGate.uses.${entry.lineNumber}.pinnedSha`, true, /@[a-f0-9]{40}$/i.test(spec));
+    compareEquals(`${prefix}.uses.${entry.lineNumber}.pinnedSha`, true, /@[a-f0-9]{40}$/i.test(spec));
   }
+}
+
+function checkNpmPublishWorkflow(workflow) {
+  compareEquals('workflow.npmPublish.exists', true, nonEmptyString(workflow));
+  compareEquals('workflow.npmPublish.manualDispatch', true, workflow.includes('workflow_dispatch:'));
+  compareEquals('workflow.npmPublish.environmentProtected', true, workflow.includes('environment: npm-publish'));
+  compareEquals('workflow.npmPublish.idTokenWrite', true, workflow.includes('id-token: write'));
+  compareEquals('workflow.npmPublish.nodeVersionFile', true, workflow.includes('node-version-file: .node-version'));
+  compareEquals('workflow.npmPublish.releaseGate', true, workflow.includes('run: pnpm release:gate'));
+  compareEquals('workflow.npmPublish.refGuard', true, workflow.includes('Validate publish ref') && workflow.includes('refs/heads/main') && workflow.includes('refs/tags/v'));
+  compareEquals('workflow.npmPublish.tagVersionGuard', true, workflow.includes('Validate tag package versions') && workflow.includes('tag_version="${BASH_REMATCH[1]}"') && workflow.includes('projects/claude-protocol/package.json') && workflow.includes('projects/claude-ui/package.json') && workflow.includes('must match protocol'));
+  compareEquals('workflow.npmPublish.versionPreflight', true, workflow.includes('Check published versions') && workflow.includes('npm view "@maya/assistant-protocol@${protocol_version}"') && workflow.includes('npm view "@maya/assistant-ui@${ui_version}"'));
+  compareEquals('workflow.npmPublish.skipAlreadyPublished', true, workflow.includes("steps.published.outputs.protocol_exists != 'true'") && workflow.includes("steps.published.outputs.ui_exists != 'true'"));
+  compareEquals('workflow.npmPublish.protocolDryRun', true, workflow.includes('working-directory: projects/claude-protocol') && workflow.includes('npm publish --access public --provenance --dry-run'));
+  compareEquals('workflow.npmPublish.uiDryRun', true, workflow.includes('working-directory: projects/claude-ui') && workflow.includes('npm publish --access public --provenance --dry-run'));
+  compareEquals('workflow.npmPublish.protocolProvenance', true, workflow.includes('Publish @maya/assistant-protocol') && workflow.includes('npm publish --access public --provenance'));
+  compareEquals('workflow.npmPublish.uiProvenance', true, workflow.includes('Publish @maya/assistant-ui') && workflow.includes('npm publish --access public --provenance'));
 }
 
 async function writeReport(summary) {
@@ -113,10 +164,21 @@ async function checkProjectPackage(packageInfo) {
   checkScripts(prefix, packageJson.scripts ?? {});
   checkDependencySpecs(prefix, packageJson);
 
+  if (packageJson.publishConfig?.access === 'public') {
+    compareEquals(`${prefix}.publishConfigPublic.license.notUnlicensed`, true, packageJson.license !== 'UNLICENSED');
+    compareEquals(`${prefix}.publishConfigPublic.license.validSpdx`, true, isValidSpdxLicense(packageJson.license));
+  }
+
   if (!packageJson.private) {
     compareEquals(`${prefix}.publish.files`, allowedPublishFiles, packageJson.files ?? []);
     compareEquals(`${prefix}.publish.readme.exists`, false, await fileExists(path.join(packageInfo.root, 'README.md')));
+    compareEquals(`${prefix}.publish.license.fileExists`, true, await fileExists(path.join(packageInfo.root, 'LICENSE')));
     compareEquals(`${prefix}.publish.publishConfig.access`, 'public', packageJson.publishConfig?.access);
+    compareEquals(`${prefix}.publish.license.notUnlicensed`, true, packageJson.license !== 'UNLICENSED');
+    compareEquals(`${prefix}.publish.license.validSpdx`, true, isValidSpdxLicense(packageJson.license));
+    compareEquals(`${prefix}.publish.license.hasRootLicense`, true, hasLicenseFile);
+    compareEquals(`${prefix}.publish.homepage.docsUrl`, true, isDocsHomepage(packageJson.homepage));
+    compareEquals(`${prefix}.publish.bugs.url`, true, nonEmptyString(packageJson.bugs?.url));
   }
 }
 
@@ -153,6 +215,14 @@ async function fileExists(filePath) {
 
 function nonEmptyString(value) {
   return typeof value === 'string' && value.trim().length > 0;
+}
+
+function isValidSpdxLicense(value) {
+  return typeof value === 'string' && validSpdxLicenseIds.has(value);
+}
+
+function isDocsHomepage(value) {
+  return typeof value === 'string' && /^https:\/\/github\.com\/ppppangu\/maya\/tree\/main\/\.docs\/packages\/.+\.md$/.test(value);
 }
 
 function compareEquals(name, expected, actual) {

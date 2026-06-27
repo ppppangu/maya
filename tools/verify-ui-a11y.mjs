@@ -10,7 +10,12 @@ import {
   startStaticServer,
   storybookStoryUrl,
 } from './storybook-playwright-helpers.mjs';
-import { loadAssistantUiStoryMetadata, storyIdsForEntry } from './storybook-metadata-helpers.mjs';
+import {
+  loadAssistantUiStoryMetadata,
+  storyIdForExport,
+  storyIdsForEntry,
+  storyIdsForNames,
+} from './storybook-metadata-helpers.mjs';
 
 const workspaceRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const packageRoot = path.join(workspaceRoot, 'projects', 'claude-ui');
@@ -52,6 +57,7 @@ const baseAxeScenarios = [
 ];
 const checks = [];
 let axeScenarios = [];
+let playScenarios = [];
 let server;
 let browser;
 
@@ -61,11 +67,16 @@ try {
   const index = await readStorybookIndex(storybookRoot);
   axeScenarios = uniqueAxeScenarios([
     ...a11yScenariosFromMetadata(index, metadata.publicStoryCoverage ?? []),
+    ...a11yScenariosFromGroups(index, metadata.scenarioGroups ?? []),
     ...baseAxeScenarios,
   ]);
+  playScenarios = await collectStoryPlayScenarios(index);
 
   for (const scenario of axeScenarios) {
     check(`storybook.story-present.${scenario.storyId}`, Boolean(index.entries?.[scenario.storyId]));
+  }
+  for (const scenario of playScenarios) {
+    check(`storybook.play-story-present.${scenario.storyId}`, Boolean(index.entries?.[scenario.storyId]));
   }
 
   server = await startStaticServer(storybookRoot);
@@ -73,6 +84,9 @@ try {
 
   for (const scenario of axeScenarios) {
     await runAxeScenario(scenario);
+  }
+  for (const scenario of playScenarios) {
+    await runStoryPlayScenario(scenario);
   }
   await runKeyboardScenario();
   await runDialogInteractionScenario();
@@ -90,6 +104,31 @@ try {
   await server?.stop();
 }
 
+async function runStoryPlayScenario(scenario) {
+  const context = await browser.newContext({ viewport: scenario.viewport });
+  const page = await context.newPage();
+
+  try {
+    await page.goto(storybookStoryUrl(server.baseUrl, scenario.storyId, scenario.globals ?? {}), { waitUntil: 'domcontentloaded' });
+    await page.locator('.aui-root').first().waitFor({ state: 'visible', timeout: 15_000 });
+    await page.waitForLoadState('networkidle', { timeout: 15_000 }).catch(() => undefined);
+    const diagnostics = await page.evaluate(() => {
+      const storybookError = Array.from(document.querySelectorAll('.sb-errordisplay, [data-testid="error-message"]')).some((element) => {
+        const style = window.getComputedStyle(element);
+        const box = element.getBoundingClientRect();
+        return style.display !== 'none' && style.visibility !== 'hidden' && box.width > 0 && box.height > 0;
+      });
+      const visibleTextLength = document.querySelector('.aui-root')?.textContent?.replace(/\s+/g, ' ').trim().length ?? 0;
+      return { storybookError, visibleTextLength };
+    });
+
+    check(`play.${scenario.name}.storybook-error-free`, !diagnostics.storybookError, diagnostics);
+    check(`play.${scenario.name}.root-text-present`, diagnostics.visibleTextLength > 20, diagnostics);
+  } finally {
+    await context.close();
+  }
+}
+
 async function runStaticA11yGuards() {
   const sources = {
     dialog: await readSource('src/components/primitives/Dialog.tsx'),
@@ -98,6 +137,11 @@ async function runStaticA11yGuards() {
     styles: await readSource('dist/styles.css'),
     tokens: await readSource('dist/tokens.css'),
     transcript: await readSource('src/components/chat/Transcript.tsx'),
+    transcriptScrollBottomButton: await readSource('src/components/chat/TranscriptScrollBottomButton.tsx'),
+    projectCustomConnectorDialog: await readSource('src/components/directory/ProjectCustomConnectorDialog.tsx'),
+    projectDirectoryDialog: await readSource('src/components/directory/ProjectDirectoryDialog.tsx'),
+    projectDirectoryStatus: await readSource('src/components/directory/ProjectDirectoryStatus.tsx'),
+    protocolActivityCards: await readSource('src/components/message/protocolActivityCards.tsx'),
   };
 
   check('dialog.has-name-and-modal-role', sources.dialog.includes('aria-modal="true"') && /aria-label=\{computedAriaLabel\}/.test(sources.dialog));
@@ -110,7 +154,41 @@ async function runStaticA11yGuards() {
   check('reduced-motion-present', sources.styles.includes('prefers-reduced-motion') || sources.styles.includes('[data-motion="reduced"]'));
   check(
     'transcript.scroll-respects-reduced-motion',
-    sources.transcript.includes('shouldReduceMotion') && sources.transcript.includes("behavior: shouldReduceMotion(transcript) ? 'auto' : 'smooth'"),
+    sources.transcriptScrollBottomButton.includes('shouldReduceMotion') &&
+      sources.transcriptScrollBottomButton.includes("behavior: shouldReduceMotion(transcript) ? 'auto' : 'smooth'"),
+  );
+  check(
+    'transcript.activity-approval-live-region',
+    sources.protocolActivityCards.includes('role="status"') &&
+      sources.protocolActivityCards.includes('aria-live') &&
+      sources.protocolActivityCards.includes("activity.lifecycle === 'approvalRequested'"),
+  );
+  check(
+    'project-custom-connector.inputs-named',
+    [
+      'aria-label="Connector name"',
+      'aria-label="Remote MCP server URL"',
+      'aria-label="OAuth Client ID"',
+      'aria-label="OAuth Client Secret"',
+    ].every((needle) => sources.projectCustomConnectorDialog.includes(needle)),
+  );
+  check(
+    'project-custom-connector.errors-associated-and-live',
+    sources.projectCustomConnectorDialog.includes('aria-errormessage=') &&
+      sources.projectCustomConnectorDialog.includes('role="alert"') &&
+      sources.projectCustomConnectorDialog.includes('aria-live="assertive"'),
+  );
+  check(
+    'project-custom-connector.collapsed-fields-hidden',
+    sources.projectCustomConnectorDialog.includes('hidden={!advancedOpen}') &&
+      sources.projectCustomConnectorDialog.includes('aria-controls={ids.advancedFields}') &&
+      sources.projectCustomConnectorDialog.includes('aria-expanded={advancedOpen}'),
+  );
+  check(
+    'project-directory.async-status-live-region',
+    sources.projectDirectoryDialog.includes('DirectoryActionState') &&
+      sources.projectDirectoryStatus.includes('role={actionState.status === \'error\' ? \'alert\' : \'status\'}') &&
+      sources.projectDirectoryStatus.includes('aria-live={actionState.status === \'error\' ? \'assertive\' : \'polite\'}'),
   );
 }
 
@@ -169,7 +247,7 @@ async function runDialogInteractionScenario() {
 
   try {
     await page.goto(storybookStoryUrl(server.baseUrl, 'assistant-ui-public-components--dialog-keyboard-interactions'), { waitUntil: 'domcontentloaded' });
-    const trigger = page.getByRole('button', { name: 'Open review dialog' });
+    const trigger = page.getByRole('button', { name: 'Open review dialog example' });
     await trigger.click();
     await expectLocator(page.getByRole('dialog', { name: 'Keyboard dialog' }), 'interaction.dialog.visible');
     await page.keyboard.press('Escape');
@@ -186,7 +264,7 @@ async function runMenuInteractionScenario() {
 
   try {
     await page.goto(storybookStoryUrl(server.baseUrl, 'assistant-ui-public-components--menu-keyboard-interactions'), { waitUntil: 'domcontentloaded' });
-    const trigger = page.getByRole('button', { name: 'Open action menu' });
+    const trigger = page.getByRole('button', { name: 'Open action menu example' });
     await trigger.click();
     const rename = page.getByRole('menuitem', { name: 'Rename' });
     const share = page.getByRole('menuitem', { name: 'Share' });
@@ -263,6 +341,11 @@ async function runTranscriptInteractionScenario() {
   try {
     await page.goto(storybookStoryUrl(server.baseUrl, 'assistant-ui-message-states--streaming-with-tool-activity'), { waitUntil: 'domcontentloaded' });
     await expectLocator(page.getByText(/storybook build/i), 'interaction.transcript.streaming-tool-visible');
+    await page.goto(storybookStoryUrl(server.baseUrl, 'assistant-ui-message-states--activity-approval-requested'), { waitUntil: 'domcontentloaded' });
+    const approveButton = page.getByRole('button', { name: 'Approve' });
+    await expectLocator(approveButton, 'interaction.transcript.activity-approve-visible');
+    await approveButton.click();
+    check('interaction.transcript.activity-approve-clickable', true);
     await page.goto(storybookStoryUrl(server.baseUrl, 'assistant-ui-message-states--error-and-retry'), { waitUntil: 'domcontentloaded' });
     const retryButtons = page.getByTestId('action-bar-retry');
     await expectLocator(retryButtons.first(), 'interaction.transcript.retry-visible');
@@ -291,11 +374,24 @@ function a11yScenariosFromMetadata(index, coverage) {
   return coverage
     .filter((entry) => entry.gates?.includes('a11y'))
     .flatMap((entry) =>
-      storyIdsForEntry(index, entry).slice(0, 1).map((storyId) => ({
+      storyIdsForEntry(index, entry).map((storyId) => ({
         include: '.aui-root',
-        name: `metadata-${slug(entry.specifier)}`,
+        name: `metadata-${slug(entry.specifier)}-${slug(storyId)}`,
         storyId,
         viewport: entry.specifier === '@maya/assistant-ui/workspace' ? { width: 1440, height: 960 } : { width: 1280, height: 900 },
+      })),
+    );
+}
+
+function a11yScenariosFromGroups(index, groups) {
+  return groups
+    .filter((group) => group.gates?.includes('a11y'))
+    .flatMap((group) =>
+      storyIdsForNames(index, group.stories ?? []).map((storyId) => ({
+        include: '.aui-root',
+        name: `group-${slug(group.id)}-${slug(storyId)}`,
+        storyId,
+        viewport: group.id === 'workspace-durability' ? { width: 1440, height: 960 } : { width: 1280, height: 900 },
       })),
     );
 }
@@ -303,10 +399,51 @@ function a11yScenariosFromMetadata(index, coverage) {
 function uniqueAxeScenarios(scenarios) {
   const seen = new Set();
   return scenarios.filter((scenario) => {
-    if (seen.has(scenario.storyId)) return false;
-    seen.add(scenario.storyId);
+    const key = [
+      scenario.storyId,
+      JSON.stringify(scenario.viewport ?? {}),
+      JSON.stringify(scenario.globals ?? {}),
+      JSON.stringify(scenario.media ?? {}),
+    ].join(':');
+    if (seen.has(key)) return false;
+    seen.add(key);
     return true;
   });
+}
+
+async function collectStoryPlayScenarios(index) {
+  const storyFiles = (await listSourceFiles(path.join(packageRoot, 'stories'))).filter((filePath) => /\.stories\.(?:ts|tsx)$/.test(filePath));
+  const scenarios = [];
+
+  for (const filePath of storyFiles) {
+    const source = await readFile(filePath, 'utf8');
+    const storyFile = path.basename(filePath);
+    for (const storyName of storyNamesWithExecutablePlay(source)) {
+      const storyId = storyIdForExport(index, storyFile, storyName);
+      if (!storyId) continue;
+      scenarios.push({
+        name: `${slug(storyFile)}-${slug(storyName)}`,
+        storyId,
+        viewport: { width: 1280, height: 900 },
+      });
+    }
+  }
+
+  return scenarios;
+}
+
+function storyNamesWithExecutablePlay(source) {
+  const names = [];
+  for (const match of source.matchAll(/export\s+const\s+([A-Z][A-Za-z0-9_]*)\s*(?::|=)/g)) {
+    const block = storyExportBlock(source, match.index ?? 0);
+    if (/\bplay\s*:/.test(block) && /\b(?:await|expect\s*\(|userEvent\s*\.)/.test(block)) names.push(match[1]);
+  }
+  return names;
+}
+
+function storyExportBlock(source, start) {
+  const next = source.indexOf('\nexport const ', start + 1);
+  return source.slice(start, next < 0 ? source.length : next);
 }
 
 async function expectLocator(locator, checkName) {
@@ -361,6 +498,7 @@ async function writeAndExit(exitCode = checks.every((item) => item.ok) ? 0 : 1) 
     ok: checks.every((item) => item.ok),
     storybookRoot: relativePath(storybookRoot),
     scenarios: axeScenarios.map(({ name, storyId, viewport, include }) => ({ name, storyId, viewport, include })),
+    playScenarios: playScenarios.map(({ name, storyId, viewport }) => ({ name, storyId, viewport })),
     checks,
   };
   await mkdir(path.dirname(reportPath), { recursive: true });

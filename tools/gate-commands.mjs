@@ -68,6 +68,7 @@ export const gateSequences = {
     'pnpm verify:ui-a11y',
     'pnpm verify:ui-bundle-budget',
     'pnpm verify:ui-render-budget',
+    'pnpm verify:ui-token-contract',
     'pnpm verify:verification-docs',
   ],
   'verify-full': [
@@ -99,6 +100,7 @@ export const gateSequences = {
     'node projects/claude-ui/scripts/strip-output-markers.mjs --check',
     'node tools/verify-ui-style-safety.mjs',
     'node tools/verify-ui-token-platform.mjs',
+    'node tools/verify-ui-token-contract.mjs',
   ],
   'docs-dx': [
     'node tools/verify-docs-structure.mjs',

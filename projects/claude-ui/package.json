@@ -2,7 +2,11 @@
   "name": "@maya/assistant-ui",
   "version": "0.1.0",
   "description": "React assistant workspace components and controller types for Maya.",
-  "license": "UNLICENSED",
+  "license": "MIT",
+  "homepage": "https://github.com/ppppangu/maya/tree/main/.docs/packages/assistant-ui.md",
+  "bugs": {
+    "url": "https://github.com/ppppangu/maya/issues"
+  },
   "repository": {
     "type": "git",
     "url": "git+ssh://git@github.com/ppppangu/maya.git",
@@ -74,7 +78,8 @@
     "./package.json": "./package.json"
   },
   "files": [
-    "dist"
+    "dist",
+    "LICENSE"
   ],
   "sideEffects": [
     "**/*.css"

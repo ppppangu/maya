@@ -1,4 +1,5 @@
 import type { MaybePromise, Nullable } from '../shared';
+import type { ReactNode } from 'react';
 
 export interface TranscriptArtifact {
   id: string;
@@ -50,14 +51,14 @@ export interface TranscriptMessage {
   errorCode?: TranscriptMessageErrorCode;
   retryAfterMs?: number;
   recoverable?: boolean;
-  streamTools?: TranscriptStreamToolUse[];
-  streamToolResults?: TranscriptStreamToolResult[];
-  streamArtifacts?: TranscriptStreamArtifact[];
-  streamInteraction?: TranscriptStreamInteraction;
-  streamCitations?: TranscriptStreamCitation[];
-  citations?: TranscriptStreamCitation[];
-  messageLimit?: TranscriptStreamMessageLimit;
-  stopReason?: TranscriptStreamStopReason;
+  activity?: TranscriptActivity[];
+  toolCalls?: TranscriptToolCall[];
+  toolResults?: TranscriptToolResult[];
+  artifactPreviews?: TranscriptArtifactPreview[];
+  interaction?: TranscriptInteraction;
+  citations?: TranscriptCitation[];
+  usageNotice?: TranscriptUsageNotice;
+  completionReason?: TranscriptCompletionReason;
 }
 
 export interface TranscriptChatPrivacySnapshot {
@@ -73,24 +74,76 @@ export interface TranscriptMessageVersion {
   createdAt?: string;
 }
 
-export interface TranscriptStreamToolUse {
+export type TranscriptActivityKind = 'agent' | 'tool';
+
+export type TranscriptActivityLifecycle =
+  | 'pending'
+  | 'running'
+  | 'approvalRequested'
+  | 'approved'
+  | 'denied'
+  | 'resumable'
+  | 'blocked'
+  | 'partial'
+  | 'complete'
+  | 'error';
+
+export interface TranscriptActivityAction {
+  id: string;
+  label: string;
+  kind?: 'primary' | 'secondary' | 'danger';
+  disabled?: boolean;
+}
+
+export interface TranscriptActivityApproval {
+  id?: string;
+  prompt?: string;
+  requestedAt?: string;
+  resolvedAt?: string;
+  deniedReason?: string;
+}
+
+export interface TranscriptActivityError {
+  code?: string;
+  message?: string;
+  recoverable?: boolean;
+}
+
+export interface TranscriptActivity {
+  id: string;
+  kind: TranscriptActivityKind;
+  lifecycle: TranscriptActivityLifecycle;
+  title: string;
+  subtitle?: string;
+  detail?: string;
+  name?: string;
+  approval?: TranscriptActivityApproval;
+  error?: TranscriptActivityError;
+  actions?: TranscriptActivityAction[];
+}
+
+export type TranscriptToolStatus = 'pending' | 'running' | 'complete' | 'error';
+
+export interface TranscriptToolCall {
   id: string;
   name: string;
-  type?: string;
-  input?: unknown;
-  status?: 'pending' | 'running' | 'complete' | 'error';
+  label?: string;
+  category?: string;
+  summary?: string;
+  status?: TranscriptToolStatus;
 }
 
-export interface TranscriptStreamToolResult {
+export interface TranscriptToolResult {
+  id?: string;
+  toolCallId?: string;
   name: string;
-  toolUseId?: string;
-  content?: unknown;
-  structuredContent?: unknown;
-  meta?: unknown;
-  isError?: boolean;
+  label?: string;
+  summary?: string;
+  status?: 'complete' | 'error';
+  itemCount?: number;
 }
 
-export interface TranscriptStreamArtifact {
+export interface TranscriptArtifactPreview {
   id: string;
   title: string;
   artifactType: 'document' | 'code' | 'canvas';
@@ -98,39 +151,30 @@ export interface TranscriptStreamArtifact {
   preview?: string;
 }
 
-export interface TranscriptStreamInteraction {
+export interface TranscriptInteraction {
   id: string;
   kind: 'choice';
   prompt: string;
   choices: Array<{ id: string; label: string }>;
 }
 
-export interface TranscriptStreamCitationDetail {
+export interface TranscriptCitation {
   id: string;
   title?: string;
   url?: string;
-  metadata?: unknown;
   sourceName?: string;
-  sources?: TranscriptStreamCitationSource[];
+  sources?: TranscriptCitationSource[];
+  completed?: boolean;
 }
 
-export interface TranscriptStreamCitationSource {
+export interface TranscriptCitationSource {
   id?: string;
   title?: string;
   url?: string;
   sourceName?: string;
-  metadata?: unknown;
 }
 
-export interface TranscriptStreamCitation extends TranscriptStreamCitationDetail {
-  ended?: boolean;
-  status?: string;
-  blockIndex?: number;
-  startIndex?: number;
-  endIndex?: number;
-}
-
-export interface TranscriptStreamMessageLimit {
+export interface TranscriptUsageNotice {
   kind: 'withinLimit' | 'model' | string;
   claim?: string;
   resetsAt?: string | null;
@@ -139,13 +183,17 @@ export interface TranscriptStreamMessageLimit {
 }
 
 export type TranscriptMessageErrorCode = 'providerError' | 'rateLimited' | 'backendError' | 'malformedStream';
-export type TranscriptStreamStopReason = 'endTurn' | 'stopSequence' | 'maxTokens' | 'error' | string;
+export type TranscriptCompletionReason = 'completed' | 'stopSequence' | 'lengthLimit' | 'error' | string;
 
 export interface TranscriptProps {
   artifacts?: TranscriptArtifact[];
+  emptyLabel?: ReactNode;
+  initialVisibleMessageCount?: number;
+  messageWindowing?: boolean;
   messages: TranscriptMessage[];
   readOnly?: boolean;
   userRetryVisible?: boolean;
+  visibleMessageIncrement?: number;
   onArtifactSelect?: (artifactId: Nullable<string>) => void;
   onArtifactDownload?: (artifactId: string) => MaybePromise<void>;
   onArtifactsDownload?: (artifactIds: string[]) => MaybePromise<void>;
@@ -155,4 +203,9 @@ export interface TranscriptProps {
   onMessageReadAloud?: (message: TranscriptMessage) => MaybePromise<void>;
   onMessageRetry?: (message: TranscriptMessage) => MaybePromise<void>;
   onMessageVersionChange?: (messageId: string, versionIndex: number) => MaybePromise<void>;
+  onActivityAction?: (
+    message: TranscriptMessage,
+    activity: TranscriptActivity,
+    action: TranscriptActivityAction,
+  ) => MaybePromise<void>;
 }

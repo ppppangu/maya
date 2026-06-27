@@ -144,7 +144,7 @@ async function renderMermaidSvg(renderId: string, code: string) {
         primaryTextColor: '#34322e',
         primaryBorderColor: 'rgba(101, 84, 58, 0.28)',
         lineColor: '#9f8a68',
-        fontFamily: 'Anthropic Sans, Segoe UI, Roboto, Helvetica, Arial, sans-serif',
+        fontFamily: 'system-ui, Segoe UI, Roboto, Helvetica, Arial, sans-serif',
       },
     });
     mermaidInitialized = true;

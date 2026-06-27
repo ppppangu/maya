@@ -213,6 +213,6 @@
 }
 
 .aui-settings-action-status-attention {
-  color: var(--aui-color-accent-text);
-  background: var(--aui-color-accent);
+  color: var(--aui-color-primary-text);
+  background: var(--aui-color-primary);
 }

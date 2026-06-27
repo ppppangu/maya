@@ -1,0 +1,116 @@
+name: NPM Publish
+
+permissions:
+  contents: read
+  id-token: write
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Run npm publish with --dry-run only.
+        required: true
+        default: true
+        type: boolean
+
+concurrency:
+  group: npm-publish-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  npm-publish:
+    runs-on: ubuntu-latest
+    environment: npm-publish
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        # actions/checkout@v4
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+
+      - name: Validate publish ref
+        run: |
+          if [[ "$GITHUB_REF" != "refs/heads/main" && ! "$GITHUB_REF" =~ ^refs/tags/v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "NPM publish may only run from main or a semver v* tag."
+            exit 1
+          fi
+
+      - name: Setup pnpm
+        # pnpm/action-setup@v4
+        uses: pnpm/action-setup@f40ffcd9367d9f12939873eb1018b921a783ffaa
+        with:
+          version: 10.18.3
+
+      - name: Setup Node
+        # actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version-file: .node-version
+          registry-url: https://registry.npmjs.org
+          cache: pnpm
+
+      - name: Validate tag package versions
+        run: |
+          if [[ "$GITHUB_REF" =~ ^refs/tags/v(.+)$ ]]; then
+            tag_version="${BASH_REMATCH[1]}"
+            protocol_version="$(node -p "require('./projects/claude-protocol/package.json').version")"
+            ui_version="$(node -p "require('./projects/claude-ui/package.json').version")"
+
+            if [[ "$protocol_version" != "$tag_version" || "$ui_version" != "$tag_version" ]]; then
+              echo "Tag version ${tag_version} must match protocol ${protocol_version} and UI ${ui_version} package versions."
+              exit 1
+            fi
+          fi
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Release gate
+        run: pnpm release:gate
+
+      - name: Check published versions
+        id: published
+        run: |
+          protocol_version="$(node -p "require('./projects/claude-protocol/package.json').version")"
+          ui_version="$(node -p "require('./projects/claude-ui/package.json').version")"
+
+          if npm view "@maya/assistant-protocol@${protocol_version}" version >/dev/null 2>&1; then
+            echo "protocol_exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "protocol_exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+          if npm view "@maya/assistant-ui@${ui_version}" version >/dev/null 2>&1; then
+            echo "ui_exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ui_exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Dry-run publish @maya/assistant-protocol
+        if: ${{ inputs.dry_run }}
+        working-directory: projects/claude-protocol
+        run: |
+          # Dry-run keeps manual rehearsals non-mutating while still checking publish metadata.
+          npm publish --access public --provenance --dry-run
+
+      - name: Dry-run publish @maya/assistant-ui
+        if: ${{ inputs.dry_run }}
+        working-directory: projects/claude-ui
+        run: |
+          # Dry-run keeps manual rehearsals non-mutating while still checking publish metadata.
+          npm publish --access public --provenance --dry-run
+
+      - name: Publish @maya/assistant-protocol
+        if: ${{ !inputs.dry_run && steps.published.outputs.protocol_exists != 'true' }}
+        working-directory: projects/claude-protocol
+        run: |
+          # Real publishes are protected by the npm-publish environment and use GitHub OIDC provenance.
+          npm publish --access public --provenance
+
+      - name: Publish @maya/assistant-ui
+        if: ${{ !inputs.dry_run && steps.published.outputs.ui_exists != 'true' }}
+        working-directory: projects/claude-ui
+        run: |
+          # Real publishes are protected by the npm-publish environment and use GitHub OIDC provenance.
+          npm publish --access public --provenance

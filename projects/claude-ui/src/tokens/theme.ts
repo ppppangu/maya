@@ -1,5 +1,5 @@
 const font = {
-  sans: '"Anthropic Sans", system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
+  sans: 'system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
   display: 'Georgia, "Times New Roman", serif',
   anthropicons: '"Anthropicons-Variable"',
 };
@@ -41,7 +41,7 @@ const light = {
     success: '#3f5d2e',
     successSubtle: '#e7f0df',
     accent: '#d76f4e',
-    accentText: '#fffdfa',
+    accentText: '#171614',
     link: '#9b3f27',
     codeBg: '#2f2d29',
     codeHeaderBg: '#25231f',
@@ -129,10 +129,13 @@ const dark: typeof light = {
   },
 };
 
-const colorTheme = {
+export const assistantUiColorThemes = ['buttery', 'light', 'dark'] as const;
+export type AssistantUiColorTheme = (typeof assistantUiColorThemes)[number];
+
+const colorTheme: Record<AssistantUiColorTheme, { accent: string; accentText: string }> = {
   buttery: {
     accent: light.color.accent,
-    accentText: light.color.primaryText,
+    accentText: light.color.accentText,
   },
   light: {
     accent: '#4f6f8f',
@@ -256,7 +259,7 @@ function tokenMetadataFor(path: string[], fallback: string): AssistantUiTokenMet
   const guidance = tokenGuidanceFor(cssVar, path, category);
   return {
     category,
-    changeLevel: publicToken ? 'minor' : 'patch',
+    changeLevel: tokenChangeLevelFor(cssVar, publicToken),
     cssProperties,
     cssProperty: cssProperties[0] ?? 'color',
     cssVar,
@@ -276,6 +279,11 @@ function tokenMetadataFor(path: string[], fallback: string): AssistantUiTokenMet
   };
 }
 
+function tokenChangeLevelFor(cssVar: `--aui-${string}`, publicToken: boolean): AssistantUiTokenMetadata['changeLevel'] {
+  if (!publicToken) return 'patch';
+  return publicTokenPatchChangeAllowlist.has(cssVar) ? 'patch' : 'minor';
+}
+
 function tokenCategoryFor(path: string[]): AssistantUiTokenCategory {
   if (path[0] === 'sidebar' || path.includes('sidebar')) return 'sidebar';
   if (path[0] === 'font' || path.includes('font')) return 'font';
@@ -285,7 +293,7 @@ function tokenCategoryFor(path: string[]): AssistantUiTokenCategory {
 }
 
 function isPublicSemanticPath(path: string[]) {
-  return ['color', 'font', 'radius', 'shadow', 'sidebar'].includes(path[0] ?? '') && path.length >= 2;
+  return publicTokenPathAllowlist.has(path.join('.'));
 }
 
 function tokenLayerFor(path: string[], publicToken: boolean): AssistantUiTokenMetadata['layer'] {
@@ -309,7 +317,54 @@ function cssPropertyFor(path: string[], category: AssistantUiTokenCategory) {
   return cssPropertiesFor(path, category)[0] ?? 'color';
 }
 
+const explicitCssProperties: Partial<Record<`--aui-${string}`, readonly string[]>> = {
+  '--aui-color-active': ['background-color'],
+  '--aui-color-accent': ['background-color', 'color', 'border-color'],
+  '--aui-color-accent-text': ['color'],
+  '--aui-color-border': ['border-color'],
+  '--aui-color-border-strong': ['border-color'],
+  '--aui-color-canvas': ['background-color'],
+  '--aui-color-code-bg': ['background-color'],
+  '--aui-color-code-divider': ['border-color'],
+  '--aui-color-code-header-bg': ['background-color'],
+  '--aui-color-code-hover': ['background-color'],
+  '--aui-color-code-muted': ['color'],
+  '--aui-color-code-text': ['color'],
+  '--aui-color-danger': ['color', 'border-color', 'background-color'],
+  '--aui-color-divider-subtle': ['border-color'],
+  '--aui-color-focus': ['outline-color', 'border-color'],
+  '--aui-color-focus-ring': ['box-shadow', 'outline-color'],
+  '--aui-color-hover': ['background-color'],
+  '--aui-color-ink': ['color'],
+  '--aui-color-ink-strong': ['color'],
+  '--aui-color-link': ['color'],
+  '--aui-color-muted': ['color'],
+  '--aui-color-muted-strong': ['color'],
+  '--aui-color-overlay-border': ['border-color'],
+  '--aui-color-panel': ['background-color'],
+  '--aui-color-panel-subtle': ['background-color'],
+  '--aui-color-popover': ['background-color'],
+  '--aui-color-popover-active': ['background-color'],
+  '--aui-color-popover-hover': ['background-color'],
+  '--aui-color-popover-muted': ['color'],
+  '--aui-color-popover-placeholder': ['color'],
+  '--aui-color-popover-text': ['color'],
+  '--aui-color-primary': ['background-color'],
+  '--aui-color-primary-text': ['color'],
+  '--aui-color-success': ['color'],
+  '--aui-color-success-subtle': ['background-color'],
+  '--aui-color-surface': ['background-color'],
+  '--aui-sidebar-control': ['color'],
+};
+
+const publicTokenPatchChangeAllowlist = new Set<`--aui-${string}`>([
+  '--aui-color-accent-text',
+  '--aui-font-sans',
+]);
+
 function cssPropertiesFor(path: string[], category: AssistantUiTokenCategory) {
+  const explicit = explicitCssProperties[tokenCssVariableName(path)];
+  if (explicit) return [...explicit];
   if (category === 'font') return ['font-family'];
   if (category === 'radius') return ['border-radius'];
   if (category === 'shadow') return ['box-shadow'];
@@ -615,9 +670,9 @@ const tokenGuidance: Partial<Record<`--aui-${string}`, {
     usage: 'Use for the edge between navigation chrome and workspace content.',
   },
   '--aui-sidebar-control': {
-    doNotUseFor: 'Do not use for primary actions outside the sidebar.',
-    role: 'Sidebar control background',
-    usage: 'Use for sidebar-local buttons, search fields, and compact controls.',
+    doNotUseFor: 'Do not use for control backgrounds or primary actions outside the sidebar.',
+    role: 'Sidebar control foreground',
+    usage: 'Use for text and icons inside sidebar-local buttons, search fields, and compact controls.',
   },
   '--aui-sidebar-control-border': {
     doNotUseFor: 'Do not use for main surface borders.',
@@ -641,6 +696,66 @@ const tokenGuidance: Partial<Record<`--aui-${string}`, {
   },
 };
 
+const publicTokenPathAllowlist = new Set([
+  'color.canvas',
+  'color.surface',
+  'color.panel',
+  'color.panelSubtle',
+  'color.ink',
+  'color.inkStrong',
+  'color.muted',
+  'color.mutedStrong',
+  'color.border',
+  'color.borderStrong',
+  'color.dividerSubtle',
+  'color.hover',
+  'color.active',
+  'color.overlayBorder',
+  'color.popover',
+  'color.popoverText',
+  'color.popoverMuted',
+  'color.popoverPlaceholder',
+  'color.popoverHover',
+  'color.popoverActive',
+  'color.focus',
+  'color.focusRing',
+  'color.primary',
+  'color.primaryText',
+  'color.danger',
+  'color.success',
+  'color.successSubtle',
+  'color.accent',
+  'color.accentText',
+  'color.link',
+  'color.codeBg',
+  'color.codeHeaderBg',
+  'color.codeText',
+  'color.codeMuted',
+  'color.codeDivider',
+  'color.codeHover',
+  'font.sans',
+  'font.display',
+  'font.anthropicons',
+  'radius.sm',
+  'radius.md',
+  'radius.lg',
+  'radius.pill',
+  'shadow.panel',
+  'shadow.popover',
+  'shadow.popoverSoft',
+  'shadow.modal',
+  'shadow.status',
+  'shadow.soft',
+  'sidebar.bg',
+  'sidebar.border',
+  'sidebar.controlBorder',
+  'sidebar.text',
+  'sidebar.control',
+  'sidebar.muted',
+  'sidebar.hover',
+  'sidebar.active',
+]);
+
 export const tokenMetadata = createTokenMetadata({
   ...rootTokenGroups,
 });
@@ -657,7 +772,11 @@ export const tokenManifest: AssistantUiTokenManifestEntry[] = [
   ...Object.entries(colorTheme).flatMap(([themeName, themeTokens]) =>
     createManifestEntries(`.aui-root[data-color-theme="${themeName}"]`, `color:${themeName}`, { color: themeTokens }),
   ),
-  ...createManifestEntries('.aui-root[data-high-contrast-dark="true"][data-resolved-theme="dark"]', 'high-contrast-dark', highContrastDark),
+  ...createManifestEntries(
+    '.aui-root[data-high-contrast-dark="true"][data-theme="dark"], .aui-root[data-high-contrast-dark="true"][data-theme="system"][data-resolved-theme="dark"]',
+    'high-contrast-dark',
+    highContrastDark,
+  ),
 ];
 
 function defaultTokenGuidance(path: string[], category: AssistantUiTokenCategory) {

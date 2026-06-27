@@ -370,6 +370,10 @@
     opacity 200ms ease;
 }
 
+.aui-project-custom-advanced-fields[hidden] {
+  display: none;
+}
+
 .aui-project-custom-connector-modal.is-advanced-collapsed .aui-project-custom-advanced-fields {
   max-height: 0;
   margin-top: 0;

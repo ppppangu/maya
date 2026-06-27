@@ -47,6 +47,7 @@ export function NewChatSurface({
   onSuggestionSelect,
   onAttachmentCancel,
   onAttachmentRetry,
+  onActivityAction,
   onArtifactSelect,
   onArtifactDownload,
   onArtifactsDownload,
@@ -72,6 +73,7 @@ export function NewChatSurface({
   | 'onAttachmentDownload'
   | 'onAttachmentRemove'
   | 'onAttachmentRetry'
+  | 'onActivityAction'
   | 'onArtifactSelect'
   | 'onArtifactDownload'
   | 'onArtifactsDownload'
@@ -131,6 +133,7 @@ export function NewChatSurface({
           onArtifactSelect={onArtifactSelect}
           onArtifactDownload={onArtifactDownload}
           onArtifactsDownload={onArtifactsDownload}
+          onActivityAction={onActivityAction}
           onAttachmentDownload={onAttachmentDownload}
           onMessageEdit={onMessageEdit}
           onMessageFeedback={onMessageFeedback}

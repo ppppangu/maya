@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AssistantWorkspace,
+  type WorkspaceActivity,
+  type WorkspaceActivityAction,
   type WorkspaceAttachment,
   type WorkspaceAttachmentUpload,
   type WorkspaceArtifactVersion,
@@ -861,6 +863,51 @@ export function WorkspacePage({ route, locationPath, onRouteChange }: WorkspaceP
     await updateMessageMetadata(messageId, { activeVersionIndex: versionIndex });
   };
 
+  const handleActivityAction = (message: WorkspaceMessage, activity: WorkspaceActivity, action: WorkspaceActivityAction) => {
+    setMessages((current) =>
+      current.map((item) => {
+        if (item.id !== message.id) return item;
+        return {
+          ...item,
+          activity: (item.activity ?? []).map((candidate) => {
+            if (candidate.id !== activity.id) return candidate;
+            if (action.id.startsWith('approve:')) {
+              return {
+                ...candidate,
+                lifecycle: 'approved',
+                actions: candidate.actions?.map((itemAction) => ({ ...itemAction, disabled: true })),
+                approval: {
+                  ...candidate.approval,
+                  resolvedAt: new Date().toISOString(),
+                },
+              } satisfies WorkspaceActivity;
+            }
+            if (action.id.startsWith('deny:')) {
+              return {
+                ...candidate,
+                lifecycle: 'denied',
+                actions: candidate.actions?.map((itemAction) => ({ ...itemAction, disabled: true })),
+                approval: {
+                  ...candidate.approval,
+                  deniedReason: 'Denied from the workspace.',
+                  resolvedAt: new Date().toISOString(),
+                },
+              } satisfies WorkspaceActivity;
+            }
+            if (action.id.startsWith('resume:')) {
+              return {
+                ...candidate,
+                lifecycle: 'running',
+                actions: candidate.actions?.map((itemAction) => ({ ...itemAction, disabled: true })),
+              } satisfies WorkspaceActivity;
+            }
+            return candidate;
+          }),
+        };
+      }),
+    );
+  };
+
   const readMessageAloud = async (message: WorkspaceMessage) => {
     if ('speechSynthesis' in window) {
       window.speechSynthesis.cancel();
@@ -1683,6 +1730,7 @@ export function WorkspacePage({ route, locationPath, onRouteChange }: WorkspaceP
         onMessageReadAloud: (message) => void readMessageAloud(message),
         onMessageRetry: retryMessage,
         onMessageVersionChange: (messageId, versionIndex) => void changeMessageVersion(messageId, versionIndex),
+        onActivityAction: handleActivityAction,
       }}
       projects={{
         activeProjectId,

@@ -1,7 +1,7 @@
 import { CheckSquare } from 'lucide-react';
-import type { TranscriptStreamInteraction } from '../../types/components/transcript';
+import type { TranscriptInteraction } from '../../types/components/transcript';
 
-export function renderInteractionCard(interaction: TranscriptStreamInteraction) {
+export function renderInteractionCard(interaction: TranscriptInteraction) {
   return (
     <article className="aui-message-protocol-card aui-message-choice-card" aria-label={interaction.prompt}>
       <span className="aui-message-file-icon">

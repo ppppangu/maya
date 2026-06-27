@@ -4,10 +4,10 @@ import type { RouteListItem, RouteListProps } from '../../types/components/route
 export const RouteList = memo(function RouteList({
   ariaLabel = 'Items',
   emptyLabel = 'No items',
-  initialVisibleItemCount = 160,
+  initialVisibleItemCount = 80,
   items,
   selectedItemIds,
-  visibleItemIncrement = 160,
+  visibleItemIncrement = 80,
   onItemSelect,
   onItemSelectionChange,
 }: RouteListProps) {

@@ -2,7 +2,11 @@
   "name": "@maya/assistant-protocol",
   "version": "0.1.0",
   "description": "Shared official-shaped assistant protocol contracts for Maya.",
-  "license": "UNLICENSED",
+  "license": "MIT",
+  "homepage": "https://github.com/ppppangu/maya/tree/main/.docs/packages/assistant-protocol.md",
+  "bugs": {
+    "url": "https://github.com/ppppangu/maya/issues"
+  },
   "repository": {
     "type": "git",
     "url": "git+ssh://git@github.com/ppppangu/maya.git",
@@ -35,7 +39,8 @@
     "./package.json": "./package.json"
   },
   "files": [
-    "dist"
+    "dist",
+    "LICENSE"
   ],
   "sideEffects": false,
   "publishConfig": {

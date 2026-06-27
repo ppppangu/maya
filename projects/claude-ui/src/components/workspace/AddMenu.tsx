@@ -1,5 +1,5 @@
 import { Beaker, ChevronDown, Grid2X2, Paperclip, Search, Sparkles } from 'lucide-react';
-import { useRef } from 'react';
+import { useRef, type RefObject } from 'react';
 import type { MaybePromise } from '../../types/shared';
 import type { WorkspaceSettingsSummary } from '../../types/workspace/domain/index';
 import { runAsyncAction, useMenuKeyboard } from '../primitives/interaction';
@@ -11,18 +11,22 @@ export function AddMenu({
   onConnectorBrowse,
   onSkillsBrowse,
   onPluginsBrowse,
+  onClose,
   onSettingsPatch,
+  restoreFocusRef,
 }: {
   researchEnabled: boolean;
   webSearchEnabled: boolean;
   onChooseFiles: () => void;
   onConnectorBrowse: () => void;
+  onClose: () => void;
   onSkillsBrowse: () => void;
   onPluginsBrowse: () => void;
   onSettingsPatch: (settings: Partial<WorkspaceSettingsSummary>) => MaybePromise<void>;
+  restoreFocusRef?: RefObject<HTMLElement | null>;
 }) {
   const menuRef = useRef<HTMLDivElement | null>(null);
-  useMenuKeyboard(menuRef);
+  useMenuKeyboard(menuRef, { onEscape: onClose, restoreFocusRef });
 
   const items = [
     { label: 'Add files', icon: Paperclip, detail: null },

@@ -1,5 +1,5 @@
 import { ChevronDown, Gauge, Mic, Plus, Send, SlidersHorizontal } from 'lucide-react';
-import type { RefObject } from 'react';
+import { useRef, type RefObject } from 'react';
 import type { AssistantWorkspaceViewModel } from './workspaceViewModel';
 import { runAsyncAction } from '../primitives/interaction';
 import { AddMenu } from './AddMenu';
@@ -33,6 +33,9 @@ export function ChatComposerFooter({
   onSkillsBrowse: () => void;
   onPluginsBrowse: () => void;
 }) {
+  const addMenuTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const modelMenuTriggerRef = useRef<HTMLButtonElement | null>(null);
+
   return (
     <>
       <input
@@ -49,6 +52,7 @@ export function ChatComposerFooter({
       />
       <div className="aui-menu-anchor">
         <button
+          ref={addMenuTriggerRef}
           className="aui-round-action"
           type="button"
           aria-label="Add files, connectors, and more"
@@ -65,8 +69,10 @@ export function ChatComposerFooter({
             webSearchEnabled={settings.webSearchEnabled}
             onChooseFiles={onChooseFiles}
             onConnectorBrowse={onConnectorBrowse}
+            onClose={() => onMenuChange(null)}
             onSkillsBrowse={onSkillsBrowse}
             onPluginsBrowse={onPluginsBrowse}
+            restoreFocusRef={addMenuTriggerRef}
             onSettingsPatch={onSettingsPatch}
           />
         ) : null}
@@ -74,6 +80,7 @@ export function ChatComposerFooter({
       <div className="aui-composer-right">
         <div className="aui-menu-anchor">
           <button
+            ref={modelMenuTriggerRef}
             className="aui-model-button"
             type="button"
             data-testid="model-selector-dropdown"
@@ -85,7 +92,15 @@ export function ChatComposerFooter({
           >
             {modelShortLabel(settings.selectedModel, models)} <span>{settings.effort === 'max' ? 'Max' : 'Default'}</span> <ChevronDown size={14} />
           </button>
-          {activeMenu === 'model' ? <ModelMenu models={models} settings={settings} onSettingsPatch={onSettingsPatch} /> : null}
+          {activeMenu === 'model' ? (
+            <ModelMenu
+              models={models}
+              settings={settings}
+              onClose={() => onMenuChange(null)}
+              onSettingsPatch={onSettingsPatch}
+              restoreFocusRef={modelMenuTriggerRef}
+            />
+          ) : null}
         </div>
         <button className="aui-icon-action" type="button" aria-label="Settings" onClick={() => onSettingsModalChange(true, 'general')}>
           <SlidersHorizontal size={18} />

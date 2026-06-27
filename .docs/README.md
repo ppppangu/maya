@@ -24,4 +24,4 @@ The docs and package metadata verifiers are static and offline. They make pass/f
 
 ## Package Documentation Rule
 
-`@maya/assistant-ui` and `@maya/assistant-protocol` both keep `"files": ["dist"]` so package tarballs stay focused on build output. The `.docs` tree is the only package documentation source in this repository; package tarballs intentionally exclude package-root `README.md`, `dist/docs/*`, and `docs/*` copies so release artifacts do not carry a second documentation truth.
+`@maya/assistant-ui` and `@maya/assistant-protocol` both keep `"files": ["dist", "LICENSE"]` so package tarballs stay focused on build output and license metadata. The `.docs` tree is the only package documentation source in this repository; package tarballs intentionally exclude package-root `README.md`, `dist/docs/*`, and `docs/*` copies so release artifacts do not carry a second documentation truth.

@@ -3,6 +3,7 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { defaultPublicTokenContractPath, verifyPublicTokenContract } from './verify-ui-token-contract.mjs';
 
 const workspaceRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const packageRoot = path.join(workspaceRoot, 'projects', 'claude-ui');
@@ -13,11 +14,22 @@ const checks = [];
 const manifestText = await readRequiredFile(path.join(distRoot, 'token-manifest.json'), 'dist/token-manifest.json');
 const manifestParseResult = parseJson(manifestText);
 const manifest = Array.isArray(manifestParseResult.value) ? manifestParseResult.value : [];
+const tokenSource = await readRequiredFile(path.join(packageRoot, 'src', 'tokens', 'theme.ts'), 'src/tokens/theme.ts');
+const tokenContractText = await readRequiredFile(defaultPublicTokenContractPath, 'token-contract/public-token-contract.json');
+const tokenContractParseResult = parseJson(tokenContractText);
 const tokensCss = await readRequiredFile(path.join(distRoot, 'tokens.css'), 'dist/tokens.css');
 const stylesCss = await readRequiredFile(path.join(distRoot, 'styles.css'), 'dist/styles.css');
+const globalCss = await readRequiredFile(path.join(packageRoot, 'src', 'global.css'), 'src/global.css');
 const docs = await readRequiredFile(path.join(workspaceRoot, '.docs', 'packages', 'assistant-ui.md'), '.docs/packages/assistant-ui.md');
 const tokenStory = await readRequiredFile(path.join(packageRoot, 'stories', 'TokenPlatform.stories.tsx'), 'stories/TokenPlatform.stories.tsx');
 const storyMetadata = await readRequiredFile(path.join(packageRoot, 'stories', 'storyMetadata.ts'), 'stories/storyMetadata.ts');
+const settingsDialogTypes = await readRequiredFile(path.join(packageRoot, 'src', 'types', 'components', 'settings-dialog.ts'), 'src/types/components/settings-dialog.ts');
+const mermaidPreviewSource = await readRequiredFile(
+  path.join(packageRoot, 'src', 'components', 'message', 'MessageMermaidPreview.tsx'),
+  'src/components/message/MessageMermaidPreview.tsx',
+);
+const protocolOfficialTypes = await readRequiredFile(path.join(workspaceRoot, 'projects', 'claude-protocol', 'src', 'official.ts'), 'projects/claude-protocol/src/official.ts');
+const workspaceBackend = await readRequiredFile(path.join(workspaceRoot, 'projects', 'web', 'src', 'workspace', 'adapters', 'workspaceBackend.ts'), 'projects/web/src/workspace/adapters/workspaceBackend.ts');
 
 const valid = {
   categories: new Set(['color', 'font', 'radius', 'shadow', 'sidebar']),
@@ -32,6 +44,14 @@ const valid = {
 check('manifest.parse', !manifestParseResult.error, { error: manifestParseResult.error });
 check('manifest.array', Array.isArray(manifestParseResult.value), { type: Array.isArray(manifestParseResult.value) ? 'array' : typeof manifestParseResult.value });
 check('manifest.non-empty', Array.isArray(manifestParseResult.value) && manifest.length > 0, { count: manifest.length });
+check('contract.parse', !tokenContractParseResult.error, { error: tokenContractParseResult.error });
+
+if (!tokenContractParseResult.error) {
+  const tokenContractReport = verifyPublicTokenContract({ contract: tokenContractParseResult.value, manifest });
+  for (const contractCheck of tokenContractReport.checks) {
+    check(`contract.${contractCheck.name}`, contractCheck.ok, contractCheck);
+  }
+}
 
 const lightPublicTokens = new Map();
 const darkPublicTokens = new Map();
@@ -105,8 +125,36 @@ for (const [name, entry] of lightPublicTokens) {
 check('coverage.contrast-axis', manifest.some((entry) => isRecord(entry) && entry.theme === 'high-contrast-dark' && entry.themeAxis === 'contrast'));
 check('coverage.color-theme-axis', manifest.some((entry) => isRecord(entry) && typeof entry.theme === 'string' && entry.theme.startsWith('color:') && entry.themeAxis === 'colorTheme'));
 check('coverage.appearance-axis', manifest.some((entry) => isRecord(entry) && entry.theme === 'dark' && entry.themeAxis === 'appearance'));
+check('coverage.public-token-explicit-allowlist', tokenSource.includes('publicTokenPathAllowlist') && tokenSource.includes("publicTokenPathAllowlist.has(path.join('.'))"));
+const manifestColorThemes = [...new Set(manifest
+  .filter((entry) => isRecord(entry) && typeof entry.theme === 'string' && entry.theme.startsWith('color:'))
+  .map((entry) => entry.theme.slice('color:'.length)))]
+  .sort();
+checkReadableColorPairs(manifest);
+check('coverage.color-theme-source-exported', settingsDialogTypes.includes('AssistantUiColorTheme'), {
+  requiredType: 'AssistantUiColorTheme',
+});
+check('coverage.color-theme-protocol-domain', sameMembers(manifestColorThemes, extractTypeUnion(protocolOfficialTypes, 'colorTheme')), {
+  manifestColorThemes,
+  protocolColorThemes: extractTypeUnion(protocolOfficialTypes, 'colorTheme'),
+});
+check('coverage.color-theme-web-adapter-domain', sameMembers(manifestColorThemes, extractEnumValueOptions(workspaceBackend, 'colorTheme')), {
+  manifestColorThemes,
+  webAdapterColorThemes: extractEnumValueOptions(workspaceBackend, 'colorTheme'),
+});
 check('css.tokens-scoped', !/(^|[\s,{]):root\b/.test(tokensCss) && tokensCss.includes('.aui-root'));
 check('css.styles-contains-token-css', stylesCss.includes('--aui-color-canvas') && stylesCss.includes('--aui-font-sans'));
+check(
+  'font.unshipped-brand-families-not-hardcoded',
+  ![tokenSource, tokensCss, stylesCss, globalCss, mermaidPreviewSource].some((source) => /Anthropic Sans|Anthropic Serif/.test(source)),
+);
+check(
+  'font.packaged-anthropicons-only',
+  stylesCss.includes('@font-face') &&
+    stylesCss.includes('Anthropicons-Variable') &&
+    /url\(["']?\.\/assets\/fonts\/[^"')]+\.woff2["']?\)\s+format\(["']woff2["']\)/.test(stylesCss) &&
+    !/url\(["']?\/fonts\//.test(stylesCss),
+);
 const unmanifestedPublicDefinitions = collectPublicCustomPropertyDefinitions(`${tokensCss}\n${stylesCss}`).filter(
   (definition) => !manifestDefinitionKeys.has(definitionKey(definition.selector, definition.name, definition.value)),
 );
@@ -154,6 +202,67 @@ if (!report.ok) process.exitCode = 1;
 
 function check(name, ok, details = {}) {
   checks.push({ ...details, name, ok: Boolean(ok) });
+}
+
+function checkReadableColorPairs(entries) {
+  const groups = new Map();
+  for (const entry of entries) {
+    if (!isRecord(entry) || typeof entry.name !== 'string') continue;
+    const key = `${entry.selector}:${entry.theme}`;
+    if (!groups.has(key)) groups.set(key, new Map());
+    groups.get(key).set(entry.name, entry.value);
+  }
+
+  for (const [groupKey, tokens] of groups) {
+    for (const [foregroundName, backgroundName] of [
+      ['--aui-color-accent-text', '--aui-color-accent'],
+      ['--aui-color-primary-text', '--aui-color-primary'],
+      ['--aui-color-code-text', '--aui-color-code-bg'],
+    ]) {
+      if (!tokens.has(foregroundName) || !tokens.has(backgroundName)) continue;
+
+      const foreground = tokens.get(foregroundName);
+      const background = tokens.get(backgroundName);
+      const contrast = contrastRatio(foreground, background);
+      check(`contrast.${slug(groupKey)}.${foregroundName}-on-${backgroundName}`, typeof contrast === 'number' && contrast >= 4.5, {
+        foreground,
+        background,
+        contrast,
+        required: 4.5,
+      });
+    }
+  }
+}
+
+function contrastRatio(foreground, background) {
+  const foregroundRgb = parseHexColor(foreground);
+  const backgroundRgb = parseHexColor(background);
+  if (!foregroundRgb || !backgroundRgb) return null;
+
+  const foregroundLuminance = relativeLuminance(foregroundRgb);
+  const backgroundLuminance = relativeLuminance(backgroundRgb);
+  const lighter = Math.max(foregroundLuminance, backgroundLuminance);
+  const darker = Math.min(foregroundLuminance, backgroundLuminance);
+  return Math.round(((lighter + 0.05) / (darker + 0.05)) * 100) / 100;
+}
+
+function parseHexColor(value) {
+  const normalized = String(value ?? '').trim();
+  const match = normalized.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
+  if (!match) return null;
+
+  const hex = match[1].length === 3
+    ? match[1].split('').map((character) => `${character}${character}`).join('')
+    : match[1];
+  return [0, 2, 4].map((offset) => Number.parseInt(hex.slice(offset, offset + 2), 16));
+}
+
+function relativeLuminance(rgb) {
+  const [red, green, blue] = rgb.map((component) => {
+    const channel = component / 255;
+    return channel <= 0.03928 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
 }
 
 function slug(value) {
@@ -215,6 +324,26 @@ function parseJson(source) {
   } catch (error) {
     return { error: error instanceof Error ? error.message : String(error), value: undefined };
   }
+}
+
+function extractTypeUnion(source, propertyName) {
+  const match = source.match(new RegExp(`${propertyName}\\s*:\\s*([^;]+);`));
+  return extractQuotedStrings(match?.[1] ?? '');
+}
+
+function extractEnumValueOptions(source, propertyName) {
+  const match = source.match(new RegExp(`${propertyName}\\s*:\\s*enumValue\\([^\\n]+?\\[([^\\]]+)\\]\\s*as\\s+const`, 's'));
+  return extractQuotedStrings(match?.[1] ?? '');
+}
+
+function extractQuotedStrings(source) {
+  return [...source.matchAll(/'([^']+)'|"([^"]+)"/g)]
+    .map((match) => match[1] ?? match[2])
+    .sort();
+}
+
+function sameMembers(left, right) {
+  return JSON.stringify([...left].sort()) === JSON.stringify([...right].sort());
 }
 
 function isRecord(value) {

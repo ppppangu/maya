@@ -1,5 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { ReactNode } from 'react';
+import {
+  AssistantSharedChatPage as RootAssistantSharedChatPage,
+  AssistantWorkspace as RootAssistantWorkspace,
+  AuthEntry as RootAuthEntry,
+} from '@maya/assistant-ui';
 import { AuthEntry, type AuthEntryProps } from '@maya/assistant-ui/auth';
 import {
   workspaceCustomizeViewFromPath,
@@ -22,6 +27,7 @@ import {
 import { AssistantSharedChatPage, type AssistantSharedChatPageProps } from '@maya/assistant-ui/share';
 import {
   authEntryProps,
+  createWorkspaceProps,
   errorSharedChatPageProps,
   loadingSharedChatPageProps,
   revokedSharedChatPageProps,
@@ -94,6 +100,10 @@ function CompactTable({ children }: { children: ReactNode }) {
   );
 }
 
+function InlineList({ items }: { items: readonly string[] }) {
+  return <span>{items.map((item) => item.trim()).filter(Boolean).join('; ')}</span>;
+}
+
 const cellStyle = {
   borderBottom: '1px solid var(--aui-color-divider-subtle)',
   padding: '10px 8px',
@@ -144,15 +154,17 @@ export const PackageContract: Story = {
         </ul>
       </DocPanel>
 
-      <DocPanel title="Public Subentry Matrix">
+      <DocPanel title="Public Component Contracts">
         <CompactTable>
           <thead>
             <tr>
               <th style={headStyle}>Specifier</th>
               <th style={headStyle}>Kind</th>
-              <th style={headStyle}>Usage</th>
-              <th style={headStyle}>Host Owns</th>
-              <th style={headStyle}>States</th>
+              <th style={headStyle}>Lifecycle</th>
+              <th style={headStyle}>Anatomy</th>
+              <th style={headStyle}>A11y / Focus Contract</th>
+              <th style={headStyle}>Controlled Boundary</th>
+              <th style={headStyle}>Avoid</th>
               <th style={headStyle}>Gates</th>
             </tr>
           </thead>
@@ -163,9 +175,21 @@ export const PackageContract: Story = {
                   <code>{entry.specifier}</code>
                 </td>
                 <td style={cellStyle}>{entry.kind}</td>
-                <td style={cellStyle}>{entry.usage}</td>
-                <td style={cellStyle}>{entry.hostResponsibilities.join('; ')}</td>
-                <td style={cellStyle}>{entry.states.map((state) => state.label).join(', ')}</td>
+                <td style={cellStyle}>
+                  {entry.status} / {entry.releaseImpact} since {entry.introducedIn}
+                </td>
+                <td style={cellStyle}>
+                  <InlineList items={entry.anatomy} />
+                </td>
+                <td style={cellStyle}>
+                  <InlineList items={[...entry.accessibilityContract, ...entry.keyboardFocusContract]} />
+                </td>
+                <td style={cellStyle}>
+                  <InlineList items={entry.controlledBoundary} />
+                </td>
+                <td style={cellStyle}>
+                  <InlineList items={entry.whenNotToUse} />
+                </td>
                 <td style={cellStyle}>{entry.gates.join(', ')}</td>
               </tr>
             ))}
@@ -190,6 +214,36 @@ export const ComponentStateMatrix: Story = {
           </p>
         </DocPanel>
       ))}
+    </DocsStage>
+  ),
+};
+
+export const RootEntryDogfood: Story = {
+  render: () => (
+    <DocsStage>
+      <DocPanel title="Root Entry Dogfood">
+        <p>
+          The root entry exposes only stable public exports. These examples intentionally import from <code>@maya/assistant-ui</code>.
+        </p>
+        <div style={{ display: 'grid', gap: 18 }}>
+          <div style={{ margin: '0 auto', maxWidth: 390, width: '100%' }}>
+          <RootAuthEntry {...authEntryProps} />
+          </div>
+          <div style={{ border: '1px solid var(--aui-color-border)', borderRadius: 'var(--aui-radius-sm)', minHeight: 420, overflow: 'hidden' }}>
+            <RootAssistantSharedChatPage {...sharedChatPageProps} />
+          </div>
+          <div
+            style={{
+              border: '1px solid var(--aui-color-border)',
+              borderRadius: 'var(--aui-radius-sm)',
+              height: 560,
+              overflow: 'hidden',
+            }}
+          >
+            <RootAssistantWorkspace {...createWorkspaceProps()} />
+          </div>
+        </div>
+      </DocPanel>
     </DocsStage>
   ),
 };

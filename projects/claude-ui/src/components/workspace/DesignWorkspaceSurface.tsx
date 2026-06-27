@@ -1,5 +1,5 @@
 import { ChevronDown, FileText, Grid2X2, Plus, Search, Sparkles, Square } from 'lucide-react';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { workspaceHrefForCustomizeView } from '../../workspaceRoutes';
 import { Transcript } from '../chat/Transcript';
 import { runAsyncAction } from '../primitives/interaction';
@@ -30,6 +30,7 @@ export function DesignWorkspaceSurface({
   onSendMessage,
   onSettingsPatch,
 }: ProductSurfaceProps) {
+  const modelMenuTriggerRef = useRef<HTMLButtonElement | null>(null);
   const [activeTab, setActiveTab] = useState<(typeof designTabs)[number]>('Recent');
   const [activeTemplate, setActiveTemplate] = useState(designTemplates[0].label);
   const [showIntro, setShowIntro] = useState(true);
@@ -102,6 +103,7 @@ export function DesignWorkspaceSurface({
           <div className="aui-design-composer-actions">
             <div className="aui-menu-anchor">
               <button
+                ref={modelMenuTriggerRef}
                 type="button"
                 aria-label={`Change model: ${modelLabel(settings.selectedModel, models)}`}
                 aria-controls="aui-model-menu"
@@ -111,7 +113,15 @@ export function DesignWorkspaceSurface({
               >
                 Change model
               </button>
-              {activeMenu === 'model' ? <ModelMenu models={models} settings={settings} onSettingsPatch={onSettingsPatch} /> : null}
+              {activeMenu === 'model' ? (
+                <ModelMenu
+                  models={models}
+                  settings={settings}
+                  onClose={() => onMenuChange(null)}
+                  onSettingsPatch={onSettingsPatch}
+                  restoreFocusRef={modelMenuTriggerRef}
+                />
+              ) : null}
             </div>
             <button type="button" disabled={!canGenerate} onClick={() => runAsyncAction(onSendMessage)}>
               Generate

@@ -1,8 +1,8 @@
 import { Gauge } from 'lucide-react';
-import type { TranscriptStreamMessageLimit } from '../../types/components/transcript';
+import type { TranscriptUsageNotice } from '../../types/components/transcript';
 import { formatShortDate } from './messageFormatters';
 
-export function renderMessageLimitCard(limit: TranscriptStreamMessageLimit) {
+export function renderMessageLimitCard(limit: TranscriptUsageNotice) {
   return (
     <article className="aui-message-protocol-card">
       <span className="aui-message-file-icon">
@@ -16,13 +16,13 @@ export function renderMessageLimitCard(limit: TranscriptStreamMessageLimit) {
   );
 }
 
-function messageLimitTitle(limit: TranscriptStreamMessageLimit) {
+function messageLimitTitle(limit: TranscriptUsageNotice) {
   if (limit.remaining === 0) return 'Message limit reached';
   if (typeof limit.remaining === 'number') return `${limit.remaining} messages remaining`;
   return 'Message limit checked';
 }
 
-function messageLimitMeta(limit: TranscriptStreamMessageLimit) {
+function messageLimitMeta(limit: TranscriptUsageNotice) {
   const reset = limit.resetsAt ? `Resets ${formatShortDate(limit.resetsAt)}` : 'Reset window unavailable';
   const scope = limit.claim ? ` · ${limit.claim}` : '';
   return `${limit.kind}${scope} · ${reset}`;

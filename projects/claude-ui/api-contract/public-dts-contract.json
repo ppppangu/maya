@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "generatedFrom": "projects/claude-ui/dist public entry declaration files",
+  "policy": [
+    "Package exports and public .d.ts files are the UI ABI.",
+    "Update this snapshot only for an intentional public type contract change."
+  ],
+  "fileCount": 12,
+  "sha256": "810e870831b99ced1f543b5495a0ed71d947ec032b23bbddf177d21b13d9252a",
+  "files": [
+    {
+      "file": "dist/auth.d.ts",
+      "bytes": 477,
+      "sha256": "e52f6e79f4574a2a1d79f67fe25479511da493d90fa9e1fcdf58da8c16c5e212"
+    },
+    {
+      "file": "dist/composer.d.ts",
+      "bytes": 779,
+      "sha256": "bbb2fcebc23b40e1d801ac1381d05156407705296bfdef398f2ceb1230507a71"
+    },
+    {
+      "file": "dist/dialog.d.ts",
+      "bytes": 571,
+      "sha256": "aaa12586d39bd9ee04c14fe997719574068dbb8c706e0f4f2972b4fd74f9e719"
+    },
+    {
+      "file": "dist/index.d.ts",
+      "bytes": 23386,
+      "sha256": "c8ea69f65cc4f1a32aa9c2dd812818e9fa914747bc51f61dd17b9b0089bd9a2b"
+    },
+    {
+      "file": "dist/menu.d.ts",
+      "bytes": 499,
+      "sha256": "f60e4deedb9ed282401d2c1d62049aead7b1a2a803967e7ba8637f44ed5e8c8e"
+    },
+    {
+      "file": "dist/route-list.d.ts",
+      "bytes": 807,
+      "sha256": "8b4e111bf38387392d0c9ad14379474aab1bc1f92506ac048ae045de32fad13d"
+    },
+    {
+      "file": "dist/routes.d.ts",
+      "bytes": 6802,
+      "sha256": "73ce363d95f5dc8fe2a856b89d4a25849aae2b0a711d8525d3fb072e40494c28"
+    },
+    {
+      "file": "dist/settings-dialog.d.ts",
+      "bytes": 5560,
+      "sha256": "03d6c1a9aad6edcd6bbcf31eef75bd5889874ead162383e563a920d1ac89ed96"
+    },
+    {
+      "file": "dist/share.d.ts",
+      "bytes": 4540,
+      "sha256": "70c7bf1b6868302ce410b8cbd9d76e0b3dddfbf1008311060238f4952aaba10d"
+    },
+    {
+      "file": "dist/tokens.d.ts",
+      "bytes": 6355,
+      "sha256": "d204a5a5a44f17cc164b49a37b298b1f8113cda76051f25edc3a00f7c143f035"
+    },
+    {
+      "file": "dist/transcript.d.ts",
+      "bytes": 6103,
+      "sha256": "74450befc5005da122677836a70922509918f02308d8628e41f7a3be6b32b2d5"
+    },
+    {
+      "file": "dist/workspace.d.ts",
+      "bytes": 24668,
+      "sha256": "ae81c8ae7d93f274005f3c2d2aa7379405a15615837de459b1c791b49d0bd0a9"
+    }
+  ]
+}

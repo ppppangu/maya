@@ -1,4 +1,5 @@
 import type { WorkspaceSettingsSummary } from '../../types/workspace/domain/index';
+import { useAssistantUiText } from '../localizationContext';
 import { settingBrowserExtensionDefaultPolicy } from './draft';
 import type { SettingsDraftSetter } from './types';
 
@@ -9,14 +10,17 @@ export function ExperienceSettingsSection({
   draft: WorkspaceSettingsSummary;
   setDraft: SettingsDraftSetter;
 }) {
+  const text = useAssistantUiText();
+  const t = (key: string, fallback: string, values?: Record<string, string | number>) => text.translate(`settings.experience.${key}`, fallback, values);
+
   return (
     <section className="aui-settings-section" data-section="browser-extension">
-      <h3>Claude in Chrome settings</h3>
-      <h3>Site permissions</h3>
+      <h3>{t('chromeSettings', `${text.assistantName} in Chrome settings`, { assistantName: text.assistantName })}</h3>
+      <h3>{t('sitePermissions', 'Site permissions')}</h3>
       <label>
-        <span>Select default policy</span>
+        <span>{t('selectDefaultPolicy', 'Select default policy')}</span>
         <select
-          aria-label="Select default policy"
+          aria-label={t('selectDefaultPolicy', 'Select default policy')}
           value={draft.browserExtensionDefaultPolicy}
           onChange={(event) =>
             setDraft((current) => ({
@@ -25,9 +29,9 @@ export function ExperienceSettingsSection({
             }))
           }
         >
-          <option value="ask">Ask</option>
-          <option value="allow">Allow</option>
-          <option value="deny">Deny</option>
+          <option value="ask">{t('ask', 'Ask')}</option>
+          <option value="allow">{t('allow', 'Allow')}</option>
+          <option value="deny">{t('deny', 'Deny')}</option>
         </select>
       </label>
     </section>

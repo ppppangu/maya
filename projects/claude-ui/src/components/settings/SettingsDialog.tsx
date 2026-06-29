@@ -5,6 +5,7 @@ import type {
   WorkspaceSettingsSection,
 } from '../../types/workspace/domain/index';
 import { optionDomId, useModalDialog } from '../primitives/interaction';
+import { AssistantUiTextProvider, useResolvedAssistantUiText } from '../localizationContext';
 import { AccountSettingsSection } from './AccountSettingsSection';
 import { BillingSettingsSection } from './BillingSettingsSection';
 import { CapabilitiesSettingsSection } from './CapabilitiesSettingsSection';
@@ -28,6 +29,7 @@ export const SettingsDialog = memo(function SettingsDialog({
   accountSessions,
   activeSection,
   connectors,
+  localization,
   plugins,
   settings,
   skills,
@@ -38,6 +40,7 @@ export const SettingsDialog = memo(function SettingsDialog({
   onSave,
   onSectionChange,
 }: SettingsDialogProps) {
+  const text = useResolvedAssistantUiText(localization);
   const [draft, setDraft] = useState(settings);
   const [dataExportState, setDataExportState] = useState<SettingsDataExportState>({ status: 'idle' });
   const [actionState, setActionState] = useState<SettingsActionState>({ status: 'idle' });
@@ -49,8 +52,11 @@ export const SettingsDialog = memo(function SettingsDialog({
   const settingsSearchInputRef = useRef<HTMLInputElement | null>(null);
   const previousSettingsRef = useRef(settings);
   const settingsSearchResults = useMemo(
-    () => (settingsSearchQuery.trim() ? settingsSearchItems.filter((item) => settingsSearchMatches(item, settingsSearchQuery)).slice(0, 8) : []),
-    [settingsSearchQuery],
+    () =>
+      settingsSearchQuery.trim()
+        ? settingsSearchItems.filter((item) => settingsSearchMatches(item, settingsSearchQuery, text)).slice(0, 8)
+        : [],
+    [settingsSearchQuery, text],
   );
   const activeSettingsSearchResult = settingsSearchResults[activeSettingsSearchIndex];
   const activeSettingsSearchResultId = activeSettingsSearchResult
@@ -77,9 +83,9 @@ export const SettingsDialog = memo(function SettingsDialog({
       const receipt = await onDataExport();
       setDataExportState({ status: 'complete', receipt });
     } catch (error) {
-      setDataExportState({ status: 'error', message: error instanceof Error ? error.message : 'Export failed.' });
+      setDataExportState({ status: 'error', message: error instanceof Error ? error.message : text.settings.dataExportFailed });
     }
-  }, [onDataExport]);
+  }, [onDataExport, text.settings.dataExportFailed]);
 
   const closeAndSave = useCallback(async () => {
     if (saveState.status === 'saving') return;
@@ -90,9 +96,9 @@ export const SettingsDialog = memo(function SettingsDialog({
       setSaveState({ status: 'idle' });
       onClose();
     } catch (error) {
-      setSaveState({ status: 'error', message: error instanceof Error ? error.message : 'Settings request failed.' });
+      setSaveState({ status: 'error', message: error instanceof Error ? error.message : text.settings.saveFailed });
     }
-  }, [draft, onClose, onSave, saveState.status]);
+  }, [draft, onClose, onSave, saveState.status, text.settings.saveFailed]);
 
   useModalDialog(dialogRef, {
     initialFocusRef: settingsSearchInputRef,
@@ -112,10 +118,10 @@ export const SettingsDialog = memo(function SettingsDialog({
       try {
         setActionState({ status: 'complete', receipt: await onSettingsAction(action) });
       } catch (error) {
-        setActionState({ status: 'error', message: error instanceof Error ? error.message : 'Settings action failed.' });
+        setActionState({ status: 'error', message: error instanceof Error ? error.message : text.settings.actionFailed });
       }
     },
-    [onSettingsAction],
+    [onSettingsAction, text.settings.actionFailed],
   );
 
   const chooseSearchResult = useCallback(
@@ -201,6 +207,7 @@ export const SettingsDialog = memo(function SettingsDialog({
   })();
 
   return (
+    <AssistantUiTextProvider text={text}>
     <SettingsShell
       actionState={actionState}
       activeSection={activeSection}
@@ -223,5 +230,6 @@ export const SettingsDialog = memo(function SettingsDialog({
     >
       {section}
     </SettingsShell>
+    </AssistantUiTextProvider>
   );
 });

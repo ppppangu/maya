@@ -1,5 +1,6 @@
 import type { AssistantCustomizeView, AssistantSettingsSection, MaybePromise } from '../shared';
 import type { AssistantUiColorTheme } from '../../tokens/theme';
+import type { AssistantUiLocalization } from '../localization';
 
 export type SettingsCustomizeView = AssistantCustomizeView;
 export type SettingsSection = AssistantSettingsSection;
@@ -152,6 +153,7 @@ export interface SettingsDialogProps {
   accountSessions: SettingsAccountSession[];
   activeSection: SettingsSection;
   connectors: SettingsConnector[];
+  localization?: AssistantUiLocalization;
   plugins: SettingsPlugin[];
   settings: SettingsSummary;
   skills: SettingsSkill[];

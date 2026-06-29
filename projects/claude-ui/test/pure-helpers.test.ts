@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { matchesTextQuery, normalizeDirectoryMatchText } from '../src/components/directory/search';
 import { attachmentEncodingLabel as messageAttachmentEncodingLabel, formatBytes as formatMessageBytes, formatShortDate as formatMessageShortDate } from '../src/components/message/messageFormatters';
 import { parseMessageMarkdown } from '../src/components/message/messageMarkdownParser';
@@ -14,6 +14,11 @@ import { settingsSearchItems } from '../src/components/settings/metadata';
 import { settingsSearchMatches } from '../src/components/settings/helpers';
 import { attachmentEncodingLabel as workspaceAttachmentEncodingLabel, formatBytes as formatWorkspaceBytes, formatShortDate as formatWorkspaceShortDate } from '../src/components/workspace/formatters';
 import { clampPercent, firstUserMessageTitle, projectKnowledgeStatus, uploadStatusText } from '../src/components/workspace/newChatSurfaceModel';
+import { groupSidebarConversations } from '../src/components/workspace/WorkspaceSidebar';
+import { normalizeWorkspaceShellStatus } from '../src/components/workspace/workspaceShellStatus';
+import { runWorkspaceStatusRetry } from '../src/components/workspace/workspaceStatusRetry';
+import { defaultAssistantUiText } from '../src/localization';
+import type { WorkspaceShellStatus } from '../src/types/workspace/controllers';
 import type { WorkspaceSettingsSummary } from '../src/types/workspace/domain';
 
 describe('markdown parser', () => {
@@ -100,6 +105,93 @@ describe('directory and workspace helpers', () => {
     expect(formatWorkspaceBytes(1536)).toBe('2 KB');
     expect(formatWorkspaceShortDate('not-a-date')).toBe('now');
     expect(workspaceAttachmentEncodingLabel('metadata')).toBe('Metadata');
+  });
+
+  it('keeps sidebar date group identity stable when localized labels collide', () => {
+    const today = new Date();
+    const yesterday = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 1).toISOString();
+    const sameLabelText = {
+      ...defaultAssistantUiText,
+      workspace: {
+        ...defaultAssistantUiText.workspace,
+        groupToday: 'Same label',
+        groupYesterday: 'Same label',
+      },
+    };
+
+    const sections = groupSidebarConversations([
+      { id: 'today', title: 'Today chat', subtitle: '', updatedAt: today.toISOString() },
+      { id: 'yesterday', title: 'Yesterday chat', subtitle: '', updatedAt: yesterday },
+    ], 'date', sameLabelText);
+
+    expect(sections).toHaveLength(2);
+    expect(sections.map((section) => section.id)).toEqual(['date:today', 'date:yesterday']);
+    expect(sections.map((section) => section.label)).toEqual(['Same label', 'Same label']);
+  });
+});
+
+describe('workspace status normalization', () => {
+  const retryStatus: WorkspaceShellStatus = {
+    level: 'degraded',
+    title: 'Some workspace data could not refresh.',
+  };
+
+  it('lets explicit workspaceStatus win over legacy loading and error fields', () => {
+    const status = normalizeWorkspaceShellStatus({
+      isWorkspaceLoading: true,
+      workspaceError: 'Legacy error should not be shown.',
+      workspaceStatus: {
+        level: 'unavailable',
+        title: 'Workspace temporarily unavailable.',
+        description: 'Retry when the service is back online.',
+      },
+    });
+
+    expect(status).toEqual({
+      level: 'unavailable',
+      title: 'Workspace temporarily unavailable.',
+      description: 'Retry when the service is back online.',
+    });
+  });
+
+  it('normalizes legacy workspaceError into a degraded workspace status', () => {
+    const status = normalizeWorkspaceShellStatus({
+      isWorkspaceLoading: true,
+      workspaceError: 'Project data could not be loaded. Showing cached workspace state.',
+    });
+
+    expect(status).toEqual({
+      level: 'degraded',
+      title: 'Project data could not be loaded. Showing cached workspace state.',
+    });
+  });
+
+  it('normalizes legacy loading into a loading workspace status', () => {
+    const status = normalizeWorkspaceShellStatus({
+      isWorkspaceLoading: true,
+    });
+
+    expect(status).toEqual({
+      level: 'loading',
+    });
+  });
+
+  it('reports retry failures and clears pending state for sync and async failures', async () => {
+    const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    const syncError = new Error('sync retry failed');
+    const asyncError = new Error('async retry failed');
+    const syncSettled = vi.fn();
+    const asyncSettled = vi.fn();
+
+    await Promise.all([
+      runWorkspaceStatusRetry(retryStatus, () => { throw syncError; }, syncSettled),
+      runWorkspaceStatusRetry(retryStatus, () => Promise.reject(asyncError), asyncSettled),
+    ]);
+
+    expect(syncSettled).toHaveBeenCalledTimes(1);
+    expect(asyncSettled).toHaveBeenCalledTimes(1);
+    expect(errorSpy).toHaveBeenCalledWith('Assistant workspace action failed.', syncError);
+    expect(errorSpy).toHaveBeenCalledWith('Assistant workspace action failed.', asyncError);
   });
 });
 

@@ -1,5 +1,6 @@
 import type { SettingsCustomizeView } from '../../types/components/settings-dialog';
 import type { WorkspaceConnector, WorkspacePlugin, WorkspaceSkill } from '../../types/workspace/domain/index';
+import { useAssistantUiText } from '../localizationContext';
 import { connectorStatusLabel, skillStatusLabel } from './labels';
 
 export function SkillsSettingsSection({
@@ -9,23 +10,26 @@ export function SkillsSettingsSection({
   skills: WorkspaceSkill[];
   onCustomizeBrowse: (view: SettingsCustomizeView) => void;
 }) {
+  const text = useAssistantUiText();
+  const t = (key: string, fallback: string) => text.translate(`settings.customize.${key}`, fallback);
+
   return (
     <section className="aui-settings-section" data-section="customize-skills">
-      <h2>Skills</h2>
+      <h2>{t('skills', 'Skills')}</h2>
       <button className="aui-settings-inline-action" type="button" onClick={() => onCustomizeBrowse('skills')}>
-        Add
+        {t('add', 'Add')}
       </button>
-      <div className="aui-settings-mini-list" role="list" aria-label="Skills">
+      <div className="aui-settings-mini-list" role="list" aria-label={t('skills', 'Skills')}>
         {skills.length ? (
           skills.map((skill) => (
             <div key={skill.id} className="aui-settings-mini-row" role="listitem">
               <strong>{skill.name}</strong>
               <span>{skill.category}</span>
-              <small>{skillStatusLabel(skill.status)}</small>
+              <small>{text.translate(`settings.customize.skill.status.${skill.status}`, skillStatusLabel(skill.status))}</small>
             </div>
           ))
         ) : (
-          <p>No skills yet</p>
+          <p>{t('noSkills', 'No skills yet')}</p>
         )}
       </div>
     </section>
@@ -39,31 +43,34 @@ export function ConnectorsSettingsSection({
   connectors: WorkspaceConnector[];
   onCustomizeBrowse: (view: SettingsCustomizeView) => void;
 }) {
+  const text = useAssistantUiText();
+  const t = (key: string, fallback: string) => text.translate(`settings.customize.${key}`, fallback);
+
   return (
     <section className="aui-settings-section" data-section="customize-connectors">
-      <h2>Connectors</h2>
+      <h2>{t('connectors', 'Connectors')}</h2>
       <button className="aui-settings-inline-action" type="button" onClick={() => onCustomizeBrowse('connectors')}>
-        Add
+        {t('add', 'Add')}
       </button>
-      <div className="aui-settings-data-grid" role="table" aria-label="Connectors">
+      <div className="aui-settings-data-grid" role="table" aria-label={t('connectors', 'Connectors')}>
         <div className="aui-settings-data-grid-row aui-settings-data-grid-head" role="row">
-          <span role="columnheader">Connector</span>
-          <span role="columnheader">Type</span>
-          <span role="columnheader">Status</span>
+          <span role="columnheader">{t('connector', 'Connector')}</span>
+          <span role="columnheader">{t('type', 'Type')}</span>
+          <span role="columnheader">{t('status', 'Status')}</span>
         </div>
         {connectors.length ? (
           connectors.map((connector) => (
             <div key={connector.id} className="aui-settings-data-grid-row" role="row">
               <strong role="cell">{connector.name}</strong>
               <span role="cell">{connector.category}</span>
-              <small role="cell">{connectorStatusLabel(connector.status)}</small>
+              <small role="cell">{text.translate(`settings.customize.connector.status.${connector.status}`, connectorStatusLabel(connector.status))}</small>
             </div>
           ))
         ) : (
           <div className="aui-settings-data-grid-row" role="row">
-            <strong role="cell">No connectors</strong>
+            <strong role="cell">{t('noConnectors', 'No connectors')}</strong>
             <span role="cell">-</span>
-            <small role="cell">Available</small>
+            <small role="cell">{t('available', 'Available')}</small>
           </div>
         )}
       </div>
@@ -78,26 +85,29 @@ export function PluginsSettingsSection({
   plugins: WorkspacePlugin[];
   onCustomizeBrowse: (view: SettingsCustomizeView) => void;
 }) {
+  const text = useAssistantUiText();
+  const t = (key: string, fallback: string) => text.translate(`settings.customize.${key}`, fallback);
+
   return (
     <section className="aui-settings-section" data-section="customize-plugins">
-      <h2>Plugins</h2>
+      <h2>{t('plugins', 'Plugins')}</h2>
       <button className="aui-settings-inline-action" type="button" onClick={() => onCustomizeBrowse('overview')}>
-        Add
+        {t('add', 'Add')}
       </button>
-      <div className="aui-settings-mini-list" role="list" aria-label="Plugins">
+      <div className="aui-settings-mini-list" role="list" aria-label={t('plugins', 'Plugins')}>
         {plugins.length ? (
           plugins.map((plugin) => (
             <div key={plugin.id} className="aui-settings-mini-row" role="listitem">
               <strong>{plugin.name}</strong>
               <span>{plugin.provider}</span>
-              <small>{skillStatusLabel(plugin.status)}</small>
+              <small>{text.translate(`settings.customize.plugin.status.${plugin.status}`, skillStatusLabel(plugin.status))}</small>
             </div>
           ))
         ) : (
           <div className="aui-settings-mini-row" role="listitem">
-            <strong>Plugins directory</strong>
-            <span>Browse available plugins</span>
-            <small>Available</small>
+            <strong>{t('pluginsDirectory', 'Plugins directory')}</strong>
+            <span>{t('browseAvailablePlugins', 'Browse available plugins')}</span>
+            <small>{t('available', 'Available')}</small>
           </div>
         )}
       </div>

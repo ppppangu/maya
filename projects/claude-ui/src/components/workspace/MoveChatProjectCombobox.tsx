@@ -2,6 +2,7 @@ import { Briefcase, Search } from 'lucide-react';
 import { useEffect, useMemo, useState, type RefObject } from 'react';
 import type { MaybePromise } from '../../types/shared';
 import type { WorkspaceListItem } from '../../types/workspace/domain/index';
+import { useAssistantUiText } from '../localizationContext';
 import { optionDomId, runAsyncAction } from '../primitives/interaction';
 
 export function MoveChatProjectCombobox({
@@ -15,6 +16,7 @@ export function MoveChatProjectCombobox({
   onMove: (projectId: string) => MaybePromise<void>;
   projects: WorkspaceListItem[];
 }) {
+  const text = useAssistantUiText();
   const [query, setQuery] = useState('');
   const [activeProjectIndex, setActiveProjectIndex] = useState(0);
   const visibleProjects = useMemo(() => projects.filter((project) => matchesTextQuery(query, project.title, project.subtitle)), [projects, query]);
@@ -41,13 +43,13 @@ export function MoveChatProjectCombobox({
         <input
           ref={inputRef}
           aria-activedescendant={activeProjectOptionId}
-          aria-label="Search or create a project"
+          aria-label={text.workspace.searchOrCreateProject}
           role="combobox"
           aria-autocomplete="list"
           aria-controls="move-chat-project-list"
           aria-expanded="true"
           aria-haspopup="listbox"
-          placeholder="Search or create a project"
+          placeholder={text.workspace.searchOrCreateProject}
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           onKeyDown={(event) => {
@@ -89,7 +91,7 @@ export function MoveChatProjectCombobox({
           }}
         />
       </div>
-      <div className="aui-move-chat-list" id="move-chat-project-list" role="listbox" aria-label="Select a project">
+      <div className="aui-move-chat-list" id="move-chat-project-list" role="listbox" aria-label={text.workspace.selectProject}>
         {visibleProjects.length ? (
           visibleProjects.map((project, index) => (
             <button
@@ -108,7 +110,7 @@ export function MoveChatProjectCombobox({
           ))
         ) : (
           <div className="aui-move-chat-empty" role="status">
-            No matching projects
+            {text.workspace.noMatchingProjects}
           </div>
         )}
       </div>

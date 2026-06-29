@@ -1,6 +1,7 @@
 import { X } from 'lucide-react';
 import type { ReactNode, RefObject } from 'react';
 import type { WorkspaceSettingsSection } from '../../types/workspace/domain/index';
+import { useAssistantUiText } from '../localizationContext';
 import { SettingsActionResult } from './SettingsActionResult';
 import { SettingsSearchNav } from './SettingsSearchNav';
 import type { SettingsSearchItem } from './metadata';
@@ -47,9 +48,11 @@ export function SettingsShell({
   onSearchQueryChange: (query: string) => void;
   onSectionChange: (section: WorkspaceSettingsSection) => void;
 }) {
+  const text = useAssistantUiText();
+
   return (
-    <div className="aui-dialog-backdrop" role="presentation">
-      <section ref={dialogRef} className="aui-settings-dialog" role="dialog" aria-modal="true" aria-label="Settings" tabIndex={-1}>
+    <div className="aui-dialog-backdrop" role="presentation" dir={text.dir} lang={text.locale}>
+      <section ref={dialogRef} className="aui-settings-dialog" role="dialog" aria-modal="true" aria-label={text.settings.dialogLabel} tabIndex={-1}>
         <SettingsSearchNav
           activeSection={activeSection}
           activeSearchIndex={activeSearchIndex}
@@ -66,17 +69,17 @@ export function SettingsShell({
         />
 
         <main className="aui-settings-main">
-          <button className="aui-settings-close" type="button" aria-label="Close" disabled={saveState.status === 'saving'} onClick={onClose}>
+          <button className="aui-settings-close" type="button" aria-label={text.settings.close} disabled={saveState.status === 'saving'} onClick={onClose}>
             <X size={18} />
           </button>
           {saveState.status === 'error' ? (
             <div className="aui-settings-action-result" role="alert">
               <div>
-                <strong>Save failed</strong>
+                <strong>{text.settings.saveFailed}</strong>
                 <span>{saveState.message}</span>
               </div>
               <button type="button" onClick={onSaveErrorClose}>
-                Close
+                {text.settings.close}
               </button>
             </div>
           ) : null}
@@ -88,11 +91,11 @@ export function SettingsShell({
           ) : actionState.status === 'error' ? (
             <div className="aui-settings-action-result" role="alert">
               <div>
-                <strong>Action failed</strong>
+                <strong>{text.settings.actionFailed}</strong>
                 <span>{actionState.message}</span>
               </div>
               <button type="button" onClick={onActionResultClose}>
-                Close
+                {text.settings.close}
               </button>
             </div>
           ) : null}

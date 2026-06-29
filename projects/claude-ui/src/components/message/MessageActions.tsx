@@ -2,6 +2,7 @@ import { Copy, PenLine, RotateCcw, ThumbsDown, ThumbsUp, Volume2 } from 'lucide-
 import { useState } from 'react';
 import type { MaybePromise } from '../../types/shared';
 import type { TranscriptMessage } from '../../types/components/transcript';
+import { useAssistantUiText } from '../localizationContext';
 import { runAsyncAction } from '../primitives/interaction';
 import { formatShortDate } from './messageFormatters';
 
@@ -20,6 +21,7 @@ export function MessageActions({
   onRetry?: (message: TranscriptMessage) => MaybePromise<void>;
   userRetryVisible?: boolean;
 }) {
+  const text = useAssistantUiText();
   const [copied, setCopied] = useState(false);
   if (message.status === 'streaming') return null;
 
@@ -32,25 +34,33 @@ export function MessageActions({
       // Some embedded browser environments do not expose clipboard writes; keep the UI receipt.
     }
   };
+  const copyLabel = copied ? text.message.copied : text.message.copy;
+  const copyReceipt = copied ? text.message.copyReceipt : '';
+  const copyReceiptNode = (
+    <span className="aui-visually-hidden" role="status" aria-live="polite">
+      {copyReceipt}
+    </span>
+  );
 
   if (message.role === 'user') {
     return (
-      <div className="aui-message-actions" aria-label="Message actions">
+      <div className="aui-message-actions" aria-label={text.message.actionsLabel}>
+        {copyReceiptNode}
         {message.privacy ? <span className="aui-message-action-date">{formatShortDate(message.privacy.submittedAt)}</span> : null}
         {userRetryVisible && onRetry ? (
-          <button type="button" aria-label="Retry" title="Retry" data-testid="action-bar-retry" onClick={() => runAsyncAction(() => onRetry(message))}>
+          <button type="button" aria-label={text.message.retry} title={text.message.retry} data-testid="action-bar-retry" onClick={() => runAsyncAction(() => onRetry(message))}>
             <RotateCcw size={14} />
           </button>
         ) : null}
         {onEdit ? (
-          <button type="button" aria-label="Edit" title="Edit" data-testid="action-bar-edit" onClick={() => onEdit(message)}>
+          <button type="button" aria-label={text.message.edit} title={text.message.edit} data-testid="action-bar-edit" onClick={() => onEdit(message)}>
             <PenLine size={14} />
           </button>
         ) : null}
         <button
           type="button"
-          aria-label={copied ? 'Copied' : 'Copy'}
-          title={copied ? 'Copied' : 'Copy'}
+          aria-label={copyLabel}
+          title={copyLabel}
           data-testid="action-bar-copy"
           onClick={copyMessage}
         >
@@ -61,11 +71,12 @@ export function MessageActions({
   }
 
   return (
-    <div className="aui-message-actions" aria-label="Message actions">
+    <div className="aui-message-actions" aria-label={text.message.actionsLabel}>
+      {copyReceiptNode}
       <button
         type="button"
-        aria-label={copied ? 'Copied' : 'Copy'}
-        title={copied ? 'Copied' : 'Copy'}
+        aria-label={copyLabel}
+        title={copyLabel}
         data-testid="action-bar-copy"
         onClick={copyMessage}
       >
@@ -74,8 +85,8 @@ export function MessageActions({
       {onReadAloud ? (
         <button
           type="button"
-          aria-label="Read aloud"
-          title="Read aloud"
+          aria-label={text.message.readAloud}
+          title={text.message.readAloud}
           data-testid="action-bar-read-aloud"
           onClick={() => runAsyncAction(() => onReadAloud(message))}
           aria-pressed={Boolean(message.readAloudAt)}
@@ -87,8 +98,8 @@ export function MessageActions({
         <>
           <button
             type="button"
-            aria-label="Give positive feedback"
-            title="Give positive feedback"
+            aria-label={text.message.positiveFeedback}
+            title={text.message.positiveFeedback}
             aria-pressed={message.feedback === 'positive'}
             onClick={() => runAsyncAction(() => onFeedback(message.id, message.feedback === 'positive' ? null : 'positive'))}
           >
@@ -96,8 +107,8 @@ export function MessageActions({
           </button>
           <button
             type="button"
-            aria-label="Give negative feedback"
-            title="Give negative feedback"
+            aria-label={text.message.negativeFeedback}
+            title={text.message.negativeFeedback}
             aria-pressed={message.feedback === 'negative'}
             onClick={() => runAsyncAction(() => onFeedback(message.id, message.feedback === 'negative' ? null : 'negative'))}
           >
@@ -106,7 +117,7 @@ export function MessageActions({
         </>
       ) : null}
       {onRetry ? (
-        <button type="button" aria-label="Retry" title="Retry" data-testid="action-bar-retry" onClick={() => runAsyncAction(() => onRetry(message))}>
+        <button type="button" aria-label={text.message.retry} title={text.message.retry} data-testid="action-bar-retry" onClick={() => runAsyncAction(() => onRetry(message))}>
           <RotateCcw size={14} />
         </button>
       ) : null}

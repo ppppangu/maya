@@ -5,6 +5,13 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { pathToFileURL } from 'node:url';
 import ts from 'typescript';
+import {
+  buildPublicDeclarationContract,
+  changedContractFiles,
+  classifyPublicApiReleaseImpact,
+  highestReleaseLevel,
+  publicDeclarationModelHash,
+} from './public-api-contract.mjs';
 
 const workspace = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const checks = [];
@@ -114,6 +121,19 @@ const packages = [
       '.': [
         'AssistantSharedChatPage',
         'AssistantSharedChatPageProps',
+        'AssistantUiAuthLabels',
+        'AssistantUiComposerLabels',
+        'AssistantUiLocalization',
+        'AssistantUiLocalizationLabels',
+        'AssistantUiMessageLabels',
+        'AssistantUiRouteListLabels',
+        'AssistantUiSettingsLabels',
+        'AssistantUiSharedChatLabels',
+        'AssistantUiTextDirection',
+        'AssistantUiTranscriptLabels',
+        'AssistantUiTranslateValue',
+        'AssistantUiTranslateValues',
+        'AssistantUiWorkspaceLabels',
         'AssistantWorkspace',
         'AssistantWorkspaceArtifactsController',
         'AssistantWorkspaceChatController',
@@ -124,12 +144,42 @@ const packages = [
         'AssistantWorkspaceShellController',
         'AuthEntry',
         'AuthEntryProps',
+        'WorkspaceShellStatus',
+        'WorkspaceShellStatusLevel',
       ],
-      './auth': ['AuthEntry', 'AuthEntryProps'],
-      './composer': ['Composer', 'ComposerProps'],
+      './auth': [
+        'AssistantUiAuthLabels',
+        'AssistantUiLocalization',
+        'AssistantUiLocalizationLabels',
+        'AssistantUiTextDirection',
+        'AssistantUiTranslateValue',
+        'AssistantUiTranslateValues',
+        'AuthEntry',
+        'AuthEntryProps',
+      ],
+      './composer': [
+        'AssistantUiComposerLabels',
+        'AssistantUiLocalization',
+        'AssistantUiLocalizationLabels',
+        'AssistantUiTextDirection',
+        'AssistantUiTranslateValue',
+        'AssistantUiTranslateValues',
+        'Composer',
+        'ComposerProps',
+      ],
       './dialog': ['Dialog', 'DialogProps'],
       './menu': ['Menu', 'MenuProps'],
-      './route-list': ['RouteList', 'RouteListItem', 'RouteListProps'],
+      './route-list': [
+        'AssistantUiLocalization',
+        'AssistantUiLocalizationLabels',
+        'AssistantUiRouteListLabels',
+        'AssistantUiTextDirection',
+        'AssistantUiTranslateValue',
+        'AssistantUiTranslateValues',
+        'RouteList',
+        'RouteListItem',
+        'RouteListProps',
+      ],
       './routes': [
         'WorkspaceCustomizeView',
         'WorkspaceRoute',
@@ -172,6 +222,12 @@ const packages = [
         'workspaceSidebarPreferenceToBoolean',
       ],
       './settings-dialog': [
+        'AssistantUiLocalization',
+        'AssistantUiLocalizationLabels',
+        'AssistantUiSettingsLabels',
+        'AssistantUiTextDirection',
+        'AssistantUiTranslateValue',
+        'AssistantUiTranslateValues',
         'SettingsAccountSession',
         'SettingsActionId',
         'SettingsActionReceipt',
@@ -186,7 +242,19 @@ const packages = [
         'SettingsSkill',
         'SettingsSummary',
       ],
-      './share': ['AssistantSharedChatPage', 'AssistantSharedChatPageProps', 'WorkspaceMessage', 'WorkspaceSharedChat'],
+      './share': [
+        'AssistantSharedChatPage',
+        'AssistantSharedChatPageProps',
+        'AssistantUiLocalization',
+        'AssistantUiLocalizationLabels',
+        'AssistantUiMessageLabels',
+        'AssistantUiSharedChatLabels',
+        'AssistantUiTextDirection',
+        'AssistantUiTranslateValue',
+        'AssistantUiTranslateValues',
+        'WorkspaceMessage',
+        'WorkspaceSharedChat',
+      ],
       './tokens': [
         'AssistantUiColorTheme',
         'AssistantUiTokenCategory',
@@ -199,8 +267,31 @@ const packages = [
         'tokenMetadata',
         'tokens',
       ],
-      './transcript': ['Transcript', 'TranscriptProps'],
+      './transcript': [
+        'AssistantUiLocalization',
+        'AssistantUiLocalizationLabels',
+        'AssistantUiMessageLabels',
+        'AssistantUiTextDirection',
+        'AssistantUiTranscriptLabels',
+        'AssistantUiTranslateValue',
+        'AssistantUiTranslateValues',
+        'Transcript',
+        'TranscriptProps',
+      ],
       './workspace': [
+        'AssistantUiAuthLabels',
+        'AssistantUiComposerLabels',
+        'AssistantUiLocalization',
+        'AssistantUiLocalizationLabels',
+        'AssistantUiMessageLabels',
+        'AssistantUiRouteListLabels',
+        'AssistantUiSettingsLabels',
+        'AssistantUiSharedChatLabels',
+        'AssistantUiTextDirection',
+        'AssistantUiTranscriptLabels',
+        'AssistantUiTranslateValue',
+        'AssistantUiTranslateValues',
+        'AssistantUiWorkspaceLabels',
         'AssistantWorkspace',
         'AssistantWorkspaceArtifactsController',
         'AssistantWorkspaceChatController',
@@ -260,6 +351,8 @@ const packages = [
         'WorkspaceSettingsSummary',
         'WorkspaceSettingsUpdateInput',
         'WorkspaceSharedChat',
+        'WorkspaceShellStatus',
+        'WorkspaceShellStatusLevel',
         'WorkspaceSkill',
         'WorkspaceSkillCreateInput',
         'WorkspaceToolCall',
@@ -631,7 +724,7 @@ async function verifyPackage(packageConfig) {
 }
 
 async function verifyPublicDeclarationContract(packageConfig, files) {
-  const nextContract = await buildPublicDeclarationContract(packageConfig, files);
+  const nextContract = await buildPublicDeclarationContract({ packageRoot: packageConfig.root, files });
 
   if (updateUiDtsContract) {
     await mkdir(path.dirname(packageConfig.declarationContractPath), { recursive: true });
@@ -663,52 +756,33 @@ async function verifyPublicDeclarationContract(packageConfig, files) {
     actual: snapshot.generatedFrom,
     expected: nextContract.generatedFrom,
   });
+  const releaseChanges = classifyPublicApiReleaseImpact(snapshot, nextContract);
+  check(`${packageConfig.name}.public-dts-contract.release-impact-classified`, true, {
+    changes: releaseChanges,
+    highestRequiredLevel: highestReleaseLevel(releaseChanges),
+  });
+  const snapshotModelHash = publicDeclarationModelHash(snapshot);
+  check(`${packageConfig.name}.public-dts-contract.model-sha256.self`, snapshot.modelSha256 === snapshotModelHash, {
+    actual: snapshot.modelSha256,
+    expected: snapshotModelHash,
+  });
+  check(`${packageConfig.name}.public-dts-contract.model-sha256`, snapshot.modelSha256 === nextContract.modelSha256, {
+    actual: nextContract.modelSha256,
+    expected: snapshot.modelSha256,
+    highestRequiredLevel: highestReleaseLevel(releaseChanges),
+    releaseChanges,
+  });
   check(`${packageConfig.name}.public-dts-contract.sha256`, snapshot.sha256 === nextContract.sha256, {
     actual: nextContract.sha256,
     expected: snapshot.sha256,
     changedFiles: changedContractFiles(snapshot.files ?? [], nextContract.files),
+    highestRequiredLevel: highestReleaseLevel(releaseChanges),
+    releaseChanges,
   });
   check(`${packageConfig.name}.public-dts-contract.files`, JSON.stringify(snapshot.files) === JSON.stringify(nextContract.files), {
     actual: nextContract.files,
     expected: snapshot.files,
   });
-}
-
-async function buildPublicDeclarationContract(packageConfig, files) {
-  const uniqueFiles = [...new Set(files.map((file) => path.normalize(file)))].sort((a, b) => a.localeCompare(b));
-  const contractFiles = [];
-
-  for (const filePath of uniqueFiles) {
-    const text = (await readFile(filePath, 'utf8')).replace(/\r\n/g, '\n');
-    contractFiles.push({
-      file: path.relative(packageConfig.root, filePath).replaceAll(path.sep, '/'),
-      bytes: Buffer.byteLength(text, 'utf8'),
-      sha256: hashString(text),
-    });
-  }
-
-  return {
-    schemaVersion: 1,
-    generatedFrom: 'projects/claude-ui/dist public entry declaration files',
-    policy: [
-      'Package exports and public .d.ts files are the UI ABI.',
-      'Update this snapshot only for an intentional public type contract change.',
-    ],
-    fileCount: contractFiles.length,
-    sha256: hashString(JSON.stringify(contractFiles)),
-    files: contractFiles,
-  };
-}
-
-function changedContractFiles(left, right) {
-  const rightByFile = new Map(right.map((entry) => [entry.file, entry]));
-  return left
-    .filter((entry) => {
-      const next = rightByFile.get(entry.file);
-      return !next || next.sha256 !== entry.sha256 || next.bytes !== entry.bytes;
-    })
-    .map((entry) => entry.file)
-    .sort();
 }
 
 async function verifyAssistantUiTokenApiShape(packageConfig) {
@@ -1139,10 +1213,6 @@ function sameArray(actual, expected) {
 
 function hashExportNames(names) {
   return createHash('sha256').update(JSON.stringify([...names].sort())).digest('hex');
-}
-
-function hashString(value) {
-  return createHash('sha256').update(String(value)).digest('hex');
 }
 
 function uiWireExportNamePatterns() {

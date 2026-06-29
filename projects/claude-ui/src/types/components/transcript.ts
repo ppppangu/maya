@@ -1,5 +1,6 @@
 import type { MaybePromise, Nullable } from '../shared';
 import type { ReactNode } from 'react';
+import type { AssistantUiLocalization } from '../localization';
 
 export interface TranscriptArtifact {
   id: string;
@@ -189,6 +190,7 @@ export interface TranscriptProps {
   artifacts?: TranscriptArtifact[];
   emptyLabel?: ReactNode;
   initialVisibleMessageCount?: number;
+  localization?: AssistantUiLocalization;
   messageWindowing?: boolean;
   messages: TranscriptMessage[];
   readOnly?: boolean;

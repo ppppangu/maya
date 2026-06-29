@@ -1,4 +1,5 @@
 import type { WorkspaceArtifactVersion } from '../../types/workspace/domain/index';
+import { useAssistantUiText } from '../localizationContext';
 import { formatShortDate } from './formatters';
 
 export function ArtifactVersionStrip({
@@ -12,10 +13,11 @@ export function ArtifactVersionStrip({
   versions: WorkspaceArtifactVersion[];
   onSelectVersion: (versionIndex: number) => void;
 }) {
+  const text = useAssistantUiText();
   if (versions.length <= 1) return null;
 
   return (
-    <div className="aui-artifact-version-strip" aria-label="Artifact versions">
+    <div className="aui-artifact-version-strip" aria-label={text.translate('workspace.artifacts.versions.label', 'Artifact versions')}>
       {versions.map((version, index) => (
         <button
           type="button"
@@ -25,7 +27,7 @@ export function ArtifactVersionStrip({
           onClick={() => onSelectVersion(index)}
         >
           <span>v{version.label}</span>
-          <small>{index === currentVersionIndex ? 'Current' : formatShortDate(version.updatedAt)}</small>
+          <small>{index === currentVersionIndex ? text.translate('workspace.artifacts.versions.current', 'Current') : formatShortDate(version.updatedAt)}</small>
         </button>
       ))}
     </div>

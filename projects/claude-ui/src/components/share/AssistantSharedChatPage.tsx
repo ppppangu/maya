@@ -3,59 +3,62 @@ import type { MouseEvent } from 'react';
 
 import type { AssistantSharedChatPageProps } from '../../types/share';
 import { Transcript } from '../chat/Transcript';
-import { formatShortDate } from '../workspace/formatters';
+import { AssistantUiTextProvider, useResolvedAssistantUiText } from '../localizationContext';
 import { shouldHandleClientRouteClick } from '../workspace/navigation';
 import { SharedChatStatus } from './SharedChatStatus';
 
 export function AssistantSharedChatPage({
   error,
+  localization,
   loading,
   messages,
   sharedChat,
   onNewChat,
   onOpenOriginal,
 }: AssistantSharedChatPageProps) {
+  const text = useResolvedAssistantUiText(localization);
   const revoked = Boolean(sharedChat?.revokedAt);
-  const title = sharedChat?.title ?? 'Shared chat';
+  const title = sharedChat?.title ?? text.sharedChat.titleFallback;
   const meta = sharedChat
     ? [
-        `${messages.length} message${messages.length === 1 ? '' : 's'}`,
-        `Shared ${formatShortDate(sharedChat.createdAt)}`,
-        revoked ? `Revoked ${formatShortDate(sharedChat.revokedAt ?? sharedChat.updatedAt)}` : 'Anyone with the link can view',
+        text.sharedChat.messageCount(messages.length),
+        text.sharedChat.sharedAt(text.formatDate(sharedChat.createdAt)),
+        revoked ? text.sharedChat.revokedAt(text.formatDate(sharedChat.revokedAt ?? sharedChat.updatedAt)) : text.sharedChat.anyoneCanView,
       ]
-    : ['Shared chat'];
+    : [text.sharedChat.titleFallback];
 
   return (
-    <main className="aui-root aui-shared-page" aria-label="Shared chat">
+    <AssistantUiTextProvider text={text}>
+    <main className="aui-root aui-shared-page" aria-label={text.sharedChat.mainLabel} dir={text.dir} lang={text.locale}>
       <header className="aui-shared-topbar">
         <a className="aui-shared-brand" href="/new" onClick={(event) => handleSharedChatNav(event, onNewChat)}>
           <span className="aui-brand-mark" aria-hidden="true" />
-          <span>Claude</span>
+          <span>{text.productName}</span>
         </a>
         <button className="aui-shared-top-button" type="button" onClick={onNewChat}>
           <Plus size={15} />
-          New chat
+          {text.sharedChat.newChat}
         </button>
       </header>
 
       <section className="aui-shared-shell">
         {loading ? (
-          <SharedChatStatus title="Loading shared chat" detail="Fetching the read-only transcript." />
+          <SharedChatStatus title={text.sharedChat.loadingTitle} detail={text.sharedChat.loadingDetail} />
         ) : error ? (
-          <SharedChatStatus title="Shared chat unavailable" detail={error} actionLabel="Start a new chat" onAction={onNewChat} />
+          <SharedChatStatus title={text.sharedChat.unavailableTitle} detail={error} actionLabel={text.sharedChat.unavailableAction} onAction={onNewChat} />
         ) : revoked ? (
           <SharedChatStatus
-            title="This shared chat is no longer available"
-            detail="The shared-chat link was revoked from Settings or the share dialog."
-            actionLabel="Start a new chat"
+            title={text.sharedChat.revokedTitle}
+            detail={text.sharedChat.revokedDetail}
+            actionLabel={text.sharedChat.unavailableAction}
             onAction={onNewChat}
           />
         ) : (
           <>
             <div className="aui-shared-titlebar">
-              <p>Shared chat</p>
+              <p>{text.sharedChat.titleFallback}</p>
               <h1>{title}</h1>
-              <div className="aui-shared-meta" aria-label="Shared chat metadata">
+              <div className="aui-shared-meta" aria-label={text.sharedChat.metadataLabel}>
                 {meta.map((item) => (
                   <span key={item}>{item}</span>
                 ))}
@@ -63,19 +66,20 @@ export function AssistantSharedChatPage({
               {onOpenOriginal ? (
                 <button className="aui-shared-open-original" type="button" onClick={onOpenOriginal}>
                   <MessageCircle size={15} />
-                  Open in workspace
+                  {text.sharedChat.openOriginal}
                 </button>
               ) : null}
             </div>
             {messages.length ? (
-              <Transcript messages={messages} readOnly />
+              <Transcript localization={localization} messages={messages} readOnly />
             ) : (
-              <SharedChatStatus title="No messages in this shared chat" detail="The link is active, but the conversation does not contain saved messages yet." />
+              <SharedChatStatus title={text.sharedChat.emptyTitle} detail={text.sharedChat.emptyDetail} />
             )}
           </>
         )}
       </section>
     </main>
+    </AssistantUiTextProvider>
   );
 }
 

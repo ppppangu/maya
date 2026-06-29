@@ -671,7 +671,7 @@
   padding: 16px 22px;
 }
 
-.aui-project-side-section[aria-label="Instructions"] {
+.aui-project-side-section[data-project-side-section="instructions"] {
   padding: 18px 22px 15px;
 }
 
@@ -706,11 +706,11 @@
   transform: translateX(8px);
 }
 
-.aui-project-side-section[aria-label="Files"] header {
+.aui-project-side-section[data-project-side-section="files"] header {
   transform: translateY(-3.2px);
 }
 
-.aui-project-side-section[aria-label="Access"] {
+.aui-project-side-section[data-project-side-section="access"] {
   position: absolute;
   top: 319px;
   right: 17px;

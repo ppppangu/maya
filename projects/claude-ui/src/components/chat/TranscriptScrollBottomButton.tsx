@@ -1,12 +1,17 @@
 import { ChevronDown } from 'lucide-react';
 import type { RefObject } from 'react';
+import { useAssistantUiText } from '../localizationContext';
 
 export function TranscriptScrollBottomButton({ transcriptRef }: { transcriptRef: RefObject<HTMLDivElement | null> }) {
+  const text = useAssistantUiText();
+
   return (
     <button
       className="aui-scroll-bottom"
       type="button"
-      aria-label="Scroll to bottom"
+      aria-label={text.transcript.scrollToBottom}
+      dir={text.dir}
+      lang={text.locale}
       onClick={() => {
         const transcript = transcriptRef.current;
         if (!transcript) return;

@@ -2,9 +2,9 @@ import { BookOpen, X } from 'lucide-react';
 import { useRef, useState } from 'react';
 import type { AssistantWorkspaceViewModel } from './workspaceViewModel';
 import { SharedClaudeComposer } from '../chat/SharedClaudeComposer';
+import { useAssistantUiText } from '../localizationContext';
 import { ChatComposerAttachments } from './ChatComposerAttachments';
 import { ChatComposerFooter } from './ChatComposerFooter';
-import { projectKnowledgeStatus } from './newChatSurfaceModel';
 
 export function NewChatComposerPanel({
   activeMenu,
@@ -55,6 +55,7 @@ export function NewChatComposerPanel({
   onSkillsBrowse: () => void;
   onPluginsBrowse: () => void;
 }) {
+  const text = useAssistantUiText();
   const [availabilityDismissed, setAvailabilityDismissed] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const hasUploadingAttachments = attachmentUploads.some((attachment) => attachment.status === 'uploading');
@@ -68,24 +69,24 @@ export function NewChatComposerPanel({
     <div className="aui-composer-shell">
       {!isIncognito && !availabilityDismissed ? (
         <div className="aui-availability">
-          <strong>Claude Fable 5 is currently unavailable.</strong>
-          <a href="#learn">Learn more</a>
-          <button type="button" aria-label="Dismiss" onClick={() => setAvailabilityDismissed(true)}>
+          <strong>{text.workspace.availabilityUnavailable}</strong>
+          <a href="#learn">{text.workspace.learnMore}</a>
+          <button type="button" aria-label={text.workspace.dismiss} onClick={() => setAvailabilityDismissed(true)}>
             <X size={18} />
           </button>
         </div>
       ) : null}
       {!isIncognito && activeProjectTitle ? (
-        <div className="aui-project-context-pill" aria-label="Project context">
+        <div className="aui-project-context-pill" aria-label={text.workspace.projectContext}>
           <BookOpen size={16} />
           <span>
             <strong>{activeProjectTitle}</strong>
-            <small>{projectKnowledgeStatus(projectKnowledgeCount)}</small>
+            <small>{localizedProjectKnowledgeStatus(projectKnowledgeCount, text)}</small>
           </span>
         </div>
       ) : null}
       <SharedClaudeComposer
-        ariaLabel="Chat prompt"
+        ariaLabel={text.workspace.chatPromptLabel}
         canSubmit={canSubmit}
         attachmentsSlot={
           <ChatComposerAttachments
@@ -116,8 +117,9 @@ export function NewChatComposerPanel({
             onSkillsBrowse={onSkillsBrowse}
           />
         }
-        placeholder={isIncognito ? 'How can I help you today?' : 'Write your prompt to Claude'}
+        placeholder={isIncognito ? text.workspace.incognitoComposerPlaceholder : text.composer.placeholder}
         submitMode="mod-enter"
+        textareaLabel={text.composer.textareaLabel}
         textareaTestId="chat-input"
         value={composerValue}
         variant="chat"
@@ -127,17 +129,24 @@ export function NewChatComposerPanel({
       {isIncognito ? (
         <div className="aui-incognito-notice">
           <p>
-            Incognito chats aren’t saved to history or used to train models.
+            {text.workspace.incognitoNotice}
             <br />
             <a href="https://support.anthropic.com/" target="_blank" rel="noreferrer">
-              Learn more about how your data is used.
+              {text.workspace.incognitoLearnMore}
             </a>
           </p>
-          <span>Incognito chat</span>
+          <span>{text.workspace.incognitoChat}</span>
         </div>
       ) : (
-        <p className="aui-composer-disclaimer">Claude is AI and can make mistakes. Please double-check responses.</p>
+        <p className="aui-composer-disclaimer">{text.workspace.composerDisclaimer}</p>
       )}
     </div>
   );
+}
+
+function localizedProjectKnowledgeStatus(knowledgeCount: number, text: ReturnType<typeof useAssistantUiText>) {
+  if (knowledgeCount <= 0) {
+    return text.translate('workspace.projectContext.instructionsAvailable', 'Project instructions available');
+  }
+  return text.translate('workspace.projectContext.knowledgeSourcesAvailable', `${knowledgeCount} project knowledge sources available`, { count: knowledgeCount });
 }

@@ -43,7 +43,7 @@ const modalStack: symbol[] = [];
 let modalScrollLockCount = 0;
 let modalPreviousBodyOverflow = '';
 let modalPreviousDocumentOverflow = '';
-const useModalLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
+const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
 export function useModalDialog(containerRef: RefObject<HTMLElement | null>, options: ModalDialogOptions = {}) {
   const { active = true, initialFocusRef, lockScroll = true, onEscape, restoreFocus = true, restoreFocusRef } = options;
@@ -54,7 +54,7 @@ export function useModalDialog(containerRef: RefObject<HTMLElement | null>, opti
     onEscapeRef.current = onEscape;
   }, [onEscape]);
 
-  useModalLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     if (!active) return undefined;
 
     const token = modalTokenRef.current;
@@ -66,7 +66,7 @@ export function useModalDialog(containerRef: RefObject<HTMLElement | null>, opti
     };
   }, [active]);
 
-  useModalLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     if (!active) return undefined;
 
     const container = containerRef.current;
@@ -93,7 +93,7 @@ export function useModalDialog(containerRef: RefObject<HTMLElement | null>, opti
     };
   }, [active, containerRef, initialFocusRef, lockScroll, restoreFocus, restoreFocusRef]);
 
-  useModalLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     if (!active) return undefined;
 
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -134,14 +134,16 @@ export function useMenuKeyboard(menuRef: RefObject<HTMLElement | null>, options:
     onEscapeRef.current = onEscape;
   }, [onEscape]);
 
-  useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const menu = menuRef.current;
     if (!menu) return undefined;
 
     const previousActiveElement = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    const animationFrame = window.requestAnimationFrame(() => {
+    const focusInitialItem = () => {
       if (initialFocus && !menu.contains(document.activeElement)) getMenuItems(menu, itemSelector)[0]?.focus();
-    });
+    };
+    focusInitialItem();
+    const animationFrame = window.requestAnimationFrame(focusInitialItem);
     const handleKeyDown = (event: KeyboardEvent) => {
       const items = getMenuItems(menu, itemSelector);
       if (!items.length) return;
@@ -158,7 +160,10 @@ export function useMenuKeyboard(menuRef: RefObject<HTMLElement | null>, options:
         event.stopPropagation();
         onEscapeRef.current();
         const restoreTarget = restoreFocusRef?.current ?? previousActiveElement;
-        if (restoreTarget) window.requestAnimationFrame(() => restoreModalFocus(restoreTarget));
+        if (restoreTarget) {
+          restoreModalFocus(restoreTarget);
+          window.requestAnimationFrame(() => restoreModalFocus(restoreTarget));
+        }
         return;
       }
       else return;

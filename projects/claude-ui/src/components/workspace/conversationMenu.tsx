@@ -1,3 +1,4 @@
+import type { AssistantUiText } from '../../localization';
 import type { MaybePromise } from '../../types/shared';
 import type { WorkspaceListItem, WorkspaceSharedChat } from '../../types/workspace/domain/index';
 import { runAsyncAction } from '../primitives/interaction';
@@ -8,16 +9,15 @@ export type ConversationMenuContext = 'sidebar-recent' | 'chat-row-active' | 'ch
 export type ConversationMenuItem = {
   id: ConversationMenuAction;
   contexts: readonly ConversationMenuContext[];
-  label: string | ((conversation: WorkspaceListItem) => string);
 };
 
 const conversationMenuItems: ConversationMenuItem[] = [
-  { id: 'star', contexts: ['chat-row-active'], label: (conversation) => (conversation.starred ? 'Unstar' : 'Star') },
-  { id: 'share', contexts: ['sidebar-recent', 'chat-row-active'], label: (conversation) => (conversation.sharedLinkId ? 'Manage share' : 'Share') },
-  { id: 'rename', contexts: ['sidebar-recent', 'chat-row-active'], label: 'Rename' },
-  { id: 'archive', contexts: ['sidebar-recent', 'chat-row-active'], label: 'Archive' },
-  { id: 'restore', contexts: ['chat-row-archived'], label: 'Restore' },
-  { id: 'delete', contexts: ['sidebar-recent', 'chat-row-active', 'chat-row-archived'], label: 'Delete' },
+  { id: 'star', contexts: ['chat-row-active'] },
+  { id: 'share', contexts: ['sidebar-recent', 'chat-row-active'] },
+  { id: 'rename', contexts: ['sidebar-recent', 'chat-row-active'] },
+  { id: 'archive', contexts: ['sidebar-recent', 'chat-row-active'] },
+  { id: 'restore', contexts: ['chat-row-archived'] },
+  { id: 'delete', contexts: ['sidebar-recent', 'chat-row-active', 'chat-row-archived'] },
 ];
 
 const conversationMenuContextOrder = {
@@ -35,8 +35,13 @@ export function conversationMenuItemsForContext(context: ConversationMenuContext
     .filter((item): item is ConversationMenuItem => Boolean(item));
 }
 
-function conversationMenuItemLabel(item: ConversationMenuItem, conversation: WorkspaceListItem) {
-  return typeof item.label === 'function' ? item.label(conversation) : item.label;
+function conversationMenuItemLabel(item: ConversationMenuItem, conversation: WorkspaceListItem, text: AssistantUiText) {
+  if (item.id === 'star') return conversation.starred ? text.workspace.unstarChat : text.workspace.starChat;
+  if (item.id === 'share') return conversation.sharedLinkId ? text.workspace.manageShare : text.workspace.shareChat;
+  if (item.id === 'rename') return text.workspace.rename;
+  if (item.id === 'archive') return text.workspace.archive;
+  if (item.id === 'restore') return text.workspace.restore;
+  return text.workspace.delete;
 }
 
 export function renderSidebarRecentMenuItem({
@@ -47,6 +52,7 @@ export function renderSidebarRecentMenuItem({
   onConversationDelete,
   onConversationRename,
   onConversationShare,
+  text,
 }: {
   item: ConversationMenuItem;
   conversation: WorkspaceListItem;
@@ -55,8 +61,9 @@ export function renderSidebarRecentMenuItem({
   onConversationDelete: (conversationId: string) => MaybePromise<void>;
   onConversationRename: (conversationId: string) => MaybePromise<void>;
   onConversationShare: (conversationId: string) => MaybePromise<WorkspaceSharedChat>;
+  text: AssistantUiText;
 }) {
-  const label = conversationMenuItemLabel(item, conversation);
+  const label = conversationMenuItemLabel(item, conversation, text);
   const runAction = () => {
     onClose();
 
@@ -95,6 +102,7 @@ export function renderChatRowConversationMenuItem({
   onConversationRestore,
   onConversationShare,
   onConversationStar,
+  text,
 }: {
   item: ConversationMenuItem;
   conversation: WorkspaceListItem;
@@ -105,8 +113,9 @@ export function renderChatRowConversationMenuItem({
   onConversationRestore: (conversationId: string) => MaybePromise<void>;
   onConversationShare: (conversationId: string) => MaybePromise<WorkspaceSharedChat>;
   onConversationStar: (conversationId: string, starred: boolean) => MaybePromise<void>;
+  text: AssistantUiText;
 }) {
-  const label = conversationMenuItemLabel(item, conversation);
+  const label = conversationMenuItemLabel(item, conversation, text);
   const runAction = () => {
     onClose();
 

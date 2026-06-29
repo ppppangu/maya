@@ -13,7 +13,7 @@ const reportPath = path.join(workspaceRoot, '.tmp', 'reports', 'ui-token-contrac
 const validContractMetadata = {
   categories: new Set(['color', 'font', 'radius', 'shadow', 'sidebar']),
   changeLevels: new Set(['patch', 'minor', 'major']),
-  cssProperties: new Set(['background-color', 'border-color', 'border-radius', 'box-shadow', 'color', 'font-family', 'outline-color']),
+  cssProperties: new Set(['background-color', 'border-color', 'border-radius', 'box-shadow', 'color', 'fill', 'font-family', 'outline-color', 'stroke']),
   layers: new Set(['semantic', 'component']),
   themeAxes: new Set(['none', 'appearance', 'colorTheme', 'contrast']),
 };
@@ -40,10 +40,10 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
 
 export function verifyPublicTokenContract({ contract, manifest }) {
   const checks = [];
-  const nextContract = contractFromManifest(manifest);
+  const nextContract = publicTokenContractFromManifest(manifest);
   const snapshotTokens = Array.isArray(contract?.tokens) ? contract.tokens : [];
-  const snapshotHash = hash(snapshotTokens);
-  const nextHash = hash(nextContract);
+  const snapshotHash = publicTokenContractHash(snapshotTokens);
+  const nextHash = publicTokenContractHash(nextContract);
 
   check(checks, 'snapshot.schemaVersion', contract?.schemaVersion === 1, { schemaVersion: contract?.schemaVersion });
   check(checks, 'snapshot.generatedFrom', contract?.generatedFrom === 'projects/claude-ui/dist/token-manifest.json', {
@@ -141,7 +141,7 @@ export function verifyPublicTokenContract({ contract, manifest }) {
     check(
       checks,
       `${prefix}.deprecated-has-migration`,
-      token.status !== 'deprecated' || Boolean(token.replacement || token.deprecatedReason),
+      token.status !== 'deprecated' || hasMigrationGuidance(token),
       { replacement: token.replacement, deprecatedReason: token.deprecatedReason },
     );
   }
@@ -158,7 +158,7 @@ export function verifyPublicTokenContract({ contract, manifest }) {
 async function main() {
   const update = process.argv.includes('--update');
   const manifest = await readJson(manifestPath, 'dist/token-manifest.json');
-  const contract = contractFromManifest(manifest);
+  const contract = publicTokenContractFromManifest(manifest);
   const nextSnapshot = {
     schemaVersion: 1,
     generatedFrom: 'projects/claude-ui/dist/token-manifest.json',
@@ -168,8 +168,8 @@ async function main() {
       'Update this file only with an intentional token contract change.',
     ],
     publicTokenCount: contract.length,
-    hash: hash(contract),
-    sha256: hash(contract),
+    hash: publicTokenContractHash(contract),
+    sha256: publicTokenContractHash(contract),
     tokens: contract,
   };
 
@@ -197,13 +197,13 @@ async function main() {
   if (!report.ok) process.exitCode = 1;
 }
 
-function contractFromManifest(manifest) {
+export function publicTokenContractFromManifest(manifest) {
   if (!Array.isArray(manifest)) throw new Error('token-manifest.json must contain an array.');
 
   return manifest
     .filter((entry) => entry && entry.visibility === 'public' && entry.public === true)
     .map((entry) => ({
-      key: `${normalizeSelector(entry.selector)}:${entry.theme}:${entry.name}`,
+      key: publicTokenContractKey(entry),
       name: entry.name,
       cssVar: entry.cssVar,
       path: Array.isArray(entry.path) ? entry.path.join('.') : '',
@@ -231,6 +231,14 @@ function contractFromManifest(manifest) {
       deprecatedReason: entry.deprecatedReason ?? null,
     }))
     .sort((a, b) => a.key.localeCompare(b.key));
+}
+
+export function publicTokenContractHash(tokens) {
+  return hash(tokens);
+}
+
+export function publicTokenContractKey(entry) {
+  return `${normalizeSelector(entry?.selector)}:${entry?.theme}:${entry?.name}`;
 }
 
 function diffKeys(left, right) {
@@ -282,18 +290,31 @@ function classifyContractReleaseChanges(previousTokens, nextTokens) {
     const changedFields = Object.keys({ ...previous, ...next }).filter((field) => JSON.stringify(previous[field]) !== JSON.stringify(next[field]));
     if (!changedFields.length) continue;
 
-    const requiredLevel = changedFields.some((field) => majorTokenContractFields.has(field)) ? 'major' : 'patch';
+    const majorFields = changedFields.filter((field) => majorTokenContractFields.has(field));
+    const onlyStatusMajorChange = majorFields.length === 1 && majorFields[0] === 'status';
+    const statusChangedToDeprecated = previous.status !== 'deprecated' && next.status === 'deprecated' && changedFields.includes('status');
+    const deprecationWithMigration =
+      statusChangedToDeprecated && hasMigrationGuidance(next) && onlyStatusMajorChange;
+    const requiredLevel = deprecationWithMigration ? 'minor' : majorFields.length > 0 ? 'major' : 'patch';
     changes.push({
       key,
       previous,
       next,
-      reason: requiredLevel === 'major' ? 'semantic-contract-change' : 'value-or-guidance-tuning',
+      reason: deprecationWithMigration
+        ? 'documented-deprecation'
+        : requiredLevel === 'major'
+          ? 'semantic-contract-change'
+          : 'value-or-guidance-tuning',
       requiredLevel,
       fields: changedFields,
     });
   }
 
   return changes.sort((a, b) => a.key.localeCompare(b.key));
+}
+
+function hasMigrationGuidance(token) {
+  return [token?.replacement, token?.deprecatedReason].some((value) => typeof value === 'string' && value.trim().length > 0);
 }
 
 function highestReleaseLevel(levels) {

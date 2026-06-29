@@ -2,11 +2,11 @@ import { ChevronDown, Link2, X } from 'lucide-react';
 import { useRef, useState } from 'react';
 import type { MaybePromise } from '../../types/shared';
 import type { WorkspaceProjectKnowledgeStats } from '../../types/workspace/domain/index';
+import { useAssistantUiText } from '../localizationContext';
 import { KeyboardMenu } from '../primitives/KeyboardMenu';
 import { useModalDialog } from '../primitives/interaction';
 import {
-  projectKnowledgeCapacityDetail,
-  projectKnowledgeCapacityLabel,
+  projectKnowledgeCapacityPercent,
   projectKnowledgeOverCapacity,
 } from './projectKnowledge';
 import { useProjectGitHubRepositoryMenu } from './projectGitHubRepositoryMenu';
@@ -22,6 +22,8 @@ export function ProjectGitHubDialog({
   onClose: () => void;
   onImport: (projectId: string, url: string) => MaybePromise<void>;
 }) {
+  const text = useAssistantUiText();
+  const t = (key: string, fallback: string) => text.translate(`workspace.projects.github.${key}`, fallback);
   const [githubUrl, setGithubUrl] = useState('');
   const [isImporting, setIsImporting] = useState(false);
   const [error, setError] = useState<string | undefined>();
@@ -54,20 +56,20 @@ export function ProjectGitHubDialog({
       await onImport(projectId, normalizedUrl);
       onClose();
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'GitHub import failed.');
+      setError(cause instanceof Error ? cause.message : t('importFailed', 'GitHub import failed.'));
       setIsImporting(false);
     }
   };
 
   return (
     <div className="aui-project-modal-backdrop" role="presentation">
-      <section ref={dialogRef} className="aui-project-modal aui-project-github-modal" role="dialog" aria-modal="true" aria-label="Add content from GitHub" tabIndex={-1}>
-        <button className="aui-project-modal-close" type="button" aria-label="Close" onClick={onClose}>
+      <section ref={dialogRef} className="aui-project-modal aui-project-github-modal" role="dialog" aria-modal="true" aria-label={t('title', 'Add content from GitHub')} tabIndex={-1}>
+        <button className="aui-project-modal-close" type="button" aria-label={text.settings.close} onClick={onClose}>
           <X size={18} />
         </button>
         <header>
-          <h2>Add content from GitHub</h2>
-          <p>Select the files you would like to add to this project</p>
+          <h2>{t('title', 'Add content from GitHub')}</h2>
+          <p>{t('detail', 'Select the files you would like to add to this project')}</p>
         </header>
         <div className="aui-project-github-toolbar">
           <button
@@ -79,12 +81,12 @@ export function ProjectGitHubDialog({
             onClick={toggleRepositoryMenu}
             onKeyDown={onRepositoryButtonKeyDown}
           >
-            Select a repository
+            {t('selectRepository', 'Select a repository')}
             <ChevronDown size={14} />
           </button>
           <button
             type="button"
-            aria-label="Paste GitHub URL"
+            aria-label={t('pasteUrl', 'Paste GitHub URL')}
             aria-expanded={urlInputOpen}
             onClick={toggleUrlInput}
           >
@@ -95,7 +97,7 @@ export function ProjectGitHubDialog({
           <KeyboardMenu
             id="project-github-repository-list"
             className="aui-project-github-repo-menu"
-            aria-label="GitHub repositories"
+            aria-label={t('repositories', 'GitHub repositories')}
             initialFocus={false}
             itemSelector="[role='menuitem']:not([disabled])"
             restoreFocusRef={repositoryButtonRef}
@@ -103,14 +105,14 @@ export function ProjectGitHubDialog({
             onKeyDown={onRepositoryMenuKeyDown}
           >
             <button type="button" role="menuitem" disabled>
-              No repositories connected
+              {t('noRepositories', 'No repositories connected')}
             </button>
             <button
               type="button"
               role="menuitem"
               onClick={openUrlInput}
             >
-              Paste repository URL instead
+              {t('pasteRepositoryUrlInstead', 'Paste repository URL instead')}
             </button>
           </KeyboardMenu>
         ) : null}
@@ -119,8 +121,8 @@ export function ProjectGitHubDialog({
             <Link2 size={15} />
             <input
               autoFocus
-              aria-label="GitHub URL"
-              placeholder="Paste a GitHub URL"
+              aria-label={t('urlLabel', 'GitHub URL')}
+              placeholder={t('urlPlaceholder', 'Paste a GitHub URL')}
               value={githubUrl}
               onChange={(event) => {
                 setGithubUrl(event.target.value);
@@ -136,7 +138,7 @@ export function ProjectGitHubDialog({
           </label>
         ) : null}
         <div className="aui-project-github-empty">
-          {normalizedUrl ? 'Add this repository to project sources' : 'Select a repository or paste a URL above to get started'}
+          {normalizedUrl ? t('ready', 'Add this repository to project sources') : t('empty', 'Select a repository or paste a URL above to get started')}
         </div>
         {error ? (
           <p className="aui-project-github-error" role="alert">
@@ -144,32 +146,52 @@ export function ProjectGitHubDialog({
           </p>
         ) : null}
         <p className="aui-visually-hidden" role="status" aria-live="polite">
-          {isImporting ? 'Adding GitHub source...' : ''}
+          {isImporting ? t('addingStatus', 'Adding GitHub source...') : ''}
         </p>
         <footer
           className="aui-project-github-capacity"
-          aria-label="Project capacity"
+          aria-label={t('capacity', 'Project capacity')}
           data-knowledge-size={projectKnowledgeStats?.knowledgeSize}
           data-max-knowledge-size={projectKnowledgeStats?.maxKnowledgeSize}
           data-project-knowledge-search-threshold={projectKnowledgeStats?.projectKnowledgeSearchThreshold}
           data-project-knowledge-search-enabled={projectKnowledgeStats ? String(projectKnowledgeStats.useProjectKnowledgeSearch) : undefined}
           data-over-capacity={String(overCapacity)}
         >
-          <span>{projectKnowledgeCapacityDetail(projectKnowledgeStats)}</span>
+          <span>{localizedProjectKnowledgeCapacityDetail(projectKnowledgeStats, text)}</span>
           <div>
-            <strong>{projectKnowledgeCapacityLabel(projectKnowledgeStats)}</strong>
+            <strong>{localizedProjectKnowledgeCapacityLabel(projectKnowledgeStats, text)}</strong>
             <button
               type="button"
               aria-disabled={isImporting ? true : undefined}
-              aria-label="Add GitHub source"
+              aria-label={t('addSource', 'Add GitHub source')}
               disabled={!canImport}
               onClick={() => void importUrl()}
             >
-              {isImporting ? 'Adding' : 'Add'}
+              {isImporting ? t('adding', 'Adding') : t('add', 'Add')}
             </button>
           </div>
         </footer>
       </section>
     </div>
+  );
+}
+
+function localizedProjectKnowledgeCapacityLabel(projectKnowledgeStats: WorkspaceProjectKnowledgeStats | undefined, text: ReturnType<typeof useAssistantUiText>) {
+  const capacityPercent = projectKnowledgeCapacityPercent(projectKnowledgeStats);
+  if (capacityPercent === undefined) return text.translate('workspace.projects.github.capacityUnavailable', 'Capacity unavailable');
+  return text.translate('workspace.projects.github.capacityUsed', `${capacityPercent}% of capacity used`, { percent: capacityPercent });
+}
+
+function localizedProjectKnowledgeCapacityDetail(projectKnowledgeStats: WorkspaceProjectKnowledgeStats | undefined, text: ReturnType<typeof useAssistantUiText>) {
+  if (!projectKnowledgeStats || projectKnowledgeStats.maxKnowledgeSize <= 0) {
+    return text.translate('workspace.projects.github.capacityWillUpdate', 'Project capacity will update after sources load');
+  }
+  if (projectKnowledgeOverCapacity(projectKnowledgeStats)) {
+    return text.translate('workspace.projects.github.overCapacity', 'Remove some files to stay within size limits');
+  }
+  return text.translate(
+    'workspace.projects.github.capacityAvailable',
+    `${text.formatBytes(Math.max(0, projectKnowledgeStats.maxKnowledgeSize - projectKnowledgeStats.knowledgeSize))} available`,
+    { bytes: Math.max(0, projectKnowledgeStats.maxKnowledgeSize - projectKnowledgeStats.knowledgeSize) },
   );
 }

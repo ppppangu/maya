@@ -1,6 +1,7 @@
 import { Suspense, useState } from 'react';
 import { workspaceHrefForCustomizeView } from '../workspaceRoutes';
 import type { AssistantWorkspaceGroupedProps } from '../types/workspace/controllers';
+import { AssistantUiTextProvider, useResolvedAssistantUiText } from './localizationContext';
 import {
   IncognitoGlyph,
   SidebarGlyphIcon,
@@ -16,12 +17,14 @@ import {
   useWorkspaceMobileSidebarFocus,
   useWorkspaceShareDialog,
 } from './workspace/workspaceShellState';
+import { normalizeWorkspaceShellStatus } from './workspace/workspaceShellStatus';
 import { workspaceViewModelFromGroupedProps } from './workspace/workspaceViewModel';
 import { WorkspaceMainSurface } from './workspace/WorkspaceMainSurface';
 import {
   emptyProjectDirectoryCardsBySection,
   emptyWorkspaceListItems,
   lazyWorkspaceDialogs,
+  WorkspaceSurfaceFallback,
 } from './workspace/workspaceLazySurfaces';
 
 export function AssistantWorkspace(props: AssistantWorkspaceGroupedProps) {
@@ -50,6 +53,7 @@ export function AssistantWorkspace(props: AssistantWorkspaceGroupedProps) {
   attachmentUploads,
   accountSessions,
   capabilities,
+  localization,
   codeBranches,
   codeRepositories,
   settings,
@@ -58,9 +62,7 @@ export function AssistantWorkspace(props: AssistantWorkspaceGroupedProps) {
   activeProjectId,
   activeArtifactId,
   isSending,
-  isWorkspaceLoading,
   isIncognito,
-  workspaceError,
   settingsModalOpen,
   settingsModalSection,
   searchQuery,
@@ -139,13 +141,18 @@ export function AssistantWorkspace(props: AssistantWorkspaceGroupedProps) {
   onSettingsPatch,
   onSettingsDataExport,
   onSettingsAction,
+  onWorkspaceRetry,
 } = viewModel;
+  const text = useResolvedAssistantUiText(localization);
   const resolvedProjectDirectoryCardsBySection = projectDirectoryCardsBySection ?? emptyProjectDirectoryCardsBySection;
+  const normalizedWorkspaceStatus = normalizeWorkspaceShellStatus(viewModel);
   const [sidebarSearchOpen, setSidebarSearchOpen] = useState(false);
   const resolvedTheme = useResolvedTheme(settings.theme);
   const { closeShareDialog, revokeSharedChat, shareConversation, shareDialogState } = useWorkspaceShareDialog({
     onConversationShare,
     onSharedChatRevoke,
+    revokeRequestFailed: text.sharedChat.revokeRequestFailed,
+    shareRequestFailed: text.sharedChat.shareRequestFailed,
   });
   useWorkspaceKeyboardShortcuts({
     activeArtifactId,
@@ -170,6 +177,7 @@ export function AssistantWorkspace(props: AssistantWorkspaceGroupedProps) {
   });
 
   return (
+    <AssistantUiTextProvider text={text}>
     <div
       className={`aui-root aui-workspace ${effectiveSidebarOpen ? 'is-sidebar-open' : ''} ${isIncognito ? 'is-incognito' : ''}`}
       data-color-theme={settings.colorTheme}
@@ -177,14 +185,16 @@ export function AssistantWorkspace(props: AssistantWorkspaceGroupedProps) {
       data-motion={settings.motion}
       data-resolved-theme={resolvedTheme}
       data-theme={settings.theme}
+      dir={text.dir}
+      lang={text.locale}
     >
       {!isIncognito && !effectiveSidebarOpen ? (
-        <button className="aui-mobile-sidebar-opener" type="button" aria-label="Open sidebar" onClick={() => onSidebarOpenChange(true)}>
+        <button className="aui-mobile-sidebar-opener" type="button" aria-label={text.workspace.openSidebar} onClick={() => onSidebarOpenChange(true)}>
           <SidebarGlyphIcon fontReady={anthropicIconFontReady} spec={sidebarActionIcons.sidebarOpenToggle} />
         </button>
       ) : null}
       {!isIncognito && effectiveSidebarOpen ? (
-        <button className="aui-sidebar-scrim" type="button" aria-label="Close sidebar" onClick={() => onSidebarOpenChange(false)} />
+        <button className="aui-sidebar-scrim" type="button" aria-label={text.workspace.closeSidebar} onClick={() => onSidebarOpenChange(false)} />
       ) : null}
       {!isIncognito ? (
         <WorkspaceSidebar
@@ -214,22 +224,23 @@ export function AssistantWorkspace(props: AssistantWorkspaceGroupedProps) {
       ) : null}
       <main
         className="aui-workspace-main"
+        aria-busy={normalizedWorkspaceStatus?.level === 'loading' ? 'true' : undefined}
         aria-hidden={mobileDrawerCoveringMain ? 'true' : undefined}
         data-mobile-drawer-covered={mobileDrawerCoveringMain ? 'true' : undefined}
         inert={mobileDrawerCoveringMain}
       >
         {route === 'new' ? (
-        <button
-          className="aui-incognito"
-          type="button"
-          aria-label={isIncognito ? 'Exit incognito' : 'Use incognito'}
-          data-state={isIncognito ? 'active' : 'idle'}
-          onClick={() => onIncognitoChange(!isIncognito)}
-        >
-          <IncognitoGlyph active={isIncognito} />
-        </button>
+          <button
+            className="aui-incognito"
+            type="button"
+            aria-label={isIncognito ? text.workspace.exitIncognito : text.workspace.useIncognito}
+            data-state={isIncognito ? 'active' : 'idle'}
+            onClick={() => onIncognitoChange(!isIncognito)}
+          >
+            <IncognitoGlyph active={isIncognito} />
+          </button>
         ) : null}
-        <WorkspaceStatus isLoading={isWorkspaceLoading} message={workspaceError} />
+        <WorkspaceStatus status={normalizedWorkspaceStatus} onRetry={onWorkspaceRetry} />
         <WorkspaceMainSurface
           resolvedProjectDirectoryCardsBySection={resolvedProjectDirectoryCardsBySection}
           shareConversation={shareConversation}
@@ -237,36 +248,38 @@ export function AssistantWorkspace(props: AssistantWorkspaceGroupedProps) {
         />
       </main>
       {settingsModalOpen ? (
-        <Suspense fallback={null}>
-        <lazyWorkspaceDialogs.SettingsDialog
-          accountSessions={accountSessions}
-          activeSection={settingsModalSection}
-          connectors={connectors}
-          plugins={plugins}
-          settings={settings}
-          skills={skills}
-          models={models}
-          onClose={() => onSettingsModalChange(false)}
-          onCustomizeBrowse={(view) => {
-            onSettingsModalChange(false);
-            onRouteChange('customize', workspaceHrefForCustomizeView(view));
-          }}
-          onSave={onSettingsSave}
-          onSectionChange={onSettingsSectionChange}
-          onDataExport={onSettingsDataExport}
-          onSettingsAction={onSettingsAction}
-        />
+        <Suspense fallback={<WorkspaceSurfaceFallback label={text.translate('settings.loading', `Loading ${text.settings.dialogLabel}...`, { label: text.settings.dialogLabel })} />}>
+          <lazyWorkspaceDialogs.SettingsDialog
+            accountSessions={accountSessions}
+            activeSection={settingsModalSection}
+            connectors={connectors}
+            plugins={plugins}
+            settings={settings}
+            skills={skills}
+            models={models}
+            localization={localization}
+            onClose={() => onSettingsModalChange(false)}
+            onCustomizeBrowse={(view) => {
+              onSettingsModalChange(false);
+              onRouteChange('customize', workspaceHrefForCustomizeView(view));
+            }}
+            onSave={onSettingsSave}
+            onSectionChange={onSettingsSectionChange}
+            onDataExport={onSettingsDataExport}
+            onSettingsAction={onSettingsAction}
+          />
         </Suspense>
       ) : null}
       {shareDialogState.status !== 'idle' ? (
-        <Suspense fallback={null}>
-        <lazyWorkspaceDialogs.ShareDialog
-          state={shareDialogState}
-          onClose={closeShareDialog}
-          onRevoke={(sharedChatId) => void revokeSharedChat(sharedChatId)}
-        />
+        <Suspense fallback={<WorkspaceSurfaceFallback label={text.sharedChat.creatingLink} />}>
+          <lazyWorkspaceDialogs.ShareDialog
+            state={shareDialogState}
+            onClose={closeShareDialog}
+            onRevoke={(sharedChatId) => void revokeSharedChat(sharedChatId)}
+          />
         </Suspense>
       ) : null}
     </div>
+    </AssistantUiTextProvider>
   );
 }

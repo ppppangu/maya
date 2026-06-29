@@ -1,7 +1,6 @@
 import { FlaskConical, MoreHorizontal } from 'lucide-react';
 import { useEffect, useState, type ReactNode } from 'react';
 import {
-  workspaceLabelForRoute,
   workspacePrimaryRoutes,
   workspaceProductRoutes,
   workspaceRouteEnabledByCapabilities,
@@ -17,31 +16,32 @@ import { SidebarNavButton, SidebarNavProduct, SidebarSectionToggle } from './Sid
 import { SidebarAccountMenu } from './sidebarAccountMenu';
 import { SidebarGlyphIcon, sidebarActionIcons, sidebarIcons, useAnthropicIconFontReady, type SidebarIconSpec } from './sidebarIcons';
 import { SidebarSearchDialog } from './sidebarSearchDialog';
+import { useAssistantUiText } from '../localizationContext';
 
 export { IncognitoGlyph, SidebarGlyphIcon, sidebarActionIcons, useAnthropicIconFontReady } from './sidebarIcons';
 export { useMobileSidebarMode, useResolvedTheme } from './sidebarResponsive';
 
-const primaryNav: Array<{ route: WorkspaceRoute; label: string; icon: SidebarIconSpec; shortcut?: string }> = workspacePrimaryRoutes.map((route) => ({
+const primaryNav: Array<{ route: WorkspaceRoute; icon: SidebarIconSpec; shortcut?: string }> = workspacePrimaryRoutes.map((route) => ({
   route,
-  label: workspaceLabelForRoute(route),
   icon: sidebarIcons[route],
   shortcut: route === 'new' ? 'Ctrl+\u21E7+O' : undefined,
 }));
 
-const productNav: Array<{ route: WorkspaceRoute; label: string; icon: SidebarIconSpec; trailing?: ReactNode }> = workspaceProductRoutes.map((route) => ({
+const productNav: Array<{ route: WorkspaceRoute; icon: SidebarIconSpec; trailing?: ReactNode }> = workspaceProductRoutes.map((route) => ({
   route,
-  label: workspaceLabelForRoute(route),
   icon: sidebarIcons[route],
   trailing: route === 'design' ? <FlaskConical size={15} /> : undefined,
 }));
 
-type SidebarRecentGroupMode = 'none' | 'date' | 'project';
+export type SidebarRecentGroupMode = 'none' | 'date' | 'project';
+export type SidebarRecentSection = {
+  id: string;
+  label: string;
+  items: WorkspaceListItem[];
+};
+type SidebarDateBucket = 'today' | 'yesterday' | 'previous-7-days' | 'earlier';
 
-const sidebarGroupOptions: Array<{ id: SidebarRecentGroupMode; label: string }> = [
-  { id: 'none', label: 'None' },
-  { id: 'date', label: 'Date' },
-  { id: 'project', label: 'Project' },
-];
+const sidebarGroupOptions: SidebarRecentGroupMode[] = ['none', 'date', 'project'];
 
 export function WorkspaceSidebar({
   activeConversationId,
@@ -92,12 +92,13 @@ export function WorkspaceSidebar({
   searchDialogOpen: boolean;
   onSearchDialogOpenChange: (open: boolean) => void;
 }) {
+  const text = useAssistantUiText();
   const [openRecentMenuId, setOpenRecentMenuId] = useState<string | null>(null);
   const [recentGroupMenuOpen, setRecentGroupMenuOpen] = useState(false);
   const [recentGroupMode, setRecentGroupMode] = useState<SidebarRecentGroupMode>('none');
   const [recentsExpanded, setRecentsExpanded] = useState(true);
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
-  const recentSections = groupSidebarConversations(conversations.slice(0, 16), recentGroupMode);
+  const recentSections = groupSidebarConversations(conversations.slice(0, 16), recentGroupMode, text);
   const enabledPrimaryNav = primaryNav.filter((item) => workspaceRouteEnabledByCapabilities(item.route, capabilities));
   const enabledProductNav = productNav.filter((item) => workspaceRouteEnabledByCapabilities(item.route, capabilities));
   const anthropicIconFontReady = useAnthropicIconFontReady();
@@ -120,7 +121,7 @@ export function WorkspaceSidebar({
   return (
     <nav
       className="aui-side-nav"
-      aria-label="Sidebar"
+      aria-label={text.workspace.sidebarLabel}
       aria-hidden={mobileSidebarHidden ? 'true' : undefined}
       data-mobile-hidden={mobileSidebarHidden ? 'true' : undefined}
       inert={mobileSidebarHidden}
@@ -134,9 +135,10 @@ export function WorkspaceSidebar({
             <button
               className="aui-side-icon"
               type="button"
-              aria-label="Search"
+              aria-label={text.workspace.search}
               aria-controls="aui-sidebar-search-dialog"
               aria-expanded={searchDialogOpen}
+              data-sidebar-action="search"
               onClick={() => {
                 setOpenRecentMenuId(null);
                 setRecentGroupMenuOpen(false);
@@ -150,7 +152,7 @@ export function WorkspaceSidebar({
           <button
             className="aui-side-icon"
             type="button"
-            aria-label={sidebarOpen ? 'Close sidebar' : 'Open sidebar'}
+            aria-label={sidebarOpen ? text.workspace.closeSidebar : text.workspace.openSidebar}
             onClick={() => onSidebarOpenChange(!sidebarOpen)}
           >
             <SidebarGlyphIcon
@@ -168,7 +170,7 @@ export function WorkspaceSidebar({
             active={item.route !== 'new' && route === item.route}
             icon={item.icon}
             iconFontReady={anthropicIconFontReady}
-            label={item.label}
+            label={workspaceRouteLabel(item.route, text)}
             route={item.route}
             shortcut={item.shortcut}
             sidebarOpen={sidebarOpen}
@@ -181,7 +183,7 @@ export function WorkspaceSidebar({
         <div className="aui-side-section">
           <SidebarSectionToggle
             expanded={true}
-            label="Products"
+            label={text.workspace.products}
             sidebarOpen={sidebarOpen}
             onToggle={() => undefined}
           />
@@ -191,7 +193,7 @@ export function WorkspaceSidebar({
               active={route === item.route}
               icon={item.icon}
               iconFontReady={anthropicIconFontReady}
-              label={item.label}
+              label={workspaceRouteLabel(item.route, text)}
               route={item.route}
               sidebarOpen={sidebarOpen}
               trailing={item.trailing}
@@ -206,7 +208,7 @@ export function WorkspaceSidebar({
           <div className="aui-side-recent-header">
             <SidebarSectionToggle
               expanded={recentsExpanded}
-              label="Recents"
+              label={text.workspace.recents}
               sidebarOpen={sidebarOpen}
               onToggle={() => setRecentsExpanded((expanded) => !expanded)}
             />
@@ -214,8 +216,9 @@ export function WorkspaceSidebar({
               <>
                 <button
                   type="button"
-                  aria-label="Group by"
+                  aria-label={text.workspace.groupBy}
                   aria-expanded={recentGroupMenuOpen}
+                  data-sidebar-action="group-by"
                   onClick={() => {
                     setOpenRecentMenuId(null);
                     setRecentGroupMenuOpen((open) => !open);
@@ -225,20 +228,20 @@ export function WorkspaceSidebar({
                 </button>
                 {recentGroupMenuOpen ? (
                   <KeyboardMenu className="aui-side-recent-group-menu" onEscape={() => setRecentGroupMenuOpen(false)}>
-                    <p>Group by</p>
+                    <p>{text.workspace.groupBy}</p>
                     {sidebarGroupOptions.map((option) => (
                       <button
-                        key={option.id}
+                        key={option}
                         type="button"
                         role="menuitem"
-                        data-recent-group-option={option.id}
-                        aria-current={recentGroupMode === option.id ? 'true' : undefined}
+                        data-recent-group-option={option}
+                        aria-current={recentGroupMode === option ? 'true' : undefined}
                         onClick={() => {
-                          setRecentGroupMode(option.id);
+                          setRecentGroupMode(option);
                           setRecentGroupMenuOpen(false);
                         }}
                       >
-                        {option.label}
+                        {sidebarGroupLabel(option, text)}
                       </button>
                     ))}
                   </KeyboardMenu>
@@ -249,7 +252,7 @@ export function WorkspaceSidebar({
           {recentsExpanded ? (
             <>
               {recentSections.map((section) => (
-                <div className="aui-side-recent-group" key={section.label}>
+                <div className="aui-side-recent-group" key={section.id}>
                   {sidebarOpen && section.label ? <p className="aui-side-recent-group-label">{section.label}</p> : null}
                   {section.items.map((conversation) => {
                     const menuOpen = openRecentMenuId === conversation.id;
@@ -269,7 +272,7 @@ export function WorkspaceSidebar({
                         <button
                           className="aui-side-recent-more"
                           type="button"
-                          aria-label={`More options for ${conversation.title}`}
+                          aria-label={text.workspace.moreOptionsFor(conversation.title)}
                           aria-expanded={menuOpen}
                           onClick={(event) => {
                             event.stopPropagation();
@@ -290,6 +293,7 @@ export function WorkspaceSidebar({
                                 onConversationDelete,
                                 onConversationRename,
                                 onConversationShare,
+                                text,
                               }),
                             )}
                           </KeyboardMenu>
@@ -300,7 +304,7 @@ export function WorkspaceSidebar({
                 </div>
               ))}
               <button type="button" onClick={() => onRouteChange('chats')}>
-                <span>All chats</span>
+                <span>{text.workspace.allChats}</span>
               </button>
             </>
           ) : null}
@@ -318,15 +322,15 @@ export function WorkspaceSidebar({
           onSettingsModalChange={onSettingsModalChange}
         />
         {sidebarOpen ? (
-          <div className="aui-side-projects" aria-label="Projects shortcuts">
+          <div className="aui-side-projects" aria-label={text.workspace.projectsShortcuts}>
             <a
               className="aui-side-project-link is-all-projects"
               data-route="projects"
               href="/projects"
-              aria-label="All projects"
+              aria-label={text.workspace.allProjects}
               onClick={(event) => handleRouteClick(event, 'projects', onRouteChange)}
             >
-              <span>All projects</span>
+              <span>{text.workspace.allProjects}</span>
             </a>
             {sidebarProjects.slice(0, 5).map((project) => (
               <a
@@ -334,7 +338,7 @@ export function WorkspaceSidebar({
                 data-project-id={project.id}
                 data-active={project.id === activeProjectId || undefined}
                 href={`/project/${project.id}`}
-                aria-label={`Open project ${project.title}`}
+                aria-label={text.workspace.openProject(project.title)}
                 key={project.id}
                 onClick={(event) => handleRouteClick(event, 'projects', onRouteChange, `/project/${project.id}`)}
               >
@@ -357,31 +361,70 @@ export function WorkspaceSidebar({
   );
 }
 
-function groupSidebarConversations(items: WorkspaceListItem[], mode: SidebarRecentGroupMode) {
-  if (mode === 'none') return [{ label: '', items }];
-
-  const sections = new Map<string, WorkspaceListItem[]>();
-  items.forEach((item) => {
-    const label = mode === 'project' ? (item.projectName?.trim() || 'No project') : sidebarDateGroupLabel(item.updatedAt);
-    sections.set(label, [...(sections.get(label) ?? []), item]);
-  });
-
-  return Array.from(sections.entries()).map(([label, groupedItems]) => ({ label, items: groupedItems }));
+function workspaceRouteLabel(route: WorkspaceRoute, text: ReturnType<typeof useAssistantUiText>) {
+  if (route === 'new') return text.workspace.routeNewChat;
+  if (route === 'chats') return text.workspace.routeChats;
+  if (route === 'projects') return text.workspace.routeProjects;
+  if (route === 'artifacts') return text.workspace.routeArtifacts;
+  if (route === 'customize') return text.workspace.routeCustomize;
+  if (route === 'code') return text.workspace.routeCode;
+  return text.workspace.routeDesign;
 }
 
-function sidebarDateGroupLabel(updatedAt?: string) {
-  if (!updatedAt) return 'Earlier';
+function sidebarGroupLabel(mode: SidebarRecentGroupMode, text: ReturnType<typeof useAssistantUiText>) {
+  if (mode === 'date') return text.workspace.groupDate;
+  if (mode === 'project') return text.workspace.groupProject;
+  return text.workspace.groupNone;
+}
+
+export function groupSidebarConversations(items: WorkspaceListItem[], mode: SidebarRecentGroupMode, text: ReturnType<typeof useAssistantUiText>): SidebarRecentSection[] {
+  if (mode === 'none') return [{ id: 'none', label: '', items }];
+
+  const sections = new Map<string, SidebarRecentSection>();
+  items.forEach((item) => {
+    const section = mode === 'project' ? sidebarProjectGroup(item, text) : sidebarDateGroup(item.updatedAt, text);
+    const existing = sections.get(section.id);
+    if (existing) {
+      existing.items.push(item);
+      return;
+    }
+    sections.set(section.id, { ...section, items: [item] });
+  });
+
+  return Array.from(sections.values());
+}
+
+function sidebarProjectGroup(item: WorkspaceListItem, text: ReturnType<typeof useAssistantUiText>): Omit<SidebarRecentSection, 'items'> {
+  const projectName = item.projectName?.trim();
+  if (!projectName) return { id: 'project:none', label: text.workspace.groupNoProject };
+  return { id: item.projectId ? `project:${item.projectId}` : `project-name:${projectName}`, label: projectName };
+}
+
+function sidebarDateGroup(updatedAt: string | undefined, text: ReturnType<typeof useAssistantUiText>): Omit<SidebarRecentSection, 'items'> {
+  const bucket = sidebarDateBucket(updatedAt);
+  return { id: `date:${bucket}`, label: sidebarDateGroupLabel(bucket, text) };
+}
+
+function sidebarDateBucket(updatedAt: string | undefined): SidebarDateBucket {
+  if (!updatedAt) return 'earlier';
 
   const value = new Date(updatedAt);
-  if (Number.isNaN(value.getTime())) return 'Earlier';
+  if (Number.isNaN(value.getTime())) return 'earlier';
 
   const now = new Date();
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
   const itemDay = new Date(value.getFullYear(), value.getMonth(), value.getDate()).getTime();
   const dayDelta = Math.round((today - itemDay) / 86_400_000);
 
-  if (dayDelta <= 0) return 'Today';
-  if (dayDelta === 1) return 'Yesterday';
-  if (dayDelta <= 7) return 'Previous 7 days';
-  return 'Earlier';
+  if (dayDelta <= 0) return 'today';
+  if (dayDelta === 1) return 'yesterday';
+  if (dayDelta <= 7) return 'previous-7-days';
+  return 'earlier';
+}
+
+function sidebarDateGroupLabel(bucket: SidebarDateBucket, text: ReturnType<typeof useAssistantUiText>) {
+  if (bucket === 'today') return text.workspace.groupToday;
+  if (bucket === 'yesterday') return text.workspace.groupYesterday;
+  if (bucket === 'previous-7-days') return text.workspace.groupPrevious7Days;
+  return text.workspace.groupEarlier;
 }

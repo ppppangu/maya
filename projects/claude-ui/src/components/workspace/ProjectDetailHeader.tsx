@@ -1,6 +1,7 @@
 import { Archive, MoreHorizontal, PenLine, Star, Trash2 } from 'lucide-react';
 import type { MaybePromise } from '../../types/shared';
 import type { WorkspaceListItem } from '../../types/workspace/domain/index';
+import { useAssistantUiText } from '../localizationContext';
 import { KeyboardMenu } from '../primitives/KeyboardMenu';
 import { runAsyncAction } from '../primitives/interaction';
 
@@ -31,16 +32,19 @@ export function ProjectDetailHeader({
   onProjectMenuToggle,
   onProjectStar,
 }: ProjectDetailHeaderProps) {
+  const text = useAssistantUiText();
+  const t = (key: string, fallback: string) => text.translate(`workspace.projects.detailHeader.${key}`, fallback);
+
   return (
     <header className="aui-project-detail-header">
       <div>
         <h1>{project.title}</h1>
       </div>
-      <nav aria-label="Project actions">
+      <nav aria-label={t('actions', 'Project actions')}>
         <div className="aui-project-detail-menu-anchor">
           <button
             type="button"
-            aria-label={`More options for ${project.title}`}
+            aria-label={text.workspace.moreOptionsFor(project.title)}
             aria-expanded={projectMenuOpen}
             aria-haspopup="menu"
             onClick={onProjectMenuToggle}
@@ -60,14 +64,14 @@ export function ProjectDetailHeader({
                   }}
                 >
                   <Archive size={15} />
-                  Unarchive
+                  {text.workspace.restore}
                 </button>
               ) : (
                 <>
                   {canEditProjectSettings ? (
                     <button type="button" role="menuitem" onClick={onEditDetails}>
                       <PenLine size={15} />
-                      Edit details
+                      {t('editDetails', 'Edit details')}
                     </button>
                   ) : null}
                   <button
@@ -81,7 +85,7 @@ export function ProjectDetailHeader({
                     }}
                   >
                     <Archive size={15} />
-                    Archive
+                    {text.workspace.archive}
                   </button>
                   <button
                     type="button"
@@ -94,7 +98,7 @@ export function ProjectDetailHeader({
                     }}
                   >
                     <Trash2 size={15} />
-                    Delete
+                    {text.workspace.delete}
                   </button>
                 </>
               )}
@@ -103,7 +107,7 @@ export function ProjectDetailHeader({
         </div>
         <button
           type="button"
-          aria-label={project.starred ? 'Unstar project' : 'Star project'}
+          aria-label={project.starred ? t('unstarProject', 'Unstar project') : t('starProject', 'Star project')}
           onClick={() => runAsyncAction(() => onProjectStar(project.id, !project.starred))}
         >
           <Star size={16} fill={project.starred ? 'currentColor' : 'none'} />

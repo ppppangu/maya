@@ -1,10 +1,15 @@
+import { Suspense, lazy, type ReactNode } from 'react';
 import type { WorkspaceProjectDirectoryCardsBySection } from '../../types/workspace/domain/index';
+import { useAssistantUiText } from '../localizationContext';
 import type { AssistantWorkspaceViewModel } from './workspaceViewModel';
-import { ChatHistorySurface } from './ChatHistorySurface';
-import { CustomizeOverviewSurface } from './CustomizeSurfaces';
-import { GenericRouteSurface } from './GenericRouteSurface';
-import { ProjectDetailSurface } from './ProjectDetailSurface';
-import { ProjectListSurface } from './ProjectListSurface';
+
+const routeSurfaceChunks = {
+  ChatHistorySurface: lazy(() => import('./ChatHistorySurface').then((module) => ({ default: module.ChatHistorySurface }))),
+  CustomizeOverviewSurface: lazy(() => import('./CustomizeOverviewSurface').then((module) => ({ default: module.CustomizeOverviewSurface }))),
+  GenericRouteSurface: lazy(() => import('./GenericRouteSurface').then((module) => ({ default: module.GenericRouteSurface }))),
+  ProjectDetailSurface: lazy(() => import('./ProjectDetailSurface').then((module) => ({ default: module.ProjectDetailSurface }))),
+  ProjectListSurface: lazy(() => import('./ProjectListSurface').then((module) => ({ default: module.ProjectListSurface }))),
+};
 
 export function RouteSurface({
   activeMenu,
@@ -158,9 +163,17 @@ export function RouteSurface({
   | 'onSendMessage'
   | 'onSettingsPatch'
 > & { projectDirectoryCardsBySection: WorkspaceProjectDirectoryCardsBySection }) {
+  const text = useAssistantUiText();
+  const routeSurfaceFallback = (
+    <section className="aui-route-surface" role="status" aria-live="polite" aria-busy="true">
+      {text.workspace.statusLoading}
+    </section>
+  );
+  const renderLazyRouteSurface = (surface: ReactNode) => <Suspense fallback={routeSurfaceFallback}>{surface}</Suspense>;
+
   if (route === 'chats') {
-    return (
-      <ChatHistorySurface
+    return renderLazyRouteSurface(
+      <routeSurfaceChunks.ChatHistorySurface
         conversations={conversations}
         archivedConversations={archivedConversations}
         searchQuery={searchQuery}
@@ -180,7 +193,7 @@ export function RouteSurface({
         onRouteSelectionSelectAll={onRouteSelectionSelectAll}
         onRouteChange={onRouteChange}
         onSearchChange={onSearchChange}
-      />
+      />,
     );
   }
 
@@ -188,8 +201,8 @@ export function RouteSurface({
     const activeProject = activeProjectId ? projects.find((project) => project.id === activeProjectId) : undefined;
 
     if (activeProject) {
-      return (
-        <ProjectDetailSurface
+      return renderLazyRouteSurface(
+        <routeSurfaceChunks.ProjectDetailSurface
           artifacts={artifacts}
           activeMenu={activeMenu}
           composerValue={composerValue}
@@ -230,12 +243,12 @@ export function RouteSurface({
           onRouteChange={onRouteChange}
           onSendMessage={onSendMessage}
           onSettingsPatch={onSettingsPatch}
-        />
+        />,
       );
     }
 
-    return (
-      <ProjectListSurface
+    return renderLazyRouteSurface(
+      <routeSurfaceChunks.ProjectListSurface
         projects={projects}
         projectSortMode={projectSortMode}
         searchQuery={searchQuery}
@@ -248,13 +261,13 @@ export function RouteSurface({
         onProjectStar={onProjectStar}
         onProjectSortChange={onProjectSortChange}
         onSearchChange={onSearchChange}
-      />
+      />,
     );
   }
 
   if (route === 'customize') {
-    return (
-      <CustomizeOverviewSurface
+    return renderLazyRouteSurface(
+      <routeSurfaceChunks.CustomizeOverviewSurface
         activeView={customizeView}
         projectDirectoryCardsBySection={projectDirectoryCardsBySection}
         connectors={connectors}
@@ -267,12 +280,12 @@ export function RouteSurface({
         onSkillStatusChange={onSkillStatusChange}
         onPluginCreate={onPluginCreate}
         onPluginStatusChange={onPluginStatusChange}
-      />
+      />,
     );
   }
 
-  return (
-    <GenericRouteSurface
+  return renderLazyRouteSurface(
+    <routeSurfaceChunks.GenericRouteSurface
       activeArtifactId={activeArtifactId ?? null}
       artifacts={artifacts}
       conversations={conversations}
@@ -304,6 +317,6 @@ export function RouteSurface({
       onRouteSelectionClear={onRouteSelectionClear}
       onRouteSelectionDelete={onRouteSelectionDelete}
       onRouteSelectionSelectAll={onRouteSelectionSelectAll}
-    />
+    />,
   );
 }

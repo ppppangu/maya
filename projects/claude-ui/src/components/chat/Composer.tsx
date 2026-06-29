@@ -1,13 +1,15 @@
 import { memo, useState } from 'react';
 import type { ComposerProps } from '../../types/components/composer';
+import { AssistantUiTextProvider, useResolvedAssistantUiText } from '../localizationContext';
 import { SharedClaudeComposer } from './SharedClaudeComposer';
 
 export const Composer = memo(function Composer({
-  ariaLabel = 'Composer',
+  ariaLabel,
   attachmentsSlot,
   disabled = false,
   footer = null,
-  placeholder = 'Write your prompt to Claude',
+  localization,
+  placeholder,
   statusSlot,
   submitMode = 'mod-enter',
   textareaTestId,
@@ -16,6 +18,7 @@ export const Composer = memo(function Composer({
   onChange,
   onSubmit,
 }: ComposerProps) {
+  const text = useResolvedAssistantUiText(localization);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
@@ -27,27 +30,31 @@ export const Composer = memo(function Composer({
     try {
       await onSubmit();
     } catch (error) {
-      setSubmitError(error instanceof Error ? error.message : 'Message request failed.');
+      setSubmitError(error instanceof Error ? error.message : text.composer.submitErrorFallback);
     } finally {
       setSubmitting(false);
     }
   };
+  const resolvedStatusSlot = submitError ? <p role="alert">{submitError}</p> : submitting ? <p role="status">{text.composer.submittingStatus}</p> : statusSlot;
 
   return (
+    <AssistantUiTextProvider text={text}>
     <SharedClaudeComposer
-      ariaLabel={ariaLabel}
+      ariaLabel={ariaLabel ?? text.composer.regionLabel}
       attachmentsSlot={attachmentsSlot}
       canSubmit={!disabled && !submitting}
       disabled={disabled || submitting}
       footer={footer}
-      placeholder={placeholder}
-      statusSlot={submitError ? <p role="alert">{submitError}</p> : statusSlot}
+      placeholder={placeholder ?? text.composer.placeholder}
+      statusSlot={resolvedStatusSlot}
       submitMode={submitMode}
+      textareaLabel={text.composer.textareaLabel}
       textareaTestId={textareaTestId}
       value={value}
       variant={variant}
       onChange={onChange}
       onSubmit={() => void submitComposer()}
     />
+    </AssistantUiTextProvider>
   );
 });

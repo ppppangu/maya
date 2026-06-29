@@ -28,15 +28,22 @@ import type {
   WorkspaceProjectKnowledge,
   WorkspaceProjectKnowledgeStats,
   WorkspaceProjectSyncSource,
+  WorkspaceShellStatus,
 } from '@maya/assistant-ui/workspace';
 
 type WorkspaceOverrides = {
   [Key in keyof AssistantWorkspaceGroupedProps]?: Partial<AssistantWorkspaceGroupedProps[Key]>;
+} & {
+  shell?: Partial<AssistantWorkspaceGroupedProps['shell']> & WorkspaceShellStatusOverrides;
 };
 type TranscriptArtifact = NonNullable<TranscriptProps['artifacts']>[number];
 type TranscriptMessage = TranscriptProps['messages'][number];
 type WorkspaceRoute = AssistantWorkspaceGroupedProps['shell']['route'];
 type WorkspaceSettingsSection = AssistantWorkspaceGroupedProps['settings']['settingsModalSection'];
+type WorkspaceShellStatusOverrides = {
+  workspaceStatus?: WorkspaceShellStatus | null;
+  onWorkspaceRetry?: (status: WorkspaceShellStatus) => void;
+};
 
 export const storyTimestamp = '2026-06-26T08:00:00.000Z';
 
@@ -44,6 +51,18 @@ export const storyAction = <Arguments extends unknown[] = unknown[]>(label: stri
   (...args: Arguments) => {
     console.info(`[assistant-ui story] ${label}`, ...args);
   };
+
+export const reliabilityDegradedWorkspaceStatus = {
+  level: 'degraded',
+  title: 'Some workspace data could not refresh.',
+  description: 'You can keep working with the latest available content.',
+} satisfies WorkspaceShellStatus;
+
+export const workspaceStatusPrecedenceStatus = {
+  level: 'degraded',
+  title: 'Workspace data is partially delayed.',
+  description: 'You can keep working while project details finish refreshing.',
+} satisfies WorkspaceShellStatus;
 
 export const authEntryProps: AuthEntryProps = {
   email: 'maya@example.com',

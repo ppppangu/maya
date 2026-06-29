@@ -1,6 +1,7 @@
 import { X } from 'lucide-react';
 import { memo, useRef } from 'react';
 import type { DialogProps } from '../../types/components/dialog';
+import { useAssistantUiText } from '../localizationContext';
 import { useModalDialog } from './interaction';
 
 export const Dialog = memo(function Dialog({
@@ -14,9 +15,10 @@ export const Dialog = memo(function Dialog({
   title,
   onClose,
 }: DialogProps) {
+  const text = useAssistantUiText();
   const titleLabel = typeof title === 'string' ? title.trim() : '';
   const explicitLabel = ariaLabel?.trim();
-  const computedAriaLabel = explicitLabel || (titleLabel && !ariaLabelledBy ? titleLabel : ariaLabelledBy ? undefined : 'Dialog');
+  const computedAriaLabel = explicitLabel || (titleLabel && !ariaLabelledBy ? titleLabel : ariaLabelledBy ? undefined : text.translate('dialog.label', 'Dialog'));
   const dialogRef = useRef<HTMLElement | null>(null);
   useModalDialog(dialogRef, { onEscape: onClose });
 
@@ -36,7 +38,7 @@ export const Dialog = memo(function Dialog({
           <header>
             {typeof title === 'string' ? <h2>{title}</h2> : title}
             {onClose ? (
-              <button type="button" aria-label="Close dialog" onClick={onClose}>
+              <button type="button" aria-label={text.translate('dialog.close', 'Close dialog')} onClick={onClose}>
                 <X size={17} />
               </button>
             ) : null}

@@ -3,10 +3,14 @@ import { useMemo, useRef, useState } from 'react';
 import type { WorkspaceRoute } from '../../workspaceRoutes';
 import type { MaybePromise } from '../../types/shared';
 import type { WorkspaceListItem, WorkspaceSharedChat } from '../../types/workspace/domain/index';
+import { useAssistantUiText } from '../localizationContext';
 import { KeyboardMenu } from '../primitives/KeyboardMenu';
 import { conversationMenuItemsForContext, renderChatRowConversationMenuItem } from './conversationMenu';
 import { useProgressiveListItems } from './progressiveList';
 import { RouteBulkToolbar } from './RouteBulkToolbar';
+
+type ChatHistoryFilterMode = 'all' | 'starred' | 'archived';
+const chatHistoryFilterModes: ChatHistoryFilterMode[] = ['all', 'starred', 'archived'];
 
 export function ChatHistorySurface({
   conversations,
@@ -49,8 +53,9 @@ export function ChatHistorySurface({
   onRouteChange: (route: WorkspaceRoute, pathOverride?: string) => void;
   onSearchChange: (value: string) => void;
 }) {
+  const text = useAssistantUiText();
   const [filterMenuOpen, setFilterMenuOpen] = useState(false);
-  const [filterMode, setFilterMode] = useState<'All' | 'Starred' | 'Archived'>('All');
+  const [filterMode, setFilterMode] = useState<ChatHistoryFilterMode>('all');
   const [selectMode, setSelectMode] = useState(false);
   const [openMenuId, setOpenMenuId] = useState<string | null>(null);
   const filterButtonRef = useRef<HTMLButtonElement | null>(null);
@@ -63,23 +68,13 @@ export function ChatHistorySurface({
     });
   };
 
-  const filteredConversations = useMemo(
-    () =>
-      filterMode === 'Archived'
-        ? archivedConversations
-        : filterMode === 'Starred'
-          ? conversations.filter((conversation) => conversation.starred)
-          : conversations,
-    [archivedConversations, conversations, filterMode],
-  );
+  const filteredConversations = useMemo(() => {
+    if (filterMode === 'archived') return archivedConversations;
+    if (filterMode === 'starred') return conversations.filter((conversation) => conversation.starred);
+    return conversations;
+  }, [archivedConversations, conversations, filterMode]);
   const selectedRouteItemIdSet = useMemo(() => new Set(selectedRouteItemIds), [selectedRouteItemIds]);
-  const {
-    hasMore,
-    hiddenCount,
-    nextCount,
-    showMore,
-    visibleItems: visibleConversations,
-  } = useProgressiveListItems(filteredConversations, {
+  const { hasMore, hiddenCount, nextCount, showMore, visibleItems: visibleConversations } = useProgressiveListItems(filteredConversations, {
     initialCount: 80,
     increment: 80,
     resetKey: `${filterMode}:${searchQuery}:${filteredConversations.length}`,
@@ -88,10 +83,10 @@ export function ChatHistorySurface({
   const visibleSelectedCount = visibleItemIds.filter((itemId) => selectedRouteItemIdSet.has(itemId)).length;
 
   return (
-    <section className="aui-chat-history-surface" aria-label="Chats">
+    <section className="aui-chat-history-surface" aria-label={text.workspace.chatHistoryLabel}>
       <header className="aui-list-page-header">
         <div>
-          <h1>Chats</h1>
+          <h1>{text.workspace.routeChats}</h1>
         </div>
         <div className="aui-chat-history-actions">
           <div className="aui-chat-filter-anchor">
@@ -102,12 +97,12 @@ export function ChatHistorySurface({
               aria-haspopup="menu"
               onClick={() => setFilterMenuOpen((open) => !open)}
             >
-              Filter by {filterMode}
+              {text.workspace.filterBy(chatHistoryFilterLabel(filterMode, text))}
               <ChevronDown size={14} />
             </button>
             {filterMenuOpen ? (
               <KeyboardMenu className="aui-chat-history-menu" restoreFocusRef={filterButtonRef} onEscape={() => setFilterMenuOpen(false)}>
-                {(['All', 'Starred', 'Archived'] as const).map((option) => (
+                {chatHistoryFilterModes.map((option) => (
                   <button
                     key={option}
                     type="button"
@@ -118,17 +113,17 @@ export function ChatHistorySurface({
                       setFilterMenuOpen(false);
                     }}
                   >
-                    {option}
+                    {chatHistoryFilterLabel(option, text)}
                   </button>
                 ))}
               </KeyboardMenu>
             ) : null}
           </div>
           <button type="button" aria-pressed={selectMode} onClick={toggleSelectMode}>
-            {selectMode ? 'Cancel' : 'Select chats'}
+            {selectMode ? text.workspace.cancel : text.workspace.selectChats}
           </button>
           <button type="button" onClick={() => onRouteChange('new')}>
-            New chat
+            {text.workspace.routeNewChat}
           </button>
         </div>
       </header>
@@ -136,15 +131,15 @@ export function ChatHistorySurface({
         <label className="aui-chat-search">
           <Search size={16} />
           <input
-            aria-label="Search your chats"
+            aria-label={text.workspace.searchChats}
             data-aui-shortcut="search"
-            placeholder="Search chats..."
+            placeholder={text.workspace.searchChatsPlaceholder}
             type="search"
             value={searchQuery}
             onChange={(event) => onSearchChange(event.target.value)}
           />
           {searchQuery ? (
-            <button type="button" aria-label="Clear search" onClick={() => onSearchChange('')}>
+            <button type="button" aria-label={text.workspace.clearSearch} onClick={() => onSearchChange('')}>
               <X size={15} />
             </button>
           ) : null}
@@ -162,16 +157,16 @@ export function ChatHistorySurface({
           onClear={onRouteSelectionClear}
           onDelete={() => onRouteSelectionDelete('chats', selectedRouteItemIds)}
           onSelectAll={() => onRouteSelectionSelectAll(visibleItemIds)}
-          restoreMode={filterMode === 'Archived'}
+          restoreMode={filterMode === 'archived'}
         />
       ) : null}
 
-      <table className="aui-chat-history-list" aria-label="Chat list">
+      <table className="aui-chat-history-list" aria-label={text.workspace.chatListLabel}>
         <thead className="aui-visually-hidden">
           <tr>
-            <th scope="col">Select</th>
-            <th scope="col">Chat</th>
-            <th scope="col">Actions</th>
+            <th scope="col">{text.workspace.chatListSelectColumn}</th>
+            <th scope="col">{text.workspace.chatListChatColumn}</th>
+            <th scope="col">{text.workspace.chatListActionsColumn}</th>
           </tr>
         </thead>
         <tbody>
@@ -180,13 +175,13 @@ export function ChatHistorySurface({
               const menuOpen = openMenuId === conversation.id;
               const selected = selectedRouteItemIdSet.has(conversation.id);
               const starred = Boolean(conversation.starred);
-              const archived = filterMode === 'Archived' || Boolean(conversation.archived);
+              const archived = filterMode === 'archived' || Boolean(conversation.archived);
 
               return (
                 <tr className="aui-chat-history-row" key={conversation.id} data-selected={selected || undefined}>
                   <td className="aui-chat-row-select-cell">
                     {selectMode ? (
-                      <label className="aui-chat-row-check" aria-label={`Select ${conversation.title}`}>
+                      <label className="aui-chat-row-check" aria-label={text.workspace.selectChat(conversation.title)}>
                         <input
                           type="checkbox"
                           checked={selected}
@@ -215,7 +210,7 @@ export function ChatHistorySurface({
                   <td className="aui-chat-row-action-cell">
                     <button
                       type="button"
-                      aria-label={`More options for ${conversation.title}`}
+                      aria-label={text.workspace.moreOptionsFor(conversation.title)}
                       aria-expanded={menuOpen}
                       aria-haspopup="menu"
                       onClick={() => setOpenMenuId(menuOpen ? null : conversation.id)}
@@ -239,6 +234,7 @@ export function ChatHistorySurface({
                             onConversationRestore,
                             onConversationShare,
                             onConversationStar,
+                            text,
                           }),
                         )}
                       </KeyboardMenu>
@@ -249,16 +245,22 @@ export function ChatHistorySurface({
             })
           ) : (
             <tr>
-              <td className="aui-chat-history-empty" colSpan={3}>No chats found.</td>
+              <td className="aui-chat-history-empty" colSpan={3}>{text.workspace.noChatsFound}</td>
             </tr>
           )}
         </tbody>
       </table>
       {hasMore ? (
         <button className="aui-list-show-more" type="button" onClick={showMore}>
-          Show {nextCount || hiddenCount} more
+          {text.workspace.showMoreItems(nextCount || hiddenCount)}
         </button>
       ) : null}
     </section>
   );
+}
+
+function chatHistoryFilterLabel(mode: ChatHistoryFilterMode, text: ReturnType<typeof useAssistantUiText>) {
+  if (mode === 'starred') return text.workspace.filterStarred;
+  if (mode === 'archived') return text.workspace.filterArchived;
+  return text.workspace.filterAll;
 }

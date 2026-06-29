@@ -7,8 +7,8 @@
     "Update this file only with an intentional token contract change."
   ],
   "publicTokenCount": 138,
-  "hash": "2c606922b2133048ca22ace9c346580aa28c8962c5eada25f4d911a3cb8595fc",
-  "sha256": "2c606922b2133048ca22ace9c346580aa28c8962c5eada25f4d911a3cb8595fc",
+  "hash": "684764916b18ac384db958ea534862b651a031b803e9181558fd084e3324b601",
+  "sha256": "684764916b18ac384db958ea534862b651a031b803e9181558fd084e3324b601",
   "tokens": [
     {
       "key": ".aui-root:light:--aui-color-accent",
@@ -29,7 +29,9 @@
       "cssProperties": [
         "background-color",
         "border-color",
-        "color"
+        "color",
+        "fill",
+        "stroke"
       ],
       "themeAxis": "none",
       "changeLevel": "minor",
@@ -119,7 +121,8 @@
       "category": "color",
       "cssProperty": "border-color",
       "cssProperties": [
-        "border-color"
+        "border-color",
+        "stroke"
       ],
       "themeAxis": "none",
       "changeLevel": "minor",
@@ -149,7 +152,8 @@
       "category": "color",
       "cssProperty": "border-color",
       "cssProperties": [
-        "border-color"
+        "border-color",
+        "stroke"
       ],
       "themeAxis": "none",
       "changeLevel": "minor",
@@ -543,7 +547,8 @@
       "category": "color",
       "cssProperty": "color",
       "cssProperties": [
-        "color"
+        "color",
+        "fill"
       ],
       "themeAxis": "none",
       "changeLevel": "minor",
@@ -633,7 +638,9 @@
       "category": "color",
       "cssProperty": "color",
       "cssProperties": [
-        "color"
+        "color",
+        "fill",
+        "stroke"
       ],
       "themeAxis": "none",
       "changeLevel": "minor",
@@ -723,7 +730,8 @@
       "category": "color",
       "cssProperty": "background-color",
       "cssProperties": [
-        "background-color"
+        "background-color",
+        "fill"
       ],
       "themeAxis": "none",
       "changeLevel": "minor",
@@ -1083,7 +1091,8 @@
       "category": "color",
       "cssProperty": "background-color",
       "cssProperties": [
-        "background-color"
+        "background-color",
+        "fill"
       ],
       "themeAxis": "none",
       "changeLevel": "minor",
@@ -1745,7 +1754,9 @@
       "cssProperties": [
         "background-color",
         "border-color",
-        "color"
+        "color",
+        "fill",
+        "stroke"
       ],
       "themeAxis": "colorTheme",
       "changeLevel": "minor",
@@ -1807,7 +1818,9 @@
       "cssProperties": [
         "background-color",
         "border-color",
-        "color"
+        "color",
+        "fill",
+        "stroke"
       ],
       "themeAxis": "colorTheme",
       "changeLevel": "minor",
@@ -1869,7 +1882,9 @@
       "cssProperties": [
         "background-color",
         "border-color",
-        "color"
+        "color",
+        "fill",
+        "stroke"
       ],
       "themeAxis": "colorTheme",
       "changeLevel": "minor",
@@ -1959,7 +1974,8 @@
       "category": "color",
       "cssProperty": "border-color",
       "cssProperties": [
-        "border-color"
+        "border-color",
+        "stroke"
       ],
       "themeAxis": "contrast",
       "changeLevel": "minor",
@@ -1989,7 +2005,8 @@
       "category": "color",
       "cssProperty": "border-color",
       "cssProperties": [
-        "border-color"
+        "border-color",
+        "stroke"
       ],
       "themeAxis": "contrast",
       "changeLevel": "minor",
@@ -2080,7 +2097,9 @@
       "category": "color",
       "cssProperty": "color",
       "cssProperties": [
-        "color"
+        "color",
+        "fill",
+        "stroke"
       ],
       "themeAxis": "contrast",
       "changeLevel": "minor",
@@ -2472,7 +2491,9 @@
       "cssProperties": [
         "background-color",
         "border-color",
-        "color"
+        "color",
+        "fill",
+        "stroke"
       ],
       "themeAxis": "appearance",
       "changeLevel": "minor",
@@ -2562,7 +2583,8 @@
       "category": "color",
       "cssProperty": "border-color",
       "cssProperties": [
-        "border-color"
+        "border-color",
+        "stroke"
       ],
       "themeAxis": "appearance",
       "changeLevel": "minor",
@@ -2592,7 +2614,8 @@
       "category": "color",
       "cssProperty": "border-color",
       "cssProperties": [
-        "border-color"
+        "border-color",
+        "stroke"
       ],
       "themeAxis": "appearance",
       "changeLevel": "minor",
@@ -2986,7 +3009,8 @@
       "category": "color",
       "cssProperty": "color",
       "cssProperties": [
-        "color"
+        "color",
+        "fill"
       ],
       "themeAxis": "appearance",
       "changeLevel": "minor",
@@ -3076,7 +3100,9 @@
       "category": "color",
       "cssProperty": "color",
       "cssProperties": [
-        "color"
+        "color",
+        "fill",
+        "stroke"
       ],
       "themeAxis": "appearance",
       "changeLevel": "minor",
@@ -3166,7 +3192,8 @@
       "category": "color",
       "cssProperty": "background-color",
       "cssProperties": [
-        "background-color"
+        "background-color",
+        "fill"
       ],
       "themeAxis": "appearance",
       "changeLevel": "minor",
@@ -3526,7 +3553,8 @@
       "category": "color",
       "cssProperty": "background-color",
       "cssProperties": [
-        "background-color"
+        "background-color",
+        "fill"
       ],
       "themeAxis": "appearance",
       "changeLevel": "minor",

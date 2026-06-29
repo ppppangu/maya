@@ -48,6 +48,19 @@ const forbiddenLightPatterns = [
   /SkillsSurface/,
   /ShareDialog/,
 ];
+const forbiddenRootHeavyPatterns = [
+  /ChatHistorySurface/,
+  /CodeWorkspaceSurface/,
+  /ConnectorsSurface/,
+  /CustomizeOverviewSurface/,
+  /DesignWorkspaceSurface/,
+  /GenericRouteSurface/,
+  /Project(?:List|Detail|Directory|Dialogs|GitHub|Access)/,
+  /SettingsDialog/,
+  /ShareDialog/,
+  /SkillsSurface/,
+  /WorkspaceRouteSurface/,
+];
 const checks = [];
 const entryReports = {};
 const cssReports = {};
@@ -57,6 +70,7 @@ for (const entryName of Object.keys(budgets)) {
   const graph = collectStaticGraph(entryFile);
   const gzipBytes = sumGzip(graph);
   const forbiddenMatches = lightEntries.includes(entryName) ? findForbiddenMatches(graph) : [];
+  const forbiddenRootHeavyMatches = entryName === 'index' ? findForbiddenMatches(graph, forbiddenRootHeavyPatterns) : [];
   const budgetBytes = budgets[entryName];
 
   entryReports[entryName] = {
@@ -65,10 +79,14 @@ for (const entryName of Object.keys(budgets)) {
     gzipBytes,
     budgetBytes,
     forbiddenMatches,
+    forbiddenRootHeavyMatches,
   };
   check(`bundle.${entryName}.under-budget`, gzipBytes <= budgetBytes, { gzipBytes, budgetBytes });
   if (lightEntries.includes(entryName)) {
     check(`bundle.${entryName}.no-heavy-eager-imports`, forbiddenMatches.length === 0, { forbiddenMatches });
+  }
+  if (entryName === 'index') {
+    check('bundle.index.no-route-product-dialog-eager-imports', forbiddenRootHeavyMatches.length === 0, { forbiddenRootHeavyMatches });
   }
 }
 
@@ -141,12 +159,12 @@ function collectRelativeStaticImports(source) {
   return imports;
 }
 
-function findForbiddenMatches(files) {
+function findForbiddenMatches(files, patterns = forbiddenLightPatterns) {
   const matches = [];
   for (const filePath of files) {
     const source = fs.readFileSync(filePath, 'utf8');
     const haystack = [relativeToRoot(filePath), ...collectRelativeStaticImports(source)].join('\n');
-    for (const pattern of forbiddenLightPatterns) {
+    for (const pattern of patterns) {
       if (pattern.test(haystack)) {
         matches.push({ file: relativeToRoot(filePath), pattern: pattern.source });
       }

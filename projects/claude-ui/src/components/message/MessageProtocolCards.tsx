@@ -5,6 +5,7 @@ import { renderInteractionCard } from './protocolInteractionCard';
 import { renderMessageLimitCard } from './protocolLimitCard';
 import { renderStopReasonCard } from './protocolStopReasonCard';
 import { renderToolResultCard, renderToolUseCard } from './protocolToolCards';
+import { useAssistantUiText } from '../localizationContext';
 
 export function MessageProtocolCards({
   message,
@@ -13,6 +14,7 @@ export function MessageProtocolCards({
   message: TranscriptMessage;
   onActivityAction?: TranscriptActivityActionHandler;
 }) {
+  const text = useAssistantUiText();
   const activity = message.activity ?? [];
   const tools = message.toolCalls ?? [];
   const toolResults = message.toolResults ?? [];
@@ -32,14 +34,14 @@ export function MessageProtocolCards({
   if (!hasCards) return null;
 
   return (
-    <div className="aui-message-protocol-stack" role="group" aria-label="Assistant activity">
-      {activity.map((item, index) => renderActivityCard(message, item, index, onActivityAction))}
-      {tools.map(renderToolUseCard)}
-      {toolResults.map(renderToolResultCard)}
-      {citations.map(renderCitationCard)}
-      {interaction ? renderInteractionCard(interaction) : null}
-      {message.usageNotice ? renderMessageLimitCard(message.usageNotice) : null}
-      {showStop ? renderStopReasonCard(message.completionReason) : null}
+    <div className="aui-message-protocol-stack" role="group" aria-label={text.translate('message.protocol.assistantActivity', 'Assistant activity')}>
+      {activity.map((item, index) => renderActivityCard(message, item, index, text, onActivityAction))}
+      {tools.map((tool) => renderToolUseCard(tool, text))}
+      {toolResults.map((toolResult, index) => renderToolResultCard(toolResult, index, text))}
+      {citations.map((citation, index) => renderCitationCard(citation, index, text))}
+      {interaction ? renderInteractionCard(interaction, text) : null}
+      {message.usageNotice ? renderMessageLimitCard(message.usageNotice, text) : null}
+      {showStop ? renderStopReasonCard(message.completionReason, text) : null}
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import { useRef, useState, type ReactNode } from 'react';
 import type { MaybePromise } from '../../types/shared';
 import type { WorkspaceProjectKnowledgeCreateInput } from '../../types/workspace/inputs';
+import { useAssistantUiText } from '../localizationContext';
 import { runAsyncAction } from '../primitives/interaction';
 import {
   captureDisplayScreenshot,
@@ -32,6 +33,7 @@ export function ProjectKnowledgeCaptureController({
   onProjectKnowledgeCreate: (projectId: string, input: WorkspaceProjectKnowledgeCreateInput) => MaybePromise<void>;
   projectId: string;
 }) {
+  const text = useAssistantUiText();
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [screenshotState, setScreenshotState] = useState<ProjectDetailScreenshotState>({ status: 'idle' });
 
@@ -49,14 +51,14 @@ export function ProjectKnowledgeCaptureController({
   const takeProjectScreenshot = async () => {
     if (!canEditProjectKnowledge) return;
     onBeforeCapture();
-    setScreenshotState({ status: 'capturing', message: 'Select a screen or window to capture' });
+    setScreenshotState({ status: 'capturing', message: text.translate('workspace.projects.knowledge.capturePrompt', 'Select a screen or window to capture') });
 
     try {
       const file = await captureDisplayScreenshot();
       await createFileKnowledge(file);
-      setScreenshotState({ status: 'saved', message: `${file.name} added to project files` });
+      setScreenshotState({ status: 'saved', message: text.translate('workspace.projects.knowledge.screenshotSaved', `${file.name} added to project files`, { name: file.name }) });
     } catch (error) {
-      setScreenshotState({ status: 'error', message: screenshotCaptureErrorMessage(error) });
+      setScreenshotState({ status: 'error', message: text.translate('workspace.projects.knowledge.screenshotFailed', screenshotCaptureErrorMessage(error)) });
     }
   };
 
@@ -65,7 +67,7 @@ export function ProjectKnowledgeCaptureController({
       {children({ chooseProjectFiles, screenshotState, takeProjectScreenshot })}
       <input
         ref={fileInputRef}
-        aria-label="Project knowledge file"
+        aria-label={text.translate('workspace.projects.knowledge.fileInput', 'Project knowledge file')}
         hidden
         type="file"
         onChange={(event) => {

@@ -1,5 +1,6 @@
 import { MessageCircle } from 'lucide-react';
 import type { WorkspaceListItem } from '../../types/workspace/domain/index';
+import { useAssistantUiText } from '../localizationContext';
 
 export type ProjectChatPanelProps = {
   conversations: WorkspaceListItem[];
@@ -7,8 +8,10 @@ export type ProjectChatPanelProps = {
 };
 
 export function ProjectChatPanel({ conversations, onConversationSelect }: ProjectChatPanelProps) {
+  const text = useAssistantUiText();
+
   return (
-    <section className="aui-project-chat-panel" aria-label="Project chats">
+    <section className="aui-project-chat-panel" aria-label={text.translate('workspace.projects.chats.label', 'Project chats')}>
       {conversations.length ? (
         <div className="aui-project-chat-list">
           {conversations.map((conversation) => (
@@ -25,7 +28,7 @@ export function ProjectChatPanel({ conversations, onConversationSelect }: Projec
         </div>
       ) : (
         <div className="aui-project-empty-state">
-          <h3>Start a chat to keep conversations organized and re-use project knowledge.</h3>
+          <h3>{text.translate('workspace.projects.chats.empty', 'Start a chat to keep conversations organized and re-use project knowledge.')}</h3>
         </div>
       )}
     </section>

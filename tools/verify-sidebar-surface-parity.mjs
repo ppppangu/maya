@@ -1305,8 +1305,8 @@ function checkSidebarImplementation(assistantWorkspace, workspacePage, styles, p
     'implementation.searchDialog.officialCombobox',
     true,
     assistantWorkspace.includes('function SidebarSearchDialog') &&
-      assistantWorkspace.includes('aria-label="Search chats and projects"') &&
-      assistantWorkspace.includes('placeholder="Search chats and projects"') &&
+      assistantWorkspace.includes('aria-label={text.workspace.sidebarSearchLabel}') &&
+      assistantWorkspace.includes('placeholder={text.workspace.sidebarSearchLabel}') &&
       assistantWorkspace.includes('role="combobox"') &&
       assistantWorkspace.includes('role="listbox"'),
   );
@@ -1379,7 +1379,8 @@ function checkSidebarImplementation(assistantWorkspace, workspacePage, styles, p
     true,
     workspacePage.includes('const projectNameById = projectNameMap([...sidebarProjects, ...projects, ...archivedProjects]);') &&
       workspacePage.includes('projectName: conversation.projectId ? projectNameById.get(conversation.projectId) : undefined') &&
-      assistantWorkspace.includes("item.projectName?.trim() || 'No project'"),
+      assistantWorkspace.includes("return { id: 'project:none', label: text.workspace.groupNoProject };") &&
+      assistantWorkspace.includes("id: item.projectId ? `project:${item.projectId}` : `project-name:${projectName}`"),
   );
   compareEquals(
     'implementation.mobile.drawerLayersUseTokens',

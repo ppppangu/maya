@@ -18,6 +18,7 @@ import type {
   TranscriptMessage,
 } from '../../types/components/transcript';
 import type { MaybePromise } from '../../types/shared';
+import type { AssistantUiText } from '../../localization';
 import { runAsyncAction } from '../primitives/interaction';
 import { activityLifecycleLabel, activityMeta } from './protocolActivityMetadata';
 
@@ -32,11 +33,12 @@ export function renderActivityCard(
   message: TranscriptMessage,
   activity: TranscriptActivity,
   index: number,
+  text: AssistantUiText,
   onActivityAction?: TranscriptActivityActionHandler,
 ) {
   const Icon = activityIcon(activity);
   const actions = activity.actions ?? [];
-  const lifecycleLabel = activityLifecycleLabel(activity.lifecycle);
+  const lifecycleLabel = activityLifecycleLabel(activity.lifecycle, text);
 
   return (
     <article
@@ -52,7 +54,7 @@ export function renderActivityCard(
       </span>
       <span>
         <strong>{activity.title}</strong>
-        <small>{activityMeta(activity)}</small>
+        <small>{activityMeta(activity, text)}</small>
       </span>
       {actions.length ? (
         <div>

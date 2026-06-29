@@ -1,7 +1,10 @@
 import type { ReactNode } from 'react';
 import type { WorkspaceListItem } from '../../types/workspace/domain/index';
+import { useAssistantUiText } from '../localizationContext';
 
 export function ArtifactRenderedPreview({ item, title, content }: { item: WorkspaceListItem; title: string; content: string }) {
+  const text = useAssistantUiText();
+
   if (item.kind === 'code') {
     return (
       <div className="aui-artifact-render aui-artifact-render-code" role="tabpanel">
@@ -34,12 +37,12 @@ export function ArtifactRenderedPreview({ item, title, content }: { item: Worksp
 
   return (
     <div className="aui-artifact-render aui-artifact-render-document" role="tabpanel">
-      {renderDocumentBlocks(content)}
+      {renderDocumentBlocks(content, text.translate('workspace.artifacts.preview.empty', 'Empty artifact'))}
     </div>
   );
 }
 
-function renderDocumentBlocks(content: string) {
+function renderDocumentBlocks(content: string, emptyLabel: string) {
   const lines = content.split('\n');
   const blocks: ReactNode[] = [];
   let listItems: string[] = [];
@@ -79,5 +82,5 @@ function renderDocumentBlocks(content: string) {
   });
 
   flushList();
-  return blocks.length ? blocks : <p>Empty artifact</p>;
+  return blocks.length ? blocks : <p>{emptyLabel}</p>;
 }

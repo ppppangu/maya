@@ -1,5 +1,6 @@
 import { memo, useEffect, useMemo, useRef, useState } from 'react';
 import type { TranscriptProps } from '../../types/components/transcript';
+import { AssistantUiTextProvider, useResolvedAssistantUiText } from '../localizationContext';
 import { TranscriptHistoryControl } from './TranscriptHistoryControl';
 import { TranscriptMessageLog } from './TranscriptMessageLog';
 import { TranscriptScrollBottomButton } from './TranscriptScrollBottomButton';
@@ -7,8 +8,9 @@ import { boundedVisibleMessageCount, transcriptVisibleMessages } from './transcr
 
 export const Transcript = memo(function Transcript({
   artifacts = [],
-  emptyLabel = 'No messages yet. Start a conversation or load a transcript to review assistant activity.',
+  emptyLabel,
   initialVisibleMessageCount = 48,
+  localization,
   messageWindowing = true,
   messages,
   readOnly = false,
@@ -25,6 +27,7 @@ export const Transcript = memo(function Transcript({
   onMessageVersionChange,
   onActivityAction,
 }: TranscriptProps) {
+  const text = useResolvedAssistantUiText(localization);
   const [visibleMessageCount, setVisibleMessageCount] = useState(() =>
     boundedVisibleMessageCount(messages.length, initialVisibleMessageCount),
   );
@@ -75,8 +78,9 @@ export const Transcript = memo(function Transcript({
   }, [initialVisibleMessageCount, messages.length]);
 
   return (
+    <AssistantUiTextProvider text={text}>
     <>
-      <div className="aui-message-transcript" ref={transcriptRef}>
+      <div className="aui-message-transcript" dir={text.dir} lang={text.locale} ref={transcriptRef}>
         {messages.length ? (
           <>
             {hiddenMessageCount ? (
@@ -103,10 +107,11 @@ export const Transcript = memo(function Transcript({
             />
           </>
         ) : (
-          <p className="aui-message-empty">{emptyLabel}</p>
+          <p className="aui-message-empty">{emptyLabel ?? text.transcript.emptyLabel}</p>
         )}
       </div>
       {!readOnly ? <TranscriptScrollBottomButton transcriptRef={transcriptRef} /> : null}
     </>
+    </AssistantUiTextProvider>
   );
 });

@@ -5,6 +5,7 @@ import type { MaybePromise } from '../../types/shared';
 import type { WorkspaceModel, WorkspaceProjectDirectorySection, WorkspaceSettingsSummary } from '../../types/workspace/domain/index';
 import type { AssistantWorkspaceViewModel } from './workspaceViewModel';
 import { SharedClaudeComposer } from '../chat/SharedClaudeComposer';
+import { useAssistantUiText } from '../localizationContext';
 import { runAsyncAction } from '../primitives/interaction';
 import { ModelMenu, modelLabel } from './ModelMenu';
 import { ProjectAddContextMenu } from './ProjectAddContextMenu';
@@ -62,17 +63,18 @@ export function ProjectDetailComposer({
   onSettingsPatch,
   onVoiceSettingsToggle,
 }: ProjectDetailComposerProps) {
+  const text = useAssistantUiText();
   const addMenuTriggerRef = useRef<HTMLButtonElement | null>(null);
   const modelMenuTriggerRef = useRef<HTMLButtonElement | null>(null);
   const voiceSettingsTriggerRef = useRef<HTMLButtonElement | null>(null);
 
   return (
     <SharedClaudeComposer
-      ariaLabel="Project prompt"
+      ariaLabel={text.workspace.projectPromptLabel}
       disabled={projectArchived}
       footer={
         <>
-          <button ref={addMenuTriggerRef} type="button" aria-label="Add files" aria-controls="aui-project-add-context-menu" aria-expanded={addMenuOpen} aria-haspopup="menu" disabled={!canEditProjectKnowledge} onClick={onAddMenuToggle}>
+          <button ref={addMenuTriggerRef} type="button" aria-label={text.workspace.addFiles} aria-controls="aui-project-add-context-menu" aria-expanded={addMenuOpen} aria-haspopup="menu" disabled={!canEditProjectKnowledge} onClick={onAddMenuToggle}>
             <Plus size={20} />
           </button>
           {addMenuOpen ? (
@@ -101,13 +103,13 @@ export function ProjectDetailComposer({
               ref={modelMenuTriggerRef}
               className="aui-project-model-pill"
               type="button"
-              aria-label={`Model: ${modelLabel(settings.selectedModel, models)} ${settings.effort === 'max' ? 'Max' : 'Default'}`}
+              aria-label={text.workspace.modelSelector(modelLabel(settings.selectedModel, models), settings.effort === 'max' ? text.workspace.effortMax : text.workspace.effortDefault)}
               aria-controls="aui-model-menu"
               aria-expanded={activeMenu === 'model'}
               aria-haspopup="menu"
               onClick={onModelMenuToggle}
             >
-              {modelLabel(settings.selectedModel, models)} {settings.effort === 'max' ? 'Max' : 'Default'}
+              {modelLabel(settings.selectedModel, models)} {settings.effort === 'max' ? text.workspace.effortMax : text.workspace.effortDefault}
               <ChevronDown size={14} />
             </button>
             {activeMenu === 'model' ? (
@@ -121,17 +123,17 @@ export function ProjectDetailComposer({
             ) : null}
           </div>
           <div className="aui-project-voice-anchor">
-            <button ref={voiceSettingsTriggerRef} type="button" aria-label="Settings" aria-controls="aui-project-voice-menu" aria-expanded={voiceSettingsOpen} aria-haspopup="menu" onClick={onVoiceSettingsToggle}>
+            <button ref={voiceSettingsTriggerRef} type="button" aria-label={text.workspace.settings} aria-controls="aui-project-voice-menu" aria-expanded={voiceSettingsOpen} aria-haspopup="menu" onClick={onVoiceSettingsToggle}>
               <SlidersHorizontal size={18} />
             </button>
             {voiceSettingsOpen ? <ProjectVoiceSettingsMenu onClose={onVoiceSettingsToggle} restoreFocusRef={voiceSettingsTriggerRef} /> : null}
           </div>
-          <button className="aui-send-button" type="button" aria-label="Send" disabled={!canSend} onClick={() => runAsyncAction(onSendMessage)}>
+          <button className="aui-send-button" type="button" aria-label={text.workspace.sendMessage} disabled={!canSend} onClick={() => runAsyncAction(onSendMessage)}>
             <Send size={18} />
           </button>
         </>
       }
-      placeholder="How can I help you today?"
+      placeholder={text.workspace.projectComposerPlaceholder}
       statusSlot={
         screenshotState.status !== 'idle' ? (
           <div
@@ -145,6 +147,7 @@ export function ProjectDetailComposer({
         ) : null
       }
       submitMode="enter"
+      textareaLabel={text.composer.textareaLabel}
       value={composerValue}
       variant="project"
       onChange={onComposerChange}

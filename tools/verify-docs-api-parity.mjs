@@ -21,15 +21,57 @@ check('docs.single-source-path', docs.includes('`.docs/packages/assistant-ui.md`
   expected: 'Documentation source section points at .docs/packages/assistant-ui.md',
 });
 
+const apiChangeScope = sectionForHeading(docs, '## API Change Scope');
+for (const expected of [
+  'The public package API includes export specifiers',
+  'exported symbols and types',
+  'CSS asset entries',
+  'public `--aui-*` variables',
+  'documented component states',
+  'grouped workspace controllers',
+  'public data attributes',
+  'token manifest entries',
+  'Private source paths',
+  'Storybook fixtures',
+  'host adapters',
+  'generated reports',
+  '`.tmp` artifacts',
+  'snapshots bundled `.d.ts` files and classifies declaration changes',
+  'Byte-only declaration changes',
+  'Adding optional view-model fields',
+  'exported symbols, subentries, or union literals is `minor`',
+  'adding required fields, removing exports, narrowing unions, or changing existing member signatures is `major`',
+  'highest reported level',
+]) {
+  check(`docs.api-change-scope.${slug(expected)}`, apiChangeScope.includes(expected), { expected });
+}
+
+const groupedControllers = sectionForHeading(docs, '## Grouped Controllers');
+for (const expected of [
+  'Shell status semantics are explicit',
+  '`workspaceStatus` accepts `WorkspaceShellStatus`',
+  '`WorkspaceShellStatusLevel` values `loading`, `refreshing`, `degraded`, and `unavailable`',
+  '`workspaceError` maps to `degraded` when no status is supplied',
+  '`isWorkspaceLoading` maps to `loading` only when neither status nor error is supplied',
+  'uses `role="alert"` and assertive live-region behavior only for `unavailable`',
+  'the other levels use polite status announcements',
+  '`onWorkspaceRetry` receives the current `WorkspaceShellStatus`',
+]) {
+  check(`docs.grouped-controllers.status-semantics.${slug(expected)}`, groupedControllers.includes(expected), { expected });
+}
+
 for (const heading of [
   '# Assistant UI Package',
   '## Install',
   '## Peer Dependencies',
   '## CSS And Global Opt-In',
   '## Subentry Import Matrix',
+  '## API Change Scope',
+  '## Production Readiness / Adoption Playbook',
   '## Storybook Product Documentation',
   '## Component Lifecycle',
   '## Grouped Controllers',
+  '## Localization And Direction',
   '## Tokens And Theme',
   '## SSR, Vite, And Next',
   '## A11y Contract',
@@ -256,11 +298,7 @@ function uncodeSpan(value) {
 }
 
 function parseMarkdownTable(content, heading) {
-  const headingIndex = content.indexOf(heading);
-  if (headingIndex === -1) return [];
-  const rest = content.slice(headingIndex + heading.length);
-  const nextHeadingIndex = rest.search(/\n##\s+/);
-  const section = nextHeadingIndex === -1 ? rest : rest.slice(0, nextHeadingIndex);
+  const section = sectionForHeading(content, heading);
   const tableLines = section
     .split(/\r?\n/)
     .map((line) => line.trim())
@@ -270,6 +308,14 @@ function parseMarkdownTable(content, heading) {
     .slice(2)
     .filter((line) => !/^\|\s*:?-{3,}:?\s*(?:\|\s*:?-{3,}:?\s*)+\|$/.test(line))
     .map((line) => line.slice(1, -1).split('|').map(normalizeMarkdownCell));
+}
+
+function sectionForHeading(content, heading) {
+  const headingIndex = content.indexOf(heading);
+  if (headingIndex === -1) return '';
+  const rest = content.slice(headingIndex + heading.length);
+  const nextHeadingIndex = rest.search(/\n##\s+/);
+  return nextHeadingIndex === -1 ? rest : rest.slice(0, nextHeadingIndex);
 }
 
 function normalizeMarkdownCell(value) {

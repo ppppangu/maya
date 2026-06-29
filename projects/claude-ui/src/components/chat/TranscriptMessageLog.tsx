@@ -1,4 +1,5 @@
 import type { TranscriptArtifact, TranscriptMessage, TranscriptProps } from '../../types/components/transcript';
+import { useAssistantUiText } from '../localizationContext';
 import { MessageRow } from '../message/MessageRow';
 
 const emptyTranscriptArtifacts: TranscriptArtifact[] = [];
@@ -37,11 +38,13 @@ export function TranscriptMessageLog({
   userRetryVisible: boolean;
   visibleMessages: TranscriptMessage[];
 }) {
+  const text = useAssistantUiText();
+
   return (
     <div
       className="aui-message-log"
       role="log"
-      aria-label="Conversation"
+      aria-label={text.transcript.logLabel}
       aria-relevant="additions"
       aria-busy={hasStreamingMessages && !hasActionableActivity ? true : undefined}
     >

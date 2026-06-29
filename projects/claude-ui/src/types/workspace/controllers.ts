@@ -1,5 +1,6 @@
 import type { WorkspaceCustomizeView, WorkspaceRoute } from '../routes';
 import type { MaybePromise, Nullable } from '../shared';
+import type { AssistantUiLocalization } from '../localization';
 import type {
   WorkspaceAccountSession,
   WorkspaceActivity,
@@ -41,16 +42,27 @@ import type {
   WorkspaceSkillCreateInput,
 } from './inputs';
 
+export type WorkspaceShellStatusLevel = 'loading' | 'refreshing' | 'degraded' | 'unavailable';
+
+export interface WorkspaceShellStatus {
+  level: WorkspaceShellStatusLevel;
+  title?: string;
+  description?: string;
+}
+
 export interface AssistantWorkspaceShellController {
   route: WorkspaceRoute;
   sidebarOpen: boolean;
   capabilities: WorkspaceCapabilities;
   isWorkspaceLoading: boolean;
+  localization?: AssistantUiLocalization;
+  workspaceStatus?: WorkspaceShellStatus;
   workspaceError?: string;
   searchQuery: string;
   selectedRouteItemIds: string[];
   onRouteChange: (route: WorkspaceRoute, pathOverride?: string) => void;
   onSidebarOpenChange: (open: boolean) => void;
+  onWorkspaceRetry?: (status: WorkspaceShellStatus) => MaybePromise<void>;
   onSearchChange: (value: string) => void;
   onRouteItemSelectionChange: (itemId: string, selected: boolean) => void;
   onRouteSelectionSelectAll: (itemIds: string[]) => void;

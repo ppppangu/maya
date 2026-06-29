@@ -1,12 +1,14 @@
 import { Sparkles } from 'lucide-react';
 import { memo, useMemo } from 'react';
+import { useAssistantUiText } from '../localizationContext';
 
 export const MessageMermaidFallbackPreview = memo(function MessageMermaidFallbackPreview({ code }: { code: string }) {
+  const text = useAssistantUiText();
   const diagram = useMemo(() => parseMermaidFallbackDiagram(code), [code]);
   const height = useMemo(() => Math.max(118, 40 + diagram.nodes.length * 54), [diagram.nodes.length]);
 
   return (
-    <svg className="aui-mermaid-svg" role="img" aria-label="Mermaid fallback diagram preview" viewBox={`0 0 560 ${height}`} preserveAspectRatio="xMinYMin meet">
+    <svg className="aui-mermaid-svg" role="img" aria-label={text.message.diagramFallbackPreviewLabel} viewBox={`0 0 560 ${height}`} preserveAspectRatio="xMinYMin meet">
       <defs>
         <marker id="aui-mermaid-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
           <path d="M 0 0 L 10 5 L 0 10 z" />
@@ -43,7 +45,7 @@ export const MessageMermaidFallbackPreview = memo(function MessageMermaidFallbac
       {!diagram.edges.length ? (
         <g className="aui-mermaid-empty">
           <Sparkles size={15} />
-          <text x="66" y={height - 22}>Mermaid preview</text>
+          <text x="66" y={height - 22}>{text.message.diagramPreviewEmptyLabel}</text>
         </g>
       ) : null}
     </svg>

@@ -7003,7 +7003,7 @@ async function captureProjectListVisualMetrics(cdp, sessionId) {
         const controls = Array.from(document.querySelectorAll('.aui-side-actions .aui-side-icon'));
         const links = Array.from(document.querySelectorAll('.aui-side-list .aui-side-link'));
         const productLinks = Array.from(document.querySelectorAll('.aui-side-section .aui-side-link'));
-        const groupButton = document.querySelector('.aui-side-recent-header button[aria-label="Group by"]');
+        const groupButton = document.querySelector('.aui-side-recent-header [data-sidebar-action="group-by"]');
         return {
           workspaceOpen: document.querySelector('.aui-workspace')?.classList.contains('is-sidebar-open') ?? false,
           nav: snapshot(document.querySelector('.aui-side-nav')),
@@ -7156,7 +7156,7 @@ async function captureProjectListVisualMetrics(cdp, sessionId) {
       await waitFor(() => {
         const actionIcons = Array.from(document.querySelectorAll('.aui-side-actions .aui-sidebar-route-icon'));
         const primaryIcons = Array.from(document.querySelectorAll('.aui-side-list .aui-sidebar-route-icon'));
-        const groupIcon = document.querySelector('.aui-side-recent-header button[aria-label="Group by"] .aui-sidebar-route-icon');
+        const groupIcon = document.querySelector('.aui-side-recent-header [data-sidebar-action="group-by"] .aui-sidebar-route-icon');
         const requiredIcons = [...actionIcons, ...primaryIcons];
         return (
           actionIcons.length === 2 &&
@@ -7166,18 +7166,18 @@ async function captureProjectListVisualMetrics(cdp, sessionId) {
         );
       }, 'sidebar top anthropicons');
       base.sidebarTop = sidebarTopSnapshot();
-      const sidebarSearchButton = document.querySelector('.aui-side-actions button[aria-label="Search"]');
+      const sidebarSearchButton = document.querySelector('.aui-side-actions [data-sidebar-action="search"]');
       const sidebarSearchOpenClick = clickHitPoint(sidebarSearchButton, 'desktop sidebar Search', { ariaLabel: 'Search' });
       const sidebarSearchDialog = await waitFor(
         () => document.querySelector('.aui-sidebar-search-dialog[role="dialog"]'),
         'sidebar search dialog',
       );
       const sidebarSearchInput = await waitFor(
-        () => document.querySelector('.aui-sidebar-search-dialog textarea[aria-label="Search chats and projects"][role="combobox"]'),
+        () => document.querySelector('.aui-sidebar-search-dialog textarea[role="combobox"]'),
         'sidebar search combobox',
       );
       await waitFor(() => document.activeElement === sidebarSearchInput, 'sidebar search focus');
-      const sidebarSearchListbox = document.querySelector('.aui-sidebar-search-results[role="listbox"][aria-label="Search results"]');
+      const sidebarSearchListbox = document.querySelector('.aui-sidebar-search-results[role="listbox"]');
       const sidebarSearchResults = Array.from(document.querySelectorAll('.aui-sidebar-search-result[role="option"]'));
       base.sidebarSearchDialog = {
         openClick: sidebarSearchOpenClick,

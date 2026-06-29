@@ -22,10 +22,10 @@ import type {
   WorkspaceProjectKnowledge,
   WorkspaceProjectSyncSource,
 } from '../../types/workspace/domain/index';
+import { useAssistantUiText } from '../localizationContext';
 import { initialsForName } from '../settings/labels';
-import { formatBytes } from './formatters';
-import { projectAccessAccountName, projectAccessRoleLabel } from './ProjectAccessDialog';
-import { projectSyncSourceMeta, projectSyncSourceTitle } from './projectKnowledge';
+import { localizedProjectAccessRoleLabel, projectAccessAccountName } from './ProjectAccessDialog';
+import { localizedProjectSyncSourceMeta, projectSyncSourceTitle } from './projectKnowledge';
 import { runAsyncAction } from '../primitives/interaction';
 import type { ProjectSyncSourceType } from './viewMetadata';
 
@@ -58,37 +58,40 @@ export function ProjectDetailSidePanel({
   onManageAccess,
   onProjectKnowledgeDelete,
 }: ProjectDetailSidePanelProps) {
+  const text = useAssistantUiText();
+  const t = (key: string, fallback: string) => text.translate(`workspace.projects.detail.${key}`, fallback);
+
   return (
-    <aside className="aui-project-side-panel" aria-label="Project context">
-      <section className="aui-project-side-section" aria-label="Instructions">
+    <aside className="aui-project-side-panel" aria-label={text.workspace.projectContext}>
+      <section className="aui-project-side-section" data-project-side-section="instructions" aria-label={t('instructions.label', 'Instructions')}>
         <header>
-          <h3>Instructions</h3>
-          <button type="button" aria-label="Edit instructions" disabled={!canEditProjectSettings} onClick={onEditInstructions}>
+          <h3>{t('instructions.heading', 'Instructions')}</h3>
+          <button type="button" aria-label={t('instructions.edit', 'Edit instructions')} disabled={!canEditProjectSettings} onClick={onEditInstructions}>
             <Plus size={18} />
           </button>
         </header>
         <p>{instructionText}</p>
       </section>
 
-      <section className="aui-project-side-section" aria-label="Files">
+      <section className="aui-project-side-section" data-project-side-section="files" aria-label={t('files.label', 'Files')}>
         <header>
-          <h3>Files</h3>
-          <button type="button" aria-label="Add files" disabled={!canEditProjectKnowledge} onClick={onChooseProjectFiles}>
+          <h3>{t('files.heading', 'Files')}</h3>
+          <button type="button" aria-label={text.workspace.addFiles} disabled={!canEditProjectKnowledge} onClick={onChooseProjectFiles}>
             <Plus size={18} />
           </button>
         </header>
         {projectKnowledgeItems.length ? (
-          <div className="aui-project-knowledge-list" aria-label="Project files">
+          <div className="aui-project-knowledge-list" aria-label={t('files.projectFiles', 'Project files')}>
             {projectKnowledgeItems.slice(0, 6).map((item) => (
               <article key={item.id}>
                 {item.sourceType === 'text' ? <FileText size={15} /> : item.sourceType === 'connector' ? <Link2 size={15} /> : <Paperclip size={15} />}
                 <span>
                   <strong>{item.title}</strong>
-                  <small>{item.preview ?? `${formatBytes(item.size)} saved`}</small>
+                  <small>{item.preview ?? text.workspace.projectFileSavedSize(text.formatBytes(item.size))}</small>
                 </span>
                 <button
                   type="button"
-                  aria-label={`Remove ${item.title}`}
+                  aria-label={text.workspace.removeAttachment(item.title)}
                   disabled={!canEditProjectKnowledge}
                   onClick={() => {
                     if (canEditProjectKnowledge) runAsyncAction(() => onProjectKnowledgeDelete(item.id));
@@ -100,17 +103,17 @@ export function ProjectDetailSidePanel({
             ))}
           </div>
         ) : (
-          <p className="aui-project-side-empty">Add PDFs, documents, or other text to reference in this project.</p>
+          <p className="aui-project-side-empty">{t('files.empty', 'Add PDFs, documents, or other text to reference in this project.')}</p>
         )}
       </section>
 
       {projectSyncSourceItems.length ? (
-        <section className="aui-project-side-section" aria-label="Sources">
+        <section className="aui-project-side-section" data-project-side-section="sources" aria-label={t('sources.label', 'Sources')}>
           <header>
-            <h3>Sources</h3>
+            <h3>{t('sources.heading', 'Sources')}</h3>
             <span>{projectSyncSourceItems.length}</span>
           </header>
-          <div className="aui-project-sync-list" aria-label="Project sync sources">
+          <div className="aui-project-sync-list" aria-label={t('sources.syncSources', 'Project sync sources')}>
             {projectSyncSourceItems.slice(0, 6).map((source) => {
               const SourceIcon = projectSyncSourceIconFor(source.type);
               return (
@@ -118,7 +121,7 @@ export function ProjectDetailSidePanel({
                   <SourceIcon size={15} aria-hidden="true" />
                   <span>
                     <strong>{projectSyncSourceTitle(source)}</strong>
-                    <small>{projectSyncSourceMeta(source)}</small>
+                    <small>{localizedProjectSyncSourceMeta(source, text)}</small>
                   </span>
                 </article>
               );
@@ -127,15 +130,15 @@ export function ProjectDetailSidePanel({
         </section>
       ) : null}
       {showProjectAccessSection ? (
-        <section className="aui-project-side-section" aria-label="Access">
+        <section className="aui-project-side-section" data-project-side-section="access" aria-label={t('access.label', 'Access')}>
           <header>
-            <h3>Access</h3>
-            <button type="button" aria-label="Manage access" onClick={onManageAccess}>
+            <h3>{t('access.heading', 'Access')}</h3>
+            <button type="button" aria-label={t('access.manage', 'Manage access')} onClick={onManageAccess}>
               <Plus size={18} />
             </button>
           </header>
           {projectAccessMemberCount ? (
-            <div className="aui-project-access-list" aria-label="Project members">
+            <div className="aui-project-access-list" aria-label={t('access.members', 'Project members')}>
               {projectAccessAccounts.slice(0, 4).map((entry) => (
                 <article key={entry.account.id}>
                   <span className="aui-project-access-avatar" aria-hidden="true">
@@ -143,13 +146,13 @@ export function ProjectDetailSidePanel({
                   </span>
                   <span>
                     <strong>{projectAccessAccountName(entry)}</strong>
-                    <small>{projectAccessRoleLabel(entry.role)}</small>
+                    <small>{localizedProjectAccessRoleLabel(entry.role, text)}</small>
                   </span>
                 </article>
               ))}
             </div>
           ) : (
-            <p className="aui-project-side-empty">Only people added to this project appear here.</p>
+            <p className="aui-project-side-empty">{t('access.empty', 'Only people added to this project appear here.')}</p>
           )}
         </section>
       ) : null}

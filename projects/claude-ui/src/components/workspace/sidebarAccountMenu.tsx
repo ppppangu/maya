@@ -11,6 +11,7 @@ import type {
 import { workspaceHrefForCustomizeView, type WorkspaceRoute } from '../../workspaceRoutes';
 import { avatarColorStyle } from '../settings/avatarStyle';
 import { initialsForName, settingsPlanHeading } from '../settings/labels';
+import { useAssistantUiText } from '../localizationContext';
 import { KeyboardMenu } from '../primitives/KeyboardMenu';
 import { defaultAccountEmail } from './viewMetadata';
 
@@ -18,29 +19,29 @@ type SidebarAccountMenuItem =
   | {
       id: string;
       kind: 'settings';
-      label: string;
+      fallbackLabel: string;
       section: WorkspaceSettingsSection;
       shortcut?: string;
     }
   | {
       id: string;
       kind: 'route';
-      label: string;
+      fallbackLabel: string;
       route: WorkspaceRoute;
       pathOverride?: string;
     }
   | {
       id: string;
       kind: 'external';
-      label: string;
+      fallbackLabel: string;
       href: string;
     }
   | {
       id: string;
       kind: 'action';
-      label: string;
+      fallbackLabel: string;
       action: WorkspaceSettingsActionId;
-      runningLabel?: string;
+      runningFallbackLabel?: string;
     };
 
 type SidebarAccountActionState =
@@ -50,13 +51,13 @@ type SidebarAccountActionState =
   | { status: 'error'; message: string };
 
 const sidebarAccountMenuItems: SidebarAccountMenuItem[] = [
-  { id: 'settings', kind: 'settings', label: 'Settings', section: 'general', shortcut: 'Ctrl \u21E7 ,' },
-  { id: 'language', kind: 'settings', label: 'Language', section: 'general' },
-  { id: 'help', kind: 'external', label: 'Get help', href: 'https://support.anthropic.com/' },
-  { id: 'plans', kind: 'settings', label: 'View all plans', section: 'billing' },
-  { id: 'apps', kind: 'route', label: 'Get apps and extensions', route: 'customize', pathOverride: workspaceHrefForCustomizeView('connectors') },
-  { id: 'learn-more', kind: 'external', label: 'Learn more', href: 'https://www.anthropic.com/claude' },
-  { id: 'logout', kind: 'action', label: 'Log out', action: 'logout-all-devices', runningLabel: 'Working...' },
+  { id: 'settings', kind: 'settings', fallbackLabel: 'Settings', section: 'general', shortcut: 'Ctrl \u21E7 ,' },
+  { id: 'language', kind: 'settings', fallbackLabel: 'Language', section: 'general' },
+  { id: 'help', kind: 'external', fallbackLabel: 'Get help', href: 'https://support.anthropic.com/' },
+  { id: 'plans', kind: 'settings', fallbackLabel: 'View all plans', section: 'billing' },
+  { id: 'apps', kind: 'route', fallbackLabel: 'Get apps and extensions', route: 'customize', pathOverride: workspaceHrefForCustomizeView('connectors') },
+  { id: 'learn-more', kind: 'external', fallbackLabel: 'Learn more', href: 'https://www.anthropic.com/claude' },
+  { id: 'logout', kind: 'action', fallbackLabel: 'Log out', action: 'logout-all-devices', runningFallbackLabel: 'Working...' },
 ];
 
 export function SidebarAccountMenu({
@@ -76,10 +77,11 @@ export function SidebarAccountMenu({
   onSettingsAction: (action: WorkspaceSettingsActionId) => MaybePromise<WorkspaceSettingsActionReceipt>;
   onSettingsModalChange: (open: boolean, section?: WorkspaceSettingsSection) => void;
 }) {
+  const text = useAssistantUiText();
   const [accountActionState, setAccountActionState] = useState<SidebarAccountActionState>({ status: 'idle' });
   const accountName = settings.displayName || settings.fullName || 'Claude user';
   const accountEmail = settings.email || defaultAccountEmail;
-  const accountPlanLabel = settingsPlanHeading(settings.plan);
+  const accountPlanLabel = text.translate('workspace.accountMenu.plan', settingsPlanHeading(settings.plan));
   const avatarStyle = avatarColorStyle(settings.avatarColor, {
     useThemeColor: settings.highContrastDarkThemeEnabled && settings.theme !== 'light',
   });
@@ -89,7 +91,7 @@ export function SidebarAccountMenu({
     try {
       setAccountActionState({ status: 'complete', receipt: await onSettingsAction(action) });
     } catch (error) {
-      setAccountActionState({ status: 'error', message: error instanceof Error ? error.message : 'Account action failed.' });
+      setAccountActionState({ status: 'error', message: error instanceof Error ? error.message : text.translate('workspace.accountMenu.actionFailedDetail', 'Account action failed.') });
     }
   };
 
@@ -98,7 +100,7 @@ export function SidebarAccountMenu({
       <button
         className="aui-profile-button"
         type="button"
-        aria-label={`${accountName}, Settings`}
+        aria-label={text.translate('workspace.accountMenu.profileSettings', `${accountName}, Settings`, { accountName })}
         aria-expanded={open}
         onClick={() => onOpenChange(!open)}
       >
@@ -132,6 +134,7 @@ export function SidebarAccountMenu({
               onClose: () => onOpenChange(false),
               onRouteChange,
               onSettingsModalChange,
+              text,
             }),
           )}
           {accountActionState.status === 'complete' ? (
@@ -141,7 +144,7 @@ export function SidebarAccountMenu({
             </div>
           ) : accountActionState.status === 'error' ? (
             <div className="aui-account-menu-result is-error" role="alert">
-              <strong>Action failed</strong>
+              <strong>{text.settings.actionFailed}</strong>
               <span>{accountActionState.message}</span>
             </div>
           ) : null}
@@ -158,6 +161,7 @@ function renderSidebarAccountMenuItem({
   onClose,
   onRouteChange,
   onSettingsModalChange,
+  text,
 }: {
   item: SidebarAccountMenuItem;
   actionState: SidebarAccountActionState;
@@ -165,11 +169,14 @@ function renderSidebarAccountMenuItem({
   onClose: () => void;
   onRouteChange: (route: WorkspaceRoute, pathOverride?: string) => void;
   onSettingsModalChange: (open: boolean, section?: WorkspaceSettingsSection) => void;
+  text: ReturnType<typeof useAssistantUiText>;
 }) {
+  const label = text.translate(`workspace.accountMenu.${item.id}`, item.fallbackLabel);
+
   if (item.kind === 'external') {
     return (
       <a key={item.id} data-account-menu-item={item.id} href={item.href} role="menuitem" target="_blank" rel="noreferrer">
-        <span>{item.label}</span>
+        <span>{label}</span>
       </a>
     );
   }
@@ -186,7 +193,7 @@ function renderSidebarAccountMenuItem({
           onRouteChange(item.route, item.pathOverride);
         }}
       >
-        <span>{item.label}</span>
+        <span>{label}</span>
       </button>
     );
   }
@@ -202,8 +209,8 @@ function renderSidebarAccountMenuItem({
         disabled={running}
         onClick={() => void onAction(item.action)}
       >
-        <span>{item.label}</span>
-        {running && item.runningLabel ? <small>{item.runningLabel}</small> : null}
+        <span>{label}</span>
+        {running && item.runningFallbackLabel ? <small>{text.translate(`workspace.accountMenu.${item.id}.running`, item.runningFallbackLabel)}</small> : null}
       </button>
     );
   }
@@ -219,7 +226,7 @@ function renderSidebarAccountMenuItem({
         onSettingsModalChange(true, item.section);
       }}
     >
-      <span>{item.label}</span>
+      <span>{label}</span>
       {item.shortcut ? <small>{item.shortcut}</small> : null}
     </button>
   );

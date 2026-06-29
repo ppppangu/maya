@@ -10,9 +10,9 @@ export function uploadStatusText(upload: WorkspaceAttachmentUpload) {
   return upload.error ?? 'Upload failed';
 }
 
-export function firstUserMessageTitle(messages: WorkspaceMessage[]) {
+export function firstUserMessageTitle(messages: WorkspaceMessage[], fallback = 'New chat') {
   const content = messages.find((message) => message.role === 'user')?.content.trim();
-  if (!content) return 'New chat';
+  if (!content) return fallback;
   return content.length > 48 ? `${content.slice(0, 45)}...` : content;
 }
 

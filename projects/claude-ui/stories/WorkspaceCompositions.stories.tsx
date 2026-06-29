@@ -1,11 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { AssistantWorkspace, type WorkspaceListItem } from '@maya/assistant-ui/workspace';
+import { AssistantWorkspace, type AssistantUiLocalization, type WorkspaceListItem } from '@maya/assistant-ui/workspace';
 import {
   createWorkspaceProps,
   longRouteItems,
   baseMessages,
   messageStateMessages,
+  reliabilityDegradedWorkspaceStatus,
   settingsSummary,
+  storyAction,
+  workspaceStatusPrecedenceStatus,
   workspaceProjects,
 } from './storyData';
 
@@ -16,7 +19,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Workspace composition stories exercise grouped controllers across route, shell, project, settings, artifact, loading, error, long-list, contrast, and reduced-motion states.',
+          'Workspace composition stories exercise grouped controllers across route, shell, project, settings, artifact, loading, degraded, error, precedence, long-list, contrast, and reduced-motion states.',
       },
     },
     layout: 'fullscreen',
@@ -42,6 +45,41 @@ const longConversations: WorkspaceListItem[] = longRouteItems.map((item, index) 
   kind: 'conversation',
   updatedAt: '2026-06-26T08:00:00.000Z',
 }));
+
+const rtlLocalization: AssistantUiLocalization = {
+  assistantName: 'Maya',
+  dir: 'rtl',
+  locale: 'ar',
+  labels: {
+    composer: {
+      placeholder: 'اكتب رسالتك إلى Maya',
+      textareaLabel: 'مربع الرسالة',
+    },
+    message: {
+      actionsLabel: 'إجراءات الرسالة',
+      assistantMessageHeading: 'رد Maya',
+      copy: 'نسخ',
+    },
+    transcript: {
+      logLabel: 'المحادثة',
+      scrollToBottom: 'انتقل إلى الأسفل',
+    },
+    workspace: {
+      chatPromptLabel: 'رسالة المحادثة',
+      closeSidebar: 'إغلاق الشريط الجانبي',
+      openSidebar: 'فتح الشريط الجانبي',
+      search: 'بحث',
+      sidebarLabel: 'الشريط الجانبي',
+      statusDegraded: 'بيانات المساحة متأخرة.',
+      statusRetry: 'حاول مرة أخرى',
+    },
+  },
+  translate: (key, fallback) => {
+    if (key === 'workspace.allChats') return 'كل المحادثات';
+    if (key === 'workspace.recents') return 'الأخيرة';
+    return fallback;
+  },
+};
 
 export const NewChat: Story = {
   render: () => <AssistantWorkspace {...createWorkspaceProps()} />,
@@ -142,6 +180,36 @@ export const ErrorWorkspace: Story = {
   ),
 };
 
+export const ReliabilityDegradedWorkspace: Story = {
+  render: () => (
+    <AssistantWorkspace
+      {...createWorkspaceProps({
+        shell: {
+          onWorkspaceRetry: storyAction('workspace status retry'),
+          route: 'projects',
+          workspaceStatus: reliabilityDegradedWorkspaceStatus,
+        },
+      })}
+    />
+  ),
+};
+
+export const WorkspaceStatusPrecedence: Story = {
+  render: () => (
+    <AssistantWorkspace
+      {...createWorkspaceProps({
+        shell: {
+          isWorkspaceLoading: true,
+          onWorkspaceRetry: storyAction('workspace status precedence retry'),
+          route: 'projects',
+          workspaceError: 'Legacy workspace error should not render when workspaceStatus is provided.',
+          workspaceStatus: workspaceStatusPrecedenceStatus,
+        },
+      })}
+    />
+  ),
+};
+
 export const LongConversationList: Story = {
   render: () => (
     <AssistantWorkspace
@@ -168,6 +236,28 @@ export const MessageHeavyConversation: Story = {
         },
         shell: {
           route: 'chats',
+        },
+      })}
+    />
+  ),
+};
+
+export const LocalizedRtlWorkspace: Story = {
+  render: () => (
+    <AssistantWorkspace
+      {...createWorkspaceProps({
+        chat: {
+          activeConversationId: 'conversation-1',
+          messages: baseMessages,
+        },
+        shell: {
+          localization: rtlLocalization,
+          onWorkspaceRetry: storyAction('localized workspace status retry'),
+          route: 'chats',
+          sidebarOpen: true,
+          workspaceStatus: {
+            level: 'degraded',
+          },
         },
       })}
     />

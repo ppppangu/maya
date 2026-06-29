@@ -9,6 +9,7 @@ import {
   ProjectEditDialog,
   type WorkspaceProjectConfirmationAction,
 } from './ProjectDialogs';
+import { useAssistantUiText } from '../localizationContext';
 import { reportAsyncActionError, restoreModalFocus, runAsyncAction } from '../primitives/interaction';
 import { KeyboardMenu } from '../primitives/KeyboardMenu';
 import { useProgressiveListItems } from './progressiveList';
@@ -48,6 +49,8 @@ export function ProjectListSurface({
   onProjectSortChange,
   onSearchChange,
 }: ProjectListSurfaceProps) {
+  const text = useAssistantUiText();
+  const t = (key: string, fallback: string, values?: Record<string, string | number>) => text.translate(`workspace.projects.${key}`, fallback, values);
   const [sortMenuOpen, setSortMenuOpen] = useState(false);
   const [openProjectMenuId, setOpenProjectMenuId] = useState<string | null>(null);
   const [createModalOpen, setCreateModalOpen] = useState(false);
@@ -94,22 +97,22 @@ export function ProjectListSurface({
   };
 
   return (
-    <section className="aui-projects-surface" aria-label="Projects">
+    <section className="aui-projects-surface" aria-label={text.workspace.routeProjects}>
       <header className="aui-list-page-header">
         <div>
-          <h1>Projects</h1>
+          <h1>{text.workspace.routeProjects}</h1>
         </div>
         <div className="aui-projects-actions">
           <div className="aui-project-sort-anchor">
             <button
               ref={sortButtonRef}
               type="button"
-              aria-label="Sort projects"
+              aria-label={t('sort.label', 'Sort projects')}
               aria-expanded={sortMenuOpen}
               aria-haspopup="menu"
               onClick={() => setSortMenuOpen((open) => !open)}
             >
-              Sort by {projectSortMode}
+              {t('sort.by', `Sort by ${projectSortModeLabel(projectSortMode, text)}`, { mode: projectSortModeLabel(projectSortMode, text) })}
               <ChevronDown size={14} />
             </button>
             {sortMenuOpen ? (
@@ -125,7 +128,7 @@ export function ProjectListSurface({
                       setSortMenuOpen(false);
                     }}
                   >
-                    {option}
+                    {projectSortModeLabel(option, text)}
                   </button>
                 ))}
               </KeyboardMenu>
@@ -137,7 +140,7 @@ export function ProjectListSurface({
             type="button"
             onClick={(event) => openCreateModal(event.currentTarget)}
           >
-            New project
+            {text.workspace.newProject}
           </button>
         </div>
       </header>
@@ -145,28 +148,28 @@ export function ProjectListSurface({
         <label className="aui-project-search">
           <Search size={16} />
           <input
-            aria-label="Search projects"
+            aria-label={t('search.label', 'Search projects')}
             data-aui-shortcut="search"
             role="searchbox"
-            placeholder="Search projects..."
+            placeholder={t('search.placeholder', 'Search projects...')}
             type="search"
             value={searchQuery}
             onChange={(event) => onSearchChange(event.target.value)}
           />
           {searchQuery ? (
-            <button type="button" aria-label="Clear search" onClick={() => onSearchChange('')}>
+            <button type="button" aria-label={text.workspace.clearSearch} onClick={() => onSearchChange('')}>
               <X size={15} />
             </button>
           ) : null}
         </label>
         {searchHasNoMatches ? (
           <p className="aui-sr-only" role="status">
-            No projects match &quot;{trimmedSearchQuery}&quot;
+            {t('search.noMatchesStatus', `No projects match "${trimmedSearchQuery}"`, { query: trimmedSearchQuery })}
           </p>
         ) : null}
       </div>
 
-      <div className="aui-project-list" aria-label="Project list">
+      <div className="aui-project-list" aria-label={t('list.label', 'Project list')}>
         {projects.length ? (
           visibleProjects.map((project) => (
             <ProjectListRow
@@ -183,23 +186,23 @@ export function ProjectListSurface({
             />
           ))
         ) : searchHasNoMatches ? (
-          <div className="aui-project-empty is-search-empty">No projects matching &ldquo;{trimmedSearchQuery}&rdquo;</div>
+          <div className="aui-project-empty is-search-empty">{t('search.noMatches', `No projects matching "${trimmedSearchQuery}"`, { query: trimmedSearchQuery })}</div>
         ) : (
           <div className="aui-project-empty">
-            <p>No projects found.</p>
+            <p>{t('empty.noProjects', 'No projects found.')}</p>
             <button
               ref={emptyStateCreateButtonRef}
               type="button"
               onClick={(event) => openCreateModal(event.currentTarget)}
             >
-              New project
+              {text.workspace.newProject}
             </button>
           </div>
         )}
       </div>
       {hasMore ? (
         <button className="aui-list-show-more" type="button" onClick={showMore}>
-          Show {nextCount || hiddenCount} more
+          {text.workspace.showMoreItems(nextCount || hiddenCount)}
         </button>
       ) : null}
 
@@ -238,4 +241,9 @@ export function ProjectListSurface({
       ) : null}
     </section>
   );
+}
+
+function projectSortModeLabel(mode: WorkspaceProjectSortMode, text: ReturnType<typeof useAssistantUiText>) {
+  if (mode === 'Date created') return text.translate('workspace.projects.sort.dateCreated', 'Date created');
+  return text.translate('workspace.projects.sort.lastUpdated', 'Last updated');
 }

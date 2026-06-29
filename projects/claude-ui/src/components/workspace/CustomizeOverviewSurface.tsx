@@ -18,6 +18,7 @@ import type {
 import { ProjectCustomConnectorDialog } from '../directory/ProjectCustomConnectorDialog';
 import { ProjectDirectoryDialog } from '../directory/ProjectDirectoryDialog';
 import { connectorStatusLabel as statusLabel, skillStatusLabel } from '../settings/labels';
+import { useAssistantUiText } from '../localizationContext';
 import { runAsyncAction, useModalDialog } from '../primitives/interaction';
 import { handleCustomizeLinkClick } from './navigation';
 import { CustomizePersonalPluginsPanel } from './CustomizePersonalPluginsPanel';
@@ -52,26 +53,28 @@ export function CustomizeOverviewSurface({
   onPluginCreate: (input: WorkspacePluginCreateInput) => MaybePromise<WorkspacePlugin>;
   onPluginStatusChange: (pluginId: string, status: WorkspacePlugin['status']) => void | Promise<void>;
 }) {
+  const text = useAssistantUiText();
+  const t = (key: string, fallback: string) => text.translate(`workspace.customize.${key}`, fallback);
   const [directoryDialogOpen, setDirectoryDialogOpen] = useState(false);
   const openPluginsDirectory = () => setDirectoryDialogOpen(true);
 
   return (
-    <section className="aui-customize-workspace" aria-label="Customize">
-      <aside className="aui-customize-panel" aria-label="Customize">
+    <section className="aui-customize-workspace" aria-label={text.workspace.routeCustomize}>
+      <aside className="aui-customize-panel" aria-label={text.workspace.routeCustomize}>
         <header>
-          <button type="button" aria-label="Back" onClick={() => onRouteChange('new')}>
+          <button type="button" aria-label={t('back', 'Back')} onClick={() => onRouteChange('new')}>
             <ArrowLeft size={17} />
           </button>
-          <strong>Customize</strong>
+          <strong>{text.workspace.routeCustomize}</strong>
         </header>
-        <nav aria-label="Customize sections">
+        <nav aria-label={t('sections', 'Customize sections')}>
           <a
             aria-current={activeView === 'skills' ? 'page' : undefined}
             href={workspaceHrefForCustomizeView('skills')}
             onClick={(event) => handleCustomizeLinkClick(event, 'skills', onRouteChange)}
           >
             <Sparkles size={18} />
-            <span>Skills</span>
+            <span>{text.workspace.customizeSkills}</span>
           </a>
           <a
             aria-current={activeView === 'connectors' ? 'page' : undefined}
@@ -79,29 +82,29 @@ export function CustomizeOverviewSurface({
             onClick={(event) => handleCustomizeLinkClick(event, 'connectors', onRouteChange)}
           >
             <Link2 size={18} />
-            <span>Connectors</span>
+            <span>{text.workspace.customizeConnectors}</span>
           </a>
         </nav>
         <CustomizePersonalPluginsPanel onOpenPluginsDirectory={openPluginsDirectory} />
       </aside>
 
-      <main className="aui-customize-overview" aria-label="Customize overview">
+      <main className="aui-customize-overview" aria-label={t('overview', 'Customize overview')}>
         <button type="button" onClick={() => onRouteChange('customize', workspaceHrefForCustomizeView('connectors'))}>
           <span>
-            <strong>Connect your apps</strong>
-            <small>Let Claude read and write to the tools you already use.</small>
+            <strong>{t('connectApps.title', 'Connect your apps')}</strong>
+            <small>{t('connectApps.detail', 'Let Claude read and write to the tools you already use.')}</small>
           </span>
         </button>
         <button type="button" onClick={() => onRouteChange('customize', workspaceHrefForCustomizeView('skills'))}>
           <span>
-            <strong>Create new skills</strong>
-            <small>Teach Claude your processes, team norms, and expertise.</small>
+            <strong>{t('createSkills.title', 'Create new skills')}</strong>
+            <small>{t('createSkills.detail', 'Teach Claude your processes, team norms, and expertise.')}</small>
           </span>
         </button>
         <button type="button" onClick={openPluginsDirectory}>
           <span>
-            <strong>Browse plugins</strong>
-            <small>Add pre-built knowledge for your field.</small>
+            <strong>{t('browsePlugins.title', 'Browse plugins')}</strong>
+            <small>{t('browsePlugins.detail', 'Add pre-built knowledge for your field.')}</small>
           </span>
         </button>
       </main>

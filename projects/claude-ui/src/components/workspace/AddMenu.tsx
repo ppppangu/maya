@@ -2,6 +2,7 @@ import { Beaker, ChevronDown, Grid2X2, Paperclip, Search, Sparkles } from 'lucid
 import { useRef, type RefObject } from 'react';
 import type { MaybePromise } from '../../types/shared';
 import type { WorkspaceSettingsSummary } from '../../types/workspace/domain/index';
+import { useAssistantUiText } from '../localizationContext';
 import { runAsyncAction, useMenuKeyboard } from '../primitives/interaction';
 
 export function AddMenu({
@@ -25,42 +26,43 @@ export function AddMenu({
   onSettingsPatch: (settings: Partial<WorkspaceSettingsSummary>) => MaybePromise<void>;
   restoreFocusRef?: RefObject<HTMLElement | null>;
 }) {
+  const text = useAssistantUiText();
   const menuRef = useRef<HTMLDivElement | null>(null);
   useMenuKeyboard(menuRef, { onEscape: onClose, restoreFocusRef });
 
   const items = [
-    { label: 'Add files', icon: Paperclip, detail: null },
-    { label: 'Skills', icon: Beaker, detail: 'navigate' },
-    { label: 'Add connector', icon: Grid2X2, detail: 'navigate' },
-    { label: 'Add plugins...', icon: Sparkles, detail: null },
-    { label: 'Research', icon: Search, detail: researchEnabled ? 'checked' : null },
-    { label: 'Web search', icon: Grid2X2, detail: webSearchEnabled ? 'checked' : null },
+    { id: 'files', label: text.workspace.addFiles, icon: Paperclip, detail: null },
+    { id: 'skills', label: text.workspace.skills, icon: Beaker, detail: 'navigate' },
+    { id: 'connector', label: text.workspace.addConnector, icon: Grid2X2, detail: 'navigate' },
+    { id: 'plugins', label: text.workspace.addPlugins, icon: Sparkles, detail: null },
+    { id: 'research', label: text.workspace.research, icon: Search, detail: researchEnabled ? 'checked' : null },
+    { id: 'web-search', label: text.workspace.webSearch, icon: Grid2X2, detail: webSearchEnabled ? 'checked' : null },
   ];
 
   return (
     <div ref={menuRef} id="aui-add-menu" className="aui-popover aui-add-menu" role="menu">
       {items.map((item) => {
-        const checked = item.label === 'Research' ? researchEnabled : item.label === 'Web search' ? webSearchEnabled : undefined;
+        const checked = item.id === 'research' ? researchEnabled : item.id === 'web-search' ? webSearchEnabled : undefined;
         const role = checked === undefined ? 'menuitem' : 'menuitemcheckbox';
 
         return (
           <button
-            key={item.label}
+            key={item.id}
             type="button"
             role={role}
             aria-checked={checked}
             onClick={
-              item.label === 'Add files'
+              item.id === 'files'
                 ? onChooseFiles
-                : item.label === 'Skills'
+                : item.id === 'skills'
                   ? onSkillsBrowse
-                : item.label === 'Add connector'
+                : item.id === 'connector'
                   ? onConnectorBrowse
-                : item.label === 'Add plugins...'
+                : item.id === 'plugins'
                   ? onPluginsBrowse
-                : item.label === 'Research'
+                : item.id === 'research'
                   ? () => runAsyncAction(() => onSettingsPatch({ researchEnabled: !researchEnabled }))
-                  : item.label === 'Web search'
+                  : item.id === 'web-search'
                     ? () => runAsyncAction(() => onSettingsPatch({ webSearchEnabled: !webSearchEnabled }))
                     : undefined
             }

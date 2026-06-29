@@ -2,6 +2,7 @@ import { Archive, MoreHorizontal, PenLine, Star, Trash2 } from 'lucide-react';
 import { useRef } from 'react';
 import type { MaybePromise } from '../../types/shared';
 import type { WorkspaceListItem } from '../../types/workspace/domain/index';
+import { useAssistantUiText } from '../localizationContext';
 import { KeyboardMenu } from '../primitives/KeyboardMenu';
 import { runAsyncAction } from '../primitives/interaction';
 import type { WorkspaceProjectConfirmationAction } from './ProjectDialogs';
@@ -27,6 +28,8 @@ export function ProjectListRow({
   onStarProject: (projectId: string, starred: boolean) => MaybePromise<void>;
   onToggleMenu: () => void;
 }) {
+  const text = useAssistantUiText();
+  const t = (key: string, fallback: string) => text.translate(`workspace.projects.row.${key}`, fallback);
   const archived = Boolean(project.archived);
   const starred = Boolean(project.starred);
   const menuButtonRef = useRef<HTMLButtonElement | null>(null);
@@ -45,12 +48,12 @@ export function ProjectListRow({
           <strong>{project.title}</strong>
         </div>
         <p className="aui-project-description">{project.subtitle}</p>
-        <span className="aui-project-meta">{project.meta ?? 'Updated just now'}</span>
+        <span className="aui-project-meta">{project.meta ?? t('updatedJustNow', 'Updated just now')}</span>
       </a>
       <button
         ref={menuButtonRef}
         type="button"
-        aria-label={`More options for ${project.title}`}
+        aria-label={text.workspace.moreOptionsFor(project.title)}
         aria-expanded={menuOpen}
         aria-haspopup="menu"
         onClick={onToggleMenu}
@@ -69,7 +72,7 @@ export function ProjectListRow({
               }}
             >
               <Archive size={15} />
-              Unarchive
+              {t('unarchive', 'Unarchive')}
             </button>
           ) : (
             <>
@@ -82,7 +85,7 @@ export function ProjectListRow({
                 }}
               >
                 <Star size={15} />
-                {starred ? 'Unstar' : 'Star'}
+                {starred ? t('unstar', 'Unstar') : t('star', 'Star')}
               </button>
               <button
                 type="button"
@@ -93,7 +96,7 @@ export function ProjectListRow({
                 }}
               >
                 <PenLine size={15} />
-                Edit details
+                {t('editDetails', 'Edit details')}
               </button>
               <div className="aui-project-row-menu-separator" role="separator" />
               <button
@@ -105,7 +108,7 @@ export function ProjectListRow({
                 }}
               >
                 <Archive size={15} />
-                Archive
+                {text.workspace.archive}
               </button>
               <button
                 type="button"
@@ -117,7 +120,7 @@ export function ProjectListRow({
                 }}
               >
                 <Trash2 size={15} />
-                Delete
+                {text.workspace.delete}
               </button>
             </>
           )}

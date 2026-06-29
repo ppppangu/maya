@@ -1,7 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { readFile } from 'node:fs/promises';
-import { verifyPublicTokenContract } from '../../../tools/verify-ui-token-contract.mjs';
-import { tokenManifest, tokenMetadata, tokens } from '../src/tokens';
+import {
+  publicTokenContractHash,
+  publicTokenContractKey,
+  verifyPublicTokenContract,
+} from '../../../tools/verify-ui-token-contract.mjs';
+import { tokenManifest, tokenMetadata, tokens, type AssistantUiTokenManifestEntry } from '../src/tokens';
 
 describe('assistant UI tokens', () => {
   it('publishes a non-empty token manifest with stable semantic CSS variable names', () => {
@@ -28,7 +32,7 @@ describe('assistant UI tokens', () => {
       expect(['none', 'appearance', 'colorTheme', 'contrast']).toContain(entry.themeAxis);
       expect(['public', 'internal']).toContain(entry.visibility);
 
-      const key = `${entry.selector}:${entry.theme}:${entry.name}`;
+      const key = tokenKey(entry);
       expect(keys.has(key)).toBe(false);
       keys.add(key);
     }
@@ -108,4 +112,117 @@ describe('assistant UI tokens', () => {
     expect(report.publicTokenCount).toBe(contract.publicTokenCount);
     expect(report.hash).toBe(contract.hash);
   });
+
+  it('classifies documented token deprecations as minor changes', async () => {
+    const contract = await readPublicTokenContract();
+    const baseToken = firstPublicToken();
+    const deprecatedToken: AssistantUiTokenManifestEntry = {
+      ...baseToken,
+      changeLevel: 'minor' as const,
+      deprecatedReason: 'Use the replacement token.',
+      status: 'deprecated' as const,
+    };
+    const report = verifyPublicTokenContract({ contract, manifest: withManifestToken(deprecatedToken) });
+
+    expect(releaseImpactCheck(report, tokenKey(deprecatedToken))).toMatchObject({
+      actual: 'minor',
+      expected: 'minor',
+      ok: true,
+      reason: 'documented-deprecation',
+    });
+  });
+
+  it('classifies already-deprecated guidance edits as patch changes', async () => {
+    const contract = await readPublicTokenContract();
+    const baseToken = firstPublicToken();
+    const key = tokenKey(baseToken);
+    const previousContract = contractWithTokens(
+      contract,
+      contract.tokens.map((token) =>
+        token.key === key
+          ? { ...token, changeLevel: 'minor', deprecatedReason: 'Use the replacement token.', status: 'deprecated' }
+          : token,
+      ),
+    );
+    const updatedToken: AssistantUiTokenManifestEntry = {
+      ...baseToken,
+      changeLevel: 'patch' as const,
+      deprecatedReason: 'Use the newer replacement token.',
+      status: 'deprecated' as const,
+    };
+    const report = verifyPublicTokenContract({ contract: previousContract, manifest: withManifestToken(updatedToken) });
+
+    expect(releaseImpactCheck(report, key)).toMatchObject({
+      actual: 'patch',
+      expected: 'patch',
+      ok: true,
+      reason: 'value-or-guidance-tuning',
+    });
+  });
+
+  it('keeps documented deprecations major when token identity fields also change', async () => {
+    const contract = await readPublicTokenContract();
+    const baseToken = firstPublicToken();
+    const nextCategory = baseToken.category === 'font' ? 'color' : 'font';
+    const deprecatedToken: AssistantUiTokenManifestEntry = {
+      ...baseToken,
+      category: nextCategory,
+      changeLevel: 'major' as const,
+      deprecatedReason: 'Use the replacement token.',
+      status: 'deprecated' as const,
+    };
+    const report = verifyPublicTokenContract({ contract, manifest: withManifestToken(deprecatedToken) });
+
+    expect(releaseImpactCheck(report, tokenKey(deprecatedToken))).toMatchObject({
+      actual: 'major',
+      expected: 'major',
+      fields: expect.arrayContaining(['category', 'status']),
+      ok: true,
+      reason: 'semantic-contract-change',
+    });
+  });
 });
+
+type PublicTokenContract = {
+  generatedFrom: string;
+  hash: string;
+  publicTokenCount: number;
+  schemaVersion: number;
+  sha256: string;
+  tokens: Array<Record<string, unknown>>;
+};
+
+async function readPublicTokenContract(): Promise<PublicTokenContract> {
+  const contractUrl = new URL('../token-contract/public-token-contract.json', import.meta.url);
+  return JSON.parse(await readFile(contractUrl, 'utf8')) as PublicTokenContract;
+}
+
+function contractWithTokens(base: PublicTokenContract, tokens: PublicTokenContract['tokens']): PublicTokenContract {
+  const digest = publicTokenContractHash(tokens);
+  return {
+    ...base,
+    hash: digest,
+    publicTokenCount: tokens.length,
+    sha256: digest,
+    tokens,
+  };
+}
+
+function firstPublicToken() {
+  const token = tokenManifest.find((entry) => entry.public && entry.visibility === 'public');
+  if (!token) throw new Error('Expected at least one public token fixture.');
+  return token;
+}
+
+function withManifestToken(updatedToken: AssistantUiTokenManifestEntry) {
+  const updatedKey = tokenKey(updatedToken);
+  return tokenManifest.map((entry) => (tokenKey(entry) === updatedKey ? updatedToken : entry));
+}
+
+function releaseImpactCheck(report: { checks: Array<{ name: string }> }, key: string) {
+  return report.checks.find((check) => check.name === `contract.release-impact.${key}`);
+}
+
+function tokenKey(token: Pick<AssistantUiTokenManifestEntry, 'name' | 'selector' | 'theme'>) {
+  return publicTokenContractKey(token);
+}

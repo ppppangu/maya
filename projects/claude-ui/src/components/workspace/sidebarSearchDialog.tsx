@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 
 import type { WorkspaceListItem } from '../../types/workspace/domain/index';
 import { matchesTextQuery } from '../directory/search';
+import { useAssistantUiText } from '../localizationContext';
 import { optionDomId, useModalDialog } from '../primitives/interaction';
 
 type SidebarSearchResult = {
@@ -25,6 +26,7 @@ export function SidebarSearchDialog({
   onConversationSelect: (conversationId: string) => void;
   onProjectSelect: (projectId: string) => void;
 }) {
+  const text = useAssistantUiText();
   const [query, setQuery] = useState('');
   const [activeResultIndex, setActiveResultIndex] = useState(0);
   const dialogRef = useRef<HTMLElement | null>(null);
@@ -59,13 +61,13 @@ export function SidebarSearchDialog({
 
   return (
     <div className="aui-sidebar-search-layer" data-sidebar-search-open="true">
-      <button className="aui-sidebar-search-backdrop" type="button" aria-label="Close search" onClick={onClose} />
+      <button className="aui-sidebar-search-backdrop" type="button" aria-label={text.workspace.sidebarSearchClose} onClick={onClose} />
       <section
         id="aui-sidebar-search-dialog"
         className="aui-sidebar-search-dialog"
         role="dialog"
         aria-modal="true"
-        aria-label="Search chats and projects"
+        aria-label={text.workspace.sidebarSearchLabel}
         ref={dialogRef}
         tabIndex={-1}
       >
@@ -78,8 +80,8 @@ export function SidebarSearchDialog({
             aria-controls="aui-sidebar-search-results"
             aria-expanded="true"
             aria-haspopup="listbox"
-            aria-label="Search chats and projects"
-            placeholder="Search chats and projects"
+            aria-label={text.workspace.sidebarSearchLabel}
+            placeholder={text.workspace.sidebarSearchLabel}
             role="combobox"
             rows={1}
             value={query}
@@ -122,7 +124,7 @@ export function SidebarSearchDialog({
             }}
           />
         </label>
-        <div id="aui-sidebar-search-results" className="aui-sidebar-search-results" role="listbox" aria-label="Search results">
+        <div id="aui-sidebar-search-results" className="aui-sidebar-search-results" role="listbox" aria-label={text.workspace.sidebarSearchResults}>
           {results.length ? (
             results.map((result, index) => (
               <button
@@ -140,13 +142,13 @@ export function SidebarSearchDialog({
               >
                 <span>
                   <strong>{result.title}</strong>
-                  <small>{result.kind === 'project' ? 'Project' : 'Chat'}</small>
+                  <small>{result.kind === 'project' ? text.workspace.sidebarSearchProject : text.workspace.sidebarSearchChat}</small>
                 </span>
-                <kbd>{index === activeResultIndex ? 'Enter' : result.subtitle}</kbd>
+                <kbd>{index === activeResultIndex ? text.workspace.sidebarSearchEnter : result.subtitle}</kbd>
               </button>
             ))
           ) : (
-            <p className="aui-sidebar-search-empty">No results</p>
+            <p className="aui-sidebar-search-empty">{text.workspace.sidebarSearchNoResults}</p>
           )}
         </div>
       </section>

@@ -15,8 +15,9 @@ import {
 } from 'lucide-react';
 import type { RefObject } from 'react';
 import type { WorkspaceSettingsSection } from '../../types/workspace/domain/index';
+import { useAssistantUiText } from '../localizationContext';
 import { optionDomId } from '../primitives/interaction';
-import { settingsSectionLabel } from './helpers';
+import { settingsSearchText, settingsSectionLabel } from './helpers';
 import {
   settingsCustomizeLinks,
   settingsNavigationSections,
@@ -74,6 +75,7 @@ export function SettingsSearchNav({
   onSearchIndexChange: (index: number) => void;
   onSectionChange: (section: WorkspaceSettingsSection) => void;
 }) {
+  const text = useAssistantUiText();
   const trimmedQuery = query.trim();
 
   return (
@@ -87,8 +89,8 @@ export function SettingsSearchNav({
           aria-controls="settings-search-results"
           aria-expanded={trimmedQuery ? 'true' : 'false'}
           aria-haspopup="listbox"
-          aria-label="Search settings"
-          placeholder="Search"
+          aria-label={text.settings.searchLabel}
+          placeholder={text.settings.searchPlaceholder}
           role="combobox"
           type="search"
           value={query}
@@ -137,7 +139,7 @@ export function SettingsSearchNav({
         />
       </label>
       {trimmedQuery ? (
-        <div id="settings-search-results" className="aui-settings-search-results" role="listbox" aria-label="Settings search results">
+        <div id="settings-search-results" className="aui-settings-search-results" role="listbox" aria-label={text.settings.searchResultsLabel}>
           {results.length ? (
             results.map((item, index) => (
               <button
@@ -150,19 +152,19 @@ export function SettingsSearchNav({
                 onClick={() => onChooseResult(item.section)}
                 onMouseEnter={() => onSearchIndexChange(index)}
               >
-                <strong>{item.title}</strong>
+                <strong>{settingsSearchText(item, 'title', text)}</strong>
                 <small>
-                  {settingsSectionLabel(item.section)} · {item.detail}
+                  {text.settings.sectionLabel(item.section, settingsSectionLabel(item.section))} · {settingsSearchText(item, 'detail', text)}
                 </small>
               </button>
             ))
           ) : (
-            <p>No matching settings</p>
+            <p>{text.settings.noSearchResults}</p>
           )}
         </div>
       ) : null}
-      <nav className="aui-settings-nav" aria-label="Settings sections">
-        <div className="aui-settings-nav-label">Settings</div>
+      <nav className="aui-settings-nav" aria-label={text.settings.sectionsLabel}>
+        <div className="aui-settings-nav-label">{text.settings.settingsNavLabel}</div>
         {settingsSections.map((section) => (
           <button
             key={section.id}
@@ -171,10 +173,10 @@ export function SettingsSearchNav({
             onClick={() => onSectionChange(section.id)}
           >
             <section.icon size={17} />
-            {section.label}
+            {text.settings.sectionLabel(section.officialKey, section.label)}
           </button>
         ))}
-        <div className="aui-settings-nav-label">Customize</div>
+        <div className="aui-settings-nav-label">{text.settings.customizeNavLabel}</div>
         {settingsCustomizeNavLinks.map((link) => (
           <button
             key={link.label}
@@ -186,7 +188,7 @@ export function SettingsSearchNav({
             onClick={() => onSectionChange(link.section)}
           >
             <link.icon size={17} />
-            {link.label}
+            {text.settings.sectionLabel(link.officialKey, link.label)}
           </button>
         ))}
       </nav>

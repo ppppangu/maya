@@ -2,35 +2,17 @@ import { Archive, ChevronDown, Github, Mic, Plus, Send, SlidersHorizontal } from
 import { useRef } from 'react';
 import { workspaceHrefForCustomizeView } from '../../workspaceRoutes';
 import { Transcript } from '../chat/Transcript';
+import { useAssistantUiText } from '../localizationContext';
 import { runAsyncAction } from '../primitives/interaction';
+import {
+  codePullRequests,
+  codeSessions,
+  localizedCodeListTitle,
+  localizedCodeOpenLabel,
+  type CodeListItem,
+} from './codeWorkspaceItems';
 import { ModelMenu, modelLabel, modelShortLabel } from './ModelMenu';
 import type { ProductSurfaceProps } from './ProductSurface.types';
-
-type CodeListItem = {
-  title: string;
-  type: 'session' | 'pull-request';
-  trailing?: 'Archive session';
-};
-
-const codeSessions: CodeListItem[] = [
-  {
-    title: 'Project architecture review and optimization',
-    type: 'session',
-    trailing: 'Archive session',
-  },
-  {
-    title: 'Data pipeline architecture design',
-    type: 'session',
-    trailing: 'Archive session',
-  },
-];
-
-const codePullRequests: CodeListItem[] = [
-  {
-    title: 'PR #4',
-    type: 'pull-request',
-  },
-];
 
 export function CodeWorkspaceSurface({
   activeConversationId,
@@ -48,6 +30,8 @@ export function CodeWorkspaceSurface({
   onSendMessage,
   onSettingsPatch,
 }: ProductSurfaceProps) {
+  const text = useAssistantUiText();
+  const t = (key: string, fallback: string, values?: Record<string, string | number>) => text.translate(`workspace.code.${key}`, fallback, values);
   const modelMenuTriggerRef = useRef<HTMLButtonElement | null>(null);
   const hasLiveSession = Boolean(activeConversationId && messages.length);
   const canSend = Boolean(composerValue.trim()) && !isSending;
@@ -57,18 +41,18 @@ export function CodeWorkspaceSurface({
   const branchName = activeBranch?.name ?? activeRepository?.defaultBranch ?? 'main';
 
   return (
-    <section className="aui-product-surface aui-code-workspace" aria-label="Claude Code">
+    <section className="aui-product-surface aui-code-workspace" aria-label={t('label', 'Claude Code')}>
       <header className="aui-code-header">
-        <h1>Welcome back, {settings.displayName}</h1>
+        <h1>{t('welcomeBack', `Welcome back, ${settings.displayName}`, { displayName: settings.displayName })}</h1>
       </header>
 
       <div className="aui-code-columns">
-        <section className="aui-code-feed" aria-label="Claude Code sessions">
+        <section className="aui-code-feed" aria-label={t('sessionsLabel', 'Claude Code sessions')}>
           {hasLiveSession ? (
             <>
               <div className="aui-code-section-header">
-                <h2>Session</h2>
-                <button type="button" aria-label="Archive session">
+                <h2>{t('session', 'Session')}</h2>
+                <button type="button" aria-label={t('archiveSession', 'Archive session')}>
                   <Archive size={16} />
                 </button>
               </div>
@@ -78,17 +62,17 @@ export function CodeWorkspaceSurface({
             </>
           ) : (
             <>
-              <CodeSection title="Sessions" items={codeSessions} />
-              <CodeSection title="Pull requests" items={codePullRequests} />
+              <CodeSection title={t('sessions', 'Sessions')} items={codeSessions} text={text} />
+              <CodeSection title={t('pullRequests', 'Pull requests')} items={codePullRequests} text={text} />
             </>
           )}
         </section>
       </div>
 
-      <div className="aui-code-composer" aria-label="Claude Code input">
+      <div className="aui-code-composer" aria-label={t('inputLabel', 'Claude Code input')}>
         <div className="aui-code-context-row">
           <button type="button">
-            Default
+            {text.workspace.effortDefault}
             <ChevronDown size={14} />
           </button>
           <button type="button">
@@ -99,16 +83,16 @@ export function CodeWorkspaceSurface({
             {branchName}
             <ChevronDown size={14} />
           </button>
-          <button type="button" aria-label="Add repository" onClick={() => onRouteChange('customize', workspaceHrefForCustomizeView('connectors'))}>
+          <button type="button" aria-label={t('addRepository', 'Add repository')} onClick={() => onRouteChange('customize', workspaceHrefForCustomizeView('connectors'))}>
             <Github size={15} />
           </button>
         </div>
 
         <div className="aui-code-editor">
           <textarea
-            aria-label="Ask Claude Code"
+            aria-label={t('askLabel', 'Ask Claude Code')}
             data-aui-shortcut="composer"
-            placeholder="Ask Claude Code to build, review, or explain code"
+            placeholder={t('placeholder', 'Ask Claude Code to build, review, or explain code')}
             value={composerValue}
             onChange={(event) => onComposerChange(event.target.value)}
             onKeyDown={(event) => {
@@ -118,7 +102,7 @@ export function CodeWorkspaceSurface({
               }
             }}
           />
-          <button className="aui-send-button" type="button" aria-label="Send" disabled={!canSend} onClick={() => runAsyncAction(onSendMessage)}>
+          <button className="aui-send-button" type="button" aria-label={text.workspace.sendMessage} disabled={!canSend} onClick={() => runAsyncAction(onSendMessage)}>
             <Send size={16} />
           </button>
         </div>
@@ -126,16 +110,16 @@ export function CodeWorkspaceSurface({
         <div className="aui-code-toolbar">
           <div>
             <button type="button">
-              Accept edits
+              {t('acceptEdits', 'Accept edits')}
               <ChevronDown size={13} />
             </button>
-            <button type="button" aria-label="Add">
+            <button type="button" aria-label={t('add', 'Add')}>
               <Plus size={17} />
             </button>
-            <button type="button" aria-label="Press and hold to record">
+            <button type="button" aria-label={text.workspace.recordVoice}>
               <Mic size={17} />
             </button>
-            <button type="button" aria-label="Dictation settings">
+            <button type="button" aria-label={t('dictationSettings', 'Dictation settings')}>
               <SlidersHorizontal size={16} />
             </button>
           </div>
@@ -144,7 +128,7 @@ export function CodeWorkspaceSurface({
               <button
                 ref={modelMenuTriggerRef}
                 type="button"
-                aria-label={`Model: ${modelLabel(settings.selectedModel, models)} ${settings.effort === 'max' ? 'High' : 'Default'}`}
+                aria-label={text.workspace.modelSelector(modelLabel(settings.selectedModel, models), settings.effort === 'max' ? text.workspace.effortMax : text.workspace.effortDefault)}
                 aria-controls="aui-model-menu"
                 aria-expanded={activeMenu === 'model'}
                 aria-haspopup="menu"
@@ -168,10 +152,12 @@ export function CodeWorkspaceSurface({
               aria-pressed={settings.effort === 'max'}
               onClick={() => runAsyncAction(() => onSettingsPatch({ effort: settings.effort === 'max' ? 'default' : 'max' }))}
             >
-              Effort: {settings.effort === 'max' ? 'Max' : 'Default'}
+              {t('effort', `Effort: ${settings.effort === 'max' ? text.workspace.effortMax : text.workspace.effortDefault}`, {
+                effort: settings.effort === 'max' ? text.workspace.effortMax : text.workspace.effortDefault,
+              })}
             </button>
             <button type="button">
-              Usage: plan 21%
+              {t('usage', 'Usage: plan 21%')}
             </button>
           </div>
         </div>
@@ -180,25 +166,28 @@ export function CodeWorkspaceSurface({
   );
 }
 
-function CodeSection({ title, items }: { title: string; items: CodeListItem[] }) {
+function CodeSection({ title, items, text }: { title: string; items: CodeListItem[]; text: ReturnType<typeof useAssistantUiText> }) {
   return (
     <section className="aui-code-section" aria-label={title}>
       <div className="aui-code-section-header">
         <h2>{title}</h2>
       </div>
       <div className="aui-code-list">
-        {items.map((item) => (
-          <article key={item.title} className="aui-code-row">
-            <button type="button" aria-label={`Open session ${item.title}`}>
-              <span>{item.title}</span>
-            </button>
-            {item.trailing ? (
-              <button type="button" aria-label={item.trailing}>
-                <Archive size={15} />
+        {items.map((item) => {
+          const itemTitle = localizedCodeListTitle(item, text);
+          return (
+            <article key={item.id} className="aui-code-row">
+              <button type="button" aria-label={localizedCodeOpenLabel(item, itemTitle, text)}>
+                <span>{itemTitle}</span>
               </button>
-            ) : null}
-          </article>
-        ))}
+              {item.trailing ? (
+                <button type="button" aria-label={text.translate('workspace.code.archiveSession', 'Archive session')}>
+                  <Archive size={15} />
+                </button>
+              ) : null}
+            </article>
+          );
+        })}
       </div>
     </section>
   );

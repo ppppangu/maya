@@ -1,5 +1,20 @@
 export { AssistantWorkspace } from './components/AssistantWorkspace';
 export type {
+  AssistantUiAuthLabels,
+  AssistantUiComposerLabels,
+  AssistantUiLocalization,
+  AssistantUiLocalizationLabels,
+  AssistantUiMessageLabels,
+  AssistantUiRouteListLabels,
+  AssistantUiSettingsLabels,
+  AssistantUiSharedChatLabels,
+  AssistantUiTextDirection,
+  AssistantUiTranslateValue,
+  AssistantUiTranslateValues,
+  AssistantUiTranscriptLabels,
+  AssistantUiWorkspaceLabels,
+} from './types/localization';
+export type {
   AssistantWorkspaceArtifactsController,
   AssistantWorkspaceChatController,
   AssistantWorkspaceDirectoryController,
@@ -7,6 +22,8 @@ export type {
   AssistantWorkspaceProjectsController,
   AssistantWorkspaceSettingsController,
   AssistantWorkspaceShellController,
+  WorkspaceShellStatus,
+  WorkspaceShellStatusLevel,
 } from './types/workspace/controllers';
 export type { MaybePromise, Nullable } from './types/shared';
 export type {

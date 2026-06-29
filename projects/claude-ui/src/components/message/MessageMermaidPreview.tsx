@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { assistantUiMermaidThemeValues } from '../../tokens/internalMermaid';
+import { useAssistantUiText } from '../localizationContext';
 import { MessageMermaidFallbackPreview } from './MessageMermaidFallbackPreview';
 
 let mermaidRenderCounter = 0;
@@ -16,6 +17,7 @@ type MermaidRenderState =
   | { status: 'error'; message: string };
 
 export function MessageMermaidPreview({ code }: { code: string }) {
+  const text = useAssistantUiText();
   const previewRef = useRef<HTMLDivElement>(null);
   const renderIdRef = useRef<string>('');
   const [shouldRender, setShouldRender] = useState(false);
@@ -76,7 +78,7 @@ export function MessageMermaidPreview({ code }: { code: string }) {
         className="aui-mermaid-rendered"
         role="img"
         data-render-status="ready"
-        aria-label="Rendered Mermaid diagram"
+        aria-label={text.message.diagramRenderedLabel}
         dangerouslySetInnerHTML={{ __html: renderState.svg }}
       />
     );
@@ -87,12 +89,12 @@ export function MessageMermaidPreview({ code }: { code: string }) {
       ref={previewRef}
       className="aui-mermaid-fallback"
       data-render-status={renderState.status}
-      aria-label={renderState.status === 'loading' ? 'Rendering Mermaid diagram' : 'Mermaid diagram fallback preview'}
+      aria-label={renderState.status === 'loading' ? text.message.diagramRenderingLabel : text.message.diagramFallbackPreviewLabel}
       aria-busy={renderState.status === 'loading' ? true : undefined}
       title={renderState.status === 'error' ? renderState.message : undefined}
     >
       {renderState.status === 'error' ? (
-        <p className="aui-visually-hidden">Mermaid render failed: {renderState.message}</p>
+        <p className="aui-visually-hidden">{text.message.diagramRenderFailed(renderState.message)}</p>
       ) : null}
       <MessageMermaidFallbackPreview code={code} />
     </div>

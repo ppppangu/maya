@@ -17,7 +17,7 @@ import type {
 } from '../../types/workspace/inputs';
 import { ProjectCustomConnectorDialog } from '../directory/ProjectCustomConnectorDialog';
 import { ProjectDirectoryDialog } from '../directory/ProjectDirectoryDialog';
-import { connectorStatusLabel as statusLabel, skillStatusLabel } from '../settings/labels';
+import { useAssistantUiText } from '../localizationContext';
 import { KeyboardMenu } from '../primitives/KeyboardMenu';
 import { runAsyncAction, useModalDialog } from '../primitives/interaction';
 import { handleCustomizeLinkClick } from './navigation';
@@ -57,6 +57,8 @@ export function ConnectorsSurface({
   onPluginCreate: (input: WorkspacePluginCreateInput) => MaybePromise<WorkspacePlugin>;
   onPluginStatusChange: (pluginId: string, status: WorkspacePlugin['status']) => void | Promise<void>;
 }) {
+  const text = useAssistantUiText();
+  const t = (key: string, fallback: string) => text.translate(`workspace.connectors.${key}`, fallback);
   const [activeConnectorId, setActiveConnectorId] = useState<string | undefined>(connectors[0]?.id);
   const [activeCategory, setActiveCategory] = useState('All');
   const [searchOpen, setSearchOpen] = useState(false);
@@ -111,18 +113,18 @@ export function ConnectorsSurface({
   const selectedConnectorIsRemoteServer = selectedConnector?.source === 'remoteServer';
 
   return (
-    <section className="aui-connectors-workspace" aria-label="Customize connectors">
-      <aside className="aui-customize-panel" aria-label="Customize">
+    <section className="aui-connectors-workspace" aria-label={t('workspaceLabel', 'Customize connectors')}>
+      <aside className="aui-customize-panel" aria-label={text.workspace.routeCustomize}>
         <header>
-          <button type="button" aria-label="Back" onClick={() => onRouteChange('new')}>
+          <button type="button" aria-label={t('back', 'Back')} onClick={() => onRouteChange('new')}>
             <ArrowLeft size={17} />
           </button>
-          <strong>Customize</strong>
+          <strong>{text.workspace.routeCustomize}</strong>
         </header>
-        <nav aria-label="Customize sections">
+        <nav aria-label={t('customizeSections', 'Customize sections')}>
           <a href={workspaceHrefForCustomizeView('skills')} onClick={(event) => handleCustomizeLinkClick(event, 'skills', onRouteChange)}>
             <Sparkles size={18} />
-            <span>Skills</span>
+            <span>{text.workspace.customizeSkills}</span>
           </a>
           <a
             aria-current="page"
@@ -130,13 +132,13 @@ export function ConnectorsSurface({
             onClick={(event) => handleCustomizeLinkClick(event, 'connectors', onRouteChange)}
           >
             <Link2 size={18} />
-            <span>Connectors</span>
+            <span>{text.workspace.customizeConnectors}</span>
           </a>
         </nav>
         <CustomizePersonalPluginsPanel onOpenPluginsDirectory={openPluginsDirectory} />
       </aside>
 
-      <section className="aui-connector-list-panel" aria-label="Connectors">
+      <section className="aui-connector-list-panel" aria-label={text.workspace.customizeConnectors}>
         <header>
           {searchOpen ? (
             <label className="aui-connector-search">
@@ -144,18 +146,18 @@ export function ConnectorsSurface({
               <input
                 autoFocus
                 data-aui-shortcut="search"
-                placeholder="Search"
+                placeholder={text.workspace.search}
                 value={searchTerm}
                 onChange={(event) => setSearchTerm(event.target.value)}
               />
             </label>
           ) : (
-            <h1>Connectors</h1>
+            <h1>{text.workspace.customizeConnectors}</h1>
           )}
           <div className="aui-connector-header-actions">
             <button
               type="button"
-              aria-label={searchOpen ? 'Close search' : 'Search connectors'}
+              aria-label={searchOpen ? t('closeSearch', 'Close search') : t('searchConnectors', 'Search connectors')}
               onClick={() => {
                 setSearchOpen(!searchOpen);
                 if (searchOpen) setSearchTerm('');
@@ -167,7 +169,7 @@ export function ConnectorsSurface({
               <button
                 ref={addConnectorButtonRef}
                 type="button"
-                aria-label="Add connector"
+                aria-label={text.workspace.addConnector}
                 aria-expanded={addMenuOpen}
                 aria-haspopup="menu"
                 onClick={() => setAddMenuOpen((open) => !open)}
@@ -187,24 +189,24 @@ export function ConnectorsSurface({
                       onConnectorDirectoryBrowse();
                     }}
                   >
-                    Browse connectors
+                    {text.workspace.browseConnectors}
                   </button>
                   <button type="button" role="menuitem" onClick={openCreateDialog}>
-                    Add custom connector
+                    {text.workspace.addCustomConnector}
                   </button>
                 </KeyboardMenu>
               ) : null}
             </div>
           </div>
         </header>
-        <div className="aui-connector-categories" aria-label="Connector categories">
+        <div className="aui-connector-categories" aria-label={t('categories', 'Connector categories')}>
           {categories.map((category) => (
             <button key={category} type="button" aria-pressed={activeCategory === category} onClick={() => setActiveCategory(category)}>
               {category}
             </button>
           ))}
         </div>
-        <div className="aui-connector-list" aria-label="Connector list">
+        <div className="aui-connector-list" aria-label={t('list', 'Connector list')}>
           {filteredConnectors.length ? (
             filteredConnectors.map((connector) => {
               const RowIcon = iconForConnector(connector);
@@ -220,18 +222,18 @@ export function ConnectorsSurface({
                   </span>
                   <span>
                     <strong>{connector.name}</strong>
-                    <small>{statusLabel(connector.status)}</small>
+                    <small>{localizedConnectorStatusLabel(connector.status, text)}</small>
                   </span>
                 </button>
               );
             })
           ) : (
-            <p className="aui-connector-empty">No connectors match your search.</p>
+            <p className="aui-connector-empty">{t('noSearchResults', 'No connectors match your search.')}</p>
           )}
         </div>
       </section>
 
-      <section className="aui-connector-detail-panel" aria-label={selectedConnector?.name ?? 'Connector details'}>
+      <section className="aui-connector-detail-panel" aria-label={selectedConnector?.name ?? t('details', 'Connector details')}>
         {selectedConnector ? (
           <>
             <header>
@@ -244,10 +246,10 @@ export function ConnectorsSurface({
               <button
                 type="button"
                 disabled={selectedConnectorIsRemoteServer}
-                title={selectedConnectorIsRemoteServer ? 'Custom connector connection state is managed by the remote MCP server flow.' : undefined}
+                title={selectedConnectorIsRemoteServer ? t('remoteManaged', 'Custom connector connection state is managed by the remote MCP server flow.') : undefined}
                 onClick={() => runAsyncAction(() => onConnectorStatusChange(selectedConnector.id, nextConnectorStatus(selectedConnector.status)))}
               >
-                {selectedConnectorIsRemoteServer ? 'Review' : connectorActionLabel(selectedConnector.status)}
+                {selectedConnectorIsRemoteServer ? t('review', 'Review') : connectorActionLabel(selectedConnector.status, text)}
               </button>
             </header>
             <div className="aui-connector-detail-body">
@@ -258,15 +260,15 @@ export function ConnectorsSurface({
                 ))}
               </ul>
               <div className="aui-connector-meta-grid">
-                <span>Status</span>
-                <strong>{statusLabel(selectedConnector.status)}</strong>
-                <span>Auth mode</span>
-                <strong>{authModeLabel(selectedConnector.authMode)}</strong>
-                <span>Scopes</span>
+                <span>{t('status', 'Status')}</span>
+                <strong>{localizedConnectorStatusLabel(selectedConnector.status, text)}</strong>
+                <span>{t('authMode', 'Auth mode')}</span>
+                <strong>{authModeLabel(selectedConnector.authMode, text)}</strong>
+                <span>{t('scopes', 'Scopes')}</span>
                 <strong>{selectedConnector.scopes.join(', ')}</strong>
                 {selectedConnector.remoteServerUrl ? (
                   <>
-                    <span>Remote MCP server</span>
+                    <span>{t('remoteServer', 'Remote MCP server')}</span>
                     <strong>{selectedConnector.remoteServerUrl}</strong>
                   </>
                 ) : null}
@@ -276,7 +278,7 @@ export function ConnectorsSurface({
         ) : (
           <div className="aui-connector-empty-detail">
             <Link2 size={20} />
-            <p>No connector selected.</p>
+            <p>{t('noneSelected', 'No connector selected.')}</p>
           </div>
         )}
       </section>
@@ -308,18 +310,24 @@ function iconForConnector(connector: WorkspaceConnector): IconComponent {
   return Link2;
 }
 
-function connectorActionLabel(status: WorkspaceConnector['status']) {
-  if (status === 'connected') return 'Disconnect';
-  if (status === 'attention') return 'Review';
-  return 'Connect';
+function localizedConnectorStatusLabel(status: WorkspaceConnector['status'], text: ReturnType<typeof useAssistantUiText>) {
+  if (status === 'connected') return text.translate('workspace.connectors.status.connected', 'Connected');
+  if (status === 'attention') return text.translate('workspace.connectors.status.attention', 'Needs attention');
+  return text.translate('workspace.connectors.status.available', 'Not connected');
+}
+
+function connectorActionLabel(status: WorkspaceConnector['status'], text: ReturnType<typeof useAssistantUiText>) {
+  if (status === 'connected') return text.translate('workspace.connectors.disconnect', 'Disconnect');
+  if (status === 'attention') return text.translate('workspace.connectors.review', 'Review');
+  return text.translate('workspace.connectors.connect', 'Connect');
 }
 
 function nextConnectorStatus(status: WorkspaceConnector['status']): WorkspaceConnector['status'] {
   return status === 'connected' ? 'available' : 'connected';
 }
 
-function authModeLabel(authMode: WorkspaceConnector['authMode']) {
-  if (authMode === 'oauth') return 'OAuth';
-  if (authMode === 'apiKey') return 'API key';
-  return 'OAuth';
+function authModeLabel(authMode: WorkspaceConnector['authMode'], text: ReturnType<typeof useAssistantUiText>) {
+  if (authMode === 'oauth') return text.translate('workspace.connectors.auth.oauth', 'OAuth');
+  if (authMode === 'apiKey') return text.translate('workspace.connectors.auth.apiKey', 'API key');
+  return text.translate('workspace.connectors.auth.oauth', 'OAuth');
 }

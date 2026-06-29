@@ -3,6 +3,7 @@ import { useRef, useState, type RefObject } from 'react';
 import type { MaybePromise } from '../../types/shared';
 import type { WorkspaceListItem } from '../../types/workspace/domain/index';
 import type { WorkspaceProjectCreateInput, WorkspaceProjectUpdateInput } from '../../types/workspace/inputs';
+import { useAssistantUiText } from '../localizationContext';
 import { runAsyncAction, useModalDialog } from '../primitives/interaction';
 
 export type WorkspaceProjectConfirmationAction = 'archive' | 'delete';
@@ -18,8 +19,10 @@ export function ProjectActionConfirmDialog({
   onCancel: () => void;
   onConfirm: () => void;
 }) {
-  const title = action === 'archive' ? 'Archive project' : 'Delete project';
-  const actionLabel = action === 'archive' ? 'Archive' : 'Delete';
+  const text = useAssistantUiText();
+  const t = (key: string, fallback: string, values?: Record<string, string | number>) => text.translate(`workspace.projects.dialogs.${key}`, fallback, values);
+  const title = action === 'archive' ? t('confirm.archiveTitle', 'Archive project') : t('confirm.deleteTitle', 'Delete project');
+  const actionLabel = action === 'archive' ? text.workspace.archive : text.workspace.delete;
   const dialogRef = useRef<HTMLElement | null>(null);
   const cancelButtonRef = useRef<HTMLButtonElement | null>(null);
 
@@ -32,11 +35,13 @@ export function ProjectActionConfirmDialog({
           <h2>{title}</h2>
         </header>
         <p>
-          Are you sure you want to {action} {project.title}?
+          {action === 'archive'
+            ? t('confirm.archiveMessage', `Are you sure you want to archive ${project.title}?`, { title: project.title })
+            : t('confirm.deleteMessage', `Are you sure you want to delete ${project.title}?`, { title: project.title })}
         </p>
         <footer>
           <button ref={cancelButtonRef} type="button" onClick={onCancel}>
-            Cancel
+            {text.workspace.cancel}
           </button>
           <button type="button" data-confirm-action={action} onClick={onConfirm}>
             {actionLabel}
@@ -56,6 +61,8 @@ export function ProjectCreateDialog({
   onCreate: (input: WorkspaceProjectCreateInput) => MaybePromise<void>;
   restoreFocusRef?: RefObject<HTMLElement | null>;
 }) {
+  const text = useAssistantUiText();
+  const t = (key: string, fallback: string, values?: Record<string, string | number>) => text.translate(`workspace.projects.dialogs.${key}`, fallback, values);
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
   const dialogRef = useRef<HTMLFormElement | null>(null);
@@ -70,7 +77,7 @@ export function ProjectCreateDialog({
         className="aui-project-modal aui-project-create-modal"
         role="dialog"
         aria-modal="true"
-        aria-label="Create a project"
+        aria-label={t('create.title', 'Create a project')}
         tabIndex={-1}
         onSubmit={(event) => {
           event.preventDefault();
@@ -81,39 +88,39 @@ export function ProjectCreateDialog({
           runAsyncAction(() => onCreate({ name: name.trim(), description: description.trim() }));
         }}
       >
-        <button className="aui-project-modal-close" type="button" aria-label="Close" onClick={onClose}>
+        <button className="aui-project-modal-close" type="button" aria-label={text.settings.close} onClick={onClose}>
           <X size={18} />
         </button>
         <header className="aui-project-modal-heading">
-          <h2>Create a project</h2>
+          <h2>{t('create.title', 'Create a project')}</h2>
         </header>
         <div className="aui-project-create-field">
-          <label htmlFor="project-create-name">What are you working on?</label>
+          <label htmlFor="project-create-name">{t('create.nameLabel', 'What are you working on?')}</label>
           <input
             ref={nameInputRef}
             id="project-create-name"
             name="name"
-            placeholder="Name your project"
+            placeholder={t('create.namePlaceholder', 'Name your project')}
             value={name}
             onChange={(event) => setName(event.target.value)}
           />
         </div>
         <div className="aui-project-create-field">
-          <label htmlFor="project-create-description">What are you trying to achieve?</label>
+          <label htmlFor="project-create-description">{t('create.descriptionLabel', 'What are you trying to achieve?')}</label>
           <textarea
             id="project-create-description"
             name="description"
-            placeholder="Describe your project, goals, subject, etc..."
+            placeholder={t('create.descriptionPlaceholder', 'Describe your project, goals, subject, etc...')}
             value={description}
             onChange={(event) => setDescription(event.target.value)}
           />
         </div>
         <footer>
           <button type="button" onClick={onClose}>
-            Cancel
+            {text.workspace.cancel}
           </button>
           <button type="submit">
-            Create project
+            {t('create.submit', 'Create project')}
           </button>
         </footer>
       </form>
@@ -130,6 +137,8 @@ export function ProjectEditDialog({
   onClose: () => void;
   onSave: (input: WorkspaceProjectUpdateInput) => MaybePromise<void>;
 }) {
+  const text = useAssistantUiText();
+  const t = (key: string, fallback: string, values?: Record<string, string | number>) => text.translate(`workspace.projects.dialogs.${key}`, fallback, values);
   const [name, setName] = useState(project.title);
   const [description, setDescription] = useState(project.subtitle);
   const canSave = Boolean(name.trim());
@@ -145,7 +154,7 @@ export function ProjectEditDialog({
         className="aui-project-modal aui-project-edit-modal"
         role="dialog"
         aria-modal="true"
-        aria-label="Edit project details"
+        aria-label={t('edit.label', 'Edit project details')}
         tabIndex={-1}
         onSubmit={(event) => {
           event.preventDefault();
@@ -158,26 +167,26 @@ export function ProjectEditDialog({
           );
         }}
       >
-        <button className="aui-project-modal-close" type="button" aria-label="Close" onClick={onClose}>
+        <button className="aui-project-modal-close" type="button" aria-label={text.settings.close} onClick={onClose}>
           <X size={18} />
         </button>
         <header className="aui-project-modal-heading">
-          <h2>Edit details</h2>
+          <h2>{t('edit.title', 'Edit details')}</h2>
         </header>
         <label>
-          <span>Name</span>
+          <span>{t('edit.name', 'Name')}</span>
           <input ref={nameInputRef} name="name" value={name} onChange={(event) => setName(event.target.value)} />
         </label>
         <label>
-          <span>Description</span>
+          <span>{t('edit.description', 'Description')}</span>
           <textarea name="description" value={description} onChange={(event) => setDescription(event.target.value)} />
         </label>
         <footer>
           <button type="button" onClick={onClose}>
-            Cancel
+            {text.workspace.cancel}
           </button>
           <button type="submit" disabled={!canSave}>
-            Save
+            {t('edit.save', 'Save')}
           </button>
         </footer>
       </form>
@@ -194,6 +203,8 @@ export function ProjectInstructionsDialog({
   onClose: () => void;
   onSave: (instructions: string) => MaybePromise<void>;
 }) {
+  const text = useAssistantUiText();
+  const t = (key: string, fallback: string, values?: Record<string, string | number>) => text.translate(`workspace.projects.dialogs.${key}`, fallback, values);
   const [instructions, setInstructions] = useState(project.content ?? '');
   const dialogRef = useRef<HTMLFormElement | null>(null);
   const instructionsRef = useRef<HTMLTextAreaElement | null>(null);
@@ -207,7 +218,7 @@ export function ProjectInstructionsDialog({
         className="aui-project-modal aui-project-instructions-modal"
         role="dialog"
         aria-modal="true"
-        aria-label="Set project instructions"
+        aria-label={t('instructions.title', 'Set project instructions')}
         tabIndex={-1}
         onSubmit={(event) => {
           event.preventDefault();
@@ -215,26 +226,29 @@ export function ProjectInstructionsDialog({
         }}
       >
         <header className="aui-project-modal-heading">
-          <h2>Set project instructions</h2>
+          <h2>{t('instructions.title', 'Set project instructions')}</h2>
           <p>
-            Provide Claude with relevant instructions and information for chats within {project.title}. This will work alongside your profile instructions
-            and the selected style in a chat.
+            {t(
+              'instructions.detail',
+              `Provide ${text.assistantName} with relevant instructions and information for chats within ${project.title}. This will work alongside your profile instructions and the selected style in a chat.`,
+              { assistantName: text.assistantName, title: project.title },
+            )}
           </p>
         </header>
         <textarea
           ref={instructionsRef}
-          aria-label="Set project instructions"
+          aria-label={t('instructions.title', 'Set project instructions')}
           name="project-instructions"
-          placeholder="Think step by step and show reasoning for complex problems. Use specific examples."
+          placeholder={t('instructions.placeholder', 'Think step by step and show reasoning for complex problems. Use specific examples.')}
           value={instructions}
           onChange={(event) => setInstructions(event.target.value)}
         />
         <footer>
           <button type="button" onClick={onClose}>
-            Cancel
+            {text.workspace.cancel}
           </button>
           <button type="submit">
-            Save instructions
+            {t('instructions.save', 'Save instructions')}
           </button>
         </footer>
       </form>

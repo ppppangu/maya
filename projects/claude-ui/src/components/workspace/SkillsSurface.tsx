@@ -17,7 +17,7 @@ import type {
 } from '../../types/workspace/inputs';
 import { ProjectCustomConnectorDialog } from '../directory/ProjectCustomConnectorDialog';
 import { ProjectDirectoryDialog } from '../directory/ProjectDirectoryDialog';
-import { connectorStatusLabel as statusLabel, skillStatusLabel } from '../settings/labels';
+import { useAssistantUiText } from '../localizationContext';
 import { runAsyncAction, useModalDialog } from '../primitives/interaction';
 import { handleCustomizeLinkClick } from './navigation';
 import { CustomizePersonalPluginsPanel } from './CustomizePersonalPluginsPanel';
@@ -50,6 +50,8 @@ export function SkillsSurface({
   onPluginStatusChange: (pluginId: string, status: WorkspacePlugin['status']) => void | Promise<void>;
   skills: WorkspaceSkill[];
 }) {
+  const text = useAssistantUiText();
+  const t = (key: string, fallback: string) => text.translate(`workspace.skills.${key}`, fallback);
   const [activeSkillId, setActiveSkillId] = useState<string | undefined>(skills[0]?.id);
   const [activeCategory, setActiveCategory] = useState('All');
   const [searchOpen, setSearchOpen] = useState(false);
@@ -107,7 +109,7 @@ export function SkillsSurface({
     event.preventDefault();
     const name = createDraft.name.trim();
     if (!name) {
-      setCreateState({ status: 'error', field: 'name', message: 'Skill name is required.' });
+      setCreateState({ status: 'error', field: 'name', message: t('nameRequired', 'Skill name is required.') });
       window.requestAnimationFrame(() => createNameInputRef.current?.focus());
       return;
     }
@@ -133,33 +135,33 @@ export function SkillsSurface({
       setCreateDialogOpen(false);
       setCreateState({ status: 'idle' });
     } catch (error) {
-      setCreateState({ status: 'error', message: error instanceof Error ? error.message : 'Skill request failed.' });
+      setCreateState({ status: 'error', message: error instanceof Error ? error.message : t('requestFailed', 'Skill request failed.') });
     }
   };
 
   return (
-    <section className="aui-connectors-workspace aui-skills-workspace" aria-label="Customize skills">
-      <aside className="aui-customize-panel" aria-label="Customize">
+    <section className="aui-connectors-workspace aui-skills-workspace" aria-label={t('workspaceLabel', 'Customize skills')}>
+      <aside className="aui-customize-panel" aria-label={text.workspace.routeCustomize}>
         <header>
-          <button type="button" aria-label="Back" onClick={() => onRouteChange('new')}>
+          <button type="button" aria-label={t('back', 'Back')} onClick={() => onRouteChange('new')}>
             <ArrowLeft size={17} />
           </button>
-          <strong>Customize</strong>
+          <strong>{text.workspace.routeCustomize}</strong>
         </header>
-        <nav aria-label="Customize sections">
+        <nav aria-label={t('customizeSections', 'Customize sections')}>
           <a aria-current="page" href={workspaceHrefForCustomizeView('skills')} onClick={(event) => handleCustomizeLinkClick(event, 'skills', onRouteChange)}>
             <Sparkles size={18} />
-            <span>Skills</span>
+            <span>{text.workspace.customizeSkills}</span>
           </a>
           <a href={workspaceHrefForCustomizeView('connectors')} onClick={(event) => handleCustomizeLinkClick(event, 'connectors', onRouteChange)}>
             <Link2 size={18} />
-            <span>Connectors</span>
+            <span>{text.workspace.customizeConnectors}</span>
           </a>
         </nav>
         <CustomizePersonalPluginsPanel onOpenPluginsDirectory={openPluginsDirectory} />
       </aside>
 
-      <section className="aui-connector-list-panel" aria-label="Skills">
+      <section className="aui-connector-list-panel" aria-label={text.workspace.customizeSkills}>
         <header>
           {searchOpen ? (
             <label className="aui-connector-search">
@@ -167,18 +169,18 @@ export function SkillsSurface({
               <input
                 autoFocus
                 data-aui-shortcut="search"
-                placeholder="Search"
+                placeholder={text.workspace.search}
                 value={searchTerm}
                 onChange={(event) => setSearchTerm(event.target.value)}
               />
             </label>
           ) : (
-            <h1>Skills</h1>
+            <h1>{text.workspace.customizeSkills}</h1>
           )}
           <div className="aui-connector-header-actions">
             <button
               type="button"
-              aria-label={searchOpen ? 'Close search' : 'Search skills'}
+              aria-label={searchOpen ? t('closeSearch', 'Close search') : t('searchSkills', 'Search skills')}
               onClick={() => {
                 setSearchOpen(!searchOpen);
                 if (searchOpen) setSearchTerm('');
@@ -186,19 +188,19 @@ export function SkillsSurface({
             >
               {searchOpen ? <X size={16} /> : <Search size={16} />}
             </button>
-            <button type="button" aria-label="Add skill" onClick={() => setCreateDialogOpen(true)}>
+            <button type="button" aria-label={text.workspace.addSkill} onClick={() => setCreateDialogOpen(true)}>
               <Plus size={16} />
             </button>
           </div>
         </header>
-        <div className="aui-connector-categories" aria-label="Skill categories">
+        <div className="aui-connector-categories" aria-label={t('categories', 'Skill categories')}>
           {categories.map((category) => (
             <button key={category} type="button" aria-pressed={activeCategory === category} onClick={() => setActiveCategory(category)}>
               {category}
             </button>
           ))}
         </div>
-        <div className="aui-connector-list" aria-label="Skill list">
+        <div className="aui-connector-list" aria-label={t('list', 'Skill list')}>
           {filteredSkills.length ? (
             filteredSkills.map((skill) => (
               <button key={skill.id} type="button" data-active={skill.id === selectedSkill?.id} onClick={() => setActiveSkillId(skill.id)}>
@@ -207,17 +209,17 @@ export function SkillsSurface({
                 </span>
                 <span>
                   <strong>{skill.name}</strong>
-                  <small>{skillStatusLabel(skill.status)}</small>
+                  <small>{localizedSkillStatusLabel(skill.status, text)}</small>
                 </span>
               </button>
             ))
           ) : (
-            <p className="aui-connector-empty">No skills match your search.</p>
+            <p className="aui-connector-empty">{t('noSearchResults', 'No skills match your search.')}</p>
           )}
         </div>
       </section>
 
-      <section className="aui-connector-detail-panel" aria-label={selectedSkill?.name ?? 'Skill details'}>
+      <section className="aui-connector-detail-panel" aria-label={selectedSkill?.name ?? t('details', 'Skill details')}>
         {selectedSkill ? (
           <>
             <header>
@@ -231,13 +233,13 @@ export function SkillsSurface({
                 type="button"
                 onClick={() => runAsyncAction(() => onSkillStatusChange(selectedSkill.id, selectedSkill.status === 'enabled' ? 'disabled' : 'enabled'))}
               >
-                {selectedSkill.status === 'enabled' ? 'Disable' : 'Enable'}
+                {selectedSkill.status === 'enabled' ? t('disable', 'Disable') : t('enable', 'Enable')}
               </button>
             </header>
             <div className="aui-connector-detail-body">
               <p>{selectedSkill.description}</p>
               <div className="aui-skill-prompt-card">
-                <span>Instructions</span>
+                <span>{t('instructions', 'Instructions')}</span>
                 <p>{selectedSkill.prompt}</p>
               </div>
               <ul>
@@ -246,38 +248,38 @@ export function SkillsSurface({
                 ))}
               </ul>
               <div className="aui-connector-meta-grid">
-                <span>Status</span>
-                <strong>{skillStatusLabel(selectedSkill.status)}</strong>
-                <span>Category</span>
+                <span>{t('status', 'Status')}</span>
+                <strong>{localizedSkillStatusLabel(selectedSkill.status, text)}</strong>
+                <span>{t('category', 'Category')}</span>
                 <strong>{selectedSkill.category}</strong>
-                <span>Updated</span>
-                <strong>{formatSkillDate(selectedSkill.updatedAt)}</strong>
+                <span>{t('updated', 'Updated')}</span>
+                <strong>{formatSkillDate(selectedSkill.updatedAt, text)}</strong>
               </div>
             </div>
           </>
         ) : (
           <div className="aui-connector-empty-detail">
             <Sparkles size={20} />
-            <p>No skill selected.</p>
+            <p>{t('noneSelected', 'No skill selected.')}</p>
           </div>
         )}
       </section>
 
       {createDialogOpen ? (
         <div className="aui-dialog-backdrop" role="presentation">
-          <section ref={createDialogRef} className="aui-connector-dialog aui-skill-dialog" role="dialog" aria-modal="true" aria-label="Create skill" tabIndex={-1}>
+          <section ref={createDialogRef} className="aui-connector-dialog aui-skill-dialog" role="dialog" aria-modal="true" aria-label={t('createTitle', 'Create skill')} tabIndex={-1}>
             <header>
               <div>
-                <h2>Create skill</h2>
-                <p>Save instructions Claude can apply when a task matches this skill.</p>
+                <h2>{t('createTitle', 'Create skill')}</h2>
+                <p>{t('createDetail', 'Save instructions Claude can apply when a task matches this skill.')}</p>
               </div>
-              <button type="button" aria-label="Close skill dialog" onClick={() => setCreateDialogOpen(false)}>
+              <button type="button" aria-label={t('closeCreateDialog', 'Close skill dialog')} onClick={() => setCreateDialogOpen(false)}>
                 <X size={18} />
               </button>
             </header>
             <form onSubmit={createSkill}>
               <label>
-                <span>Name</span>
+                <span>{t('name', 'Name')}</span>
                 <input
                   ref={createNameInputRef}
                   aria-errormessage={createState.field === 'name' ? createSkillErrorId : undefined}
@@ -287,43 +289,43 @@ export function SkillsSurface({
                     setCreateDraft((current) => ({ ...current, name: event.target.value }));
                     if (createState.field === 'name') setCreateState({ status: 'idle' });
                   }}
-                  placeholder="Research notes"
+                  placeholder={t('namePlaceholder', 'Research notes')}
                 />
               </label>
               <label>
-                <span>Category</span>
+                <span>{t('category', 'Category')}</span>
                 <input
                   value={createDraft.category}
                   onChange={(event) => setCreateDraft((current) => ({ ...current, category: event.target.value }))}
                 />
               </label>
               <label>
-                <span>Description</span>
+                <span>{t('description', 'Description')}</span>
                 <textarea
                   value={createDraft.description}
                   onChange={(event) => setCreateDraft((current) => ({ ...current, description: event.target.value }))}
-                  placeholder="Describe when Claude should use this skill"
+                  placeholder={t('descriptionPlaceholder', 'Describe when Claude should use this skill')}
                 />
               </label>
               <label>
-                <span>Instructions</span>
+                <span>{t('instructions', 'Instructions')}</span>
                 <textarea
                   value={createDraft.prompt}
                   onChange={(event) => setCreateDraft((current) => ({ ...current, prompt: event.target.value }))}
-                  placeholder="Give Claude concrete rules to follow"
+                  placeholder={t('instructionsPlaceholder', 'Give Claude concrete rules to follow')}
                 />
               </label>
               <label>
-                <span>Example triggers</span>
+                <span>{t('exampleTriggers', 'Example triggers')}</span>
                 <input
                   value={createDraft.triggerExamples}
                   onChange={(event) => setCreateDraft((current) => ({ ...current, triggerExamples: event.target.value }))}
-                  placeholder="Summarize a paper, Draft a PRD"
+                  placeholder={t('exampleTriggersPlaceholder', 'Summarize a paper, Draft a PRD')}
                 />
               </label>
               {createState.status === 'saving' ? (
                 <p className="aui-connector-dialog-status" role="status" aria-live="polite">
-                  Creating skill...
+                  {t('creatingStatus', 'Creating skill...')}
                 </p>
               ) : null}
               {createState.status === 'error' ? (
@@ -333,10 +335,10 @@ export function SkillsSurface({
               ) : null}
               <footer>
                 <button type="button" onClick={() => setCreateDialogOpen(false)}>
-                  Cancel
+                  {text.workspace.cancel}
                 </button>
                 <button type="submit" disabled={createState.status === 'saving'}>
-                  {createState.status === 'saving' ? 'Creating...' : 'Create skill'}
+                  {createState.status === 'saving' ? t('creating', 'Creating...') : t('createTitle', 'Create skill')}
                 </button>
               </footer>
             </form>
@@ -363,8 +365,13 @@ export function SkillsSurface({
   );
 }
 
-function formatSkillDate(value: string) {
+function localizedSkillStatusLabel(status: WorkspaceSkill['status'], text: ReturnType<typeof useAssistantUiText>) {
+  if (status === 'enabled') return text.translate('workspace.skills.status.enabled', 'Enabled');
+  return text.translate('workspace.skills.status.disabled', 'Disabled');
+}
+
+function formatSkillDate(value: string, text: ReturnType<typeof useAssistantUiText>) {
   const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return 'Unknown';
-  return date.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+  if (Number.isNaN(date.getTime())) return text.translate('workspace.skills.unknownDate', 'Unknown');
+  return text.formatDate(value);
 }

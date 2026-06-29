@@ -5,6 +5,7 @@ import type {
   WorkspaceSettingsActionId,
   WorkspaceSettingsActionReceipt,
 } from '../../types/workspace/domain/index';
+import { useAssistantUiText } from '../localizationContext';
 import { KeyboardMenu } from '../primitives/KeyboardMenu';
 
 export function SettingsActiveSessionsTable({
@@ -20,6 +21,7 @@ export function SettingsActiveSessionsTable({
   onAction: (action: WorkspaceSettingsActionId) => void;
   sessions: WorkspaceAccountSession[];
 }) {
+  const text = useAssistantUiText();
   const [openSessionMenu, setOpenSessionMenu] = useState<string | null>(null);
   const tableRef = useRef<HTMLDivElement>(null);
 
@@ -44,28 +46,28 @@ export function SettingsActiveSessionsTable({
   }, [openSessionMenu]);
 
   return (
-    <div ref={tableRef} className="aui-settings-session-table" role="table" aria-label="Active sessions">
+    <div ref={tableRef} className="aui-settings-session-table" role="table" aria-label={text.settings.activeSessions}>
       {sessions.map((session) => {
         const menuOpen = openSessionMenu === session.id;
-        const menuItemLabel = session.current ? 'Log out' : 'Terminate';
+        const menuItemLabel = session.current ? text.settings.sessionLogout : text.settings.sessionTerminate;
 
         return (
           <div key={session.id} className="aui-settings-session-row" role="row">
             <span className="aui-settings-session-client" role="cell">
               <strong>{session.title}</strong>
-              {session.current ? <em>Current</em> : null}
+              {session.current ? <em>{text.settings.currentSession}</em> : null}
             </span>
-            <span role="cell">{session.location || session.detail || 'Unknown location'}</span>
+            <span role="cell">{session.location || session.detail || text.settings.unknownLocation}</span>
             <time dateTime={session.createdAt} role="cell">
-              {settingsSessionDate(session.createdAt)}
+              {settingsSessionDate(session.createdAt, text)}
             </time>
             <time dateTime={session.lastActiveAt} role="cell">
-              {settingsSessionDate(session.lastActiveAt)}
+              {settingsSessionDate(session.lastActiveAt, text)}
             </time>
             <span className="aui-settings-session-action-cell" role="cell">
               <button
                 type="button"
-                aria-label={settingsSessionActionLabel(session)}
+                aria-label={settingsSessionActionLabel(session, text)}
                 aria-haspopup="menu"
                 aria-expanded={menuOpen}
                 onClick={() => setOpenSessionMenu((current) => (current === session.id ? null : session.id))}
@@ -95,19 +97,13 @@ export function SettingsActiveSessionsTable({
   );
 }
 
-function settingsSessionActionLabel(session: WorkspaceAccountSession) {
-  if (session.current) return `Session actions for ${session.title} (current session)`;
-  return `Session actions for ${session.title} created ${settingsSessionDate(session.createdAt)}`;
+function settingsSessionActionLabel(session: WorkspaceAccountSession, text: ReturnType<typeof useAssistantUiText>) {
+  if (session.current) return text.settings.sessionActionsCurrent(session.title);
+  return text.settings.sessionActionsFor(session.title, settingsSessionDate(session.createdAt, text));
 }
 
-function settingsSessionDate(value: string) {
+function settingsSessionDate(value: string, text: ReturnType<typeof useAssistantUiText>) {
   const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return 'Unknown';
-  return new Intl.DateTimeFormat(undefined, {
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
-    hour: 'numeric',
-    minute: '2-digit',
-  }).format(date);
+  if (Number.isNaN(date.getTime())) return text.settings.unknownLocation;
+  return text.formatDate(value);
 }

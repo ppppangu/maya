@@ -11,6 +11,7 @@ import {
 import type { RefObject } from 'react';
 import type { MaybePromise } from '../../types/shared';
 import type { WorkspaceSettingsSummary } from '../../types/workspace/domain/index';
+import { useAssistantUiText } from '../localizationContext';
 import { KeyboardMenu } from '../primitives/KeyboardMenu';
 import { runAsyncAction } from '../primitives/interaction';
 import { useProjectAddContextSubmenus } from './projectAddContextMenuSubmenus';
@@ -44,23 +45,26 @@ export function ProjectAddContextMenu({
   onSettingsPatch,
   restoreFocusRef,
 }: ProjectAddContextMenuProps) {
+  const text = useAssistantUiText();
   const submenuControls = useProjectAddContextSubmenus();
   const items = [
-    { label: 'Add files or photos', shortcut: 'Ctrl+U', icon: Paperclip, role: 'menuitem', onClick: onAddFiles, submenu: null },
-    { label: 'Take a screenshot', icon: Square, role: 'menuitem', onClick: onTakeScreenshot },
-    { label: 'Add from GitHub', icon: Github, role: 'menuitem', onClick: onAddGitHub },
-    { label: 'Skills', icon: Beaker, role: 'menuitem', submenu: 'skills' },
-    { label: 'Add connector', icon: Grid2X2, role: 'menuitem', submenu: 'connectors' },
-    { label: 'Add plugins...', icon: Sparkles, role: 'menuitem', onClick: onAddPlugins, submenu: null },
+    { id: 'files', label: text.workspace.addFilesOrPhotos, shortcut: 'Ctrl+U', icon: Paperclip, role: 'menuitem', onClick: onAddFiles, submenu: null },
+    { id: 'screenshot', label: text.workspace.takeScreenshot, icon: Square, role: 'menuitem', onClick: onTakeScreenshot },
+    { id: 'github', label: text.workspace.addFromGitHub, icon: Github, role: 'menuitem', onClick: onAddGitHub },
+    { id: 'skills', label: text.workspace.skills, icon: Beaker, role: 'menuitem', submenu: 'skills' },
+    { id: 'connector', label: text.workspace.addConnector, icon: Grid2X2, role: 'menuitem', submenu: 'connectors' },
+    { id: 'plugins', label: text.workspace.addPlugins, icon: Sparkles, role: 'menuitem', onClick: onAddPlugins, submenu: null },
     {
-      label: 'Research',
+      id: 'research',
+      label: text.workspace.research,
       icon: Search,
       role: 'menuitemcheckbox',
       checked: researchEnabled,
       onClick: () => runAsyncAction(() => onSettingsPatch({ researchEnabled: !researchEnabled })),
     },
     {
-      label: 'Web search',
+      id: 'web-search',
+      label: text.workspace.webSearch,
       icon: Grid2X2,
       role: 'menuitemcheckbox',
       checked: webSearchEnabled,
@@ -74,7 +78,7 @@ export function ProjectAddContextMenu({
         const submenu = 'submenu' in item ? item.submenu : null;
         return (
           <button
-            key={item.label}
+            key={item.id}
             ref={submenu === 'skills' ? submenuControls.skillsButtonRef : submenu === 'connectors' ? submenuControls.connectorsButtonRef : undefined}
             type="button"
             role={item.role}
@@ -107,13 +111,13 @@ export function ProjectAddContextMenu({
           onMouseEnter={() => submenuControls.setActiveSubmenu('skills')}
         >
           <button type="button" role="menuitem" onClick={onAddSkills}>
-            skill-creator
+            {text.workspace.skillCreator}
           </button>
           <button type="button" role="menuitem" onClick={onAddSkills}>
-            Manage skills
+            {text.workspace.manageSkills}
           </button>
           <button type="button" role="menuitem" onClick={onAddSkills}>
-            Add skill
+            {text.workspace.addSkill}
           </button>
         </KeyboardMenu>
       ) : null}
@@ -127,10 +131,10 @@ export function ProjectAddContextMenu({
           onMouseEnter={() => submenuControls.setActiveSubmenu('connectors')}
         >
           <button type="button" role="menuitem" onClick={onAddConnector}>
-            Browse connectors
+            {text.workspace.browseConnectors}
           </button>
           <button type="button" role="menuitem" onClick={onAddCustomConnector}>
-            Add custom connector
+            {text.workspace.addCustomConnector}
           </button>
         </KeyboardMenu>
       ) : null}

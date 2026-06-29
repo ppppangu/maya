@@ -1,5 +1,13 @@
 export { SettingsDialog } from './components/settings/SettingsDialog';
 export type {
+  AssistantUiLocalization,
+  AssistantUiLocalizationLabels,
+  AssistantUiSettingsLabels,
+  AssistantUiTextDirection,
+  AssistantUiTranslateValue,
+  AssistantUiTranslateValues,
+} from './types/localization';
+export type {
   SettingsAccountSession,
   SettingsActionId,
   SettingsActionReceipt,

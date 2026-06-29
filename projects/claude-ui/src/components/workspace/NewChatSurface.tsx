@@ -6,6 +6,7 @@ import { MoveChatDialog } from './MoveChatDialog';
 import { NewChatComposerPanel } from './NewChatComposerPanel';
 import { NewChatSuggestions } from './NewChatSuggestions';
 import { firstUserMessageTitle } from './newChatSurfaceModel';
+import { useAssistantUiText } from '../localizationContext';
 
 export function NewChatSurface({
   activeMenu,
@@ -99,17 +100,18 @@ export function NewChatSurface({
   onSkillsBrowse: () => void;
   onPluginsBrowse: () => void;
 }) {
+  const text = useAssistantUiText();
   const hasMessages = messages.length > 0;
   const [moveDialogOpen, setMoveDialogOpen] = useState(false);
   const conversationArtifacts = activeConversationId ? artifacts.filter((artifact) => artifact.conversationId === activeConversationId) : [];
   const activeConversation = activeConversationId ? conversations.find((conversation) => conversation.id === activeConversationId) : undefined;
-  const conversationTitle = activeConversation?.title ?? (hasMessages ? firstUserMessageTitle(messages) : 'New chat');
+  const conversationTitle = activeConversation?.title ?? (hasMessages ? firstUserMessageTitle(messages, text.workspace.routeNewChat) : text.workspace.routeNewChat);
   const conversationStarred = Boolean(activeConversation?.starred);
   const activeProject = activeProjectId ? projects.find((project) => project.id === activeProjectId) : undefined;
   const projectKnowledgeCount = activeProjectId ? projectKnowledge.filter((item) => item.projectId === activeProjectId).length : 0;
 
   return (
-    <section className={`aui-new-chat ${hasMessages ? 'has-messages' : ''} ${isIncognito ? 'is-incognito' : ''}`} aria-label="New chat">
+    <section className={`aui-new-chat ${hasMessages ? 'has-messages' : ''} ${isIncognito ? 'is-incognito' : ''}`} aria-label={text.workspace.routeNewChat}>
       {hasMessages && activeConversationId && !isIncognito ? (
         <ChatDetailTopbar
           activeConversationId={activeConversationId}
@@ -124,7 +126,7 @@ export function NewChatSurface({
       ) : null}
 
       {!hasMessages ? (
-        <h1>{isIncognito ? 'Greetings, whoever you are' : `Welcome, ${settings.displayName}`}</h1>
+        <h1>{isIncognito ? text.workspace.incognitoGreeting : text.workspace.welcome(settings.displayName)}</h1>
       ) : (
         <Transcript
           artifacts={conversationArtifacts}

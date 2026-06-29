@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const workspace = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const projectsRoot = path.join(workspace, 'projects');
+const workspaceConfigPath = path.join(workspace, 'pnpm-workspace.yaml');
 const lockfilePath = path.join(workspace, 'pnpm-lock.yaml');
 const nodeVersionPath = path.join(workspace, '.node-version');
 const supplyChainDocPath = path.join(workspace, '.docs', 'security', 'supply-chain.md');
@@ -14,7 +15,9 @@ const releaseGateWorkflowPath = path.join(workflowsRoot, 'release-gate.yml');
 const npmPublishWorkflowPath = path.join(workflowsRoot, 'npm-publish.yml');
 const licensePath = path.join(workspace, 'LICENSE');
 const reportPath = path.join(workspace, '.tmp', 'reports', 'supply-chain.json');
-const forbiddenDependencySpecPrefixes = /^(?:https?:|git:|git\+|github:|file:|link:)/i;
+const approvedWorkspacePackages = ['projects/*'];
+const approvedAllowBuilds = { esbuild: true };
+const protocolLikeDependencySpec = /^[a-z][a-z0-9+.-]*:/i;
 const forbiddenInstallScripts = new Set(['preinstall', 'install', 'postinstall', 'prepare']);
 const allowedPublishFiles = ['dist', 'LICENSE'];
 const dependencyFields = ['dependencies', 'devDependencies', 'peerDependencies', 'optionalDependencies'];
@@ -32,11 +35,13 @@ const hasLicenseFile = await fileExists(licensePath);
 await main();
 
 async function main() {
-  const [rootPackageJson, projectPackages, supplyChainDoc] = await Promise.all([
+  const [rootPackageJson, projectPackages, supplyChainDoc, workspaceConfigText] = await Promise.all([
     readJson(path.join(workspace, 'package.json')),
     listProjectPackages(),
     readFile(supplyChainDocPath, 'utf8'),
+    readFile(workspaceConfigPath, 'utf8'),
   ]);
+  const workspaceConfig = parsePnpmWorkspaceYaml(workspaceConfigText);
   const workflowFiles = await listWorkflowFiles();
   const workflowTexts = Object.fromEntries(await Promise.all(workflowFiles.map(async (filePath) => [filePath, await readFile(filePath, 'utf8')])));
   const releaseGateWorkflow = workflowTexts[releaseGateWorkflowPath] ?? '';
@@ -47,6 +52,7 @@ async function main() {
   compareEquals('root.private', true, rootPackageJson.private);
   compareEquals('root.packageManager.pnpm', true, /^pnpm@\d+\.\d+\.\d+$/.test(rootPackageJson.packageManager ?? ''));
   compareEquals('root.nodeVersion.pinned', true, /^\d+\.\d+\.\d+$/.test(nodeVersion));
+  checkWorkspaceConfig(workspaceConfig);
   compareEquals('lockfile.exists', true, await fileExists(lockfilePath));
   compareEquals('license.exists', true, hasLicenseFile);
   compareEquals('license.mit', true, licenseText.includes('MIT License'));
@@ -56,6 +62,11 @@ async function main() {
   compareEquals('docs.supplyChain.noDuplicatePackageDocs', true, supplyChainDoc.includes('duplicate truth'));
   compareEquals('docs.supplyChain.reportArtifact', true, supplyChainDoc.includes('.tmp/reports/supply-chain.json'));
   compareEquals('docs.supplyChain.pinnedActions', true, supplyChainDoc.includes('GitHub Actions must be pinned to commit SHAs'));
+  compareEquals('docs.supplyChain.workflowExtensions', true, supplyChainDoc.includes('.github/workflows/*.yml') && supplyChainDoc.includes('.github/workflows/*.yaml'));
+  compareEquals('docs.supplyChain.actionVersionComment', true, supplyChainDoc.includes('previous non-empty comment'));
+  compareEquals('docs.supplyChain.manualEntry', true, supplyChainDoc.includes('pnpm security:supply-chain'));
+  compareEquals('docs.supplyChain.workspaceConfig', true, supplyChainDoc.includes('pnpm-workspace.yaml') && supplyChainDoc.includes('allowBuilds'));
+  compareEquals('docs.supplyChain.dependencyAllowlist', true, supplyChainDoc.includes('allowlist') && supplyChainDoc.includes('registry') && supplyChainDoc.includes('npm:'));
   compareEquals('docs.supplyChain.nodeVersion', true, supplyChainDoc.includes('.node-version'));
   compareEquals('docs.supplyChain.publishProvenance', true, supplyChainDoc.includes('npm publish --provenance'));
   checkScripts('root', rootPackageJson.scripts ?? {});
@@ -87,24 +98,55 @@ async function main() {
 async function listWorkflowFiles() {
   const workflowEntries = await readdir(workflowsRoot, { withFileTypes: true });
   return workflowEntries
-    .filter((entry) => entry.isFile() && entry.name.endsWith('.yml'))
+    .filter((entry) => entry.isFile() && /\.ya?ml$/i.test(entry.name))
     .map((entry) => path.join(workflowsRoot, entry.name))
     .sort((a, b) => a.localeCompare(b));
 }
 
 function checkPinnedWorkflowActions(workflowPath, workflow) {
+  const lines = workflow.split(/\r?\n/);
   const usesLines = workflow
     .split(/\r?\n/)
-    .map((line, index) => ({ line: line.trim(), lineNumber: index + 1 }))
-    .filter((entry) => entry.line.startsWith('uses: '));
+    .map((line, index) => {
+      const match = line.trim().match(/^(?:-\s*)?uses:\s+(.+)$/);
+      return match ? { spec: parseYamlScalar(match[1].trim()), lineNumber: index + 1, index } : null;
+    })
+    .filter(Boolean);
 
-  const prefix = `workflow.${path.basename(workflowPath, '.yml')}`;
+  const prefix = `workflow.${path.basename(workflowPath).replace(/\.ya?ml$/i, '')}`;
   compareAtLeast(`${prefix}.uses.count`, usesLines.length, 1);
   for (const entry of usesLines) {
-    const spec = entry.line.slice('uses: '.length).trim();
+    const spec = entry.spec;
     if (spec.startsWith('./') || spec.startsWith('../')) continue;
     compareEquals(`${prefix}.uses.${entry.lineNumber}.pinnedSha`, true, /@[a-f0-9]{40}$/i.test(spec));
+    compareEquals(`${prefix}.uses.${entry.lineNumber}.humanVersionComment`, true, hasHumanVersionComment(lines, entry.index, spec));
   }
+}
+
+function hasHumanVersionComment(lines, usesIndex, spec) {
+  const previous = previousNonEmptyLine(lines, usesIndex);
+  if (!previous) return false;
+
+  const comment = previous.trim();
+  if (!comment.startsWith('#')) return false;
+
+  const commentSpec = comment.slice(1).trim();
+  const actionName = spec.split('@')[0];
+  const [commentActionName, commentRef] = splitActionSpec(commentSpec);
+  return commentActionName === actionName && Boolean(commentRef) && !/^[a-f0-9]{40}$/i.test(commentRef);
+}
+
+function previousNonEmptyLine(lines, index) {
+  for (let previousIndex = index - 1; previousIndex >= 0; previousIndex -= 1) {
+    if (lines[previousIndex].trim()) return lines[previousIndex];
+  }
+  return '';
+}
+
+function splitActionSpec(spec) {
+  const refIndex = spec.lastIndexOf('@');
+  if (refIndex <= 0) return [spec, ''];
+  return [spec.slice(0, refIndex), spec.slice(refIndex + 1)];
 }
 
 function checkNpmPublishWorkflow(workflow) {
@@ -194,14 +236,128 @@ function checkDependencySpecs(prefix, packageJson) {
     compareEquals(`${prefix}.${field}.object`, true, dependencies && typeof dependencies === 'object' && !Array.isArray(dependencies));
 
     for (const [dependencyName, spec] of Object.entries(dependencies)) {
-      compareEquals(`${prefix}.${field}.${dependencyName}.specString`, true, typeof spec === 'string' && spec.length > 0);
-      compareEquals(`${prefix}.${field}.${dependencyName}.noDirectUrlOrPath`, false, forbiddenDependencySpecPrefixes.test(String(spec)));
+      const specString = typeof spec === 'string' && spec.trim().length > 0;
+      compareEquals(`${prefix}.${field}.${dependencyName}.specString`, true, specString);
+      if (!specString) continue;
+
+      compareEquals(`${prefix}.${field}.${dependencyName}.registryOrWorkspace`, true, isAllowedDependencySpec(spec));
     }
   }
 }
 
+function isAllowedDependencySpec(spec) {
+  const trimmed = spec.trim();
+  if (isLocalDependencySpec(trimmed)) return false;
+  if (trimmed.startsWith('workspace:')) return isAllowedWorkspaceSpec(trimmed);
+  if (trimmed.startsWith('npm:')) return isAllowedNpmAliasSpec(trimmed);
+  if (protocolLikeDependencySpec.test(trimmed)) return false;
+  return isAllowedRegistrySpec(trimmed);
+}
+
+function isAllowedWorkspaceSpec(spec) {
+  const inner = spec.slice('workspace:'.length).trim();
+  return inner === '*' || inner === '^' || inner === '~' || isAllowedRegistrySpec(inner);
+}
+
+function isAllowedNpmAliasSpec(spec) {
+  const alias = spec.slice('npm:'.length);
+  const versionSeparator = alias.lastIndexOf('@');
+  if (versionSeparator <= 0) return false;
+
+  const packageName = alias.slice(0, versionSeparator);
+  const targetSpec = alias.slice(versionSeparator + 1);
+  return isValidPackageName(packageName) && isAllowedRegistrySpec(targetSpec);
+}
+
+function isAllowedRegistrySpec(spec) {
+  if (!spec || isLocalDependencySpec(spec) || protocolLikeDependencySpec.test(spec)) return false;
+  if (/[\\/#@]/.test(spec)) return false;
+  if (/^[A-Za-z][A-Za-z0-9._-]*$/.test(spec)) return true;
+  if (!/[0-9*xX]/.test(spec)) return false;
+  return /^[0-9A-Za-z.*xX~^<>=|+\-\s]+$/.test(spec);
+}
+
+function isLocalDependencySpec(spec) {
+  return spec.startsWith('.') || spec.startsWith('/') || spec.startsWith('~') || /^[a-z]:[\\/]/i.test(spec) || spec.includes('\\');
+}
+
+function isValidPackageName(name) {
+  const packageNamePattern = /^(?:@[a-z0-9][a-z0-9._-]*\/)?[a-z0-9][a-z0-9._-]*$/;
+  return packageNamePattern.test(name);
+}
+
+function checkWorkspaceConfig(workspaceConfig) {
+  compareEquals('workspace.config.topLevelKeys', ['allowBuilds', 'packages'], Object.keys(workspaceConfig).sort());
+  compareEquals('workspace.packages.approved', approvedWorkspacePackages, workspaceConfig.packages ?? []);
+  compareEquals('workspace.allowBuilds.approved', approvedAllowBuilds, workspaceConfig.allowBuilds ?? {});
+}
+
 async function readJson(filePath) {
   return JSON.parse(await readFile(filePath, 'utf8'));
+}
+
+function parsePnpmWorkspaceYaml(text) {
+  const result = {};
+  let currentKey = '';
+
+  for (const rawLine of text.split(/\r?\n/)) {
+    const line = stripYamlComment(rawLine).trimEnd();
+    if (!line.trim()) continue;
+
+    const topLevelMatch = line.match(/^([A-Za-z][A-Za-z0-9_-]*):(?:\s*(.*))?$/);
+    if (topLevelMatch) {
+      const [, key, rawValue] = topLevelMatch;
+      const value = (rawValue ?? '').trim();
+      if (value) {
+        result[key] = parseYamlScalar(value);
+        currentKey = '';
+      } else {
+        result[key] = key === 'packages' ? [] : {};
+        currentKey = key;
+      }
+      continue;
+    }
+
+    if (!currentKey) throw new Error(`Unsupported pnpm-workspace.yaml line: ${rawLine}`);
+
+    const listItemMatch = line.match(/^\s+-\s+(.+)$/);
+    if (listItemMatch && Array.isArray(result[currentKey])) {
+      result[currentKey].push(parseYamlScalar(listItemMatch[1].trim()));
+      continue;
+    }
+
+    const objectEntryMatch = line.match(/^\s+([A-Za-z0-9._/@-]+):\s+(.+)$/);
+    if (objectEntryMatch && result[currentKey] && typeof result[currentKey] === 'object' && !Array.isArray(result[currentKey])) {
+      const [, key, value] = objectEntryMatch;
+      result[currentKey][key] = parseYamlScalar(value.trim());
+      continue;
+    }
+
+    throw new Error(`Unsupported pnpm-workspace.yaml line: ${rawLine}`);
+  }
+
+  return result;
+}
+
+function stripYamlComment(line) {
+  let quote = '';
+  for (let index = 0; index < line.length; index += 1) {
+    const character = line[index];
+    if ((character === '"' || character === "'") && line[index - 1] !== '\\') {
+      quote = quote === character ? '' : quote || character;
+    }
+    if (character === '#' && !quote) return line.slice(0, index);
+  }
+  return line;
+}
+
+function parseYamlScalar(value) {
+  if (value === 'true') return true;
+  if (value === 'false') return false;
+  if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) {
+    return value.slice(1, -1);
+  }
+  return value;
 }
 
 async function fileExists(filePath) {

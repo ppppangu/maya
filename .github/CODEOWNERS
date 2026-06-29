@@ -1,0 +1,25 @@
+# Repository Owners
+
+# Default ownership for repository-wide changes.
+* @ppppangu
+
+# Publishable package surfaces.
+/projects/claude-ui/ @ppppangu
+/projects/claude-protocol/ @ppppangu
+
+# Release, security, and package verification policy.
+/.github/ @ppppangu
+/.docs/release-governance.md @ppppangu
+/.docs/security/ @ppppangu
+/SECURITY.md @ppppangu
+/CHANGELOG.md @ppppangu
+/package.json @ppppangu
+/pnpm-lock.yaml @ppppangu
+/tools/gate-commands.mjs @ppppangu
+/tools/smoke-consumer.mjs @ppppangu
+/tools/verify-docs-structure.mjs @ppppangu
+/tools/verify-docs-api-parity.mjs @ppppangu
+/tools/verify-agent-capability-map.mjs @ppppangu
+/tools/verify-public-api-surface.mjs @ppppangu
+/tools/verify-verification-docs.mjs @ppppangu
+/tools/verify-supply-chain.mjs @ppppangu

@@ -1,6 +1,7 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import type { MaybePromise } from '../../types/shared';
 import type { TranscriptMessage } from '../../types/components/transcript';
+import { useAssistantUiText } from '../localizationContext';
 import { runAsyncAction } from '../primitives/interaction';
 
 export function MessageVersionControls({
@@ -10,6 +11,7 @@ export function MessageVersionControls({
   message: TranscriptMessage;
   onVersionChange: (messageId: string, versionIndex: number) => MaybePromise<void>;
 }) {
+  const text = useAssistantUiText();
   const versions = message.versions?.length
     ? message.versions
     : [
@@ -29,15 +31,15 @@ export function MessageVersionControls({
   const nextIndex = Math.min(versions.length - 1, activeVersionIndex + 1);
 
   return (
-    <div className="aui-message-version-controls" aria-label="Message versions">
-      <span className="aui-message-version-label">Versions</span>
-      <small aria-label="Current message version">
+    <div className="aui-message-version-controls" aria-label={text.message.messageVersionsLabel}>
+      <span className="aui-message-version-label">{text.message.versions}</span>
+      <small aria-label={text.message.currentMessageVersion}>
         {activeVersionIndex + 1}/{versions.length}
       </small>
       <span>
         <button
           type="button"
-          aria-label="Previous version"
+          aria-label={text.message.previousVersion}
           disabled={activeVersionIndex === 0}
           onClick={() => runAsyncAction(() => onVersionChange(message.id, previousIndex))}
         >
@@ -45,7 +47,7 @@ export function MessageVersionControls({
         </button>
         <button
           type="button"
-          aria-label="Next version"
+          aria-label={text.message.nextVersion}
           disabled={activeVersionIndex >= versions.length - 1}
           onClick={() => runAsyncAction(() => onVersionChange(message.id, nextIndex))}
         >

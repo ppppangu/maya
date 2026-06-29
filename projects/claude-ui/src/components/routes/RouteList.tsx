@@ -1,16 +1,19 @@
 import { memo, useEffect, useMemo, useState, type ReactNode } from 'react';
 import type { RouteListItem, RouteListProps } from '../../types/components/route-list';
+import { AssistantUiTextProvider, useResolvedAssistantUiText } from '../localizationContext';
 
 export const RouteList = memo(function RouteList({
-  ariaLabel = 'Items',
-  emptyLabel = 'No items',
+  ariaLabel,
+  emptyLabel,
   initialVisibleItemCount = 80,
   items,
+  localization,
   selectedItemIds,
   visibleItemIncrement = 80,
   onItemSelect,
   onItemSelectionChange,
 }: RouteListProps) {
+  const text = useResolvedAssistantUiText(localization);
   const selectedIds = useMemo(() => new Set(selectedItemIds ?? []), [selectedItemIds]);
   const [visibleItemCount, setVisibleItemCount] = useState(() => boundedVisibleItemCount(items.length, initialVisibleItemCount));
   const visibleItems = useMemo(() => items.slice(0, visibleItemCount), [items, visibleItemCount]);
@@ -29,7 +32,8 @@ export const RouteList = memo(function RouteList({
   );
 
   return (
-    <div className="aui-route-list" role={items.length ? 'list' : undefined} aria-label={items.length ? ariaLabel : undefined}>
+    <AssistantUiTextProvider text={text}>
+    <div className="aui-route-list" dir={text.dir} lang={text.locale} role={items.length ? 'list' : undefined} aria-label={items.length ? ariaLabel ?? text.routeList.ariaLabel : undefined}>
       {items.length ? (
         <>
           {visibleItems.map((item) => (
@@ -38,7 +42,7 @@ export const RouteList = memo(function RouteList({
                 <label className="aui-route-list-select">
                   <input
                     type="checkbox"
-                    aria-label={`Select ${item.title}`}
+                    aria-label={text.routeList.selectItem(item.title)}
                     checked={selectedIds.has(item.id)}
                     onChange={(event) => onItemSelectionChange(item.id, event.currentTarget.checked)}
                   />
@@ -56,21 +60,22 @@ export const RouteList = memo(function RouteList({
           {hiddenItemCount ? (
             <div className="aui-route-list-more" role="listitem">
               <p>
-                Showing {visibleItems.length} of {items.length}
+                {text.routeList.showingItems(visibleItems.length, items.length)}
               </p>
               <button
                 type="button"
                 onClick={() => setVisibleItemCount((currentCount) => boundedVisibleItemCount(items.length, currentCount + visibleItemIncrement))}
               >
-                Show more
+                {text.routeList.showMore}
               </button>
             </div>
           ) : null}
         </>
       ) : (
-        <p className="aui-route-list-empty">{emptyLabel}</p>
+        <p className="aui-route-list-empty">{emptyLabel ?? text.routeList.emptyLabel}</p>
       )}
     </div>
+    </AssistantUiTextProvider>
   );
 });
 

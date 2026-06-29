@@ -2,6 +2,7 @@ import { Copy, X } from 'lucide-react';
 import { useRef, useState } from 'react';
 
 import type { WorkspaceSharedChat } from '../../types/workspace/domain/index';
+import { useAssistantUiText } from '../localizationContext';
 import { useModalDialog } from '../primitives/interaction';
 
 export function ShareDialog({
@@ -16,6 +17,7 @@ export function ShareDialog({
     | { status: 'complete'; sharedChat: WorkspaceSharedChat }
     | { status: 'error'; message: string };
 }) {
+  const text = useAssistantUiText();
   const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'unavailable'>('idle');
   const dialogRef = useRef<HTMLElement | null>(null);
   useModalDialog(dialogRef, { onEscape: onClose });
@@ -23,14 +25,14 @@ export function ShareDialog({
   if (state.status === 'sharing') {
     return (
       <div className="aui-dialog-backdrop" role="presentation">
-        <section ref={dialogRef} className="aui-share-dialog" role="dialog" aria-modal="true" aria-label="Share chat" tabIndex={-1}>
+        <section ref={dialogRef} className="aui-share-dialog" role="dialog" aria-modal="true" aria-label={text.sharedChat.shareDialogLabel} tabIndex={-1}>
           <header>
-            <h2>Share chat</h2>
-            <button type="button" aria-label="Close share dialog" onClick={onClose}>
+            <h2>{text.sharedChat.shareChat}</h2>
+            <button type="button" aria-label={text.sharedChat.closeShareDialog} onClick={onClose}>
               <X size={17} />
             </button>
           </header>
-          <p role="status" aria-live="polite">Creating link...</p>
+          <p role="status" aria-live="polite">{text.sharedChat.creatingLink}</p>
         </section>
       </div>
     );
@@ -39,17 +41,17 @@ export function ShareDialog({
   if (state.status === 'error') {
     return (
       <div className="aui-dialog-backdrop" role="presentation">
-        <section ref={dialogRef} className="aui-share-dialog" role="alertdialog" aria-modal="true" aria-label="Share failed" tabIndex={-1}>
+        <section ref={dialogRef} className="aui-share-dialog" role="alertdialog" aria-modal="true" aria-label={text.sharedChat.shareFailed} tabIndex={-1}>
           <header>
-            <h2>Share chat</h2>
-            <button type="button" aria-label="Close share dialog" onClick={onClose}>
+            <h2>{text.sharedChat.shareChat}</h2>
+            <button type="button" aria-label={text.sharedChat.closeShareDialog} onClick={onClose}>
               <X size={17} />
             </button>
           </header>
           <p role="alert">{state.message}</p>
           <footer>
             <button type="button" onClick={onClose}>
-              Done
+              {text.sharedChat.done}
             </button>
           </footer>
         </section>
@@ -62,7 +64,7 @@ export function ShareDialog({
 
   const copyShareUrl = async () => {
     try {
-      if (!navigator.clipboard) throw new Error('Clipboard unavailable');
+      if (typeof navigator === 'undefined' || !navigator.clipboard) throw new Error('Clipboard unavailable');
       await navigator.clipboard.writeText(shareUrl);
       setCopyStatus('copied');
     } catch {
@@ -73,33 +75,33 @@ export function ShareDialog({
 
   return (
     <div className="aui-dialog-backdrop" role="presentation">
-      <section ref={dialogRef} className="aui-share-dialog" role="dialog" aria-modal="true" aria-label="Shared chat link" tabIndex={-1}>
+      <section ref={dialogRef} className="aui-share-dialog" role="dialog" aria-modal="true" aria-label={text.sharedChat.sharedChatLink} tabIndex={-1}>
         <header>
           <div>
-            <h2>{revoked ? 'Shared chat revoked' : 'Share chat'}</h2>
+            <h2>{revoked ? text.sharedChat.sharedChatRevoked : text.sharedChat.shareChat}</h2>
             <span>{state.sharedChat.title}</span>
           </div>
-          <button type="button" aria-label="Close share dialog" onClick={onClose}>
+          <button type="button" aria-label={text.sharedChat.closeShareDialog} onClick={onClose}>
             <X size={17} />
           </button>
         </header>
-        <p role="status" aria-live="polite">{revoked ? 'This link is no longer active.' : 'Anyone with this link can view the read-only shared chat.'}</p>
+        <p role="status" aria-live="polite">{revoked ? text.sharedChat.linkInactive : text.sharedChat.anyoneWithLinkCanView}</p>
         <div className="aui-share-link-row">
           <code>{shareUrl}</code>
           <button type="button" onClick={copyShareUrl} disabled={revoked}>
             <Copy size={15} />
-            {copyStatus === 'copied' ? 'Copied' : 'Copy'}
+            {copyStatus === 'copied' ? text.sharedChat.copied : text.sharedChat.copy}
           </button>
         </div>
         <span className="aui-visually-hidden" role="status" aria-live="polite">
-          {copyStatus === 'copied' ? 'Shared chat link copied.' : copyStatus === 'unavailable' ? 'Copy unavailable. The link remains visible.' : ''}
+          {copyStatus === 'copied' ? text.sharedChat.linkCopied : copyStatus === 'unavailable' ? text.sharedChat.copyUnavailable : ''}
         </span>
         <footer>
           <button type="button" onClick={() => onRevoke(state.sharedChat.id)} disabled={revoked}>
-            Revoke link
+            {text.sharedChat.revokeLink}
           </button>
           <button type="button" onClick={onClose}>
-            Done
+            {text.sharedChat.done}
           </button>
         </footer>
       </section>
@@ -110,5 +112,6 @@ export function ShareDialog({
 function toDisplayShareUrl(url: string) {
   if (/^https?:\/\//.test(url)) return url;
   const normalizedPath = url.startsWith('/') ? url : `/${url}`;
-  return `${window.location.origin}${normalizedPath}`;
+  const origin = typeof window === 'undefined' ? '' : window.location.origin;
+  return `${origin}${normalizedPath}`;
 }

@@ -1,6 +1,7 @@
 import { Briefcase, MoreHorizontal, PenLine, Sparkles, Trash2 } from 'lucide-react';
 import { useRef, useState } from 'react';
 import type { AssistantWorkspaceViewModel } from './workspaceViewModel';
+import { useAssistantUiText } from '../localizationContext';
 import { KeyboardMenu } from '../primitives/KeyboardMenu';
 import { runAsyncAction } from '../primitives/interaction';
 
@@ -19,6 +20,7 @@ export function ChatDetailTopbar({
   conversationStarred: boolean;
   onMoveOpen: () => void;
 }) {
+  const text = useAssistantUiText();
   const [topbarMenuOpen, setTopbarMenuOpen] = useState(false);
   const [renamingTitle, setRenamingTitle] = useState(false);
   const [renameValue, setRenameValue] = useState('');
@@ -42,7 +44,7 @@ export function ChatDetailTopbar({
     <header className="aui-chat-detail-topbar">
       {renamingTitle ? (
         <input
-          aria-label="Chat name"
+          aria-label={text.workspace.chatName}
           data-testid="name-chat"
           value={renameValue}
           onBlur={commitRename}
@@ -62,7 +64,7 @@ export function ChatDetailTopbar({
           autoFocus
         />
       ) : (
-        <button className="aui-chat-title-button" type="button" aria-label={`${conversationTitle}, rename chat`} onClick={startRename}>
+        <button className="aui-chat-title-button" type="button" aria-label={text.workspace.renameChat(conversationTitle)} onClick={startRename}>
           {conversationTitle}
         </button>
       )}
@@ -71,7 +73,7 @@ export function ChatDetailTopbar({
           ref={menuButtonRef}
           className="aui-chat-topbar-icon"
           type="button"
-          aria-label={`More options for ${conversationTitle}`}
+          aria-label={text.workspace.moreOptionsFor(conversationTitle)}
           aria-controls="chat-topbar-menu"
           aria-expanded={topbarMenuOpen}
           aria-haspopup="menu"
@@ -83,7 +85,7 @@ export function ChatDetailTopbar({
           <KeyboardMenu
             className="aui-chat-topbar-menu"
             id="chat-topbar-menu"
-            aria-label={`More options for ${conversationTitle}`}
+            aria-label={text.workspace.moreOptionsFor(conversationTitle)}
             restoreFocusRef={menuButtonRef}
             onEscape={() => setTopbarMenuOpen(false)}
           >
@@ -98,11 +100,11 @@ export function ChatDetailTopbar({
               }}
             >
               <Sparkles size={15} />
-              {conversationStarred ? 'Unstar' : 'Star'}
+              {conversationStarred ? text.workspace.unstarChat : text.workspace.starChat}
             </button>
             <button type="button" role="menuitem" data-testid="rename-chat-trigger" onClick={startRename}>
               <PenLine size={15} />
-              Rename
+              {text.workspace.rename}
             </button>
             <button
               type="button"
@@ -114,7 +116,7 @@ export function ChatDetailTopbar({
               }}
             >
               <Briefcase size={15} />
-              Add to project
+              {text.workspace.addToProject}
             </button>
             <button
               type="button"
@@ -126,13 +128,13 @@ export function ChatDetailTopbar({
               }}
             >
               <Trash2 size={15} />
-              Delete
+              {text.workspace.delete}
             </button>
           </KeyboardMenu>
         ) : null}
       </div>
       <button className="aui-chat-share-button" type="button" data-testid="wiggle-controls-actions-share" onClick={() => runAsyncAction(() => onConversationShare(activeConversationId))}>
-        Share
+        {text.workspace.shareChat}
       </button>
     </header>
   );

@@ -2,6 +2,7 @@ import { CheckSquare, Download, FileText, Link2, MessageCircle, Settings, Square
 import { workspaceHrefForCustomizeView, type WorkspaceRoute } from '../../workspaceRoutes';
 import type { MaybePromise } from '../../types/shared';
 import type { WorkspaceListItem, WorkspaceSettingsSection, WorkspaceSharedChat } from '../../types/workspace/domain/index';
+import { useAssistantUiText } from '../localizationContext';
 import { runAsyncAction } from '../primitives/interaction';
 import { iconForItem } from './itemIcons';
 
@@ -38,6 +39,7 @@ export function RouteCard({
   onSelectionChange: (itemId: string, selected: boolean) => void;
   onSettingsModalChange: (open: boolean, section?: WorkspaceSettingsSection) => void;
 }) {
+  const text = useAssistantUiText();
   const Icon = iconForItem(item);
   const selectable = route === 'chats' || route === 'projects' || route === 'artifacts';
 
@@ -47,7 +49,7 @@ export function RouteCard({
         <button
           className="aui-card-select"
           type="button"
-          aria-label={`${selected ? 'Deselect' : 'Select'} ${item.title}`}
+          aria-label={selected ? text.workspace.deselectItem(item.title) : text.workspace.selectItem(item.title)}
           aria-pressed={selected}
           onClick={() => onSelectionChange(item.id, !selected)}
         >
@@ -61,42 +63,42 @@ export function RouteCard({
       <div className="aui-card-actions">
         {route === 'chats' ? (
           <>
-            <button type="button" aria-label={`Open ${item.title}`} onClick={() => onConversationSelect(item.id)}>
+            <button type="button" aria-label={text.workspace.openItem(item.title)} onClick={() => onConversationSelect(item.id)}>
               <MessageCircle size={15} />
             </button>
-            <button type="button" aria-label={`${item.sharedLinkId ? 'Manage share for' : 'Share'} ${item.title}`} onClick={() => runAsyncAction(() => onConversationShare(item.id))}>
+            <button type="button" aria-label={item.sharedLinkId ? text.workspace.manageShareFor(item.title) : text.workspace.shareItem(item.title)} onClick={() => runAsyncAction(() => onConversationShare(item.id))}>
               <Link2 size={15} />
-              {item.sharedLinkId ? 'Shared' : 'Share'}
+              {item.sharedLinkId ? text.workspace.shared : text.workspace.shareChat}
             </button>
-            <button type="button" aria-label={`Rename ${item.title}`} onClick={() => runAsyncAction(() => onConversationRename(item.id))}>
-              Rename
+            <button type="button" aria-label={text.workspace.renameItem(item.title)} onClick={() => runAsyncAction(() => onConversationRename(item.id))}>
+              {text.workspace.rename}
             </button>
-            <button type="button" aria-label={`Archive ${item.title}`} onClick={() => runAsyncAction(() => onConversationArchive(item.id))}>
-              Archive
+            <button type="button" aria-label={text.workspace.archiveItem(item.title)} onClick={() => runAsyncAction(() => onConversationArchive(item.id))}>
+              {text.workspace.archive}
             </button>
-            <button type="button" aria-label={`Delete ${item.title}`} onClick={() => runAsyncAction(() => onConversationDelete(item.id))}>
-              Delete
+            <button type="button" aria-label={text.workspace.deleteItem(item.title)} onClick={() => runAsyncAction(() => onConversationDelete(item.id))}>
+              {text.workspace.delete}
             </button>
           </>
         ) : route === 'artifacts' ? (
           <>
-            <button type="button" aria-label={`Open ${item.title}`} onClick={() => onArtifactSelect(item.id)}>
+            <button type="button" aria-label={text.workspace.openItem(item.title)} onClick={() => onArtifactSelect(item.id)}>
               <FileText size={15} />
             </button>
-            <button type="button" aria-label={`Download ${item.title}`} onClick={() => runAsyncAction(() => onArtifactDownload(item.id))}>
+            <button type="button" aria-label={text.workspace.downloadItem(item.title)} onClick={() => runAsyncAction(() => onArtifactDownload(item.id))}>
               <Download size={15} />
             </button>
-            <button type="button" aria-label={`Archive ${item.title}`} onClick={() => runAsyncAction(() => onArtifactArchive(item.id))}>
-              Archive
+            <button type="button" aria-label={text.workspace.archiveItem(item.title)} onClick={() => runAsyncAction(() => onArtifactArchive(item.id))}>
+              {text.workspace.archive}
             </button>
-            <button type="button" aria-label={`Delete ${item.title}`} onClick={() => runAsyncAction(() => onArtifactDelete(item.id))}>
-              Delete
+            <button type="button" aria-label={text.workspace.deleteItem(item.title)} onClick={() => runAsyncAction(() => onArtifactDelete(item.id))}>
+              {text.workspace.delete}
             </button>
           </>
         ) : (
           <button
             type="button"
-            aria-label={`Open ${item.title}`}
+            aria-label={text.workspace.openItem(item.title)}
             onClick={() => {
               if (item.customizeView) {
                 onRouteChange('customize', workspaceHrefForCustomizeView(item.customizeView));
@@ -107,7 +109,7 @@ export function RouteCard({
             }}
           >
             <Settings size={15} />
-            Open
+            {text.workspace.open}
           </button>
         )}
       </div>

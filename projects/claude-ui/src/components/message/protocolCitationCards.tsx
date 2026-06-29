@@ -1,4 +1,5 @@
 import { Link2 } from 'lucide-react';
+import type { AssistantUiText } from '../../localization';
 import type { TranscriptCitation, TranscriptMessage } from '../../types/components/transcript';
 
 export function messageCitationsFor(message: TranscriptMessage): TranscriptCitation[] {
@@ -13,7 +14,7 @@ export function messageCitationsFor(message: TranscriptMessage): TranscriptCitat
   });
 }
 
-export function renderCitationCard(citation: TranscriptCitation, index: number) {
+export function renderCitationCard(citation: TranscriptCitation, index: number, text: AssistantUiText) {
   return (
     <article className="aui-message-protocol-card" key={citationCardKey(citation, index)}>
       <span className="aui-message-file-icon">
@@ -23,13 +24,13 @@ export function renderCitationCard(citation: TranscriptCitation, index: number) 
         <strong>
           {citation.url ? (
             <a href={citation.url} target="_blank" rel="noreferrer">
-              {citationTitle(citation)}
+              {citationTitle(citation, text)}
             </a>
           ) : (
-            citationTitle(citation)
+            citationTitle(citation, text)
           )}
         </strong>
-        <small>{citationMeta(citation)}</small>
+        <small>{citationMeta(citation, text)}</small>
       </span>
     </article>
   );
@@ -43,18 +44,20 @@ function citationStableKey(citation: TranscriptCitation, index: number) {
   return citation.id || citation.url || citation.title || `${citation.sourceName ?? 'citation'}-${index}`;
 }
 
-function citationTitle(citation: TranscriptCitation) {
+function citationTitle(citation: TranscriptCitation, text: AssistantUiText) {
   if (citation.title?.trim()) return citation.title.trim();
   if (citation.url) return citationHost(citation.url);
-  if (citation.sourceName) return `${formatCitationToolName(citation.sourceName)} citation`;
-  return 'Citation metadata';
+  if (citation.sourceName) return `${formatCitationToolName(citation.sourceName)} ${text.translate('message.protocol.citation.citation', 'citation')}`;
+  return text.translate('message.protocol.citation.metadata', 'Citation metadata');
 }
 
-function citationMeta(citation: TranscriptCitation) {
+function citationMeta(citation: TranscriptCitation, text: AssistantUiText) {
   const parts = [
     citation.sourceName ? formatCitationToolName(citation.sourceName) : undefined,
     citation.url ? citationHost(citation.url) : undefined,
-    citation.completed ? 'Citation complete' : 'Citation preserved',
+    citation.completed
+      ? text.translate('message.protocol.citation.complete', 'Citation complete')
+      : text.translate('message.protocol.citation.preserved', 'Citation preserved'),
   ].filter((part): part is string => Boolean(part));
 
   return parts.join(' · ');

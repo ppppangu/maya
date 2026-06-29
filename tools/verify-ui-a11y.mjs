@@ -166,11 +166,11 @@ async function runStaticA11yGuards() {
   check(
     'project-custom-connector.inputs-named',
     [
-      'aria-label="Connector name"',
-      'aria-label="Remote MCP server URL"',
-      'aria-label="OAuth Client ID"',
-      'aria-label="OAuth Client Secret"',
-    ].every((needle) => sources.projectCustomConnectorDialog.includes(needle)),
+      ['nameLabel', 'Connector name'],
+      ['remoteUrlLabel', 'Remote MCP server URL'],
+      ['oauthClientIdLabel', 'OAuth Client ID'],
+      ['oauthClientSecretLabel', 'OAuth Client Secret'],
+    ].every(([key, fallback]) => sources.projectCustomConnectorDialog.includes(`aria-label={t('${key}', '${fallback}')}`)),
   );
   check(
     'project-custom-connector.errors-associated-and-live',

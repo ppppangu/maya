@@ -1,6 +1,7 @@
 import { ChevronDown, Gauge, Mic, Plus, Send, SlidersHorizontal } from 'lucide-react';
 import { useRef, type RefObject } from 'react';
 import type { AssistantWorkspaceViewModel } from './workspaceViewModel';
+import { useAssistantUiText } from '../localizationContext';
 import { runAsyncAction } from '../primitives/interaction';
 import { AddMenu } from './AddMenu';
 import { ModelMenu, modelLabel, modelShortLabel } from './ModelMenu';
@@ -33,6 +34,7 @@ export function ChatComposerFooter({
   onSkillsBrowse: () => void;
   onPluginsBrowse: () => void;
 }) {
+  const text = useAssistantUiText();
   const addMenuTriggerRef = useRef<HTMLButtonElement | null>(null);
   const modelMenuTriggerRef = useRef<HTMLButtonElement | null>(null);
 
@@ -43,7 +45,7 @@ export function ChatComposerFooter({
         className="aui-file-input"
         type="file"
         multiple
-        aria-label="Choose files"
+        aria-label={text.workspace.chooseFiles}
         onChange={(event) => {
           const files = Array.from(event.currentTarget.files ?? []);
           if (files.length) runAsyncAction(() => onAttachmentCreate(files));
@@ -55,7 +57,7 @@ export function ChatComposerFooter({
           ref={addMenuTriggerRef}
           className="aui-round-action"
           type="button"
-          aria-label="Add files, connectors, and more"
+          aria-label={text.workspace.addMenu}
           aria-controls="aui-add-menu"
           aria-expanded={activeMenu === 'add'}
           aria-haspopup="menu"
@@ -84,13 +86,13 @@ export function ChatComposerFooter({
             className="aui-model-button"
             type="button"
             data-testid="model-selector-dropdown"
-            aria-label={`Model: ${modelLabel(settings.selectedModel, models)} ${settings.effort === 'max' ? 'Max' : 'Default'}`}
+            aria-label={text.workspace.modelSelector(modelLabel(settings.selectedModel, models), settings.effort === 'max' ? text.workspace.effortMax : text.workspace.effortDefault)}
             aria-controls="aui-model-menu"
             aria-expanded={activeMenu === 'model'}
             aria-haspopup="menu"
             onClick={() => onMenuChange(activeMenu === 'model' ? null : 'model')}
           >
-            {modelShortLabel(settings.selectedModel, models)} <span>{settings.effort === 'max' ? 'Max' : 'Default'}</span> <ChevronDown size={14} />
+            {modelShortLabel(settings.selectedModel, models)} <span>{settings.effort === 'max' ? text.workspace.effortMax : text.workspace.effortDefault}</span> <ChevronDown size={14} />
           </button>
           {activeMenu === 'model' ? (
             <ModelMenu
@@ -102,19 +104,19 @@ export function ChatComposerFooter({
             />
           ) : null}
         </div>
-        <button className="aui-icon-action" type="button" aria-label="Settings" onClick={() => onSettingsModalChange(true, 'general')}>
+        <button className="aui-icon-action" type="button" aria-label={text.workspace.settings} onClick={() => onSettingsModalChange(true, 'general')}>
           <SlidersHorizontal size={18} />
         </button>
-        <button className="aui-icon-action" type="button" aria-label="Press and hold to record">
+        <button className="aui-icon-action" type="button" aria-label={text.workspace.recordVoice}>
           <Mic size={18} />
         </button>
-        <button className="aui-icon-action" type="button" aria-label="Use voice mode">
+        <button className="aui-icon-action" type="button" aria-label={text.workspace.voiceMode}>
           <Gauge size={18} />
         </button>
         <button
           className="aui-send-button"
           type="button"
-          aria-label="Send message"
+          aria-label={text.workspace.sendMessage}
           disabled={!composerValue.trim() || isSending || hasUploadingAttachments}
           onClick={() => runAsyncAction(onSendMessage)}
         >

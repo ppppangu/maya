@@ -11,9 +11,13 @@ export type WorkspaceShareDialogState =
 export function useWorkspaceShareDialog({
   onConversationShare,
   onSharedChatRevoke,
+  revokeRequestFailed,
+  shareRequestFailed,
 }: {
   onConversationShare: (conversationId: string) => MaybePromise<WorkspaceSharedChat>;
   onSharedChatRevoke: (sharedChatId: string) => MaybePromise<WorkspaceSharedChat>;
+  revokeRequestFailed: string;
+  shareRequestFailed: string;
 }) {
   const [shareDialogState, setShareDialogState] = useState<WorkspaceShareDialogState>({ status: 'idle' });
 
@@ -25,7 +29,7 @@ export function useWorkspaceShareDialog({
       setShareDialogState({ status: 'complete', sharedChat });
       return sharedChat;
     } catch (error) {
-      const message = error instanceof Error ? error.message : 'Share request failed.';
+      const message = error instanceof Error ? error.message : shareRequestFailed;
       setShareDialogState({ status: 'error', message });
       throw new Error(message);
     }
@@ -35,7 +39,7 @@ export function useWorkspaceShareDialog({
     try {
       setShareDialogState({ status: 'complete', sharedChat: await onSharedChatRevoke(sharedChatId) });
     } catch (error) {
-      setShareDialogState({ status: 'error', message: error instanceof Error ? error.message : 'Revoke request failed.' });
+      setShareDialogState({ status: 'error', message: error instanceof Error ? error.message : revokeRequestFailed });
     }
   };
 
@@ -167,7 +171,7 @@ export function useWorkspaceMobileSidebarFocus({
       mobileSidebarPriorFocusRef.current = activeElement && !activeElement.closest('.aui-side-nav') ? activeElement : null;
       requestAnimationFrame(() => {
         const focusTarget =
-          document.querySelector<HTMLElement>('.aui-side-actions button[aria-label="Search"]') ??
+          document.querySelector<HTMLElement>('.aui-side-actions [data-sidebar-action="search"]') ??
           document.querySelector<HTMLElement>(
             '.aui-side-nav button:not([disabled]), .aui-side-nav a[href], .aui-side-nav input:not([disabled]), .aui-side-nav [tabindex]:not([tabindex="-1"])',
           );

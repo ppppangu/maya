@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import type { AssistantUiLocalization } from '../localization';
 import type { MaybePromise } from '../shared';
 
 export interface ComposerProps {
@@ -6,6 +7,7 @@ export interface ComposerProps {
   attachmentsSlot?: ReactNode;
   disabled?: boolean;
   footer?: ReactNode;
+  localization?: AssistantUiLocalization;
   placeholder?: string;
   statusSlot?: ReactNode;
   submitMode?: 'enter' | 'mod-enter';

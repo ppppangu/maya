@@ -11,6 +11,7 @@ import type {
 } from '../../types/workspace/domain/index';
 import type { WorkspaceArtifactUpdateInput, WorkspaceProjectCreateInput } from '../../types/workspace/inputs';
 import { browserExtensionDefaultPolicyLabel } from '../settings/labels';
+import { useAssistantUiText } from '../localizationContext';
 import { runAsyncAction } from '../primitives/interaction';
 import { ArtifactPreviewPanel } from './ArtifactPreviewPanel';
 import { useProgressiveListItems } from './progressiveList';
@@ -82,8 +83,9 @@ export function GenericRouteSurface({
   onRouteSelectionDelete: (route: WorkspaceRoute, itemIds: string[]) => MaybePromise<void>;
   onRouteSelectionSelectAll: (itemIds: string[]) => void;
 }) {
+  const text = useAssistantUiText();
   const selectedRouteItemIdSet = useMemo(() => new Set(selectedRouteItemIds), [selectedRouteItemIds]);
-  const config = routeConfig(route);
+  const config = routeConfig(route, text);
   const items = useMemo(
     () => routeItems(route, conversations, projects, artifacts, settings, models, customizeView),
     [artifacts, conversations, customizeView, models, projects, route, settings],
@@ -126,7 +128,7 @@ export function GenericRouteSurface({
             data-aui-shortcut="search"
             value={searchQuery}
             onChange={(event) => onSearchChange(event.target.value)}
-            placeholder={`Search ${config.title.toLowerCase()}`}
+            placeholder={text.workspace.searchRoute(config.title)}
           />
         </label>
       ) : null}
@@ -168,7 +170,7 @@ export function GenericRouteSurface({
         </div>
         {hasMore ? (
           <button className="aui-list-show-more" type="button" onClick={showMore}>
-            Show {nextCount || hiddenCount} more
+            {text.workspace.showMoreItems(nextCount || hiddenCount)}
           </button>
         ) : null}
         {activeArtifact ? (
@@ -184,42 +186,42 @@ export function GenericRouteSurface({
   );
 }
 
-function routeConfig(route: WorkspaceRoute) {
+function routeConfig(route: WorkspaceRoute, text: ReturnType<typeof useAssistantUiText>) {
   const map = {
     chats: {
-      title: 'Chats',
-      eyebrow: 'History',
-      action: 'New chat',
+      title: text.workspace.routeChats,
+      eyebrow: text.workspace.routeHistoryEyebrow,
+      action: text.workspace.routeNewChat,
     },
     projects: {
-      title: 'Projects',
-      eyebrow: 'Workspace collections',
-      action: 'New project',
+      title: text.workspace.routeProjects,
+      eyebrow: text.workspace.routeProjectsEyebrow,
+      action: text.workspace.newProject,
     },
     artifacts: {
-      title: 'Artifacts',
-      eyebrow: 'Generated files and canvases',
-      action: 'Create artifact',
+      title: text.workspace.routeArtifacts,
+      eyebrow: text.workspace.routeArtifactsEyebrow,
+      action: text.workspace.createArtifact,
     },
     customize: {
-      title: 'Customize',
-      eyebrow: 'Preferences',
-      action: 'Update',
+      title: text.workspace.routeCustomize,
+      eyebrow: text.workspace.routeCustomizeEyebrow,
+      action: text.workspace.update,
     },
     code: {
-      title: 'Claude Code',
-      eyebrow: 'Products',
-      action: 'New session',
+      title: text.workspace.routeCode,
+      eyebrow: text.workspace.routeProductsEyebrow,
+      action: text.workspace.newSession,
     },
     design: {
-      title: 'Claude Design',
-      eyebrow: 'Products',
-      action: 'New canvas',
+      title: text.workspace.routeDesign,
+      eyebrow: text.workspace.routeProductsEyebrow,
+      action: text.workspace.newCanvas,
     },
     new: {
-      title: 'New chat',
-      eyebrow: 'Composer',
-      action: 'Start',
+      title: text.workspace.routeNewChat,
+      eyebrow: text.workspace.routeComposerEyebrow,
+      action: text.workspace.start,
     },
   } satisfies Record<WorkspaceRoute, { title: string; eyebrow: string; action: string }>;
 

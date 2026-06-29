@@ -1,3 +1,5 @@
+import { useAssistantUiText } from '../localizationContext';
+
 export function TranscriptHistoryControl({
   hiddenMessageCount,
   visibleMessageIncrement,
@@ -7,10 +9,13 @@ export function TranscriptHistoryControl({
   visibleMessageIncrement: number;
   onShowMore: () => void;
 }) {
+  const text = useAssistantUiText();
+  const shownCount = Math.min(hiddenMessageCount, visibleMessageIncrement);
+
   return (
     <button className="aui-transcript-history-control" type="button" onClick={onShowMore}>
-      Show {Math.min(hiddenMessageCount, visibleMessageIncrement)} older messages
-      <span>{hiddenMessageCount} hidden</span>
+      {text.transcript.showOlderMessages(shownCount)}
+      <span>{text.transcript.hiddenMessages(hiddenMessageCount)}</span>
     </button>
   );
 }

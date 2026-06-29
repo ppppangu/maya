@@ -16,14 +16,20 @@ import type {
   WorkspaceSkillCreateInput,
 } from '../../types/workspace/inputs';
 import { KeyboardMenu } from '../primitives/KeyboardMenu';
+import { useAssistantUiText } from '../localizationContext';
 import { runAsyncAction, useModalDialog } from '../primitives/interaction';
 import { ProjectDirectoryStatus } from './ProjectDirectoryStatus';
 import {
-  directoryActionErrorMessage,
-  directoryBusyMessage,
-  directorySuccessMessage,
-  type DirectoryActionState,
-} from './projectDirectoryActionState';
+  directoryFilterLabel,
+  directorySectionLabel,
+  directorySortLabel,
+  localizedDirectoryActionErrorMessage,
+  localizedDirectoryBusyMessage,
+  localizedDirectorySuccessMessage,
+  type DirectoryFilterMode,
+  type DirectorySortMode,
+} from './projectDirectoryLocalization';
+import type { DirectoryActionState } from './projectDirectoryActionState';
 import { matchesTextQuery, normalizeDirectoryMatchText } from './search';
 
 type ProjectDirectoryCard = WorkspaceProjectDirectoryCard;
@@ -60,12 +66,14 @@ export function ProjectDirectoryDialog({
   onPluginCreate: (input: WorkspacePluginCreateInput) => MaybePromise<WorkspacePlugin>;
   onPluginStatusChange: (pluginId: string, status: WorkspacePlugin['status']) => void | Promise<void>;
 }) {
+  const text = useAssistantUiText();
+  const t = (key: string, fallback: string, values?: Record<string, string | number>) => text.translate(`workspace.directory.${key}`, fallback, values);
   const [activeSection, setActiveSection] = useState<ProjectDirectorySection>(initialSection);
   const [query, setQuery] = useState('');
   const [filterOpen, setFilterOpen] = useState(false);
-  const [filterMode, setFilterMode] = useState<'Anthropic & Partners' | 'Installed'>('Anthropic & Partners');
+  const [filterMode, setFilterMode] = useState<DirectoryFilterMode>('partners');
   const [sortOpen, setSortOpen] = useState(false);
-  const [sortMode, setSortMode] = useState<'Recommended' | 'A-Z'>('Recommended');
+  const [sortMode, setSortMode] = useState<DirectorySortMode>('recommended');
   const [pendingConnectorTitle, setPendingConnectorTitle] = useState<string | null>(null);
   const [pendingSkillTitle, setPendingSkillTitle] = useState<string | null>(null);
   const [pendingPluginTitle, setPendingPluginTitle] = useState<string | null>(null);
@@ -97,8 +105,8 @@ export function ProjectDirectoryDialog({
     return pluginForCard(card)?.status === 'enabled';
   };
   const cards = cardsMatchingQuery
-    .filter((card) => (filterMode === 'Installed' ? isDirectoryCardInstalled(card) : true))
-    .sort((a, b) => (sortMode === 'A-Z' ? a.title.localeCompare(b.title) : 0));
+    .filter((card) => (filterMode === 'installed' ? isDirectoryCardInstalled(card) : true))
+    .sort((a, b) => (sortMode === 'az' ? a.title.localeCompare(b.title) : 0));
   const projectConnectorSyncInput = (card: ProjectDirectoryCard): WorkspaceProjectDirectoryConnectorCreateInput => ({
     title: card.title,
     provider: card.provider,
@@ -110,7 +118,7 @@ export function ProjectDirectoryDialog({
     if (activeSection !== 'Connectors') return;
 
     setPendingConnectorTitle(card.title);
-    setActionState({ status: 'busy', message: directoryBusyMessage(isDirectoryCardInstalled(card), card.title) });
+    setActionState({ status: 'busy', message: localizedDirectoryBusyMessage(isDirectoryCardInstalled(card), card.title, text) });
     try {
       const existingConnector = connectorForCard(card);
       if (existingConnector) {
@@ -132,9 +140,9 @@ export function ProjectDirectoryDialog({
           await onProjectConnectorSyncCreate(projectId, projectConnectorSyncInput(card));
         }
       }
-      setActionState({ status: 'success', message: directorySuccessMessage(isDirectoryCardInstalled(card), card.title) });
+      setActionState({ status: 'success', message: localizedDirectorySuccessMessage(isDirectoryCardInstalled(card), card.title, text) });
     } catch (error) {
-      setActionState({ status: 'error', message: directoryActionErrorMessage(card.title, error) });
+      setActionState({ status: 'error', message: localizedDirectoryActionErrorMessage(card.title, error, text) });
     } finally {
       setPendingConnectorTitle(null);
     }
@@ -143,7 +151,7 @@ export function ProjectDirectoryDialog({
     if (activeSection !== 'Skills') return;
 
     setPendingSkillTitle(card.title);
-    setActionState({ status: 'busy', message: directoryBusyMessage(isDirectoryCardInstalled(card), card.title) });
+    setActionState({ status: 'busy', message: localizedDirectoryBusyMessage(isDirectoryCardInstalled(card), card.title, text) });
     try {
       const existingSkill = skillForCard(card);
       if (existingSkill) {
@@ -157,9 +165,9 @@ export function ProjectDirectoryDialog({
           triggerExamples: card.triggerExamples ?? [card.title],
         });
       }
-      setActionState({ status: 'success', message: directorySuccessMessage(isDirectoryCardInstalled(card), card.title) });
+      setActionState({ status: 'success', message: localizedDirectorySuccessMessage(isDirectoryCardInstalled(card), card.title, text) });
     } catch (error) {
-      setActionState({ status: 'error', message: directoryActionErrorMessage(card.title, error) });
+      setActionState({ status: 'error', message: localizedDirectoryActionErrorMessage(card.title, error, text) });
     } finally {
       setPendingSkillTitle(null);
     }
@@ -168,7 +176,7 @@ export function ProjectDirectoryDialog({
     if (activeSection !== 'Plugins') return;
 
     setPendingPluginTitle(card.title);
-    setActionState({ status: 'busy', message: directoryBusyMessage(isDirectoryCardInstalled(card), card.title) });
+    setActionState({ status: 'busy', message: localizedDirectoryBusyMessage(isDirectoryCardInstalled(card), card.title, text) });
     try {
       const existingPlugin = pluginForCard(card);
       if (existingPlugin) {
@@ -184,9 +192,9 @@ export function ProjectDirectoryDialog({
           directoryUrl: card.directoryUrl,
         });
       }
-      setActionState({ status: 'success', message: directorySuccessMessage(isDirectoryCardInstalled(card), card.title) });
+      setActionState({ status: 'success', message: localizedDirectorySuccessMessage(isDirectoryCardInstalled(card), card.title, text) });
     } catch (error) {
-      setActionState({ status: 'error', message: directoryActionErrorMessage(card.title, error) });
+      setActionState({ status: 'error', message: localizedDirectoryActionErrorMessage(card.title, error, text) });
     } finally {
       setPendingPluginTitle(null);
     }
@@ -203,44 +211,44 @@ export function ProjectDirectoryDialog({
 
   return (
     <div className="aui-project-modal-backdrop" role="presentation">
-      <section ref={dialogRef} className="aui-project-modal aui-project-directory-modal" role="dialog" aria-modal="true" aria-label="Directory" tabIndex={-1}>
-        <button ref={closeButtonRef} className="aui-project-modal-close" type="button" aria-label="Close" onClick={onClose}>
+      <section ref={dialogRef} className="aui-project-modal aui-project-directory-modal" role="dialog" aria-modal="true" aria-label={t('title', 'Directory')} tabIndex={-1}>
+        <button ref={closeButtonRef} className="aui-project-modal-close" type="button" aria-label={text.settings.close} onClick={onClose}>
           <X size={18} />
         </button>
         <header>
-          <h2>Directory</h2>
+          <h2>{t('title', 'Directory')}</h2>
         </header>
-        <aside aria-label="Directory sections">
+        <aside aria-label={t('sections', 'Directory sections')}>
           {(['Skills', 'Connectors', 'Plugins'] as const).map((section) => (
             <button key={section} type="button" aria-current={activeSection === section ? 'true' : undefined} onClick={() => setActiveSection(section)}>
-              {section}
+              {directorySectionLabel(section, text)}
             </button>
           ))}
         </aside>
         <main>
           <label className="aui-project-directory-search">
             <Search size={15} />
-            <input aria-label="Search directory" value={query} onChange={(event) => setQuery(event.target.value)} />
+            <input aria-label={t('search', 'Search directory')} value={query} onChange={(event) => setQuery(event.target.value)} />
           </label>
           <div className="aui-project-directory-controls">
             <button
               className="aui-project-directory-primary-filter"
               type="button"
-              aria-pressed={filterMode === 'Anthropic & Partners'}
+              aria-pressed={filterMode === 'partners'}
               onClick={() => {
-                setFilterMode('Anthropic & Partners');
+                setFilterMode('partners');
                 setFilterOpen(false);
               }}
             >
-              Anthropic & Partners
+              {directoryFilterLabel('partners', text)}
             </button>
             <span />
             <button ref={filterButtonRef} type="button" aria-expanded={filterOpen} aria-haspopup="menu" onClick={() => setFilterOpen((open) => !open)}>
-              Filter by
+              {t('filterBy', 'Filter by')}
               <ChevronDown size={14} />
             </button>
             <button ref={sortButtonRef} type="button" aria-expanded={sortOpen} aria-haspopup="menu" onClick={() => setSortOpen((open) => !open)}>
-              Sort by
+              {t('sortBy', 'Sort by')}
               <ChevronDown size={14} />
             </button>
             {filterOpen ? (
@@ -248,32 +256,32 @@ export function ProjectDirectoryDialog({
                 <button
                   type="button"
                   role="menuitemcheckbox"
-                  aria-checked={filterMode === 'Anthropic & Partners'}
+                  aria-checked={filterMode === 'partners'}
                   onClick={() => {
-                    setFilterMode('Anthropic & Partners');
+                    setFilterMode('partners');
                     setFilterOpen(false);
                   }}
                 >
-                  Anthropic & Partners
-                  {filterMode === 'Anthropic & Partners' ? <span className="aui-project-menu-check">✓</span> : null}
+                  {directoryFilterLabel('partners', text)}
+                  {filterMode === 'partners' ? <span className="aui-project-menu-check">✓</span> : null}
                 </button>
                 <button
                   type="button"
                   role="menuitemcheckbox"
-                  aria-checked={filterMode === 'Installed'}
+                  aria-checked={filterMode === 'installed'}
                   onClick={() => {
-                    setFilterMode('Installed');
+                    setFilterMode('installed');
                     setFilterOpen(false);
                   }}
                 >
-                  Installed
-                  {filterMode === 'Installed' ? <span className="aui-project-menu-check">✓</span> : null}
+                  {directoryFilterLabel('installed', text)}
+                  {filterMode === 'installed' ? <span className="aui-project-menu-check">✓</span> : null}
                 </button>
               </KeyboardMenu>
             ) : null}
             {sortOpen ? (
               <KeyboardMenu className="aui-project-directory-popover is-sort" restoreFocusRef={sortButtonRef} onEscape={() => setSortOpen(false)}>
-                {(['Recommended', 'A-Z'] as const).map((mode) => (
+                {(['recommended', 'az'] as const).map((mode) => (
                   <button
                     key={mode}
                     type="button"
@@ -284,7 +292,7 @@ export function ProjectDirectoryDialog({
                       setSortOpen(false);
                     }}
                   >
-                    {mode}
+                    {directorySortLabel(mode, text)}
                     {sortMode === mode ? <span className="aui-project-menu-check">✓</span> : null}
                   </button>
                 ))}
@@ -292,7 +300,7 @@ export function ProjectDirectoryDialog({
             ) : null}
           </div>
           <ProjectDirectoryStatus actionState={actionState} />
-          <div className="aui-project-directory-grid" aria-label={activeSection}>
+          <div className="aui-project-directory-grid" aria-label={directorySectionLabel(activeSection, text)}>
             {cards.map((card) => {
               const installed = isDirectoryCardInstalled(card);
               const pending = pendingConnectorTitle === card.title || pendingSkillTitle === card.title || pendingPluginTitle === card.title;
@@ -307,7 +315,7 @@ export function ProjectDirectoryDialog({
                   <button
                     type="button"
                     aria-busy={pending || undefined}
-                    aria-label={`${installed ? 'Remove' : 'Install'} ${card.title}`}
+                    aria-label={installed ? t('removeCard', `Remove ${card.title}`, { title: card.title }) : t('installCard', `Install ${card.title}`, { title: card.title })}
                     aria-pressed={installed}
                     disabled={pending}
                     onClick={() => toggleDirectoryCard(card)}
@@ -317,7 +325,7 @@ export function ProjectDirectoryDialog({
                 </article>
               );
             })}
-            {!cards.length ? <p className="aui-project-directory-empty">No results</p> : null}
+            {!cards.length ? <p className="aui-project-directory-empty">{t('noResults', 'No results')}</p> : null}
           </div>
         </main>
       </section>

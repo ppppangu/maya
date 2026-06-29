@@ -41,7 +41,7 @@ Evidence verifiers should be updated when a new evidence shape is introduced. Th
 
 ## Package And Release Boundary
 
-- `pnpm verify:package-boundary` builds protocol/UI packages and verifies public exports, declaration specifiers, style scoping, asset freshness, and single implementation boundaries.
+- `pnpm verify:package-boundary` builds protocol/UI packages and verifies public exports, declaration specifiers, public `.d.ts` release-impact classification including the highest required level, style scoping, asset freshness, and single implementation boundaries.
 - `pnpm pack:dry-run` packs protocol/UI tarballs without installing a temp consumer and writes `.tmp/reports/pack-dry-run.json`.
 - `pnpm smoke:consumer` packs protocol/UI tarballs, installs them into temporary external consumers, runs `tsc --noEmit` and Vite build, verifies duplicate package docs are absent, and checks that UI public types and install metadata stay protocol-free.
 - Canonical package docs stay in `.docs`. Docs/API parity is enforced by `node tools/verify-docs-api-parity.mjs`. Package tarballs intentionally exclude package-root `README.md`, `dist/docs/*`, and `docs/*` copies so there is no second documentation truth.

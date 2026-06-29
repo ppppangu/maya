@@ -3,6 +3,7 @@ import type {
   WorkspaceListItem,
   WorkspaceProjectDirectoryCardsBySection,
 } from '../../types/workspace/domain/index';
+import { useAssistantUiText } from '../localizationContext';
 
 export const lazyWorkspaceSurfaces = {
   NewChatSurface: lazy(() => import('./NewChatSurface').then((module) => ({ default: module.NewChatSurface }))),
@@ -24,6 +25,11 @@ export const emptyProjectDirectoryCardsBySection: WorkspaceProjectDirectoryCards
   Plugins: [],
 };
 
-export function WorkspaceSurfaceFallback() {
-  return <section className="aui-route-surface" aria-busy="true" aria-label="Loading workspace" />;
+export function WorkspaceSurfaceFallback({ label }: { label?: string } = {}) {
+  const text = useAssistantUiText();
+  return (
+    <section className="aui-route-surface" role="status" aria-live="polite" aria-busy="true">
+      {label ?? text.workspace.statusLoading}
+    </section>
+  );
 }

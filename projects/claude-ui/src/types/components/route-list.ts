@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import type { AssistantUiLocalization } from '../localization';
 
 export interface RouteListItem {
   id: string;
@@ -12,6 +13,7 @@ export interface RouteListProps {
   emptyLabel?: ReactNode;
   initialVisibleItemCount?: number;
   items: RouteListItem[];
+  localization?: AssistantUiLocalization;
   selectedItemIds?: string[];
   visibleItemIncrement?: number;
   onItemSelect?: (item: RouteListItem) => void;

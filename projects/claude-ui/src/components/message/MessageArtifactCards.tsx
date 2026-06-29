@@ -1,6 +1,7 @@
 import { Download, Eye, FileText } from 'lucide-react';
 import type { MaybePromise } from '../../types/shared';
 import type { TranscriptArtifact } from '../../types/components/transcript';
+import { useAssistantUiText } from '../localizationContext';
 import { runAsyncAction } from '../primitives/interaction';
 
 export function MessageArtifactCards({
@@ -14,10 +15,12 @@ export function MessageArtifactCards({
   onArtifactDownload?: (artifactId: string) => MaybePromise<void>;
   onArtifactsDownload?: (artifactIds: string[]) => MaybePromise<void>;
 }) {
+  const text = useAssistantUiText();
+
   return (
-    <div className="aui-message-artifact-stack" aria-label="Files">
+    <div className="aui-message-artifact-stack" aria-label={text.message.filesLabel}>
       {artifacts.map((artifact) => (
-        <article className="aui-message-artifact-card" key={artifact.id} aria-label={`Artifact ${artifact.title}`}>
+        <article className="aui-message-artifact-card" key={artifact.id} aria-label={text.message.artifact(artifact.title)}>
           <span className="aui-message-file-icon">
             <FileText size={16} />
           </span>
@@ -28,15 +31,15 @@ export function MessageArtifactCards({
           {onArtifactSelect || onArtifactDownload ? (
             <div>
               {onArtifactSelect ? (
-                <button type="button" aria-label={`View ${artifact.title}`} onClick={() => onArtifactSelect(artifact.id)}>
+                <button type="button" aria-label={text.message.viewItem(artifact.title)} onClick={() => onArtifactSelect(artifact.id)}>
                   <Eye size={14} />
-                  View
+                  {text.message.view}
                 </button>
               ) : null}
               {onArtifactDownload ? (
-                <button type="button" aria-label={`Download ${artifact.title}`} onClick={() => runAsyncAction(() => onArtifactDownload(artifact.id))}>
+                <button type="button" aria-label={text.message.downloadItem(artifact.title)} onClick={() => runAsyncAction(() => onArtifactDownload(artifact.id))}>
                   <Download size={14} />
-                  Download
+                  {text.message.download}
                 </button>
               ) : null}
             </div>
@@ -45,7 +48,7 @@ export function MessageArtifactCards({
       ))}
       {artifacts.length > 1 && onArtifactsDownload ? (
         <button className="aui-message-download-all" type="button" onClick={() => runAsyncAction(() => onArtifactsDownload(artifacts.map((artifact) => artifact.id)))}>
-          Download all
+          {text.message.downloadAll}
         </button>
       ) : null}
     </div>

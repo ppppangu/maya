@@ -2,6 +2,7 @@ import { ChevronDown } from 'lucide-react';
 import { useRef, useState, type RefObject } from 'react';
 import type { MaybePromise } from '../../types/shared';
 import type { WorkspaceModel, WorkspaceSettingsSummary } from '../../types/workspace/domain/index';
+import { useAssistantUiText } from '../localizationContext';
 import { KeyboardMenu } from '../primitives/KeyboardMenu';
 import { runAsyncAction, useMenuKeyboard } from '../primitives/interaction';
 import { defaultEffortForModel } from './viewMetadata';
@@ -19,6 +20,7 @@ export function ModelMenu({
   settings: WorkspaceSettingsSummary;
   onSettingsPatch: (settings: Partial<WorkspaceSettingsSummary>) => MaybePromise<void>;
 }) {
+  const text = useAssistantUiText();
   const [moreModelsOpen, setMoreModelsOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement | null>(null);
   useMenuKeyboard(menuRef, { onEscape: onClose, restoreFocusRef });
@@ -64,17 +66,17 @@ export function ModelMenu({
         aria-checked={settings.effort === 'max'}
         onClick={() => runAsyncAction(() => onSettingsPatch({ effort: settings.effort === 'max' ? 'default' : 'max' }))}
       >
-        <span><strong>Effort</strong></span>
-        <span>{settings.effort === 'max' ? 'Max' : 'Default'}</span>
+        <span><strong>{text.workspace.effort}</strong></span>
+        <span>{settings.effort === 'max' ? text.workspace.effortMax : text.workspace.effortDefault}</span>
         <ChevronDown size={14} className="aui-rotate-left" />
       </button>
       <div className="aui-popover-divider" />
       <button type="button" role="menuitem" aria-expanded={moreModelsOpen} aria-haspopup="menu" onClick={() => setMoreModelsOpen((open) => !open)}>
-        <span><strong>More models</strong></span>
+        <span><strong>{text.workspace.moreModels}</strong></span>
         <ChevronDown size={14} className="aui-rotate-left" />
       </button>
       {moreModelsOpen ? (
-        <KeyboardMenu className="aui-model-more-panel" aria-label="More models" onEscape={() => setMoreModelsOpen(false)}>
+        <KeyboardMenu className="aui-model-more-panel" aria-label={text.workspace.moreModels} onEscape={() => setMoreModelsOpen(false)}>
           {models.map((model) => {
             const modelUnavailable = model.available === false;
             return (

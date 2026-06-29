@@ -1,17 +1,21 @@
 import type { TranscriptActivity, TranscriptActivityLifecycle } from '../../types/components/transcript';
+import type { AssistantUiText } from '../../localization';
 
-export function activityMeta(activity: TranscriptActivity) {
+export function activityMeta(activity: TranscriptActivity, text: AssistantUiText) {
   const detail = activityDetail(activity);
-  const parts = [activityKindLabel(activity), activityLifecycleLabel(activity.lifecycle), detail].filter(
-    (part): part is string => Boolean(part),
-  );
+  const parts = [activityKindLabel(activity, text), activityLifecycleLabel(activity.lifecycle, text), detail]
+    .filter((part): part is string => Boolean(part));
 
   return parts.join(' · ');
 }
 
-export function activityKindLabel(activity: TranscriptActivity) {
-  if (activity.name?.trim()) return `${activity.kind === 'agent' ? 'Agent' : 'Tool'}: ${formatActivityName(activity.name)}`;
-  return activity.kind === 'agent' ? 'Agent activity' : 'Tool activity';
+export function activityKindLabel(activity: TranscriptActivity, text?: AssistantUiText) {
+  const agent = text?.translate('message.protocol.activity.kind.agent', 'Agent') ?? 'Agent';
+  const tool = text?.translate('message.protocol.activity.kind.tool', 'Tool') ?? 'Tool';
+  if (activity.name?.trim()) return `${activity.kind === 'agent' ? agent : tool}: ${formatActivityName(activity.name)}`;
+  return activity.kind === 'agent'
+    ? (text?.translate('message.protocol.activity.agentActivity', 'Agent activity') ?? 'Agent activity')
+    : (text?.translate('message.protocol.activity.toolActivity', 'Tool activity') ?? 'Tool activity');
 }
 
 export function activityDetail(activity: TranscriptActivity) {
@@ -21,7 +25,12 @@ export function activityDetail(activity: TranscriptActivity) {
   return activity.detail ?? activity.subtitle;
 }
 
-export function activityLifecycleLabel(lifecycle: TranscriptActivityLifecycle) {
+export function activityLifecycleLabel(lifecycle: TranscriptActivityLifecycle, text?: AssistantUiText) {
+  const fallback = activityLifecycleFallback(lifecycle);
+  return text?.translate(`message.protocol.activity.lifecycle.${lifecycle}`, fallback) ?? fallback;
+}
+
+function activityLifecycleFallback(lifecycle: TranscriptActivityLifecycle) {
   if (lifecycle === 'approvalRequested') return 'Approval requested';
   if (lifecycle === 'resumable') return 'Resumable';
   if (lifecycle === 'blocked') return 'Blocked';

@@ -12,6 +12,7 @@ Statuses:
 | --- | --- | --- | --- | --- | --- |
 | AssistantWorkspaceShellController | onRouteChange | workspace route helpers, settings route helpers | snapshot and route prefetch fan-out | startup-reload, sidebar-surface, projects-list-detail, settings-visual | implemented |
 | AssistantWorkspaceShellController | onSidebarOpenChange | workspace sidebar preference helpers | none: browser preference state | sidebar-surface | local-ui |
+| AssistantWorkspaceShellController | onWorkspaceRetry | workspace shell status view-model contract | none: host-owned availability refresh callback | ui-stories, ui-a11y | local-ui |
 | AssistantWorkspaceShellController | onSearchChange | list query params for conversations, projects, connectors, skills, plugins | `GET chat_conversations_v2`, `GET projects_v2`, directory list routes | projects-list-detail, customize-surface, settings-visual | implemented |
 | AssistantWorkspaceShellController | onRouteItemSelectionChange | selection state contract | none: local selection state | sidebar-surface | local-ui |
 | AssistantWorkspaceShellController | onRouteSelectionSelectAll | selection state contract | none: local selection state | sidebar-surface | local-ui |

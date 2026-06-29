@@ -4,6 +4,7 @@ import type { MaybePromise } from '../../types/shared';
 import type { WorkspaceListItem } from '../../types/workspace/domain/index';
 import type { WorkspaceArtifactUpdateInput } from '../../types/workspace/inputs';
 import { runAsyncAction } from '../primitives/interaction';
+import { useAssistantUiText } from '../localizationContext';
 import { ArtifactRenderedPreview } from './ArtifactRenderedPreview';
 import { ArtifactVersionStrip } from './ArtifactVersionStrip';
 import { artifactLabelForItem, artifactVersionsForItem, currentArtifactVersionIndex } from './artifactPreviewModel';
@@ -20,6 +21,8 @@ export function ArtifactPreviewPanel({
   onDownload: (artifactId: string) => MaybePromise<void>;
   onSave: (artifactId: string, update: WorkspaceArtifactUpdateInput) => MaybePromise<void>;
 }) {
+  const text = useAssistantUiText();
+  const t = (key: string, fallback: string, values?: Record<string, string | number>) => text.translate(`workspace.artifacts.preview.${key}`, fallback, values);
   const Icon = iconForItem(item);
   const versions = artifactVersionsForItem(item);
   const currentVersionIndex = currentArtifactVersionIndex(item, versions);
@@ -37,7 +40,7 @@ export function ArtifactPreviewPanel({
 
   const originalContent = item.content ?? item.subtitle;
   const lineCount = draftContent.split('\n').length;
-  const artifactLabel = artifactLabelForItem(item);
+  const artifactLabel = localizedArtifactLabelForItem(item, text);
   const selectedVersion = versions[selectedVersionIndex];
   const isViewingCurrentVersion = selectedVersionIndex === currentVersionIndex;
   const baselineTitle = isViewingCurrentVersion ? item.title : selectedVersion?.title ?? item.title;
@@ -54,26 +57,26 @@ export function ArtifactPreviewPanel({
   };
 
   return (
-    <aside className="aui-artifact-panel" aria-label="Artifact workspace">
+    <aside className="aui-artifact-panel" aria-label={t('workspace', 'Artifact workspace')}>
       <div className="aui-artifact-panel-header">
         <div className="aui-artifact-heading">
           <span>
             <Icon size={18} />
           </span>
           <div>
-            <p>{artifactLabel} artifact</p>
+            <p>{text.translate(`workspace.artifacts.preview.artifactKind.${item.kind ?? 'document'}`, `${artifactLabel} artifact`, { kind: artifactLabel })}</p>
             <h2>{item.title}</h2>
           </div>
         </div>
-        <button type="button" aria-label="Close artifact preview" onClick={onClose}>
+        <button type="button" aria-label={t('close', 'Close artifact preview')} onClick={onClose}>
           <X size={17} />
         </button>
       </div>
       <div className="aui-artifact-meta-row">
         <span>{item.meta}</span>
-        <span>Version {selectedVersionIndex + 1}/{versions.length}</span>
-        <span>{lineCount} lines</span>
-          <span>{isDirty ? 'Unsaved changes' : isViewingCurrentVersion ? 'Saved' : 'Viewing history'}</span>
+        <span>{t('versionMeta', `Version ${selectedVersionIndex + 1}/${versions.length}`, { current: selectedVersionIndex + 1, total: versions.length })}</span>
+        <span>{t('lineCount', `${lineCount} lines`, { count: lineCount })}</span>
+          <span>{artifactSaveStateLabel({ isDirty, isViewingCurrentVersion }, text)}</span>
         </div>
       <ArtifactVersionStrip
         currentVersionIndex={currentVersionIndex}
@@ -82,10 +85,10 @@ export function ArtifactPreviewPanel({
         onSelectVersion={selectArtifactVersion}
       />
       <label className="aui-artifact-title-field">
-        <span>Title</span>
+        <span>{t('title', 'Title')}</span>
         <input value={draftTitle} onChange={(event) => setDraftTitle(event.target.value)} />
       </label>
-      <div className="aui-artifact-tabs" role="tablist" aria-label="Artifact view">
+      <div className="aui-artifact-tabs" role="tablist" aria-label={t('viewTabs', 'Artifact view')}>
         <button
           type="button"
           role="tab"
@@ -94,7 +97,7 @@ export function ArtifactPreviewPanel({
           onClick={() => setViewMode('preview')}
         >
           <FileText size={15} />
-          Preview
+          {t('preview', 'Preview')}
         </button>
         <button
           type="button"
@@ -104,12 +107,12 @@ export function ArtifactPreviewPanel({
           onClick={() => setViewMode('source')}
         >
           <Code2 size={15} />
-          Source
+          {t('source', 'Source')}
         </button>
       </div>
       {viewMode === 'source' ? (
         <label className="aui-artifact-editor">
-          <span>Content</span>
+          <span>{t('content', 'Content')}</span>
           <textarea value={draftContent} onChange={(event) => setDraftContent(event.target.value)} />
         </label>
       ) : (
@@ -117,11 +120,11 @@ export function ArtifactPreviewPanel({
       )}
       <footer className="aui-artifact-footer">
         <span aria-live="polite">
-          {isDirty ? 'Draft has changes' : isViewingCurrentVersion ? 'Up to date' : `Viewing v${selectedVersion?.label ?? selectedVersionIndex + 1}`}
+          {artifactFooterStateLabel({ isDirty, isViewingCurrentVersion, selectedVersionLabel: selectedVersion?.label ?? String(selectedVersionIndex + 1) }, text)}
         </span>
         <button type="button" onClick={() => runAsyncAction(() => onDownload(item.id))}>
           <Download size={15} />
-          Download
+          {t('download', 'Download')}
         </button>
         <button
           className="aui-artifact-save"
@@ -129,9 +132,36 @@ export function ArtifactPreviewPanel({
           disabled={!draftTitle.trim()}
           onClick={() => runAsyncAction(() => onSave(item.id, { title: draftTitle, content: draftContent }))}
         >
-          Save
+          {t('save', 'Save')}
         </button>
       </footer>
     </aside>
   );
+}
+
+function localizedArtifactLabelForItem(item: WorkspaceListItem, text: ReturnType<typeof useAssistantUiText>) {
+  return text.translate(`workspace.artifacts.kind.${item.kind ?? 'document'}`, artifactLabelForItem(item));
+}
+
+function artifactSaveStateLabel({ isDirty, isViewingCurrentVersion }: { isDirty: boolean; isViewingCurrentVersion: boolean }, text: ReturnType<typeof useAssistantUiText>) {
+  if (isDirty) return text.translate('workspace.artifacts.preview.unsavedChanges', 'Unsaved changes');
+  if (isViewingCurrentVersion) return text.translate('workspace.artifacts.preview.saved', 'Saved');
+  return text.translate('workspace.artifacts.preview.viewingHistory', 'Viewing history');
+}
+
+function artifactFooterStateLabel(
+  {
+    isDirty,
+    isViewingCurrentVersion,
+    selectedVersionLabel,
+  }: {
+    isDirty: boolean;
+    isViewingCurrentVersion: boolean;
+    selectedVersionLabel: string;
+  },
+  text: ReturnType<typeof useAssistantUiText>,
+) {
+  if (isDirty) return text.translate('workspace.artifacts.preview.draftHasChanges', 'Draft has changes');
+  if (isViewingCurrentVersion) return text.translate('workspace.artifacts.preview.upToDate', 'Up to date');
+  return text.translate('workspace.artifacts.preview.viewingVersion', `Viewing v${selectedVersionLabel}`, { version: selectedVersionLabel });
 }

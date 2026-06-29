@@ -1,12 +1,15 @@
 import type { WorkspaceSettingsActionReceipt } from '../../types/workspace/domain/index';
+import { useAssistantUiText } from '../localizationContext';
 
 export function SettingsActionResult({ onClose, receipt }: { onClose: () => void; receipt: WorkspaceSettingsActionReceipt }) {
+  const text = useAssistantUiText();
+
   return (
-    <section className="aui-settings-action-result" role="status" aria-live="polite" aria-label={`${receipt.title} result`}>
+    <section className="aui-settings-action-result" role="status" aria-live="polite" aria-label={text.settings.actionResultLabel(receipt.title)}>
       <div>
-        <span className={`aui-settings-action-status aui-settings-action-status-${receipt.status}`}>{settingsActionStatusLabel(receipt.status)}</span>
+        <span className={`aui-settings-action-status aui-settings-action-status-${receipt.status}`}>{settingsActionStatusLabel(receipt.status, text)}</span>
         <strong>{receipt.title}</strong>
-        <small>{new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }).format(new Date(receipt.generatedAt))}</small>
+        <small>{text.formatDate(receipt.generatedAt)}</small>
       </div>
       <p>{receipt.summary}</p>
       <ul>
@@ -18,22 +21,22 @@ export function SettingsActionResult({ onClose, receipt }: { onClose: () => void
         <dl>
           {Object.entries(receipt.metadata).map(([key, value]) => (
             <div key={key}>
-              <dt>{settingsMetadataLabel(key)}</dt>
+              <dt>{text.translate(`settings.action.metadata.${key}`, settingsMetadataLabel(key))}</dt>
               <dd>{String(value)}</dd>
             </div>
           ))}
         </dl>
       ) : null}
       <button type="button" onClick={onClose}>
-        Done
+        {text.settings.actionDone}
       </button>
     </section>
   );
 }
 
-function settingsActionStatusLabel(status: WorkspaceSettingsActionReceipt['status']) {
-  if (status === 'attention') return 'Needs confirmation';
-  return 'Complete';
+function settingsActionStatusLabel(status: WorkspaceSettingsActionReceipt['status'], text: ReturnType<typeof useAssistantUiText>) {
+  if (status === 'attention') return text.settings.actionStatusAttention;
+  return text.settings.actionStatusComplete;
 }
 
 function settingsMetadataLabel(key: string) {

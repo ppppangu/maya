@@ -1,14 +1,20 @@
 # Assistant UI Package
 
-`@maya/assistant-ui` is the public React component library for the Maya assistant workspace. This file is the single documentation source for consuming the package: install shape, peer dependencies, CSS assets, public subentries, tokens, controller wiring, accessibility expectations, and performance guidance all live here.
+`@maya/assistant-ui` is the production-grade assistant workspace product kit for Maya React applications. It packages the workspace shell, route model, composer, transcript, settings, auth, sharing, theming, and operational contracts needed to ship an assistant surface with host-owned product data. It is not a grab bag of generic UI primitives; standalone entries let hosts adopt focused parts of the same assistant workspace experience.
+
+This file is the single documentation source for consuming the package: install shape, peer dependencies, CSS assets, public subentries, tokens, controller wiring, accessibility expectations, and performance guidance all live here.
 
 The package is UI-only. Host applications own protocol mapping, backend calls, persistence, command runtimes, and environment-specific adapters before passing data into the public controller types.
 
 ## Install
 
+Published consumers install from the registry:
+
 ```sh
 pnpm add @maya/assistant-ui react react-dom
 ```
+
+For unpublished release candidates, validate with the tarballs produced by `pnpm pack:dry-run` or with workspace links inside this monorepo. Switch external consumers to the registry install only after the requested package version has been published.
 
 ```tsx
 import '@maya/assistant-ui/styles.css';
@@ -58,18 +64,18 @@ Prefer the lightest subentry that fits the use case. Public imports are exact; p
 
 | Package path | Use when | Exported symbols |
 | --- | --- | --- |
-| `@maya/assistant-ui` | Application shell wants the main public surface. | `AssistantSharedChatPage`, `AssistantSharedChatPageProps`, `AssistantWorkspace`, `AssistantWorkspaceArtifactsController`, `AssistantWorkspaceChatController`, `AssistantWorkspaceDirectoryController`, `AssistantWorkspaceGroupedProps`, `AssistantWorkspaceProjectsController`, `AssistantWorkspaceSettingsController`, `AssistantWorkspaceShellController`, `AuthEntry`, `AuthEntryProps` |
-| `@maya/assistant-ui/auth` | Render the auth entry screen. | `AuthEntry`, `AuthEntryProps` |
-| `@maya/assistant-ui/workspace` | Render the workspace shell or type grouped workspace controllers. | `AssistantWorkspace`, `AssistantWorkspaceArtifactsController`, `AssistantWorkspaceChatController`, `AssistantWorkspaceDirectoryController`, `AssistantWorkspaceGroupedProps`, `AssistantWorkspaceProjectsController`, `AssistantWorkspaceSettingsController`, `AssistantWorkspaceShellController`, `MaybePromise`, `Nullable`, `WorkspaceAccountSession`, `WorkspaceActivity`, `WorkspaceActivityAction`, `WorkspaceArtifactPreview`, `WorkspaceArtifactUpdateInput`, `WorkspaceArtifactVersion`, `WorkspaceAttachment`, `WorkspaceAttachmentEncoding`, `WorkspaceAttachmentUpload`, `WorkspaceCapabilities`, `WorkspaceChatPrivacySnapshot`, `WorkspaceCitation`, `WorkspaceCitationSource`, `WorkspaceCodeBranch`, `WorkspaceCodeRepository`, `WorkspaceCompletionReason`, `WorkspaceConnector`, `WorkspaceConnectorCreateInput`, `WorkspaceDataExportReceipt`, `WorkspaceInteraction`, `WorkspaceListItem`, `WorkspaceMessage`, `WorkspaceMessageErrorCode`, `WorkspaceMessageVersion`, `WorkspaceModel`, `WorkspacePlugin`, `WorkspacePluginCreateInput`, `WorkspaceProjectAccess`, `WorkspaceProjectAccessEntity`, `WorkspaceProjectAccessEntityKind`, `WorkspaceProjectCreateInput`, `WorkspaceProjectCustomConnectorCreateInput`, `WorkspaceProjectDirectoryCard`, `WorkspaceProjectDirectoryCardsBySection`, `WorkspaceProjectDirectoryConnectorCreateInput`, `WorkspaceProjectDirectorySection`, `WorkspaceProjectKnowledge`, `WorkspaceProjectKnowledgeCreateInput`, `WorkspaceProjectKnowledgeStats`, `WorkspaceProjectSortMode`, `WorkspaceProjectSyncSource`, `WorkspaceProjectSyncSourceType`, `WorkspaceProjectUpdateInput`, `WorkspaceSettingsActionId`, `WorkspaceSettingsActionReceipt`, `WorkspaceSettingsSection`, `WorkspaceSettingsSummary`, `WorkspaceSettingsUpdateInput`, `WorkspaceSharedChat`, `WorkspaceSkill`, `WorkspaceSkillCreateInput`, `WorkspaceToolCall`, `WorkspaceToolResult`, `WorkspaceUsageNotice` |
+| `@maya/assistant-ui` | Application shell wants the main public surface. | `AssistantSharedChatPage`, `AssistantSharedChatPageProps`, `AssistantUiAuthLabels`, `AssistantUiComposerLabels`, `AssistantUiLocalization`, `AssistantUiLocalizationLabels`, `AssistantUiMessageLabels`, `AssistantUiRouteListLabels`, `AssistantUiSettingsLabels`, `AssistantUiSharedChatLabels`, `AssistantUiTextDirection`, `AssistantUiTranscriptLabels`, `AssistantUiTranslateValue`, `AssistantUiTranslateValues`, `AssistantUiWorkspaceLabels`, `AssistantWorkspace`, `AssistantWorkspaceArtifactsController`, `AssistantWorkspaceChatController`, `AssistantWorkspaceDirectoryController`, `AssistantWorkspaceGroupedProps`, `AssistantWorkspaceProjectsController`, `AssistantWorkspaceSettingsController`, `AssistantWorkspaceShellController`, `AuthEntry`, `AuthEntryProps`, `WorkspaceShellStatus`, `WorkspaceShellStatusLevel` |
+| `@maya/assistant-ui/auth` | Render the auth entry screen. | `AssistantUiAuthLabels`, `AssistantUiLocalization`, `AssistantUiLocalizationLabels`, `AssistantUiTextDirection`, `AssistantUiTranslateValue`, `AssistantUiTranslateValues`, `AuthEntry`, `AuthEntryProps` |
+| `@maya/assistant-ui/workspace` | Render the workspace shell or type grouped workspace controllers. | `AssistantUiAuthLabels`, `AssistantUiComposerLabels`, `AssistantUiLocalization`, `AssistantUiLocalizationLabels`, `AssistantUiMessageLabels`, `AssistantUiRouteListLabels`, `AssistantUiSettingsLabels`, `AssistantUiSharedChatLabels`, `AssistantUiTextDirection`, `AssistantUiTranscriptLabels`, `AssistantUiTranslateValue`, `AssistantUiTranslateValues`, `AssistantUiWorkspaceLabels`, `AssistantWorkspace`, `AssistantWorkspaceArtifactsController`, `AssistantWorkspaceChatController`, `AssistantWorkspaceDirectoryController`, `AssistantWorkspaceGroupedProps`, `AssistantWorkspaceProjectsController`, `AssistantWorkspaceSettingsController`, `AssistantWorkspaceShellController`, `MaybePromise`, `Nullable`, `WorkspaceAccountSession`, `WorkspaceActivity`, `WorkspaceActivityAction`, `WorkspaceArtifactPreview`, `WorkspaceArtifactUpdateInput`, `WorkspaceArtifactVersion`, `WorkspaceAttachment`, `WorkspaceAttachmentEncoding`, `WorkspaceAttachmentUpload`, `WorkspaceCapabilities`, `WorkspaceChatPrivacySnapshot`, `WorkspaceCitation`, `WorkspaceCitationSource`, `WorkspaceCodeBranch`, `WorkspaceCodeRepository`, `WorkspaceCompletionReason`, `WorkspaceConnector`, `WorkspaceConnectorCreateInput`, `WorkspaceDataExportReceipt`, `WorkspaceInteraction`, `WorkspaceListItem`, `WorkspaceMessage`, `WorkspaceMessageErrorCode`, `WorkspaceMessageVersion`, `WorkspaceModel`, `WorkspacePlugin`, `WorkspacePluginCreateInput`, `WorkspaceProjectAccess`, `WorkspaceProjectAccessEntity`, `WorkspaceProjectAccessEntityKind`, `WorkspaceProjectCreateInput`, `WorkspaceProjectCustomConnectorCreateInput`, `WorkspaceProjectDirectoryCard`, `WorkspaceProjectDirectoryCardsBySection`, `WorkspaceProjectDirectoryConnectorCreateInput`, `WorkspaceProjectDirectorySection`, `WorkspaceProjectKnowledge`, `WorkspaceProjectKnowledgeCreateInput`, `WorkspaceProjectKnowledgeStats`, `WorkspaceProjectSortMode`, `WorkspaceProjectSyncSource`, `WorkspaceProjectSyncSourceType`, `WorkspaceProjectUpdateInput`, `WorkspaceSettingsActionId`, `WorkspaceSettingsActionReceipt`, `WorkspaceSettingsSection`, `WorkspaceSettingsSummary`, `WorkspaceSettingsUpdateInput`, `WorkspaceSharedChat`, `WorkspaceShellStatus`, `WorkspaceShellStatusLevel`, `WorkspaceSkill`, `WorkspaceSkillCreateInput`, `WorkspaceToolCall`, `WorkspaceToolResult`, `WorkspaceUsageNotice` |
 | `@maya/assistant-ui/routes` | Build workspace links, labels, route guards, and sidebar behavior outside the full workspace. | `WorkspaceCustomizeView`, `WorkspaceRoute`, `WorkspaceRouteCapabilities`, `WorkspaceRouteCapabilityKey`, `WorkspaceRouteMeta`, `WorkspaceSettingsRouteSection`, `WorkspaceSidebarPolicyContext`, `WorkspaceSidebarPreference`, `WorkspaceSidebarResolutionInput`, `WorkspaceSidebarSection`, `workspaceCustomizeViewFromPath`, `workspaceCustomizeViews`, `workspaceDesktopSidebarMinWidth`, `workspaceHasSettingsSectionLocation`, `workspaceHrefForCustomizeView`, `workspaceHrefForRoute`, `workspaceLabelForCustomizeView`, `workspaceLabelForRoute`, `workspaceMobileSidebarMaxWidth`, `workspaceMobileSidebarMediaQuery`, `workspacePrimaryRoutes`, `workspaceProductRoutes`, `workspaceResolveSidebarOpen`, `workspaceRouteEnabledByCapabilities`, `workspaceRouteFromPath`, `workspaceRouteMeta`, `workspaceRoutesForSidebarSection`, `workspaceSettingsPathForSection`, `workspaceSettingsRouteFromLocation`, `workspaceSettingsSectionFromLocation`, `workspaceSettingsSectionHashes`, `workspaceSettingsSectionRoutes`, `workspaceShouldCollapseSidebar`, `workspaceShouldForceClosedSidebar`, `workspaceSidebarCanPersistPreference`, `workspaceSidebarDefaultOpen`, `workspaceSidebarPreferenceFromBoolean`, `workspaceSidebarPreferenceStorageKey`, `workspaceSidebarPreferenceToBoolean` |
-| `@maya/assistant-ui/share` | Render a shared-chat page or type shared-chat data. | `AssistantSharedChatPage`, `AssistantSharedChatPageProps`, `WorkspaceMessage`, `WorkspaceSharedChat` |
+| `@maya/assistant-ui/share` | Render a shared-chat page or type shared-chat data. | `AssistantSharedChatPage`, `AssistantSharedChatPageProps`, `AssistantUiLocalization`, `AssistantUiLocalizationLabels`, `AssistantUiMessageLabels`, `AssistantUiSharedChatLabels`, `AssistantUiTextDirection`, `AssistantUiTranslateValue`, `AssistantUiTranslateValues`, `WorkspaceMessage`, `WorkspaceSharedChat` |
 | `@maya/assistant-ui/tokens` | Read JavaScript token data or a generated token manifest. | `AssistantUiColorTheme`, `AssistantUiTokenCategory`, `AssistantUiTokenManifestEntry`, `AssistantUiTokenMetadata`, `AssistantUiTokenVisibility`, `AssistantUiTokens`, `assistantUiColorThemes`, `tokenManifest`, `tokenMetadata`, `tokens` |
-| `@maya/assistant-ui/composer` | Use the standalone message composer. | `Composer`, `ComposerProps` |
-| `@maya/assistant-ui/transcript` | Use the standalone transcript renderer. | `Transcript`, `TranscriptProps` |
+| `@maya/assistant-ui/composer` | Use the standalone message composer. | `AssistantUiComposerLabels`, `AssistantUiLocalization`, `AssistantUiLocalizationLabels`, `AssistantUiTextDirection`, `AssistantUiTranslateValue`, `AssistantUiTranslateValues`, `Composer`, `ComposerProps` |
+| `@maya/assistant-ui/transcript` | Use the standalone transcript renderer. | `AssistantUiLocalization`, `AssistantUiLocalizationLabels`, `AssistantUiMessageLabels`, `AssistantUiTextDirection`, `AssistantUiTranscriptLabels`, `AssistantUiTranslateValue`, `AssistantUiTranslateValues`, `Transcript`, `TranscriptProps` |
 | `@maya/assistant-ui/dialog` | Use the standalone dialog primitive. | `Dialog`, `DialogProps` |
 | `@maya/assistant-ui/menu` | Use the standalone menu primitive. | `Menu`, `MenuProps` |
-| `@maya/assistant-ui/route-list` | Use route list rendering without the full workspace. | `RouteList`, `RouteListItem`, `RouteListProps` |
-| `@maya/assistant-ui/settings-dialog` | Render settings as a packaged dialog. | `SettingsAccountSession`, `SettingsActionId`, `SettingsActionReceipt`, `SettingsConnector`, `SettingsCustomizeView`, `SettingsDataExportReceipt`, `SettingsDialog`, `SettingsDialogProps`, `SettingsModel`, `SettingsPlugin`, `SettingsSection`, `SettingsSkill`, `SettingsSummary` |
+| `@maya/assistant-ui/route-list` | Use route list rendering without the full workspace. | `AssistantUiLocalization`, `AssistantUiLocalizationLabels`, `AssistantUiRouteListLabels`, `AssistantUiTextDirection`, `AssistantUiTranslateValue`, `AssistantUiTranslateValues`, `RouteList`, `RouteListItem`, `RouteListProps` |
+| `@maya/assistant-ui/settings-dialog` | Render settings as a packaged dialog. | `AssistantUiLocalization`, `AssistantUiLocalizationLabels`, `AssistantUiSettingsLabels`, `AssistantUiTextDirection`, `AssistantUiTranslateValue`, `AssistantUiTranslateValues`, `SettingsAccountSession`, `SettingsActionId`, `SettingsActionReceipt`, `SettingsConnector`, `SettingsCustomizeView`, `SettingsDataExportReceipt`, `SettingsDialog`, `SettingsDialogProps`, `SettingsModel`, `SettingsPlugin`, `SettingsSection`, `SettingsSkill`, `SettingsSummary` |
 | `@maya/assistant-ui/auth.css` | Import AuthEntry CSS without the full workspace stylesheet. | CSS asset |
 | `@maya/assistant-ui/composer.css` | Import Composer CSS without the full workspace stylesheet. | CSS asset |
 | `@maya/assistant-ui/dialog.css` | Import Dialog CSS without the full workspace stylesheet. | CSS asset |
@@ -82,6 +88,31 @@ Prefer the lightest subentry that fits the use case. Public imports are exact; p
 | `@maya/assistant-ui/global.css` | Opt into the document-level reset. | CSS asset |
 | `@maya/assistant-ui/tokens.css` | Import generated CSS variables without component CSS. | CSS asset |
 | `@maya/assistant-ui/package.json` | Let tooling inspect package metadata. | Metadata asset |
+
+## API Change Scope
+
+The public package API includes export specifiers, exported symbols and types, CSS asset entries, public `--aui-*` variables, documented component states, grouped workspace controllers, public data attributes, and token manifest entries. Private source paths, Storybook fixtures, host adapters, generated reports, and `.tmp` artifacts are outside the package API.
+
+The public API surface gate snapshots bundled `.d.ts` files and classifies declaration changes by the release levels defined in `.docs/release-governance.md`. Byte-only declaration changes with no modeled entry, symbol, member, or union change are `patch`. Adding optional view-model fields, exported symbols, subentries, or union literals is `minor`; adding required fields, removing exports, narrowing unions, or changing existing member signatures is `major` unless a deprecation path is already documented. When multiple API classifiers report changes, the package release level is the highest reported level.
+
+## Production Readiness / Adoption Playbook
+
+Use the package as a product kit: start from the complete workspace when the host is shipping a Maya-style assistant surface, then reach for standalone subentries only when embedding a deliberate slice of that product experience.
+
+| Adoption mode | Use | Production checks |
+| --- | --- | --- |
+| Full assistant workspace | Render `AssistantWorkspace` with grouped controllers for a complete assistant shell. | Import `styles.css`, mount under `.aui-root`, wire route and sidebar state, preserve message and project ids, and run workspace Storybook coverage. |
+| Focused assistant surface | Render `Composer`, `Transcript`, route lists, dialogs, or settings screens inside an existing host shell. | Pair each JS subentry with its CSS asset when `styles.css` is not already present, keep callbacks stable, and verify keyboard paths plus loading, empty, error, and long-content states. |
+| Shared or signed-out surface | Render `AssistantSharedChatPage` or `AuthEntry` without the full workspace shell. | Pass sanitized view models, keep host auth and sharing rules outside the package, and verify mobile, zoom, theme, and high-contrast states. |
+| Token or route integration | Consume `@maya/assistant-ui/tokens` or `@maya/assistant-ui/routes` for host-side tooling. | Use public `--aui-*` tokens and route helpers only; do not copy package internals into host docs or source trees. |
+
+Before adopting in a product release, confirm these items:
+
+- The host owns data loading, protocol mapping, persistence, command execution, auth, and environment adapters.
+- The assistant UI is mounted inside one theme scope with `data-theme` and `data-resolved-theme` set by the host.
+- Optional Mermaid support is installed only for transcript diagram rendering.
+- Storybook product states, package build, public API surface gate, docs/API parity gate, consumer smoke, and application typecheck pass for the release branch.
+- Host-specific notes link back to this guide instead of copying the install matrix, export matrix, token policy, or release rules.
 
 ## Storybook Product Documentation
 
@@ -111,7 +142,7 @@ Every public Storybook surface has machine-readable lifecycle metadata in `proje
 | `removed` | No longer shipped; kept only in release history and migration notes. |
 | `internal-contract` | Used by package tooling or docs and not exported as public component API. |
 
-Public component changes follow the same release discipline as tokens. Value-only visual tuning that preserves semantics is `patch`; adding public props, states, subentries, or token hooks is `minor`; removing or repurposing public props, DOM landmarks, keyboard behavior, data attributes, CSS variables, or documented states is `major`. Deprecations require a reason, replacement, migration path, and target removal version before the old surface can be removed.
+Public component changes follow the release levels in `.docs/release-governance.md`. Value-only visual tuning that preserves semantics is `patch`; adding public props, states, subentries, or token hooks is `minor`; removing or repurposing public props, DOM landmarks, keyboard behavior, data attributes, CSS variables, or documented states is `major`. Deprecations require a reason, replacement, migration path, and target removal version before the old surface can be removed.
 
 ## Grouped Controllers
 
@@ -137,7 +168,19 @@ Controller ownership is split by domain:
 | `AssistantWorkspaceArtifactsController` | Stream artifacts, artifact version state, artifact update callbacks. |
 | `AssistantWorkspaceDirectoryController` | Directory cards, directory connector creation, route-scoped directory data. |
 
+Shell status semantics are explicit: `workspaceStatus` accepts `WorkspaceShellStatus` with `WorkspaceShellStatusLevel` values `loading`, `refreshing`, `degraded`, and `unavailable`; `workspaceError` maps to `degraded` when no status is supplied, and `isWorkspaceLoading` maps to `loading` only when neither status nor error is supplied. The rendered status uses `role="alert"` and assertive live-region behavior only for `unavailable`; the other levels use polite status announcements. `onWorkspaceRetry` receives the current `WorkspaceShellStatus` when the retry button is pressed.
+
 The UI package receives view models and emits callbacks. It does not fetch, persist, read local storage for product data, or import host runtime adapters.
+
+## Localization And Direction
+
+Public assistant surfaces accept an optional `localization` object through their props or through `AssistantWorkspaceShellController.localization`. The same `AssistantUiLocalization` and `AssistantUiLocalizationLabels` types are exported from the root entry and from component subentries that consume them: `auth`, `workspace`, `share`, `composer`, `transcript`, `route-list`, and `settings-dialog`. Leaf label types such as `AssistantUiComposerLabels`, `AssistantUiMessageLabels`, and `AssistantUiSettingsLabels` are exported where those labels are relevant.
+
+`localization.locale` and `localization.dir` set the rendered `lang` and `dir` attributes for that surface and its package-owned descendants. Label overrides are shallow, domain-scoped override bags, so hosts can replace one group such as `composer`, `message`, or the stable `workspace` chrome/status labels without copying the default English catalog. Dynamic typed labels remain functions where stable public components need counts, filenames, artifact titles, or message roles. `translate(key, fallback, values)` provides the fallback hook for long-tail product-kit strings such as workspace routes, directory dialogs, project detail panels, model controls, attachment upload states, and settings rows without making every microcopy key part of the typed public ABI. `values` is typed as `AssistantUiTranslateValues` and carries named primitives such as `title`, `count`, `name`, `noun`, `percent`, or `bytes` when the package builds a dynamic fallback. `formatDate` and `formatBytes` let hosts align shared-chat metadata, project source metadata, and attachment sizes with their locale policy.
+
+Route utility helpers such as `workspaceLabelForRoute()` return default English fallback labels for host-side routing and documentation tools. Localized rendered workspace navigation goes through the workspace text resolver and `translate`; host shells that render their own route chrome should call their own i18n layer around the route helper fallback.
+
+Localization is a view concern only. Hosts still own translated product data, route names, project names, legal copy, auth rules, backend errors, and any content supplied through controller view models. Do not import private localization source files; use the subentry-exported types and the documented props.
 
 ## Tokens And Theme
 
@@ -176,7 +219,7 @@ Theme attributes:
 
 ## Token Change Policy
 
-Token changes follow package API rules:
+Token changes apply the release levels in `.docs/release-governance.md` to public token API:
 
 | Change | Level |
 | --- | --- |
@@ -185,7 +228,7 @@ Token changes follow package API rules:
 | Removing, renaming, or repurposing a public token role | `major` |
 | Marking a token as deprecated while keeping its value and documenting a replacement | `minor` |
 
-Initial public tokens are marked `minor` because they create stable theme API. Later value tuning for an existing public token is `patch`; adding a new public semantic or component token is `minor`; removing, renaming, or repurposing a public token is `major`.
+Initial public tokens are normally marked `minor` because they create stable theme API. A small source allowlist may mark foundational reset/default tokens as `patch` when the token exists only to expose an already-shipped CSS fallback such as the default font or accent text value. Later value tuning for an existing public token is `patch`; adding a new public semantic or component token is `minor`; removing, renaming, or repurposing a public token is `major`.
 
 `changeLevel` describes the expected release impact for the current token entry. `themeAxis` identifies whether a value belongs to base variables, appearance, color theme, or contrast. `doNotUseFor` is required so consumers do not turn a narrow semantic token into a broad brand or layout escape hatch.
 

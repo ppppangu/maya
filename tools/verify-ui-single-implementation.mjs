@@ -111,12 +111,16 @@ const componentImplementationBoundaries = {
   ShareDialog: ['projects/claude-ui/src/components/share/ShareDialog.tsx'],
   SharedChatStatus: ['projects/claude-ui/src/components/share/SharedChatStatus.tsx'],
   WorkspaceStatus: ['projects/claude-ui/src/components/workspace/WorkspaceStatus.tsx'],
+  WorkspaceStatusText: ['projects/claude-ui/src/components/workspace/WorkspaceStatusContent.tsx'],
+  WorkspaceStatusRetryButton: ['projects/claude-ui/src/components/workspace/WorkspaceStatusContent.tsx'],
   WorkspaceMainSurface: ['projects/claude-ui/src/components/workspace/WorkspaceMainSurface.tsx'],
   ProjectDirectoryStatus: ['projects/claude-ui/src/components/directory/ProjectDirectoryStatus.tsx'],
   ProjectDirectoryDialog: ['projects/claude-ui/src/components/directory/ProjectDirectoryDialog.tsx'],
   ProjectCustomConnectorDialog: ['projects/claude-ui/src/components/directory/ProjectCustomConnectorDialog.tsx'],
+  AssistantUiTextProvider: ['projects/claude-ui/src/components/localizationContext.tsx'],
 };
 const sourceFileLineBudgets = {
+  'projects/claude-ui/src/components/localizationContext.tsx': 35,
   'projects/claude-ui/src/components/AssistantWorkspace.tsx': 450,
   'projects/claude-ui/src/components/AuthEntry.tsx': 100,
   'projects/claude-ui/src/components/share/AssistantSharedChatPage.tsx': 120,
@@ -134,6 +138,7 @@ const sourceFileLineBudgets = {
   'projects/claude-ui/src/components/directory/ProjectDirectoryStatus.tsx': 20,
   'projects/claude-ui/src/components/directory/projectCustomConnectorForm.ts': 40,
   'projects/claude-ui/src/components/directory/projectDirectoryActionState.ts': 25,
+  'projects/claude-ui/src/components/directory/projectDirectoryLocalization.ts': 70,
   'projects/claude-ui/src/components/directory/search.ts': 20,
   'projects/claude-ui/src/components/message/MessageRow.tsx': 180,
   'projects/claude-ui/src/components/message/MessageMarkdown.tsx': 60,
@@ -233,6 +238,7 @@ const sourceFileLineBudgets = {
   'projects/claude-ui/src/components/workspace/ProductSurface.tsx': 20,
   'projects/claude-ui/src/components/workspace/ProductSurface.types.ts': 30,
   'projects/claude-ui/src/components/workspace/CodeWorkspaceSurface.tsx': 220,
+  'projects/claude-ui/src/components/workspace/codeWorkspaceItems.ts': 30,
   'projects/claude-ui/src/components/workspace/DesignWorkspaceSurface.tsx': 160,
   'projects/claude-ui/src/components/workspace/WorkspaceRouteSurface.tsx': 340,
   'projects/claude-ui/src/components/workspace/RouteBulkToolbar.tsx': 80,
@@ -247,11 +253,14 @@ const sourceFileLineBudgets = {
   'projects/claude-ui/src/components/workspace/viewMetadata.ts': 50,
   'projects/claude-ui/src/components/workspace/workspaceLazySurfaces.tsx': 40,
   'projects/claude-ui/src/components/workspace/workspaceShellState.ts': 210,
+  'projects/claude-ui/src/components/workspace/workspaceShellStatus.ts': 30,
+  'projects/claude-ui/src/components/workspace/workspaceStatusRetry.ts': 20,
   'projects/claude-ui/src/components/workspace/workspaceViewModel.ts': 40,
   'projects/claude-ui/src/components/workspace/GenericRouteSurface.tsx': 340,
   'projects/claude-ui/src/components/workspace/ChatHistorySurface.tsx': 270,
   'projects/claude-ui/src/components/workspace/WorkspaceMainSurface.tsx': 300,
   'projects/claude-ui/src/components/workspace/WorkspaceStatus.tsx': 20,
+  'projects/claude-ui/src/components/workspace/WorkspaceStatusContent.tsx': 45,
 };
 const defaultComponentLineBudget = 180;
 const componentLineBudgetOverrides = {
@@ -280,6 +289,8 @@ const assistantWorkspaceLazyFacadeNames = new Set([
 ]);
 const internalWorkspaceComponents = new Set([
   'WorkspaceSurfaceFallback',
+  'WorkspaceStatusRetryButton',
+  'WorkspaceStatusText',
   'AuthEntry',
   'AccountSettingsSection',
   'BillingSettingsSection',
@@ -378,6 +389,7 @@ const internalWorkspaceComponents = new Set([
   'ProjectDirectoryStatus',
   'ProjectDirectoryDialog',
   'ProjectCustomConnectorDialog',
+  'AssistantUiTextProvider',
 ]);
 const publicWorkspaceComponents = guardedComponents.filter((component) => !internalWorkspaceComponents.has(component));
 const publicComponentEntries = {

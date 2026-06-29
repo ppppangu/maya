@@ -2,20 +2,24 @@ import { ChevronDown, FileText, Grid2X2, Plus, Search, Sparkles, Square } from '
 import { useRef, useState } from 'react';
 import { workspaceHrefForCustomizeView } from '../../workspaceRoutes';
 import { Transcript } from '../chat/Transcript';
+import { useAssistantUiText } from '../localizationContext';
 import { runAsyncAction } from '../primitives/interaction';
 import { ModelMenu, modelLabel } from './ModelMenu';
 import type { ProductSurfaceProps } from './ProductSurface.types';
 
-const designTabs = ['Recent', 'Your designs', 'Design systems', 'Examples'] as const;
+const designTabs = [
+  { id: 'recent', fallbackLabel: 'Recent' }, { id: 'your-designs', fallbackLabel: 'Your designs' },
+  { id: 'design-systems', fallbackLabel: 'Design systems' }, { id: 'examples', fallbackLabel: 'Examples' },
+] as const;
 
 const designTemplates = [
-  { label: 'Slides', detail: 'Presentations & pitch decks', icon: FileText },
-  { label: 'Product prototype', detail: 'Interactive app prototypes', icon: Grid2X2 },
-  { label: 'Product wireframe', detail: 'Lo-fi screens & flows', icon: Square },
-  { label: 'Document', detail: 'Resumes, PDFs, etc', icon: FileText },
-  { label: 'Animation', detail: 'Motion graphics & loops', icon: Sparkles },
-  { label: 'Blank canvas', detail: 'Start from scratch', icon: Plus },
-];
+  { id: 'slides', fallbackLabel: 'Slides', fallbackDetail: 'Presentations & pitch decks', icon: FileText },
+  { id: 'product-prototype', fallbackLabel: 'Product prototype', fallbackDetail: 'Interactive app prototypes', icon: Grid2X2 },
+  { id: 'product-wireframe', fallbackLabel: 'Product wireframe', fallbackDetail: 'Lo-fi screens & flows', icon: Square },
+  { id: 'document', fallbackLabel: 'Document', fallbackDetail: 'Resumes, PDFs, etc', icon: FileText },
+  { id: 'animation', fallbackLabel: 'Animation', fallbackDetail: 'Motion graphics & loops', icon: Sparkles },
+  { id: 'blank-canvas', fallbackLabel: 'Blank canvas', fallbackDetail: 'Start from scratch', icon: Plus },
+] as const;
 
 export function DesignWorkspaceSurface({
   activeMenu,
@@ -30,67 +34,72 @@ export function DesignWorkspaceSurface({
   onSendMessage,
   onSettingsPatch,
 }: ProductSurfaceProps) {
+  const text = useAssistantUiText();
+  const t = (key: string, fallback: string, values?: Record<string, string | number>) => text.translate(`workspace.design.${key}`, fallback, values);
   const modelMenuTriggerRef = useRef<HTMLButtonElement | null>(null);
-  const [activeTab, setActiveTab] = useState<(typeof designTabs)[number]>('Recent');
-  const [activeTemplate, setActiveTemplate] = useState(designTemplates[0].label);
+  const [activeTab, setActiveTab] = useState<(typeof designTabs)[number]['id']>('recent');
+  const [activeTemplate, setActiveTemplate] = useState<(typeof designTemplates)[number]['id']>('slides');
   const [showIntro, setShowIntro] = useState(true);
   const canGenerate = Boolean(composerValue.trim()) && !isSending;
+  const activeTabFallbackLabel = designTabs.find((tab) => tab.id === activeTab)?.fallbackLabel ?? 'Recent';
+  const activeTabLabel = t(`tabs.${activeTab}`, activeTabFallbackLabel);
+  const selectedModelLabel = modelLabel(settings.selectedModel, models);
 
   return (
-    <section className="aui-product-surface aui-design-workspace" aria-label="Claude Design">
+    <section className="aui-product-surface aui-design-workspace" aria-label={t('label', 'Claude Design')}>
       <header className="aui-design-topbar">
-        <div className="aui-design-tabs" role="tablist" aria-label="Design views">
+        <div className="aui-design-tabs" role="tablist" aria-label={t('views', 'Design views')}>
           {designTabs.map((tab) => (
             <button
-              key={tab}
+              key={tab.id}
               type="button"
               role="tab"
-              aria-selected={activeTab === tab}
-              className={activeTab === tab ? 'is-active' : ''}
-              onClick={() => setActiveTab(tab)}
+              aria-selected={activeTab === tab.id}
+              className={activeTab === tab.id ? 'is-active' : ''}
+              onClick={() => setActiveTab(tab.id)}
             >
-              {tab}
+              {t(`tabs.${tab.id}`, tab.fallbackLabel)}
             </button>
           ))}
         </div>
         <label className="aui-design-search">
           <Search size={15} />
-          <input type="search" role="searchbox" placeholder="Search designs" />
+          <input type="search" role="searchbox" placeholder={t('search', 'Search designs')} />
         </label>
-        <button className="aui-design-profile" type="button" aria-label="Profile and connectors" onClick={() => onRouteChange('customize', workspaceHrefForCustomizeView('connectors'))}>
+        <button className="aui-design-profile" type="button" aria-label={t('profileConnectors', 'Profile and connectors')} onClick={() => onRouteChange('customize', workspaceHrefForCustomizeView('connectors'))}>
           <Grid2X2 size={17} />
         </button>
       </header>
 
       <div className="aui-design-stage">
         <button className="aui-design-system-button" type="button" onClick={() => onRouteChange('customize', workspaceHrefForCustomizeView('connectors'))}>
-          Design system: None
+          {t('designSystemNone', 'Design system: None')}
           <ChevronDown size={14} />
         </button>
 
-        <div className="aui-design-template-strip" aria-label={`${activeTab} design starters`}>
+        <div className="aui-design-template-strip" aria-label={t('starters', `${activeTabLabel} design starters`, { tab: activeTabLabel })}>
           {designTemplates.map((template) => {
             const Icon = template.icon;
             return (
               <button
-                key={template.label}
+                key={template.id}
                 type="button"
-                className={activeTemplate === template.label ? 'is-active' : ''}
-                onClick={() => setActiveTemplate(template.label)}
+                className={activeTemplate === template.id ? 'is-active' : ''}
+                onClick={() => setActiveTemplate(template.id)}
               >
                 <Icon size={22} />
-                <strong>{template.label}</strong>
-                <span>{template.detail}</span>
+                <strong>{t(`templates.${template.id}.label`, template.fallbackLabel)}</strong>
+                <span>{t(`templates.${template.id}.detail`, template.fallbackDetail)}</span>
               </button>
             );
           })}
         </div>
 
-        <div className="aui-design-composer" aria-label="Create a design">
+        <div className="aui-design-composer" aria-label={t('createLabel', 'Create a design')}>
           <textarea
-            aria-label="Describe your design idea"
+            aria-label={t('promptLabel', 'Describe your design idea')}
             data-aui-shortcut="composer"
-            placeholder="Describe your idea or attach a file first"
+            placeholder={t('placeholder', 'Describe your idea or attach a file first')}
             value={composerValue}
             onChange={(event) => onComposerChange(event.target.value)}
             onKeyDown={(event) => {
@@ -105,13 +114,13 @@ export function DesignWorkspaceSurface({
               <button
                 ref={modelMenuTriggerRef}
                 type="button"
-                aria-label={`Change model: ${modelLabel(settings.selectedModel, models)}`}
+                aria-label={t('changeModelLabel', `Change model: ${selectedModelLabel}`, { model: selectedModelLabel })}
                 aria-controls="aui-model-menu"
                 aria-expanded={activeMenu === 'model'}
                 aria-haspopup="menu"
                 onClick={() => onMenuChange(activeMenu === 'model' ? null : 'model')}
               >
-                Change model
+                {t('changeModel', 'Change model')}
               </button>
               {activeMenu === 'model' ? (
                 <ModelMenu
@@ -124,7 +133,7 @@ export function DesignWorkspaceSurface({
               ) : null}
             </div>
             <button type="button" disabled={!canGenerate} onClick={() => runAsyncAction(onSendMessage)}>
-              Generate
+              {t('generate', 'Generate')}
             </button>
           </div>
         </div>
@@ -135,14 +144,14 @@ export function DesignWorkspaceSurface({
           </div>
         ) : (
           <button className="aui-design-setup" type="button" onClick={() => onRouteChange('customize', workspaceHrefForCustomizeView('connectors'))}>
-            Set up design system
+            {t('setupDesignSystem', 'Set up design system')}
           </button>
         )}
       </div>
 
       {showIntro ? (
         <button className="aui-design-skip" type="button" onClick={() => setShowIntro(false)}>
-          Skip intro
+          {t('skipIntro', 'Skip intro')}
         </button>
       ) : null}
     </section>

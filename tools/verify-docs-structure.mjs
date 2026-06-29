@@ -98,6 +98,7 @@ const requiredDocs = [
       'WCP-ADR-008: Grants Are UI Activation Contracts',
       'WCP-ADR-009: Build-Time Trusted React Modules',
       'WCP-ADR-010: Explicit v0 Composition Policy',
+      'descriptor-level ownership replacement through explicit composition policy',
       'WCP-ADR-011: No Local Built-In Page Patching',
       'WCP-ADR-012: No Default Text Message Override In v0',
       'WCP-ADR-013: Semantic Configuration And Integration Surfaces',
@@ -105,6 +106,7 @@ const requiredDocs = [
       'WCP-ADR-015: Diagnostics Are Product Inputs',
       'WCP-ADR-016: CSS Is Scoped To Assistant UI',
       'Reopen Process',
+      'Owner approval follows `.github/CODEOWNERS` for `.docs/architecture` unless superseded by an explicit Linear project owner',
     ],
   },
   {

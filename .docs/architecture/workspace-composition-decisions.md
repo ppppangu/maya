@@ -116,6 +116,8 @@ Decision: v0 policy supports only explicit `hide`, `reorder`, `replace`, `pathAl
 
 Why locked: the composer should be predictable and fixture-testable, not a rule engine.
 
+`replace` means descriptor-level ownership replacement through explicit composition policy. It does not publish arbitrary built-in page replacement, page-internal patching, DOM selector hooks, or local slot injection in v0.
+
 Forbidden drift: predicate DSLs, order-dependent hooks, arbitrary patches, implicit conflict resolution, or user-authored policy scripts.
 
 Reopen only if: multiple real modules need the same missing policy primitive and explicit operations become repetitive.
@@ -192,5 +194,7 @@ A reopened decision must record:
 - test impact
 - security impact
 - final owner approval
+
+Owner approval follows `.github/CODEOWNERS` for `.docs/architecture` unless superseded by an explicit Linear project owner.
 
 Until reopened, implementation issues must link to the relevant decision IDs and treat forbidden drift as out of scope.

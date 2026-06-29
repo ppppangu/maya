@@ -61,7 +61,7 @@ Dependencies: none.
 
 Verification: run docs structure verification and inspect decision links.
 
-Linked decision IDs: WCP-ADR-001, WCP-ADR-015.
+Linked decision IDs: WCP-ADR-001 through WCP-ADR-016.
 
 ### WCP-002: Write module authoring spec v0
 

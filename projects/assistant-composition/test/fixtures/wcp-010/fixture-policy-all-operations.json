@@ -1,0 +1,374 @@
+{
+  "id": "fixture-policy-all-operations",
+  "input": {
+    "graph": {
+      "contributions": [
+        {
+          "key": "builtin-claude-chat:routes/chat",
+          "kind": "routes",
+          "owner": { "ownerKind": "builtin", "ownerId": "builtin-claude-chat" },
+          "localId": "chat",
+          "active": true,
+          "declaredPath": "/",
+          "renderHandle": { "renderHandleVersion": "0.1", "kind": "route", "id": "claude.chat" }
+        },
+        {
+          "key": "builtin-claude-lab:routes/lab",
+          "kind": "routes",
+          "owner": { "ownerKind": "builtin", "ownerId": "builtin-claude-lab" },
+          "localId": "lab",
+          "active": true,
+          "declaredPath": "/lab",
+          "renderHandle": { "renderHandleVersion": "0.1", "kind": "route", "id": "claude.lab" }
+        },
+        {
+          "key": "builtin-claude-legacy:routes/legacy",
+          "kind": "routes",
+          "owner": { "ownerKind": "builtin", "ownerId": "builtin-claude-legacy" },
+          "localId": "legacy",
+          "active": true,
+          "declaredPath": "/legacy",
+          "renderHandle": { "renderHandleVersion": "0.1", "kind": "route", "id": "claude.legacy" }
+        },
+        {
+          "key": "data-lab-prod:routes/home",
+          "kind": "routes",
+          "owner": { "ownerKind": "module", "ownerId": "data-lab-prod", "packageId": "@maya/data-lab-module" },
+          "localId": "home",
+          "active": true,
+          "declaredPath": "/data-lab",
+          "renderHandle": { "renderHandleVersion": "0.1", "kind": "route", "id": "data-lab.home" }
+        },
+        {
+          "key": "builtin-claude-chat:sidebar-items/chat",
+          "kind": "sidebar-items",
+          "owner": { "ownerKind": "builtin", "ownerId": "builtin-claude-chat" },
+          "localId": "chat",
+          "active": true
+        },
+        {
+          "key": "data-lab-prod:sidebar-items/nav",
+          "kind": "sidebar-items",
+          "owner": { "ownerKind": "module", "ownerId": "data-lab-prod", "packageId": "@maya/data-lab-module" },
+          "localId": "nav",
+          "active": true
+        },
+        {
+          "key": "reports-prod:sidebar-items/nav",
+          "kind": "sidebar-items",
+          "owner": { "ownerKind": "module", "ownerId": "reports-prod", "packageId": "@maya/reports-module" },
+          "localId": "nav",
+          "active": true
+        },
+        {
+          "key": "data-lab-prod:tool-renderers/query",
+          "kind": "tool-renderers",
+          "owner": { "ownerKind": "module", "ownerId": "data-lab-prod", "packageId": "@maya/data-lab-module" },
+          "localId": "query",
+          "active": true,
+          "rendererClaim": "tool:data.query",
+          "renderHandle": { "renderHandleVersion": "0.1", "kind": "tool-renderer", "id": "data-lab.query" }
+        },
+        {
+          "key": "reports-prod:tool-renderers/query",
+          "kind": "tool-renderers",
+          "owner": { "ownerKind": "module", "ownerId": "reports-prod", "packageId": "@maya/reports-module" },
+          "localId": "query",
+          "active": true,
+          "rendererClaim": "tool:data.query",
+          "renderHandle": { "renderHandleVersion": "0.1", "kind": "tool-renderer", "id": "reports.query" }
+        }
+      ],
+      "references": [
+        {
+          "from": "builtin-claude-chat:sidebar-items/chat",
+          "to": "builtin-claude-chat:routes/chat",
+          "field": "routeKey"
+        },
+        {
+          "from": "data-lab-prod:sidebar-items/nav",
+          "to": "data-lab-prod:routes/home",
+          "field": "routeKey"
+        }
+      ]
+    },
+    "policy": {
+      "policySchemaVersion": "0.1",
+      "operations": [
+        {
+          "id": "select-data-query",
+          "kind": "rendererOverride",
+          "claim": "tool:data.query",
+          "use": "data-lab-prod:tool-renderers/query"
+        },
+        {
+          "id": "alias-data-lab",
+          "kind": "pathAlias",
+          "target": "data-lab-prod:routes/home",
+          "path": "/lab"
+        },
+        {
+          "id": "replace-lab-route",
+          "kind": "replace",
+          "target": "builtin-claude-lab:routes/lab",
+          "replacement": "data-lab-prod:routes/home"
+        },
+        {
+          "id": "hide-legacy-route",
+          "kind": "hide",
+          "target": "builtin-claude-legacy:routes/legacy"
+        },
+        {
+          "id": "move-reports-last",
+          "kind": "reorder",
+          "target": "reports-prod:sidebar-items/nav",
+          "position": "last"
+        },
+        {
+          "id": "move-data-after-chat",
+          "kind": "reorder",
+          "target": "data-lab-prod:sidebar-items/nav",
+          "position": "after",
+          "anchor": "builtin-claude-chat:sidebar-items/chat"
+        }
+      ]
+    }
+  },
+  "expect": {
+    "validate": {
+      "ok": true,
+      "diagnostics": []
+    },
+    "apply": {
+      "ok": true,
+      "diagnostics": [
+        {
+          "diagnosticSchemaVersion": "0.1",
+          "code": "WCP-RENDERER-004",
+          "severity": "info",
+          "origin": "composer",
+          "category": "renderer",
+          "subjects": [
+            {
+              "ownerKind": "module",
+              "ownerId": "data-lab-prod",
+              "packageId": "@maya/data-lab-module",
+              "contributionKind": "tool-renderers",
+              "localId": "query",
+              "canonicalKey": "data-lab-prod:tool-renderers/query",
+              "rendererClaim": "tool:data.query"
+            },
+            {
+              "ownerKind": "module",
+              "ownerId": "reports-prod",
+              "packageId": "@maya/reports-module",
+              "contributionKind": "tool-renderers",
+              "localId": "query",
+              "canonicalKey": "reports-prod:tool-renderers/query",
+              "rendererClaim": "tool:data.query"
+            }
+          ],
+          "details": {
+            "overriddenOwners": [
+              {
+                "canonicalKey": "reports-prod:tool-renderers/query",
+                "contributionKind": "tool-renderers",
+                "localId": "query",
+                "ownerId": "reports-prod",
+                "ownerKind": "module",
+                "packageId": "@maya/reports-module",
+                "rendererClaim": "tool:data.query"
+              }
+            ],
+            "policyId": "select-data-query",
+            "rendererClaim": "tool:data.query",
+            "selectedOwner": {
+              "canonicalKey": "data-lab-prod:tool-renderers/query",
+              "contributionKind": "tool-renderers",
+              "localId": "query",
+              "ownerId": "data-lab-prod",
+              "ownerKind": "module",
+              "packageId": "@maya/data-lab-module",
+              "rendererClaim": "tool:data.query"
+            }
+          },
+          "decisionIds": ["WCP-ADR-010", "WCP-ADR-015"],
+          "docsAnchor": "diagnostic-code-registry"
+        },
+        {
+          "diagnosticSchemaVersion": "0.1",
+          "code": "WCP-ROUTE-003",
+          "severity": "info",
+          "origin": "composer",
+          "category": "route",
+          "subjects": [
+            {
+              "ownerKind": "module",
+              "ownerId": "data-lab-prod",
+              "packageId": "@maya/data-lab-module",
+              "contributionKind": "routes",
+              "localId": "home",
+              "canonicalKey": "data-lab-prod:routes/home",
+              "routePath": "/data-lab"
+            }
+          ],
+          "details": {
+            "aliasedPath": "/lab",
+            "originalPath": "/data-lab",
+            "owner": {
+              "canonicalKey": "data-lab-prod:routes/home",
+              "contributionKind": "routes",
+              "localId": "home",
+              "ownerId": "data-lab-prod",
+              "ownerKind": "module",
+              "packageId": "@maya/data-lab-module",
+              "routePath": "/data-lab"
+            },
+            "policyId": "alias-data-lab"
+          },
+          "decisionIds": ["WCP-ADR-010", "WCP-ADR-015"],
+          "docsAnchor": "diagnostic-code-registry"
+        }
+      ],
+      "policyEffects": [
+        {
+          "policyId": "hide-legacy-route",
+          "kind": "hide",
+          "target": "builtin-claude-legacy:routes/legacy",
+          "removed": "builtin-claude-legacy:routes/legacy"
+        },
+        {
+          "policyId": "replace-lab-route",
+          "kind": "replace",
+          "target": "builtin-claude-lab:routes/lab",
+          "replacement": "data-lab-prod:routes/home"
+        },
+        {
+          "policyId": "alias-data-lab",
+          "kind": "pathAlias",
+          "target": "data-lab-prod:routes/home",
+          "originalPath": "/data-lab",
+          "effectivePath": "/lab"
+        },
+        {
+          "policyId": "select-data-query",
+          "kind": "rendererOverride",
+          "claim": "tool:data.query",
+          "selected": "data-lab-prod:tool-renderers/query",
+          "overridden": ["reports-prod:tool-renderers/query"]
+        },
+        {
+          "policyId": "move-data-after-chat",
+          "kind": "reorder",
+          "target": "data-lab-prod:sidebar-items/nav",
+          "collection": "sidebar-items"
+        },
+        {
+          "policyId": "move-reports-last",
+          "kind": "reorder",
+          "target": "reports-prod:sidebar-items/nav",
+          "collection": "sidebar-items"
+        }
+      ],
+      "graph": {
+        "contributions": [
+          {
+            "key": "builtin-claude-chat:routes/chat",
+            "kind": "routes",
+            "owner": { "ownerKind": "builtin", "ownerId": "builtin-claude-chat" },
+            "localId": "chat",
+            "active": true,
+            "declaredPath": "/",
+            "renderHandle": { "renderHandleVersion": "0.1", "kind": "route", "id": "claude.chat" },
+            "effectivePath": "/",
+            "policyIds": []
+          },
+          {
+            "key": "data-lab-prod:routes/home",
+            "kind": "routes",
+            "owner": { "ownerKind": "module", "ownerId": "data-lab-prod", "packageId": "@maya/data-lab-module" },
+            "localId": "home",
+            "active": true,
+            "declaredPath": "/data-lab",
+            "renderHandle": { "renderHandleVersion": "0.1", "kind": "route", "id": "data-lab.home" },
+            "effectivePath": "/lab",
+            "policyIds": ["alias-data-lab", "replace-lab-route"]
+          },
+          {
+            "key": "builtin-claude-chat:sidebar-items/chat",
+            "kind": "sidebar-items",
+            "owner": { "ownerKind": "builtin", "ownerId": "builtin-claude-chat" },
+            "localId": "chat",
+            "active": true,
+            "policyIds": []
+          },
+          {
+            "key": "data-lab-prod:sidebar-items/nav",
+            "kind": "sidebar-items",
+            "owner": { "ownerKind": "module", "ownerId": "data-lab-prod", "packageId": "@maya/data-lab-module" },
+            "localId": "nav",
+            "active": true,
+            "policyIds": ["move-data-after-chat"]
+          },
+          {
+            "key": "reports-prod:sidebar-items/nav",
+            "kind": "sidebar-items",
+            "owner": { "ownerKind": "module", "ownerId": "reports-prod", "packageId": "@maya/reports-module" },
+            "localId": "nav",
+            "active": true,
+            "policyIds": ["move-reports-last"]
+          },
+          {
+            "key": "data-lab-prod:tool-renderers/query",
+            "kind": "tool-renderers",
+            "owner": { "ownerKind": "module", "ownerId": "data-lab-prod", "packageId": "@maya/data-lab-module" },
+            "localId": "query",
+            "active": true,
+            "rendererClaim": "tool:data.query",
+            "renderHandle": { "renderHandleVersion": "0.1", "kind": "tool-renderer", "id": "data-lab.query" },
+            "policyIds": ["select-data-query"]
+          }
+        ],
+        "references": [
+          {
+            "from": "builtin-claude-chat:sidebar-items/chat",
+            "to": "builtin-claude-chat:routes/chat",
+            "field": "routeKey"
+          },
+          {
+            "from": "data-lab-prod:sidebar-items/nav",
+            "to": "data-lab-prod:routes/home",
+            "field": "routeKey"
+          }
+        ],
+        "order": [
+          {
+            "orderGroup": "routes",
+            "keys": ["builtin-claude-chat:routes/chat", "data-lab-prod:routes/home"]
+          },
+          {
+            "orderGroup": "sidebar-items",
+            "keys": [
+              "builtin-claude-chat:sidebar-items/chat",
+              "data-lab-prod:sidebar-items/nav",
+              "reports-prod:sidebar-items/nav"
+            ]
+          },
+          {
+            "orderGroup": "tool-renderers",
+            "keys": ["data-lab-prod:tool-renderers/query"]
+          }
+        ],
+        "rendererClaimBindings": [
+          {
+            "claim": "tool:data.query",
+            "rendererKind": "tool",
+            "selected": "data-lab-prod:tool-renderers/query",
+            "overridden": ["reports-prod:tool-renderers/query"],
+            "policyId": "select-data-query"
+          }
+        ]
+      }
+    }
+  }
+}

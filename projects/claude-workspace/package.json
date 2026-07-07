@@ -1,0 +1,41 @@
+{
+  "name": "@maya/claude-workspace",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Claude workspace product defaults and runtime builder for Maya.",
+  "license": "UNLICENSED",
+  "homepage": "https://github.com/ppppangu/maya/tree/main/.docs/packages/claude-workspace.md",
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/ppppangu/maya.git",
+    "directory": "projects/claude-workspace"
+  },
+  "keywords": [
+    "maya",
+    "claude",
+    "assistant",
+    "workspace",
+    "composition"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": false,
+  "scripts": {
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "typecheck": "tsc --noEmit -p tsconfig.build.json",
+    "build": "pnpm clean && tsc -p tsconfig.build.json && node ../../tools/fix-declaration-extensions.mjs dist",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@maya/assistant-composition": "workspace:*"
+  }
+}

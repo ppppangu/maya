@@ -1,0 +1,42 @@
+{
+  "id": "fixture-builtin-owner-shape-diagnostics",
+  "input": {
+    "builtins": [
+      {
+        "owner": { "ownerKind": "module", "ownerId": "builtin-claude-workspace", "packageId": "@maya/claude-workspace" },
+        "contributions": {
+          "routes": [
+            { "id": "new", "path": "/new", "renderHandle": { "renderHandleVersion": "0.1", "kind": "route", "id": "claude.route.new-chat" } }
+          ]
+        }
+      }
+    ],
+    "modules": []
+  },
+  "expect": {
+    "ok": false,
+    "diagnostics": [
+      {
+        "diagnosticSchemaVersion": "0.1",
+        "code": "WCP-NS-002",
+        "severity": "error",
+        "origin": "composer",
+        "category": "namespace",
+        "subjects": [
+          {
+            "ownerKind": "module",
+            "ownerId": "builtin-claude-workspace",
+            "packageId": "@maya/claude-workspace"
+          }
+        ],
+        "details": {
+          "field": "ownerKind",
+          "reason": "invalid-builtin-owner-kind",
+          "value": "module"
+        },
+        "decisionIds": ["WCP-ADR-006", "WCP-ADR-015"],
+        "docsAnchor": "diagnostic-code-registry"
+      }
+    ]
+  }
+}

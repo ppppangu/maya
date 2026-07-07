@@ -222,6 +222,46 @@ for (const group of metadata.scenarioGroups ?? []) {
   }
 }
 
+const workspaceCompositionParityGroup = (metadata.scenarioGroups ?? []).find((group) => group.id === 'workspace-composition-parity');
+const workspaceCompositionStory = storySources.find((story) => path.basename(story.filePath) === 'WorkspaceCompositions.stories.tsx');
+check('storybook.workspace-composition-parity.group', Boolean(workspaceCompositionParityGroup), {
+  groups: (metadata.scenarioGroups ?? []).map((group) => group.id),
+});
+check(
+  'storybook.workspace-composition-parity.story-listed',
+  ['CompositionParityWorkspace', 'DefaultClaudeRoutesComposition', 'CompositionRouteMiss'].every((story) =>
+    Boolean(workspaceCompositionParityGroup?.stories?.includes(story)),
+  ),
+  { stories: workspaceCompositionParityGroup?.stories ?? [] },
+);
+check(
+  'storybook.workspace-composition-parity.runtime',
+  Boolean(
+    workspaceCompositionStory?.source.includes('CompositionParityWorkspace') &&
+      workspaceCompositionStory.source.includes('DefaultClaudeRoutesComposition') &&
+      workspaceCompositionStory.source.includes('CompositionRouteMiss') &&
+      workspaceCompositionStory.source.includes('createReactRenderRuntime') &&
+      workspaceCompositionStory.source.includes('renderRuntime={compositionParityRuntime}') &&
+      workspaceCompositionStory.source.includes('renderRuntime={compositionDefaultRoutesRuntime}'),
+  ),
+  { storyFile: workspaceCompositionStory ? relativeToRoot(workspaceCompositionStory.filePath) : null },
+);
+check(
+  'storybook.workspace-composition-parity.play',
+  Boolean(workspaceCompositionStory && storyHasExecutablePlay(workspaceCompositionStory.source, 'CompositionParityWorkspace')),
+  { storyFile: workspaceCompositionStory ? relativeToRoot(workspaceCompositionStory.filePath) : null },
+);
+check(
+  'storybook.workspace-composition-parity.default-routes-play',
+  Boolean(workspaceCompositionStory && storyHasExecutablePlay(workspaceCompositionStory.source, 'DefaultClaudeRoutesComposition')),
+  { storyFile: workspaceCompositionStory ? relativeToRoot(workspaceCompositionStory.filePath) : null },
+);
+check(
+  'storybook.workspace-composition-parity.route-miss-play',
+  Boolean(workspaceCompositionStory && storyHasExecutablePlay(workspaceCompositionStory.source, 'CompositionRouteMiss')),
+  { storyFile: workspaceCompositionStory ? relativeToRoot(workspaceCompositionStory.filePath) : null },
+);
+
 const scenarioGroupStories = new Set((metadata.scenarioGroups ?? []).flatMap((group) => group.stories ?? []));
 for (const entry of activePublicStoryCoverage) {
   const coveredStories = (entry.stories ?? []).filter((storyName) => scenarioGroupStories.has(storyName));

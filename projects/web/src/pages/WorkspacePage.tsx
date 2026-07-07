@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AssistantWorkspace,
+  AssistantWorkspaceRouteRenderSurface,
   type WorkspaceActivity,
   type WorkspaceActivityAction,
   type WorkspaceAttachment,
@@ -29,6 +30,7 @@ import {
   type WorkspaceSkill,
   type WorkspaceSkillCreateInput,
 } from '@maya/assistant-ui/workspace';
+import { createReactRenderRuntime } from '@maya/assistant-ui/render-runtime';
 import {
   type WorkspaceCustomizeView,
   type WorkspaceRoute,
@@ -44,6 +46,11 @@ import {
   workspaceSidebarPreferenceFromBoolean,
   workspaceSidebarPreferenceStorageKey,
 } from '@maya/assistant-ui/routes';
+import {
+  createClaudeBuiltinRouteRenderPack,
+  createClaudeWorkspaceRouteOnlyPolicy,
+  createClaudeWorkspaceRuntime,
+} from '@maya/claude-workspace';
 import {
   type AttachmentDownloadPayload,
   type AttachmentSummary,
@@ -145,6 +152,16 @@ export function WorkspacePage({ route, locationPath, onRouteChange }: WorkspaceP
   const workspaceLoaded = Boolean(workspace);
   const isIncognito = route === 'new' && incognitoFromLocationPath(locationPath);
   const previousIncognitoRef = useRef(isIncognito);
+  const workspaceCompositionRuntime = useMemo(
+    () =>
+      createClaudeWorkspaceRuntime({
+        createRenderRuntime: createReactRenderRuntime,
+        policy: createClaudeWorkspaceRouteOnlyPolicy(),
+        renderPacks: [createClaudeBuiltinRouteRenderPack({ routeSurface: AssistantWorkspaceRouteRenderSurface })],
+      }),
+    [],
+  );
+  const compositionActiveRoutePath = useMemo(() => compositionRoutePathFromLocationPath(locationPath), [locationPath]);
 
   const invalidateCompletedSend = useCallback(() => {
     if (sendLifecycleRef.current.invalidateCompletedSend()) {
@@ -1673,8 +1690,19 @@ export function WorkspacePage({ route, locationPath, onRouteChange }: WorkspaceP
     onRouteChange('new');
   }, [capabilities, isWorkspaceLoading, onRouteChange, route, workspace]);
 
+  if (!workspaceCompositionRuntime.ok || !workspaceCompositionRuntime.composition) {
+    return (
+      <section className="aui-route-surface" data-workspace-composition-unavailable="true" role="status" aria-live="polite">
+        Workspace composition unavailable
+      </section>
+    );
+  }
+
   return (
     <AssistantWorkspace
+      composition={workspaceCompositionRuntime.composition}
+      renderRuntime={workspaceCompositionRuntime.renderRuntime}
+      activeRoutePath={compositionActiveRoutePath}
       shell={{
         route,
         sidebarOpen,
@@ -1825,6 +1853,11 @@ function toConversationItem(conversation: ConversationSummary, projectNameById: 
 
 function projectNameMap(projects: WorkspaceListItem[]) {
   return new Map(projects.map((project) => [project.id, project.title]));
+}
+
+function compositionRoutePathFromLocationPath(locationPath: string) {
+  const [path] = locationPath.split(/[?#]/);
+  return path?.startsWith('/') ? path : '/new';
 }
 
 function toWorkspaceSharedChat(sharedChat: SharedChatSummary): WorkspaceSharedChat {

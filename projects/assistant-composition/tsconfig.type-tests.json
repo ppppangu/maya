@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.build.json",
+  "compilerOptions": {
+    "declaration": false,
+    "emitDeclarationOnly": false,
+    "noEmit": true,
+    "rootDir": ".",
+    "paths": {
+      "@maya/assistant-composition": ["./src/index.ts"]
+    }
+  },
+  "include": ["src", "type-tests"],
+  "exclude": ["dist", "node_modules"]
+}

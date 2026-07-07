@@ -1,0 +1,1669 @@
+[
+  {
+    "specifier": "@maya/assistant-ui",
+    "slug": "root",
+    "title": "Root Package",
+    "summary": "Application shells that render the full assistant experience.",
+    "kind": "composition",
+    "section": "components",
+    "status": "stable",
+    "install": "pnpm add @maya/assistant-ui @maya/assistant-composition react react-dom",
+    "importCode": "import { AssistantWorkspace } from '@maya/assistant-ui';",
+    "cssEntries": [
+      "@maya/assistant-ui/styles.css"
+    ],
+    "usageSnippet": "import '@maya/assistant-ui/styles.css';\nimport { AssistantWorkspace } from '@maya/assistant-ui';\n\nexport function App({ workspaceControllers }) {\n  return <AssistantWorkspace {...workspaceControllers} />;\n}",
+    "stories": [
+      "PackageContract",
+      "ComponentStateMatrix",
+      "RootEntryDogfood"
+    ],
+    "states": [
+      {
+        "label": "subentry matrix",
+        "story": "PackageContract"
+      },
+      {
+        "label": "CSS entries",
+        "story": "PackageContract"
+      },
+      {
+        "label": "host boundary",
+        "story": "PackageContract"
+      },
+      {
+        "label": "root entry dogfood",
+        "story": "RootEntryDogfood"
+      }
+    ],
+    "anatomy": [
+      "Root export barrel",
+      "AssistantWorkspace",
+      "AuthEntry",
+      "AssistantSharedChatPage",
+      "Grouped controller types"
+    ],
+    "accessibility": [
+      "Delegates accessible semantics to the exported workspace, auth, and shared-chat surfaces."
+    ],
+    "keyboard": [
+      "Composed root exports preserve each subentry focus contract without adding wrapper focus stops."
+    ],
+    "controlledBoundary": [
+      "Host owns controller state, protocol mapping, backend IO, persistence, and CSS import placement."
+    ],
+    "hostResponsibilities": [
+      "Import CSS at the host edge",
+      "Map protocol/backend payloads before passing UI view models"
+    ],
+    "whenNotToUse": [
+      "Do not import the root entry for lightweight primitive-only bundles; use the exact subentry instead."
+    ],
+    "implementationBasis": [
+      "projects/claude-ui/package.json exports",
+      "projects/claude-ui/stories/storyMetadata.ts",
+      "ProductDocs.stories.tsx"
+    ]
+  },
+  {
+    "specifier": "@maya/assistant-ui/auth",
+    "slug": "auth",
+    "title": "AuthEntry",
+    "summary": "Render the packaged sign-in surface without importing workspace code.",
+    "kind": "component",
+    "section": "components",
+    "status": "stable",
+    "install": "pnpm add @maya/assistant-ui @maya/assistant-composition react react-dom",
+    "importCode": "import { AuthEntry } from '@maya/assistant-ui/auth';",
+    "cssEntries": [
+      "@maya/assistant-ui/auth.css"
+    ],
+    "usageSnippet": "import '@maya/assistant-ui/auth.css';\nimport { AuthEntry } from '@maya/assistant-ui/auth';\n\n<AuthEntry email={email} onEmailChange={setEmail} onSubmit={submitEmail} />",
+    "stories": [
+      "AuthEntryContract",
+      "AuthEntryDefault",
+      "AuthEntryEmptyEmail",
+      "AuthEntryLongEmail",
+      "AuthEntryMobile"
+    ],
+    "states": [
+      {
+        "label": "contract",
+        "story": "AuthEntryContract"
+      },
+      {
+        "label": "default",
+        "story": "AuthEntryDefault"
+      },
+      {
+        "label": "empty email",
+        "story": "AuthEntryEmptyEmail"
+      },
+      {
+        "label": "long email",
+        "story": "AuthEntryLongEmail"
+      },
+      {
+        "label": "mobile",
+        "story": "AuthEntryMobile"
+      }
+    ],
+    "anatomy": [
+      "AuthEntry root",
+      "Email field",
+      "Primary submit action",
+      "Provider actions",
+      "Legal/help copy slots"
+    ],
+    "accessibility": [
+      "Labels the email input and exposes provider actions as named buttons."
+    ],
+    "keyboard": [
+      "Tab order follows email input, submit action, provider actions, then secondary links."
+    ],
+    "controlledBoundary": [
+      "Host owns email value, submit lifecycle, provider redirect callbacks, and validation messages."
+    ],
+    "hostResponsibilities": [
+      "Own auth submission and provider redirects",
+      "Keep email state controlled"
+    ],
+    "whenNotToUse": [
+      "Do not use for embedded account switching or workspace settings sign-out flows."
+    ],
+    "implementationBasis": [
+      "projects/claude-ui/package.json exports",
+      "projects/claude-ui/stories/storyMetadata.ts",
+      "ProductDocs.stories.tsx"
+    ]
+  },
+  {
+    "specifier": "@maya/assistant-ui/composer",
+    "slug": "composer",
+    "title": "Composer",
+    "summary": "Use for standalone assistant input where the host owns send behavior.",
+    "kind": "component",
+    "section": "components",
+    "status": "stable",
+    "install": "pnpm add @maya/assistant-ui @maya/assistant-composition react react-dom",
+    "importCode": "import { Composer } from '@maya/assistant-ui/composer';",
+    "cssEntries": [
+      "@maya/assistant-ui/composer.css"
+    ],
+    "usageSnippet": "import '@maya/assistant-ui/composer.css';\nimport { Composer } from '@maya/assistant-ui/composer';\n\n<Composer value={draft} onChange={setDraft} onSubmit={sendMessage} />",
+    "stories": [
+      "ChatComposer",
+      "ProjectComposer",
+      "DisabledComposer",
+      "SendingComposer",
+      "UploadingComposer",
+      "UploadErrorComposer",
+      "LongDraftComposer"
+    ],
+    "states": [
+      {
+        "label": "default",
+        "story": "ChatComposer"
+      },
+      {
+        "label": "project context",
+        "story": "ProjectComposer"
+      },
+      {
+        "label": "disabled",
+        "story": "DisabledComposer"
+      },
+      {
+        "label": "sending",
+        "story": "SendingComposer"
+      },
+      {
+        "label": "uploading",
+        "story": "UploadingComposer"
+      },
+      {
+        "label": "upload error",
+        "story": "UploadErrorComposer"
+      },
+      {
+        "label": "long draft",
+        "story": "LongDraftComposer"
+      }
+    ],
+    "anatomy": [
+      "Composer root",
+      "Draft editor",
+      "Attachment rail",
+      "Model/project context",
+      "Submit and stop actions"
+    ],
+    "accessibility": [
+      "Communicates disabled, sending, upload, and error states through named controls and live text."
+    ],
+    "keyboard": [
+      "Text entry remains stable while attachments, send, and stop controls are keyboard reachable."
+    ],
+    "controlledBoundary": [
+      "Host owns draft persistence, attachment upload state, send callbacks, and stream cancellation."
+    ],
+    "hostResponsibilities": [
+      "Own draft persistence",
+      "Cancel or retry attachment uploads",
+      "Batch send lifecycle updates"
+    ],
+    "whenNotToUse": [
+      "Do not use when the full workspace already owns chat composition through grouped controllers."
+    ],
+    "implementationBasis": [
+      "projects/claude-ui/package.json exports",
+      "projects/claude-ui/stories/storyMetadata.ts",
+      "PublicComponents.stories.tsx"
+    ]
+  },
+  {
+    "specifier": "@maya/assistant-ui/transcript",
+    "slug": "transcript",
+    "title": "Transcript",
+    "summary": "Render assistant/user message history without pulling the workspace shell.",
+    "kind": "component",
+    "section": "components",
+    "status": "stable",
+    "install": "pnpm add @maya/assistant-ui @maya/assistant-composition react react-dom",
+    "importCode": "import { Transcript } from '@maya/assistant-ui/transcript';",
+    "cssEntries": [
+      "@maya/assistant-ui/transcript.css"
+    ],
+    "usageSnippet": "import '@maya/assistant-ui/transcript.css';\nimport { Transcript } from '@maya/assistant-ui/transcript';\n\n<Transcript messages={messages} onRetry={retryMessage} />",
+    "stories": [
+      "EmptyTranscript",
+      "CompleteWithArtifacts",
+      "StreamingWithToolActivity",
+      "ProtocolRichResponse",
+      "ErrorAndRetry",
+      "ActivityApprovalRequested",
+      "ActivityApprovalDenied",
+      "ActivityResumable",
+      "ActivityBlocked",
+      "ReadOnlySharedTranscript",
+      "LongTranscript"
+    ],
+    "states": [
+      {
+        "label": "empty",
+        "story": "EmptyTranscript"
+      },
+      {
+        "label": "complete",
+        "story": "CompleteWithArtifacts"
+      },
+      {
+        "label": "streaming",
+        "story": "StreamingWithToolActivity"
+      },
+      {
+        "label": "tools",
+        "story": "ProtocolRichResponse"
+      },
+      {
+        "label": "citations",
+        "story": "ProtocolRichResponse"
+      },
+      {
+        "label": "artifacts",
+        "story": "CompleteWithArtifacts"
+      },
+      {
+        "label": "error",
+        "story": "ErrorAndRetry"
+      },
+      {
+        "label": "approval requested",
+        "story": "ActivityApprovalRequested"
+      },
+      {
+        "label": "approval denied",
+        "story": "ActivityApprovalDenied"
+      },
+      {
+        "label": "resumable activity",
+        "story": "ActivityResumable"
+      },
+      {
+        "label": "blocked activity",
+        "story": "ActivityBlocked"
+      },
+      {
+        "label": "read-only",
+        "story": "ReadOnlySharedTranscript"
+      },
+      {
+        "label": "long",
+        "story": "LongTranscript"
+      }
+    ],
+    "anatomy": [
+      "Transcript root",
+      "Message list",
+      "Message item",
+      "Tool/citation rows",
+      "Artifact/code blocks"
+    ],
+    "accessibility": [
+      "Preserves message semantics, action labels, read-only shared state, and safe rendered content boundaries."
+    ],
+    "keyboard": [
+      "Interactive message actions and code controls are reachable without moving focus during streaming updates."
+    ],
+    "controlledBoundary": [
+      "Host owns message ids, content safety, streaming cadence, retry callbacks, and optional Mermaid installation."
+    ],
+    "hostResponsibilities": [
+      "Provide safe message content",
+      "Preserve stable message ids",
+      "Install mermaid only when diagram rendering is needed"
+    ],
+    "whenNotToUse": [
+      "Do not use for editable conversation history or host-private message schemas that are not mapped first."
+    ],
+    "implementationBasis": [
+      "projects/claude-ui/package.json exports",
+      "projects/claude-ui/stories/storyMetadata.ts",
+      "MessageStates.stories.tsx"
+    ]
+  },
+  {
+    "specifier": "@maya/assistant-ui/dialog",
+    "slug": "dialog",
+    "title": "Dialog",
+    "summary": "Use for modal surfaces with package-managed focus behavior.",
+    "kind": "component",
+    "section": "components",
+    "status": "stable",
+    "install": "pnpm add @maya/assistant-ui @maya/assistant-composition react react-dom",
+    "importCode": "import { Dialog } from '@maya/assistant-ui/dialog';",
+    "cssEntries": [
+      "@maya/assistant-ui/dialog.css"
+    ],
+    "usageSnippet": "import '@maya/assistant-ui/dialog.css';\nimport { Dialog } from '@maya/assistant-ui/dialog';\n\n{open ? <Dialog title=\"Confirm action\" onClose={() => setOpen(false)} /> : null}",
+    "stories": [
+      "ModalDialog",
+      "DestructiveDialog",
+      "LongContentDialog",
+      "DialogKeyboardInteractions"
+    ],
+    "states": [
+      {
+        "label": "default",
+        "story": "ModalDialog"
+      },
+      {
+        "label": "destructive action",
+        "story": "DestructiveDialog"
+      },
+      {
+        "label": "long content",
+        "story": "LongContentDialog"
+      },
+      {
+        "label": "focus restore",
+        "story": "DialogKeyboardInteractions"
+      },
+      {
+        "label": "Escape close",
+        "story": "DialogKeyboardInteractions"
+      }
+    ],
+    "anatomy": [
+      "Dialog root",
+      "Overlay",
+      "Content",
+      "Title",
+      "Description",
+      "Close/action controls"
+    ],
+    "accessibility": [
+      "Provides modal semantics, title wiring, inert background behavior, and close affordances."
+    ],
+    "keyboard": [
+      "Traps focus, chooses initial focus, closes on Escape, and restores focus to the trigger."
+    ],
+    "controlledBoundary": [
+      "Host owns open state, title content, action callbacks, and destructive confirmation semantics."
+    ],
+    "hostResponsibilities": [
+      "Provide a meaningful title or aria label",
+      "Own the open state"
+    ],
+    "whenNotToUse": [
+      "Do not use for non-modal popovers, menus, or inline disclosure panels."
+    ],
+    "implementationBasis": [
+      "projects/claude-ui/package.json exports",
+      "projects/claude-ui/stories/storyMetadata.ts",
+      "PublicComponents.stories.tsx"
+    ]
+  },
+  {
+    "specifier": "@maya/assistant-ui/menu",
+    "slug": "menu",
+    "title": "Menu",
+    "summary": "Use for lightweight action menus with keyboard navigation.",
+    "kind": "component",
+    "section": "components",
+    "status": "stable",
+    "install": "pnpm add @maya/assistant-ui @maya/assistant-composition react react-dom",
+    "importCode": "import { Menu } from '@maya/assistant-ui/menu';",
+    "cssEntries": [
+      "@maya/assistant-ui/menu.css"
+    ],
+    "usageSnippet": "import '@maya/assistant-ui/menu.css';\nimport { Menu } from '@maya/assistant-ui/menu';\n\n<Menu ariaLabel=\"Conversation actions\">{actions}</Menu>",
+    "stories": [
+      "ActionMenu",
+      "DisabledActionMenu",
+      "DenseActionMenu",
+      "MenuKeyboardInteractions"
+    ],
+    "states": [
+      {
+        "label": "default",
+        "story": "ActionMenu"
+      },
+      {
+        "label": "disabled item",
+        "story": "DisabledActionMenu"
+      },
+      {
+        "label": "danger item",
+        "story": "DenseActionMenu"
+      },
+      {
+        "label": "keyboard roving",
+        "story": "MenuKeyboardInteractions"
+      },
+      {
+        "label": "Escape close",
+        "story": "MenuKeyboardInteractions"
+      }
+    ],
+    "anatomy": [
+      "Menu root",
+      "Trigger",
+      "Content",
+      "Menu item",
+      "Disabled item",
+      "Danger item"
+    ],
+    "accessibility": [
+      "Provides menu roles, named items, disabled item state, and visible focus styling."
+    ],
+    "keyboard": [
+      "Supports roving focus, arrow-key movement, activation, Escape close, and focus restore."
+    ],
+    "controlledBoundary": [
+      "Host owns item identity, item labels, disabled truth, action handlers, and placement policy."
+    ],
+    "hostResponsibilities": [
+      "Supply stable item ids and disabled states",
+      "Own menu placement if embedded in custom shells"
+    ],
+    "whenNotToUse": [
+      "Do not use for persistent navigation, command palettes, or complex forms."
+    ],
+    "implementationBasis": [
+      "projects/claude-ui/package.json exports",
+      "projects/claude-ui/stories/storyMetadata.ts",
+      "PublicComponents.stories.tsx"
+    ]
+  },
+  {
+    "specifier": "@maya/assistant-ui/route-list",
+    "slug": "route-list",
+    "title": "RouteList",
+    "summary": "Render navigation lists without the full workspace shell.",
+    "kind": "component",
+    "section": "components",
+    "status": "stable",
+    "install": "pnpm add @maya/assistant-ui @maya/assistant-composition react react-dom",
+    "importCode": "import { RouteList } from '@maya/assistant-ui/route-list';",
+    "cssEntries": [
+      "@maya/assistant-ui/route-list.css"
+    ],
+    "usageSnippet": "import '@maya/assistant-ui/route-list.css';\nimport { RouteList } from '@maya/assistant-ui/route-list';\n\n<RouteList items={routes} activeItemId={activeRouteId} onNavigate={navigate} />",
+    "stories": [
+      "ConversationRouteList",
+      "EmptyRouteList",
+      "LongRouteList"
+    ],
+    "states": [
+      {
+        "label": "default",
+        "story": "ConversationRouteList"
+      },
+      {
+        "label": "empty",
+        "story": "EmptyRouteList"
+      },
+      {
+        "label": "long list",
+        "story": "LongRouteList"
+      },
+      {
+        "label": "selected item",
+        "story": "ConversationRouteList"
+      },
+      {
+        "label": "long labels",
+        "story": "LongRouteList"
+      }
+    ],
+    "anatomy": [
+      "RouteList root",
+      "Route item",
+      "Selected marker",
+      "Empty state",
+      "Long-label truncation"
+    ],
+    "accessibility": [
+      "Exposes navigable items with current route indication and truthful labels."
+    ],
+    "keyboard": [
+      "Keeps each route item keyboard reachable while preserving host navigation callbacks."
+    ],
+    "controlledBoundary": [
+      "Host owns hrefs, selected route id, route availability, and navigation side effects."
+    ],
+    "hostResponsibilities": [
+      "Keep hrefs and route ids stable",
+      "Own navigation callbacks"
+    ],
+    "whenNotToUse": [
+      "Do not use for project directories or route trees that require grouped workspace shell state."
+    ],
+    "implementationBasis": [
+      "projects/claude-ui/package.json exports",
+      "projects/claude-ui/stories/storyMetadata.ts",
+      "PublicComponents.stories.tsx"
+    ]
+  },
+  {
+    "specifier": "@maya/assistant-ui/render-runtime",
+    "slug": "render-runtime",
+    "title": "Render Runtime",
+    "summary": "Create scoped React render runtimes and inspect fallback diagnostics without global registration.",
+    "kind": "helper",
+    "section": "helpers",
+    "status": "stable",
+    "install": "pnpm add @maya/assistant-ui @maya/assistant-composition react react-dom",
+    "importCode": "import { createReactRenderRuntime } from '@maya/assistant-ui/render-runtime';",
+    "cssEntries": [],
+    "usageSnippet": "import { createReactRenderRuntime } from '@maya/assistant-ui/render-runtime';\n\nconst renderRuntime = createReactRenderRuntime({ packs: [trustedRenderPack] });",
+    "stories": [
+      "RenderRuntimeDiagnosticsMatrix"
+    ],
+    "states": [
+      {
+        "label": "WCP-HANDLE-001 missing provider",
+        "story": "RenderRuntimeDiagnosticsMatrix"
+      },
+      {
+        "label": "WCP-HANDLE-002 duplicate provider",
+        "story": "RenderRuntimeDiagnosticsMatrix"
+      },
+      {
+        "label": "WCP-HANDLE-003 admission blocked",
+        "story": "RenderRuntimeDiagnosticsMatrix"
+      },
+      {
+        "label": "WCP-HANDLE-004 unsupported provider",
+        "story": "RenderRuntimeDiagnosticsMatrix"
+      },
+      {
+        "label": "WCP-HANDLE-005 load failed",
+        "story": "RenderRuntimeDiagnosticsMatrix"
+      },
+      {
+        "label": "WCP-HANDLE-006 render failed",
+        "story": "RenderRuntimeDiagnosticsMatrix"
+      },
+      {
+        "label": "WCP-HANDLE-007 unknown target",
+        "story": "RenderRuntimeDiagnosticsMatrix"
+      }
+    ],
+    "anatomy": [
+      "Scoped runtime factory",
+      "Explicit render packs",
+      "Redacted runtime events",
+      "Host-owned fallback diagnostics"
+    ],
+    "accessibility": [
+      "Fallback UI remains host-rendered and exposes diagnostic states without leaking provider internals."
+    ],
+    "keyboard": [
+      "Runtime helpers do not manage focus; fallback components must preserve the owning surface focus contract."
+    ],
+    "controlledBoundary": [
+      "Host owns render packs, admission policy, preload policy, and fallback component wiring."
+    ],
+    "hostResponsibilities": [
+      "Provide explicit render packs",
+      "Keep runtime event targets free of raw secrets",
+      "Render fallback UI for diagnostics"
+    ],
+    "whenNotToUse": [
+      "Do not use as a plugin sandbox, global registry, remote loader, or host permission boundary."
+    ],
+    "implementationBasis": [
+      "projects/claude-ui/package.json exports",
+      "projects/claude-ui/stories/storyMetadata.ts",
+      "RenderRuntimeDiagnostics.stories.tsx"
+    ]
+  },
+  {
+    "specifier": "@maya/assistant-ui/settings-dialog",
+    "slug": "settings-dialog",
+    "title": "SettingsDialog",
+    "summary": "Render package-owned settings UI while the host owns persistence.",
+    "kind": "component",
+    "section": "components",
+    "status": "stable",
+    "install": "pnpm add @maya/assistant-ui @maya/assistant-composition react react-dom",
+    "importCode": "import { SettingsDialog } from '@maya/assistant-ui/settings-dialog';",
+    "cssEntries": [
+      "@maya/assistant-ui/settings-dialog.css"
+    ],
+    "usageSnippet": "import '@maya/assistant-ui/settings-dialog.css';\nimport { SettingsDialog } from '@maya/assistant-ui/settings-dialog';\n\n<SettingsDialog open={open} activeSection={section} onSectionChange={setSection} />",
+    "stories": [
+      "SettingsGeneral",
+      "SettingsAccount",
+      "SettingsPrivacy",
+      "SettingsDeveloper",
+      "SettingsBilling",
+      "SettingsCapabilities",
+      "SettingsUsage",
+      "SettingsSkills",
+      "SettingsConnectors",
+      "SettingsPlugins",
+      "SettingsExperience",
+      "SettingsActionReceipt"
+    ],
+    "states": [
+      {
+        "label": "general",
+        "story": "SettingsGeneral"
+      },
+      {
+        "label": "account",
+        "story": "SettingsAccount"
+      },
+      {
+        "label": "privacy",
+        "story": "SettingsPrivacy"
+      },
+      {
+        "label": "developer",
+        "story": "SettingsDeveloper"
+      },
+      {
+        "label": "billing",
+        "story": "SettingsBilling"
+      },
+      {
+        "label": "capabilities",
+        "story": "SettingsCapabilities"
+      },
+      {
+        "label": "usage",
+        "story": "SettingsUsage"
+      },
+      {
+        "label": "skills",
+        "story": "SettingsSkills"
+      },
+      {
+        "label": "connectors",
+        "story": "SettingsConnectors"
+      },
+      {
+        "label": "plugins",
+        "story": "SettingsPlugins"
+      },
+      {
+        "label": "experience",
+        "story": "SettingsExperience"
+      },
+      {
+        "label": "action receipts",
+        "story": "SettingsActionReceipt"
+      }
+    ],
+    "anatomy": [
+      "SettingsDialog root",
+      "Section navigation",
+      "Section panel",
+      "Form rows",
+      "Action receipts"
+    ],
+    "accessibility": [
+      "Provides dialog semantics, section labels, reachable controls, and receipt announcements."
+    ],
+    "keyboard": [
+      "Supports keyboard section navigation, form traversal, Escape close, and stable focus after saves."
+    ],
+    "controlledBoundary": [
+      "Host owns settings data, persistence callbacks, save failures, and account/provider side effects."
+    ],
+    "hostResponsibilities": [
+      "Persist setting updates",
+      "Announce host-side save failures through action receipts"
+    ],
+    "whenNotToUse": [
+      "Do not use for lightweight single-setting controls or host-specific admin consoles."
+    ],
+    "implementationBasis": [
+      "projects/claude-ui/package.json exports",
+      "projects/claude-ui/stories/storyMetadata.ts",
+      "PublicComponents.stories.tsx"
+    ]
+  },
+  {
+    "specifier": "@maya/assistant-ui/auth.css",
+    "slug": "auth-css",
+    "title": "Auth CSS",
+    "summary": "Consume generated AuthEntry styles without importing the full workspace stylesheet.",
+    "kind": "asset",
+    "section": "assets",
+    "status": "stable",
+    "install": "pnpm add @maya/assistant-ui @maya/assistant-composition react react-dom",
+    "importCode": "import '@maya/assistant-ui/auth.css';",
+    "cssEntries": [
+      "@maya/assistant-ui/auth.css"
+    ],
+    "usageSnippet": "import '@maya/assistant-ui/auth.css';",
+    "stories": [
+      "CssEntryContract"
+    ],
+    "states": [
+      {
+        "label": "auth scoped CSS",
+        "story": "CssEntryContract"
+      }
+    ],
+    "anatomy": [
+      "Generated token variables",
+      "Component CSS",
+      "Font-face declarations",
+      ".aui-root scoped selectors"
+    ],
+    "accessibility": [
+      "Provides focus, contrast, reduced-motion, and forced-color styling for visible components."
+    ],
+    "keyboard": [
+      "Maintains focus-visible styling for package controls without resetting host controls."
+    ],
+    "controlledBoundary": [
+      "Host imports the stylesheet where package components render and controls the .aui-root boundary."
+    ],
+    "hostResponsibilities": [
+      "Import auth.css only when rendering AuthEntry without the full styles.css asset"
+    ],
+    "whenNotToUse": [
+      "Do not import when only token data is needed; use tokens.css or the tokens subentry instead."
+    ],
+    "implementationBasis": [
+      "projects/claude-ui/package.json exports",
+      "projects/claude-ui/stories/storyMetadata.ts",
+      "TokenPlatform.stories.tsx"
+    ]
+  },
+  {
+    "specifier": "@maya/assistant-ui/composer.css",
+    "slug": "composer-css",
+    "title": "Composer CSS",
+    "summary": "Consume generated Composer styles without importing the full workspace stylesheet.",
+    "kind": "asset",
+    "section": "assets",
+    "status": "stable",
+    "install": "pnpm add @maya/assistant-ui @maya/assistant-composition react react-dom",
+    "importCode": "import '@maya/assistant-ui/composer.css';",
+    "cssEntries": [
+      "@maya/assistant-ui/composer.css"
+    ],
+    "usageSnippet": "import '@maya/assistant-ui/composer.css';",
+    "stories": [
+      "CssEntryContract"
+    ],
+    "states": [
+      {
+        "label": "composer scoped CSS",
+        "story": "CssEntryContract"
+      }
+    ],
+    "anatomy": [
+      "Generated token variables",
+      "Component CSS",
+      "Font-face declarations",
+      ".aui-root scoped selectors"
+    ],
+    "accessibility": [
+      "Provides focus, contrast, reduced-motion, and forced-color styling for visible components."
+    ],
+    "keyboard": [
+      "Maintains focus-visible styling for package controls without resetting host controls."
+    ],
+    "controlledBoundary": [
+      "Host imports the stylesheet where package components render and controls the .aui-root boundary."
+    ],
+    "hostResponsibilities": [
+      "Import composer.css only when rendering Composer without the full styles.css asset"
+    ],
+    "whenNotToUse": [
+      "Do not import when only token data is needed; use tokens.css or the tokens subentry instead."
+    ],
+    "implementationBasis": [
+      "projects/claude-ui/package.json exports",
+      "projects/claude-ui/stories/storyMetadata.ts",
+      "TokenPlatform.stories.tsx"
+    ]
+  },
+  {
+    "specifier": "@maya/assistant-ui/dialog.css",
+    "slug": "dialog-css",
+    "title": "Dialog CSS",
+    "summary": "Consume generated Dialog styles without importing the full workspace stylesheet.",
+    "kind": "asset",
+    "section": "assets",
+    "status": "stable",
+    "install": "pnpm add @maya/assistant-ui @maya/assistant-composition react react-dom",
+    "importCode": "import '@maya/assistant-ui/dialog.css';",
+    "cssEntries": [
+      "@maya/assistant-ui/dialog.css"
+    ],
+    "usageSnippet": "import '@maya/assistant-ui/dialog.css';",
+    "stories": [
+      "CssEntryContract"
+    ],
+    "states": [
+      {
+        "label": "dialog scoped CSS",
+        "story": "CssEntryContract"
+      }
+    ],
+    "anatomy": [
+      "Generated token variables",
+      "Component CSS",
+      "Font-face declarations",
+      ".aui-root scoped selectors"
+    ],
+    "accessibility": [
+      "Provides focus, contrast, reduced-motion, and forced-color styling for visible components."
+    ],
+    "keyboard": [
+      "Maintains focus-visible styling for package controls without resetting host controls."
+    ],
+    "controlledBoundary": [
+      "Host imports the stylesheet where package components render and controls the .aui-root boundary."
+    ],
+    "hostResponsibilities": [
+      "Import dialog.css only when rendering Dialog without the full styles.css asset"
+    ],
+    "whenNotToUse": [
+      "Do not import when only token data is needed; use tokens.css or the tokens subentry instead."
+    ],
+    "implementationBasis": [
+      "projects/claude-ui/package.json exports",
+      "projects/claude-ui/stories/storyMetadata.ts",
+      "TokenPlatform.stories.tsx"
+    ]
+  },
+  {
+    "specifier": "@maya/assistant-ui/menu.css",
+    "slug": "menu-css",
+    "title": "Menu CSS",
+    "summary": "Consume generated Menu styles without importing the full workspace stylesheet.",
+    "kind": "asset",
+    "section": "assets",
+    "status": "stable",
+    "install": "pnpm add @maya/assistant-ui @maya/assistant-composition react react-dom",
+    "importCode": "import '@maya/assistant-ui/menu.css';",
+    "cssEntries": [
+      "@maya/assistant-ui/menu.css"
+    ],
+    "usageSnippet": "import '@maya/assistant-ui/menu.css';",
+    "stories": [
+      "CssEntryContract"
+    ],
+    "states": [
+      {
+        "label": "menu scoped CSS",
+        "story": "CssEntryContract"
+      }
+    ],
+    "anatomy": [
+      "Generated token variables",
+      "Component CSS",
+      "Font-face declarations",
+      ".aui-root scoped selectors"
+    ],
+    "accessibility": [
+      "Provides focus, contrast, reduced-motion, and forced-color styling for visible components."
+    ],
+    "keyboard": [
+      "Maintains focus-visible styling for package controls without resetting host controls."
+    ],
+    "controlledBoundary": [
+      "Host imports the stylesheet where package components render and controls the .aui-root boundary."
+    ],
+    "hostResponsibilities": [
+      "Import menu.css only when rendering Menu without the full styles.css asset"
+    ],
+    "whenNotToUse": [
+      "Do not import when only token data is needed; use tokens.css or the tokens subentry instead."
+    ],
+    "implementationBasis": [
+      "projects/claude-ui/package.json exports",
+      "projects/claude-ui/stories/storyMetadata.ts",
+      "TokenPlatform.stories.tsx"
+    ]
+  },
+  {
+    "specifier": "@maya/assistant-ui/route-list.css",
+    "slug": "route-list-css",
+    "title": "RouteList CSS",
+    "summary": "Consume generated RouteList styles without importing the full workspace stylesheet.",
+    "kind": "asset",
+    "section": "assets",
+    "status": "stable",
+    "install": "pnpm add @maya/assistant-ui @maya/assistant-composition react react-dom",
+    "importCode": "import '@maya/assistant-ui/route-list.css';",
+    "cssEntries": [
+      "@maya/assistant-ui/route-list.css"
+    ],
+    "usageSnippet": "import '@maya/assistant-ui/route-list.css';",
+    "stories": [
+      "CssEntryContract"
+    ],
+    "states": [
+      {
+        "label": "route-list scoped CSS",
+        "story": "CssEntryContract"
+      }
+    ],
+    "anatomy": [
+      "Generated token variables",
+      "Component CSS",
+      "Font-face declarations",
+      ".aui-root scoped selectors"
+    ],
+    "accessibility": [
+      "Provides focus, contrast, reduced-motion, and forced-color styling for visible components."
+    ],
+    "keyboard": [
+      "Maintains focus-visible styling for package controls without resetting host controls."
+    ],
+    "controlledBoundary": [
+      "Host imports the stylesheet where package components render and controls the .aui-root boundary."
+    ],
+    "hostResponsibilities": [
+      "Import route-list.css only when rendering RouteList without the full styles.css asset"
+    ],
+    "whenNotToUse": [
+      "Do not import when only token data is needed; use tokens.css or the tokens subentry instead."
+    ],
+    "implementationBasis": [
+      "projects/claude-ui/package.json exports",
+      "projects/claude-ui/stories/storyMetadata.ts",
+      "TokenPlatform.stories.tsx"
+    ]
+  },
+  {
+    "specifier": "@maya/assistant-ui/settings-dialog.css",
+    "slug": "settings-dialog-css",
+    "title": "SettingsDialog CSS",
+    "summary": "Consume generated SettingsDialog styles without importing the full workspace stylesheet.",
+    "kind": "asset",
+    "section": "assets",
+    "status": "stable",
+    "install": "pnpm add @maya/assistant-ui @maya/assistant-composition react react-dom",
+    "importCode": "import '@maya/assistant-ui/settings-dialog.css';",
+    "cssEntries": [
+      "@maya/assistant-ui/settings-dialog.css"
+    ],
+    "usageSnippet": "import '@maya/assistant-ui/settings-dialog.css';",
+    "stories": [
+      "CssEntryContract"
+    ],
+    "states": [
+      {
+        "label": "settings-dialog scoped CSS",
+        "story": "CssEntryContract"
+      }
+    ],
+    "anatomy": [
+      "Generated token variables",
+      "Component CSS",
+      "Font-face declarations",
+      ".aui-root scoped selectors"
+    ],
+    "accessibility": [
+      "Provides focus, contrast, reduced-motion, and forced-color styling for visible components."
+    ],
+    "keyboard": [
+      "Maintains focus-visible styling for package controls without resetting host controls."
+    ],
+    "controlledBoundary": [
+      "Host imports the stylesheet where package components render and controls the .aui-root boundary."
+    ],
+    "hostResponsibilities": [
+      "Import settings-dialog.css only when rendering SettingsDialog without the full styles.css asset"
+    ],
+    "whenNotToUse": [
+      "Do not import when only token data is needed; use tokens.css or the tokens subentry instead."
+    ],
+    "implementationBasis": [
+      "projects/claude-ui/package.json exports",
+      "projects/claude-ui/stories/storyMetadata.ts",
+      "TokenPlatform.stories.tsx"
+    ]
+  },
+  {
+    "specifier": "@maya/assistant-ui/share.css",
+    "slug": "share-css",
+    "title": "Share CSS",
+    "summary": "Consume generated shared-chat page styles without importing the full workspace stylesheet.",
+    "kind": "asset",
+    "section": "assets",
+    "status": "stable",
+    "install": "pnpm add @maya/assistant-ui @maya/assistant-composition react react-dom",
+    "importCode": "import '@maya/assistant-ui/share.css';",
+    "cssEntries": [
+      "@maya/assistant-ui/share.css"
+    ],
+    "usageSnippet": "import '@maya/assistant-ui/share.css';",
+    "stories": [
+      "CssEntryContract"
+    ],
+    "states": [
+      {
+        "label": "shared-chat scoped CSS",
+        "story": "CssEntryContract"
+      }
+    ],
+    "anatomy": [
+      "Generated token variables",
+      "Component CSS",
+      "Font-face declarations",
+      ".aui-root scoped selectors"
+    ],
+    "accessibility": [
+      "Provides focus, contrast, reduced-motion, and forced-color styling for visible components."
+    ],
+    "keyboard": [
+      "Maintains focus-visible styling for package controls without resetting host controls."
+    ],
+    "controlledBoundary": [
+      "Host imports the stylesheet where package components render and controls the .aui-root boundary."
+    ],
+    "hostResponsibilities": [
+      "Import share.css only when rendering AssistantSharedChatPage without the full styles.css asset"
+    ],
+    "whenNotToUse": [
+      "Do not import when only token data is needed; use tokens.css or the tokens subentry instead."
+    ],
+    "implementationBasis": [
+      "projects/claude-ui/package.json exports",
+      "projects/claude-ui/stories/storyMetadata.ts",
+      "TokenPlatform.stories.tsx"
+    ]
+  },
+  {
+    "specifier": "@maya/assistant-ui/transcript.css",
+    "slug": "transcript-css",
+    "title": "Transcript CSS",
+    "summary": "Consume generated Transcript styles without importing the full workspace stylesheet.",
+    "kind": "asset",
+    "section": "assets",
+    "status": "stable",
+    "install": "pnpm add @maya/assistant-ui @maya/assistant-composition react react-dom",
+    "importCode": "import '@maya/assistant-ui/transcript.css';",
+    "cssEntries": [
+      "@maya/assistant-ui/transcript.css"
+    ],
+    "usageSnippet": "import '@maya/assistant-ui/transcript.css';",
+    "stories": [
+      "CssEntryContract"
+    ],
+    "states": [
+      {
+        "label": "transcript scoped CSS",
+        "story": "CssEntryContract"
+      }
+    ],
+    "anatomy": [
+      "Generated token variables",
+      "Component CSS",
+      "Font-face declarations",
+      ".aui-root scoped selectors"
+    ],
+    "accessibility": [
+      "Provides focus, contrast, reduced-motion, and forced-color styling for visible components."
+    ],
+    "keyboard": [
+      "Maintains focus-visible styling for package controls without resetting host controls."
+    ],
+    "controlledBoundary": [
+      "Host imports the stylesheet where package components render and controls the .aui-root boundary."
+    ],
+    "hostResponsibilities": [
+      "Import transcript.css only when rendering Transcript without the full styles.css asset"
+    ],
+    "whenNotToUse": [
+      "Do not import when only token data is needed; use tokens.css or the tokens subentry instead."
+    ],
+    "implementationBasis": [
+      "projects/claude-ui/package.json exports",
+      "projects/claude-ui/stories/storyMetadata.ts",
+      "TokenPlatform.stories.tsx"
+    ]
+  },
+  {
+    "specifier": "@maya/assistant-ui/workspace",
+    "slug": "workspace",
+    "title": "AssistantWorkspace",
+    "summary": "Render the full assistant workspace from grouped controllers.",
+    "kind": "composition",
+    "section": "components",
+    "status": "stable",
+    "install": "pnpm add @maya/assistant-ui @maya/assistant-composition react react-dom",
+    "importCode": "import { AssistantWorkspace } from '@maya/assistant-ui/workspace';",
+    "cssEntries": [
+      "@maya/assistant-ui/styles.css"
+    ],
+    "usageSnippet": "import '@maya/assistant-ui/styles.css';\nimport { AssistantWorkspace } from '@maya/assistant-ui/workspace';\n\n<AssistantWorkspace {...workspaceControllers} composition={composition} renderRuntime={renderRuntime} />",
+    "stories": [
+      "NewChat",
+      "EmptyWorkspace",
+      "LoadingWorkspace",
+      "ErrorWorkspace",
+      "ReliabilityDegradedWorkspace",
+      "WorkspaceStatusPrecedence",
+      "LongConversationList",
+      "MessageHeavyConversation",
+      "LocalizedRtlWorkspace",
+      "ProjectDetail",
+      "CustomizeConnectors",
+      "SettingsDialogOpen",
+      "DarkHighContrastWorkspace",
+      "ReducedMotionCodeWorkspace",
+      "CompositionParityWorkspace",
+      "DefaultClaudeRoutesComposition",
+      "CompositionRouteMiss",
+      "WorkspacePlayground"
+    ],
+    "states": [
+      {
+        "label": "new chat",
+        "story": "NewChat"
+      },
+      {
+        "label": "empty",
+        "story": "EmptyWorkspace"
+      },
+      {
+        "label": "loading",
+        "story": "LoadingWorkspace"
+      },
+      {
+        "label": "error",
+        "story": "ErrorWorkspace"
+      },
+      {
+        "label": "degraded reliability",
+        "story": "ReliabilityDegradedWorkspace"
+      },
+      {
+        "label": "status precedence",
+        "story": "WorkspaceStatusPrecedence"
+      },
+      {
+        "label": "long list",
+        "story": "LongConversationList"
+      },
+      {
+        "label": "message-heavy conversation",
+        "story": "MessageHeavyConversation"
+      },
+      {
+        "label": "localized RTL",
+        "story": "LocalizedRtlWorkspace"
+      },
+      {
+        "label": "project detail",
+        "story": "ProjectDetail"
+      },
+      {
+        "label": "connectors customization",
+        "story": "CustomizeConnectors"
+      },
+      {
+        "label": "settings open",
+        "story": "SettingsDialogOpen"
+      },
+      {
+        "label": "dark high contrast",
+        "story": "DarkHighContrastWorkspace"
+      },
+      {
+        "label": "reduced motion",
+        "story": "ReducedMotionCodeWorkspace"
+      },
+      {
+        "label": "composition route parity",
+        "story": "CompositionParityWorkspace"
+      },
+      {
+        "label": "default Claude route composition",
+        "story": "DefaultClaudeRoutesComposition"
+      },
+      {
+        "label": "composition route miss fallback",
+        "story": "CompositionRouteMiss"
+      },
+      {
+        "label": "playground controls",
+        "story": "WorkspacePlayground"
+      }
+    ],
+    "anatomy": [
+      "Workspace root",
+      "Sidebar",
+      "Route outlet",
+      "Composer",
+      "Transcript",
+      "Settings/artifact panels"
+    ],
+    "accessibility": [
+      "Composes route, chat, settings, project, artifact, and directory semantics into one shell."
+    ],
+    "keyboard": [
+      "Preserves sidebar, route, dialog, composer, and transcript focus behavior across route changes."
+    ],
+    "controlledBoundary": [
+      "Host owns all grouped controllers, protocol mapping, stream batching, persistence, and runtime adapters."
+    ],
+    "hostResponsibilities": [
+      "Own grouped controllers",
+      "Own protocol mapping",
+      "Cancel and batch stream updates in the host runtime"
+    ],
+    "whenNotToUse": [
+      "Do not use for standalone primitives or pages that only need auth, shared chat, or one component."
+    ],
+    "implementationBasis": [
+      "projects/claude-ui/package.json exports",
+      "projects/claude-ui/stories/storyMetadata.ts",
+      "WorkspaceCompositions.stories.tsx"
+    ]
+  },
+  {
+    "specifier": "@maya/assistant-ui/routes",
+    "slug": "routes",
+    "title": "Route Helpers",
+    "summary": "Resolve workspace routes and labels outside the workspace shell.",
+    "kind": "helper",
+    "section": "helpers",
+    "status": "stable",
+    "install": "pnpm add @maya/assistant-ui @maya/assistant-composition react react-dom",
+    "importCode": "import { workspaceHrefForRoute } from '@maya/assistant-ui/routes';",
+    "cssEntries": [],
+    "usageSnippet": "import { workspaceHrefForRoute, workspaceLabelForRoute } from '@maya/assistant-ui/routes';\n\nconst href = workspaceHrefForRoute('projects');\nconst label = workspaceLabelForRoute('projects');",
+    "stories": [
+      "RoutesContract"
+    ],
+    "states": [
+      {
+        "label": "primary routes",
+        "story": "RoutesContract"
+      },
+      {
+        "label": "settings routes",
+        "story": "RoutesContract"
+      },
+      {
+        "label": "customize routes",
+        "story": "RoutesContract"
+      },
+      {
+        "label": "capability disabled",
+        "story": "RoutesContract"
+      }
+    ],
+    "anatomy": [
+      "Route helpers",
+      "Route metadata",
+      "Settings section helpers",
+      "Sidebar policy helpers"
+    ],
+    "accessibility": [
+      "Returns labels and route groupings that visible navigation components can expose accessibly."
+    ],
+    "keyboard": [
+      "Pure helpers do not manage focus; consumers must keep generated links keyboard reachable."
+    ],
+    "controlledBoundary": [
+      "Host owns current location, capability flags, persisted sidebar preference, and navigation effects."
+    ],
+    "hostResponsibilities": [
+      "Use helpers instead of private route tables",
+      "Keep route availability aligned with capabilities"
+    ],
+    "whenNotToUse": [
+      "Do not import private route tables or use helpers as an authorization boundary."
+    ],
+    "implementationBasis": [
+      "projects/claude-ui/package.json exports",
+      "projects/claude-ui/stories/storyMetadata.ts",
+      "ProductDocs.stories.tsx"
+    ]
+  },
+  {
+    "specifier": "@maya/assistant-ui/share",
+    "slug": "share",
+    "title": "Shared Chat Page",
+    "summary": "Render a read-only shared chat page without host workspace state.",
+    "kind": "component",
+    "section": "components",
+    "status": "stable",
+    "install": "pnpm add @maya/assistant-ui @maya/assistant-composition react react-dom",
+    "importCode": "import { AssistantSharedChatPage } from '@maya/assistant-ui/share';",
+    "cssEntries": [
+      "@maya/assistant-ui/share.css"
+    ],
+    "usageSnippet": "import '@maya/assistant-ui/share.css';\nimport { AssistantSharedChatPage } from '@maya/assistant-ui/share';\n\n<AssistantSharedChatPage conversation={sharedConversation} readOnly />",
+    "stories": [
+      "SharedChatContract",
+      "SharedChatDefault",
+      "SharedChatLoading",
+      "SharedChatError",
+      "SharedChatRevoked",
+      "SharedChatEmpty"
+    ],
+    "states": [
+      {
+        "label": "contract",
+        "story": "SharedChatContract"
+      },
+      {
+        "label": "default",
+        "story": "SharedChatDefault"
+      },
+      {
+        "label": "loading",
+        "story": "SharedChatLoading"
+      },
+      {
+        "label": "error",
+        "story": "SharedChatError"
+      },
+      {
+        "label": "revoked",
+        "story": "SharedChatRevoked"
+      },
+      {
+        "label": "empty",
+        "story": "SharedChatEmpty"
+      }
+    ],
+    "anatomy": [
+      "SharedChat page root",
+      "Read-only header",
+      "Transcript",
+      "Loading/error/revoked states"
+    ],
+    "accessibility": [
+      "Communicates read-only, loading, unavailable, and empty states with page-level semantics."
+    ],
+    "keyboard": [
+      "Keeps transcript actions reachable while preventing edit or composer focus paths."
+    ],
+    "controlledBoundary": [
+      "Host owns shared-chat loading, revoked state, public data mapping, and link availability."
+    ],
+    "hostResponsibilities": [
+      "Load shared chat data",
+      "Own revoked/unavailable link state",
+      "Keep transcript read-only"
+    ],
+    "whenNotToUse": [
+      "Do not use for editable workspace conversations or authenticated full workspace sessions."
+    ],
+    "implementationBasis": [
+      "projects/claude-ui/package.json exports",
+      "projects/claude-ui/stories/storyMetadata.ts",
+      "ProductDocs.stories.tsx"
+    ]
+  },
+  {
+    "specifier": "@maya/assistant-ui/tokens",
+    "slug": "tokens",
+    "title": "Token Manifest",
+    "summary": "Read generated token metadata or render a token catalog from the manifest.",
+    "kind": "token",
+    "section": "tokens",
+    "status": "stable",
+    "install": "pnpm add @maya/assistant-ui @maya/assistant-composition react react-dom",
+    "importCode": "import { tokenManifest } from '@maya/assistant-ui/tokens';",
+    "cssEntries": [
+      "@maya/assistant-ui/tokens.css"
+    ],
+    "usageSnippet": "import { tokenManifest } from '@maya/assistant-ui/tokens';\n\nconst colorTokens = tokenManifest.filter((token) => token.category === 'color');",
+    "stories": [
+      "TokenCatalog",
+      "ThemeAxes",
+      "TokenLifecycle"
+    ],
+    "states": [
+      {
+        "label": "semantic catalog",
+        "story": "TokenCatalog"
+      },
+      {
+        "label": "theme axes",
+        "story": "ThemeAxes"
+      },
+      {
+        "label": "change levels",
+        "story": "TokenLifecycle"
+      },
+      {
+        "label": "component boundaries",
+        "story": "TokenCatalog"
+      }
+    ],
+    "anatomy": [
+      "Token manifest",
+      "Token metadata",
+      "CSS variable names",
+      "Theme axes",
+      "Change levels"
+    ],
+    "accessibility": [
+      "Documents contrast, focus, status, and motion token roles without exposing private theme internals."
+    ],
+    "keyboard": [
+      "Token data does not manage focus; consumers must apply focus tokens to reachable controls."
+    ],
+    "controlledBoundary": [
+      "Host may override public semantic variables under its own .aui-root boundary only."
+    ],
+    "hostResponsibilities": [
+      "Override public semantic CSS variables only",
+      "Avoid depending on internal theme object paths"
+    ],
+    "whenNotToUse": [
+      "Do not depend on raw internal theme object paths or private component implementation values."
+    ],
+    "implementationBasis": [
+      "projects/claude-ui/package.json exports",
+      "projects/claude-ui/stories/storyMetadata.ts",
+      "TokenPlatform.stories.tsx"
+    ]
+  },
+  {
+    "specifier": "@maya/assistant-ui/styles.css",
+    "slug": "styles-css",
+    "title": "Full Component CSS",
+    "summary": "Consume scoped component styles under .aui-root.",
+    "kind": "asset",
+    "section": "assets",
+    "status": "stable",
+    "install": "pnpm add @maya/assistant-ui @maya/assistant-composition react react-dom",
+    "importCode": "import '@maya/assistant-ui/styles.css';",
+    "cssEntries": [
+      "@maya/assistant-ui/styles.css"
+    ],
+    "usageSnippet": "import '@maya/assistant-ui/styles.css';",
+    "stories": [
+      "CssEntryContract"
+    ],
+    "states": [
+      {
+        "label": "scoped component CSS",
+        "story": "CssEntryContract"
+      }
+    ],
+    "anatomy": [
+      "Generated token variables",
+      "Component CSS",
+      "Font-face declarations",
+      ".aui-root scoped selectors"
+    ],
+    "accessibility": [
+      "Provides focus, contrast, reduced-motion, and forced-color styling for visible components."
+    ],
+    "keyboard": [
+      "Maintains focus-visible styling for package controls without resetting host controls."
+    ],
+    "controlledBoundary": [
+      "Host imports the stylesheet where package components render and controls the .aui-root boundary."
+    ],
+    "hostResponsibilities": [
+      "Import styles.css where components render",
+      "Import global.css only at app edge"
+    ],
+    "whenNotToUse": [
+      "Do not import when only token data is needed; use tokens.css or the tokens subentry instead."
+    ],
+    "implementationBasis": [
+      "projects/claude-ui/package.json exports",
+      "projects/claude-ui/stories/storyMetadata.ts",
+      "TokenPlatform.stories.tsx"
+    ]
+  },
+  {
+    "specifier": "@maya/assistant-ui/global.css",
+    "slug": "global-css",
+    "title": "Global CSS",
+    "summary": "Opt into the document-level reset without importing a second package documentation source.",
+    "kind": "asset",
+    "section": "assets",
+    "status": "stable",
+    "install": "pnpm add @maya/assistant-ui @maya/assistant-composition react react-dom",
+    "importCode": "import '@maya/assistant-ui/global.css';",
+    "cssEntries": [
+      "@maya/assistant-ui/global.css"
+    ],
+    "usageSnippet": "import '@maya/assistant-ui/global.css';",
+    "stories": [
+      "CssEntryContract"
+    ],
+    "states": [
+      {
+        "label": "global opt-in",
+        "story": "CssEntryContract"
+      }
+    ],
+    "anatomy": [
+      "Document reset layer",
+      "Global opt-in selectors",
+      "Host edge import"
+    ],
+    "accessibility": [
+      "Keeps global reset opt-in so host semantics and non-package controls remain deliberate."
+    ],
+    "keyboard": [
+      "Does not replace component focus styling from styles.css."
+    ],
+    "controlledBoundary": [
+      "Host imports it once at the application edge when the reset is desired."
+    ],
+    "hostResponsibilities": [
+      "Import global.css only once at the application edge"
+    ],
+    "whenNotToUse": [
+      "Do not import inside reusable widgets, stories for isolated components, or package subentries."
+    ],
+    "implementationBasis": [
+      "projects/claude-ui/package.json exports",
+      "projects/claude-ui/stories/storyMetadata.ts",
+      "TokenPlatform.stories.tsx"
+    ]
+  },
+  {
+    "specifier": "@maya/assistant-ui/tokens.css",
+    "slug": "tokens-css",
+    "title": "Token CSS",
+    "summary": "Consume generated --aui-* variables without component CSS.",
+    "kind": "asset",
+    "section": "assets",
+    "status": "stable",
+    "install": "pnpm add @maya/assistant-ui @maya/assistant-composition react react-dom",
+    "importCode": "import '@maya/assistant-ui/tokens.css';",
+    "cssEntries": [
+      "@maya/assistant-ui/tokens.css"
+    ],
+    "usageSnippet": "import '@maya/assistant-ui/tokens.css';",
+    "stories": [
+      "CssEntryContract"
+    ],
+    "states": [
+      {
+        "label": "token-only CSS",
+        "story": "CssEntryContract"
+      }
+    ],
+    "anatomy": [
+      "Generated CSS variables",
+      "Theme selectors",
+      "Token-only output"
+    ],
+    "accessibility": [
+      "Publishes semantic variables for contrast, focus, status, motion, and surface roles."
+    ],
+    "keyboard": [
+      "Does not provide component selectors; focus behavior comes from consuming components."
+    ],
+    "controlledBoundary": [
+      "Host imports it when CSS variables are needed without JavaScript token data or component CSS."
+    ],
+    "hostResponsibilities": [
+      "Import tokens.css when consuming generated CSS variables without JS tokens"
+    ],
+    "whenNotToUse": [
+      "Do not use as a substitute for styles.css when rendering package components."
+    ],
+    "implementationBasis": [
+      "projects/claude-ui/package.json exports",
+      "projects/claude-ui/stories/storyMetadata.ts",
+      "TokenPlatform.stories.tsx"
+    ]
+  },
+  {
+    "specifier": "@maya/assistant-ui/package.json",
+    "slug": "package-json",
+    "title": "Package Metadata",
+    "summary": "Allow package-aware tools to inspect published metadata.",
+    "kind": "metadata",
+    "section": "metadata",
+    "status": "stable",
+    "install": "pnpm add @maya/assistant-ui @maya/assistant-composition react react-dom",
+    "importCode": "import metadata from '@maya/assistant-ui/package.json';",
+    "cssEntries": [],
+    "usageSnippet": "import metadata from '@maya/assistant-ui/package.json';\n\nconsole.log(metadata.exports);",
+    "stories": [
+      "PackageMetadataContract"
+    ],
+    "states": [
+      {
+        "label": "metadata export",
+        "story": "PackageMetadataContract"
+      }
+    ],
+    "anatomy": [
+      "Package metadata export",
+      "Name/version fields",
+      "Export map",
+      "Peer dependency metadata"
+    ],
+    "accessibility": [
+      "Metadata is tooling-only and does not create rendered accessibility behavior."
+    ],
+    "keyboard": [
+      "Metadata is non-visual and does not manage focus."
+    ],
+    "controlledBoundary": [
+      "Tooling may inspect package metadata but must not treat it as component API."
+    ],
+    "hostResponsibilities": [
+      "Use package metadata for tooling only"
+    ],
+    "whenNotToUse": [
+      "Do not import package metadata from application runtime UI code."
+    ],
+    "implementationBasis": [
+      "projects/claude-ui/package.json exports",
+      "projects/claude-ui/stories/storyMetadata.ts",
+      "ProductDocs.stories.tsx"
+    ]
+  }
+]

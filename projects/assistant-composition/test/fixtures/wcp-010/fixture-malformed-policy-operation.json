@@ -1,0 +1,60 @@
+{
+  "id": "fixture-malformed-policy-operation",
+  "input": {
+    "graph": {
+      "contributions": [
+        {
+          "key": "data-lab-prod:routes/home",
+          "kind": "routes",
+          "owner": { "ownerKind": "module", "ownerId": "data-lab-prod", "packageId": "@maya/data-lab-module" },
+          "localId": "home",
+          "active": true,
+          "declaredPath": "/home",
+          "renderHandle": { "renderHandleVersion": "0.1", "kind": "route", "id": "home" }
+        }
+      ],
+      "references": []
+    },
+    "policy": {
+      "policySchemaVersion": "0.1",
+      "operations": [
+        { "kind": "hide", "target": "data-lab-prod:routes/home" },
+        { "id": null, "kind": "hide", "target": "data-lab-prod:routes/home" },
+        { "id": "bad-position", "kind": "reorder", "target": "data-lab-prod:routes/home", "position": "middle" },
+        { "id": "missing-path", "kind": "pathAlias", "target": "data-lab-prod:routes/home" },
+        { "id": "non-string-path", "kind": "pathAlias", "target": "data-lab-prod:routes/home", "path": 123 },
+        { "id": "non-object" },
+        null
+      ]
+    }
+  },
+  "expect": {
+    "validate": {
+      "ok": false,
+      "diagnosticReasons": ["invalid-kind", "invalid-kind", "invalid-kind", "invalid-kind", "invalid-kind", "invalid-kind", "invalid-kind"],
+      "diagnosticSummaries": [
+        { "code": "WCP-POLICY-001", "policyId": "bad-position", "target": "data-lab-prod:routes/home", "reason": "invalid-kind", "field": "position" },
+        { "code": "WCP-POLICY-001", "policyId": "missing-path", "target": "data-lab-prod:routes/home", "reason": "invalid-kind", "field": "path" },
+        { "code": "WCP-POLICY-001", "policyId": "non-object", "target": "operation:5", "reason": "invalid-kind", "field": "kind" },
+        { "code": "WCP-POLICY-001", "policyId": "non-string-path", "target": "data-lab-prod:routes/home", "reason": "invalid-kind", "field": "path" },
+        { "code": "WCP-POLICY-001", "policyId": "operation:0", "target": "operation:0", "reason": "invalid-kind", "field": "id" },
+        { "code": "WCP-POLICY-001", "policyId": "operation:1", "target": "operation:1", "reason": "invalid-kind", "field": "id" },
+        { "code": "WCP-POLICY-001", "policyId": "operation:6", "target": "operation:6", "reason": "invalid-kind", "field": "operation" }
+      ]
+    },
+    "apply": {
+      "ok": false,
+      "diagnosticReasons": ["invalid-kind", "invalid-kind", "invalid-kind", "invalid-kind", "invalid-kind", "invalid-kind", "invalid-kind"],
+      "diagnosticSummaries": [
+        { "code": "WCP-POLICY-001", "policyId": "bad-position", "target": "data-lab-prod:routes/home", "reason": "invalid-kind", "field": "position" },
+        { "code": "WCP-POLICY-001", "policyId": "missing-path", "target": "data-lab-prod:routes/home", "reason": "invalid-kind", "field": "path" },
+        { "code": "WCP-POLICY-001", "policyId": "non-object", "target": "operation:5", "reason": "invalid-kind", "field": "kind" },
+        { "code": "WCP-POLICY-001", "policyId": "non-string-path", "target": "data-lab-prod:routes/home", "reason": "invalid-kind", "field": "path" },
+        { "code": "WCP-POLICY-001", "policyId": "operation:0", "target": "operation:0", "reason": "invalid-kind", "field": "id" },
+        { "code": "WCP-POLICY-001", "policyId": "operation:1", "target": "operation:1", "reason": "invalid-kind", "field": "id" },
+        { "code": "WCP-POLICY-001", "policyId": "operation:6", "target": "operation:6", "reason": "invalid-kind", "field": "operation" }
+      ],
+      "policyEffects": []
+    }
+  }
+}

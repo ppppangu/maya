@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: Run npm publish with --dry-run only.
+        description: Pack publish tarballs and run npm publish with --dry-run only.
         required: true
         default: true
         type: boolean
@@ -54,11 +54,12 @@ jobs:
         run: |
           if [[ "$GITHUB_REF" =~ ^refs/tags/v(.+)$ ]]; then
             tag_version="${BASH_REMATCH[1]}"
+            composition_version="$(node -p "require('./projects/assistant-composition/package.json').version")"
             protocol_version="$(node -p "require('./projects/claude-protocol/package.json').version")"
             ui_version="$(node -p "require('./projects/claude-ui/package.json').version")"
 
-            if [[ "$protocol_version" != "$tag_version" || "$ui_version" != "$tag_version" ]]; then
-              echo "Tag version ${tag_version} must match protocol ${protocol_version} and UI ${ui_version} package versions."
+            if [[ "$composition_version" != "$tag_version" || "$protocol_version" != "$tag_version" || "$ui_version" != "$tag_version" ]]; then
+              echo "Tag version ${tag_version} must match composition ${composition_version}, protocol ${protocol_version}, and UI ${ui_version} package versions."
               exit 1
             fi
           fi
@@ -69,11 +70,26 @@ jobs:
       - name: Release gate
         run: pnpm release:gate
 
+      - name: Pack publish tarballs
+        run: |
+          pack_dir="$GITHUB_WORKSPACE/.tmp/npm-publish"
+          mkdir -p "$pack_dir"
+          pnpm --dir projects/assistant-composition pack --pack-destination "$pack_dir" --json
+          pnpm --dir projects/claude-protocol pack --pack-destination "$pack_dir" --json
+          pnpm --dir projects/claude-ui pack --pack-destination "$pack_dir" --json
+
       - name: Check published versions
         id: published
         run: |
+          composition_version="$(node -p "require('./projects/assistant-composition/package.json').version")"
           protocol_version="$(node -p "require('./projects/claude-protocol/package.json').version")"
           ui_version="$(node -p "require('./projects/claude-ui/package.json').version")"
+
+          if npm view "@maya/assistant-composition@${composition_version}" version >/dev/null 2>&1; then
+            echo "composition_exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "composition_exists=false" >> "$GITHUB_OUTPUT"
+          fi
 
           if npm view "@maya/assistant-protocol@${protocol_version}" version >/dev/null 2>&1; then
             echo "protocol_exists=true" >> "$GITHUB_OUTPUT"
@@ -87,30 +103,56 @@ jobs:
             echo "ui_exists=false" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Dry-run publish @maya/assistant-composition
+        if: ${{ inputs.dry_run }}
+        working-directory: projects/assistant-composition
+        run: |
+          # Dry-run keeps manual rehearsals non-mutating while publishing the same pnpm-packed tarball shape verified by release:gate.
+          tarball="$GITHUB_WORKSPACE/.tmp/npm-publish/maya-assistant-composition-$(node -p "require('./package.json').version").tgz"
+          test -f "$tarball"
+          npm publish "$tarball" --access public --provenance --dry-run
+
       - name: Dry-run publish @maya/assistant-protocol
         if: ${{ inputs.dry_run }}
         working-directory: projects/claude-protocol
         run: |
-          # Dry-run keeps manual rehearsals non-mutating while still checking publish metadata.
-          npm publish --access public --provenance --dry-run
+          # Dry-run keeps manual rehearsals non-mutating while publishing the same pnpm-packed tarball shape verified by release:gate.
+          tarball="$GITHUB_WORKSPACE/.tmp/npm-publish/maya-assistant-protocol-$(node -p "require('./package.json').version").tgz"
+          test -f "$tarball"
+          npm publish "$tarball" --access public --provenance --dry-run
 
       - name: Dry-run publish @maya/assistant-ui
         if: ${{ inputs.dry_run }}
         working-directory: projects/claude-ui
         run: |
-          # Dry-run keeps manual rehearsals non-mutating while still checking publish metadata.
-          npm publish --access public --provenance --dry-run
+          # Dry-run keeps manual rehearsals non-mutating while publishing the same pnpm-packed tarball shape verified by release:gate.
+          tarball="$GITHUB_WORKSPACE/.tmp/npm-publish/maya-assistant-ui-$(node -p "require('./package.json').version").tgz"
+          test -f "$tarball"
+          npm publish "$tarball" --access public --provenance --dry-run
+
+      - name: Publish @maya/assistant-composition
+        if: ${{ !inputs.dry_run && steps.published.outputs.composition_exists != 'true' }}
+        working-directory: projects/assistant-composition
+        run: |
+          # Real publishes are protected by the npm-publish environment and use GitHub OIDC provenance.
+          tarball="$GITHUB_WORKSPACE/.tmp/npm-publish/maya-assistant-composition-$(node -p "require('./package.json').version").tgz"
+          test -f "$tarball"
+          npm publish "$tarball" --access public --provenance
 
       - name: Publish @maya/assistant-protocol
         if: ${{ !inputs.dry_run && steps.published.outputs.protocol_exists != 'true' }}
         working-directory: projects/claude-protocol
         run: |
           # Real publishes are protected by the npm-publish environment and use GitHub OIDC provenance.
-          npm publish --access public --provenance
+          tarball="$GITHUB_WORKSPACE/.tmp/npm-publish/maya-assistant-protocol-$(node -p "require('./package.json').version").tgz"
+          test -f "$tarball"
+          npm publish "$tarball" --access public --provenance
 
       - name: Publish @maya/assistant-ui
         if: ${{ !inputs.dry_run && steps.published.outputs.ui_exists != 'true' }}
         working-directory: projects/claude-ui
         run: |
           # Real publishes are protected by the npm-publish environment and use GitHub OIDC provenance.
-          npm publish --access public --provenance
+          tarball="$GITHUB_WORKSPACE/.tmp/npm-publish/maya-assistant-ui-$(node -p "require('./package.json').version").tgz"
+          test -f "$tarball"
+          npm publish "$tarball" --access public --provenance

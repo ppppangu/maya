@@ -1,0 +1,16 @@
+{
+  "extends": "./tsconfig.build.json",
+  "compilerOptions": {
+    "declaration": false,
+    "emitDeclarationOnly": false,
+    "noEmit": true,
+    "rootDir": ".",
+    "paths": {
+      "@maya/data-lab-module": ["./src/index.ts"],
+      "@maya/data-lab-module/render-pack": ["./src/render-pack.tsx"],
+      "@maya/data-lab-module/fixtures": ["./src/fixtures.ts"]
+    }
+  },
+  "include": ["src", "type-tests"],
+  "exclude": ["dist", "node_modules"]
+}

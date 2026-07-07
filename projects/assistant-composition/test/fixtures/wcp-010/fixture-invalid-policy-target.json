@@ -1,0 +1,205 @@
+{
+  "id": "fixture-invalid-policy-target",
+  "input": {
+    "graph": {
+      "contributions": [
+        {
+          "key": "data-lab-prod:routes/home",
+          "kind": "routes",
+          "owner": { "ownerKind": "module", "ownerId": "data-lab-prod", "packageId": "@maya/data-lab-module" },
+          "localId": "home",
+          "active": true,
+          "declaredPath": "/data-lab",
+          "renderHandle": { "renderHandleVersion": "0.1", "kind": "route", "id": "home" }
+        },
+        {
+          "key": "data-lab-prod:routes/archive",
+          "kind": "routes",
+          "owner": { "ownerKind": "module", "ownerId": "data-lab-prod", "packageId": "@maya/data-lab-module" },
+          "localId": "archive",
+          "active": false,
+          "declaredPath": "/archive",
+          "renderHandle": { "renderHandleVersion": "0.1", "kind": "route", "id": "archive" }
+        },
+        {
+          "key": "data-lab-prod:sidebar-items/nav",
+          "kind": "sidebar-items",
+          "owner": { "ownerKind": "module", "ownerId": "data-lab-prod", "packageId": "@maya/data-lab-module" },
+          "localId": "nav",
+          "active": true
+        },
+        {
+          "key": "data-lab-prod:tool-renderers/query",
+          "kind": "tool-renderers",
+          "owner": { "ownerKind": "module", "ownerId": "data-lab-prod", "packageId": "@maya/data-lab-module" },
+          "localId": "query",
+          "active": true,
+          "rendererClaim": "tool:data.query",
+          "renderHandle": { "renderHandleVersion": "0.1", "kind": "tool-renderer", "id": "query" }
+        },
+        {
+          "key": "data-lab-prod:tool-renderers/inactive-source",
+          "kind": "tool-renderers",
+          "owner": { "ownerKind": "module", "ownerId": "data-lab-prod", "packageId": "@maya/data-lab-module" },
+          "localId": "inactive-source",
+          "active": true,
+          "rendererClaim": "tool:inactive.query",
+          "renderHandle": { "renderHandleVersion": "0.1", "kind": "tool-renderer", "id": "inactive-source" }
+        },
+        {
+          "key": "data-lab-prod:tool-renderers/inactive-use",
+          "kind": "tool-renderers",
+          "owner": { "ownerKind": "module", "ownerId": "data-lab-prod", "packageId": "@maya/data-lab-module" },
+          "localId": "inactive-use",
+          "active": false,
+          "rendererClaim": "tool:inactive.query",
+          "renderHandle": { "renderHandleVersion": "0.1", "kind": "tool-renderer", "id": "inactive-use" }
+        },
+        {
+          "key": "data-lab-prod:tool-renderers/use-kind-source",
+          "kind": "tool-renderers",
+          "owner": { "ownerKind": "module", "ownerId": "data-lab-prod", "packageId": "@maya/data-lab-module" },
+          "localId": "use-kind-source",
+          "active": true,
+          "rendererClaim": "tool:bad.use",
+          "renderHandle": { "renderHandleVersion": "0.1", "kind": "tool-renderer", "id": "use-kind-source" }
+        }
+      ],
+      "references": []
+    },
+    "policy": {
+      "policySchemaVersion": "0.1",
+      "operations": [
+        { "id": "missing-hide-target", "kind": "hide", "target": "data-lab-prod:routes/missing" },
+        { "id": "inactive-hide-target", "kind": "hide", "target": "data-lab-prod:routes/archive" },
+        {
+          "id": "missing-render-use",
+          "kind": "rendererOverride",
+          "claim": "tool:data.query",
+          "use": "data-lab-prod:tool-renderers/missing"
+        },
+        {
+          "id": "inactive-render-use",
+          "kind": "rendererOverride",
+          "claim": "tool:inactive.query",
+          "use": "data-lab-prod:tool-renderers/inactive-use"
+        },
+        {
+          "id": "invalid-render-use-kind",
+          "kind": "rendererOverride",
+          "claim": "tool:bad.use",
+          "use": "data-lab-prod:sidebar-items/nav"
+        },
+        {
+          "id": "protected-default-text",
+          "kind": "rendererOverride",
+          "claim": "message:assistant-text",
+          "use": "data-lab-prod:tool-renderers/query"
+        },
+        { "id": "path-alias-sidebar", "kind": "pathAlias", "target": "data-lab-prod:sidebar-items/nav", "path": "/nav" },
+        { "id": "path-alias-invalid-path", "kind": "pathAlias", "target": "data-lab-prod:routes/home", "path": "data-lab?bad" },
+        { "id": "malformed-target", "kind": "hide", "target": "not-a-key" }
+      ]
+    }
+  },
+  "expect": {
+    "validate": {
+      "ok": false,
+      "diagnosticReasons": [
+        "default-renderer-protected",
+        "inactive-target",
+        "inactive-use",
+        "invalid-kind",
+        "invalid-kind",
+        "invalid-kind",
+        "invalid-use-kind",
+        "missing-target",
+        "missing-use"
+      ],
+      "diagnosticSummaries": [
+        { "code": "WCP-POLICY-001", "policyId": "inactive-hide-target", "target": "data-lab-prod:routes/archive", "reason": "inactive-target" },
+        {
+          "code": "WCP-POLICY-001",
+          "policyId": "inactive-render-use",
+          "target": "tool:inactive.query",
+          "reason": "inactive-use",
+          "use": "data-lab-prod:tool-renderers/inactive-use"
+        },
+        {
+          "code": "WCP-POLICY-001",
+          "policyId": "invalid-render-use-kind",
+          "target": "tool:bad.use",
+          "reason": "invalid-use-kind",
+          "use": "data-lab-prod:sidebar-items/nav"
+        },
+        { "code": "WCP-POLICY-001", "policyId": "malformed-target", "target": "not-a-key", "reason": "invalid-kind" },
+        { "code": "WCP-POLICY-001", "policyId": "missing-hide-target", "target": "data-lab-prod:routes/missing", "reason": "missing-target" },
+        {
+          "code": "WCP-POLICY-001",
+          "policyId": "missing-render-use",
+          "target": "tool:data.query",
+          "reason": "missing-use",
+          "use": "data-lab-prod:tool-renderers/missing"
+        },
+        { "code": "WCP-POLICY-001", "policyId": "path-alias-invalid-path", "target": "data-lab-prod:routes/home", "reason": "invalid-kind" },
+        { "code": "WCP-POLICY-001", "policyId": "path-alias-sidebar", "target": "data-lab-prod:sidebar-items/nav", "reason": "invalid-kind" },
+        { "code": "WCP-POLICY-001", "policyId": "protected-default-text", "target": "message:assistant-text", "reason": "default-renderer-protected" }
+      ]
+    },
+    "apply": {
+      "ok": false,
+      "diagnosticReasons": [
+        "default-renderer-protected",
+        "inactive-target",
+        "inactive-use",
+        "invalid-kind",
+        "invalid-kind",
+        "invalid-kind",
+        "invalid-use-kind",
+        "missing-target",
+        "missing-use"
+      ],
+      "diagnosticCodes": [
+        "WCP-POLICY-001",
+        "WCP-POLICY-001",
+        "WCP-POLICY-001",
+        "WCP-POLICY-001",
+        "WCP-POLICY-001",
+        "WCP-POLICY-001",
+        "WCP-POLICY-001",
+        "WCP-POLICY-001",
+        "WCP-POLICY-001"
+      ],
+      "diagnosticSummaries": [
+        { "code": "WCP-POLICY-001", "policyId": "inactive-hide-target", "target": "data-lab-prod:routes/archive", "reason": "inactive-target" },
+        {
+          "code": "WCP-POLICY-001",
+          "policyId": "inactive-render-use",
+          "target": "tool:inactive.query",
+          "reason": "inactive-use",
+          "use": "data-lab-prod:tool-renderers/inactive-use"
+        },
+        {
+          "code": "WCP-POLICY-001",
+          "policyId": "invalid-render-use-kind",
+          "target": "tool:bad.use",
+          "reason": "invalid-use-kind",
+          "use": "data-lab-prod:sidebar-items/nav"
+        },
+        { "code": "WCP-POLICY-001", "policyId": "malformed-target", "target": "not-a-key", "reason": "invalid-kind" },
+        { "code": "WCP-POLICY-001", "policyId": "missing-hide-target", "target": "data-lab-prod:routes/missing", "reason": "missing-target" },
+        {
+          "code": "WCP-POLICY-001",
+          "policyId": "missing-render-use",
+          "target": "tool:data.query",
+          "reason": "missing-use",
+          "use": "data-lab-prod:tool-renderers/missing"
+        },
+        { "code": "WCP-POLICY-001", "policyId": "path-alias-invalid-path", "target": "data-lab-prod:routes/home", "reason": "invalid-kind" },
+        { "code": "WCP-POLICY-001", "policyId": "path-alias-sidebar", "target": "data-lab-prod:sidebar-items/nav", "reason": "invalid-kind" },
+        { "code": "WCP-POLICY-001", "policyId": "protected-default-text", "target": "message:assistant-text", "reason": "default-renderer-protected" }
+      ],
+      "policyEffects": []
+    }
+  }
+}

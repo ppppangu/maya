@@ -1,0 +1,67 @@
+{
+  "id": "fixture-invalid-renderer-claim",
+  "input": {
+    "modules": [
+      {
+        "packageId": "@maya/data-lab-module",
+        "moduleApiVersion": "0.1",
+        "instanceId": "data-lab-prod",
+        "runtime": {
+          "instanceId": "data-lab-prod",
+          "status": "ready",
+          "grants": [],
+          "missing": [],
+          "actions": []
+        },
+        "contributions": {
+          "toolRenderers": [
+            {
+              "id": "query-card",
+              "claim": "tool:DataLab",
+              "renderHandle": {
+                "renderHandleVersion": "0.1",
+                "kind": "tool-renderer",
+                "id": "data-lab.query-card"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "expect": {
+    "ok": false,
+    "diagnostics": [
+      {
+        "diagnosticSchemaVersion": "0.1",
+        "code": "WCP-RENDERER-002",
+        "severity": "error",
+        "origin": "composer",
+        "category": "renderer",
+        "subjects": [
+          {
+            "ownerKind": "module",
+            "ownerId": "data-lab-prod",
+            "packageId": "@maya/data-lab-module",
+            "contributionKind": "tool-renderers",
+            "localId": "query-card",
+            "canonicalKey": "data-lab-prod:tool-renderers/query-card",
+            "rendererClaim": "tool:DataLab"
+          }
+        ],
+        "details": {
+          "owner": {
+            "canonicalKey": "data-lab-prod:tool-renderers/query-card",
+            "ownerId": "data-lab-prod",
+            "ownerKind": "module",
+            "packageId": "@maya/data-lab-module"
+          },
+          "reason": "invalid-claim-start",
+          "rendererClaim": "tool:DataLab"
+        },
+        "decisionIds": ["WCP-ADR-003", "WCP-ADR-015"],
+        "docsAnchor": "diagnostic-code-registry"
+      }
+    ]
+  }
+}

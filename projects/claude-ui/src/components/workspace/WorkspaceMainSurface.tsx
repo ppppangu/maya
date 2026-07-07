@@ -1,18 +1,62 @@
 import { Suspense } from 'react';
+import type { ComposedRoute } from '@maya/assistant-composition';
 import { workspaceHrefForCustomizeView } from '../../workspaceRoutes';
 import type { WorkspaceProjectDirectoryCardsBySection } from '../../types/workspace/domain/index';
+import type { AssistantWorkspaceCompositionInput } from '../../types/workspace/controllers';
 import type { AssistantWorkspaceViewModel } from './workspaceViewModel';
+import { WorkspaceCompositionMainSurface } from './WorkspaceCompositionMainSurface';
+import { WorkspaceRouteRenderContextProvider } from './WorkspaceRouteRenderContext';
 import { WorkspaceSurfaceFallback, lazyWorkspaceSurfaces } from './workspaceLazySurfaces';
 
-export function WorkspaceMainSurface({
-  resolvedProjectDirectoryCardsBySection,
-  shareConversation,
-  viewModel,
-}: {
+interface WorkspaceMainSurfaceProps {
+  compositionUnavailable?: boolean;
+  compositionInput?: AssistantWorkspaceCompositionInput;
+  compositionRoute?: ComposedRoute;
   resolvedProjectDirectoryCardsBySection: WorkspaceProjectDirectoryCardsBySection;
   shareConversation: AssistantWorkspaceViewModel['onConversationShare'];
   viewModel: AssistantWorkspaceViewModel;
-}) {
+}
+
+export function WorkspaceMainSurface({
+  compositionUnavailable,
+  compositionInput,
+  compositionRoute,
+  resolvedProjectDirectoryCardsBySection,
+  shareConversation,
+  viewModel,
+}: WorkspaceMainSurfaceProps) {
+  if (compositionUnavailable) {
+    return <section className="aui-route-surface" data-composition-runtime-miss="true" role="status" aria-live="polite">Workspace composition unavailable</section>;
+  }
+
+  if (compositionInput) {
+    return (
+      <WorkspaceRouteRenderContextProvider
+        value={{
+          resolvedProjectDirectoryCardsBySection,
+          shareConversation,
+          viewModel,
+        }}
+      >
+        <WorkspaceCompositionMainSurface compositionInput={compositionInput} route={compositionRoute} />
+      </WorkspaceRouteRenderContextProvider>
+    );
+  }
+
+  return (
+    <WorkspaceGroupedMainSurface
+      resolvedProjectDirectoryCardsBySection={resolvedProjectDirectoryCardsBySection}
+      shareConversation={shareConversation}
+      viewModel={viewModel}
+    />
+  );
+}
+
+export function WorkspaceGroupedMainSurface({
+  resolvedProjectDirectoryCardsBySection,
+  shareConversation,
+  viewModel,
+}: Omit<WorkspaceMainSurfaceProps, 'compositionUnavailable' | 'compositionInput' | 'compositionRoute'>) {
   const {
     activeArtifactId,
     activeConversationId,
@@ -111,7 +155,6 @@ export function WorkspaceMainSurface({
     skills,
   } = viewModel;
   const showingConversation = route === 'new' || (route === 'chats' && Boolean(activeConversationId && messages.length));
-
   return (
     <Suspense fallback={<WorkspaceSurfaceFallback />}>
       {showingConversation ? (

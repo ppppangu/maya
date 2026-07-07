@@ -1,0 +1,61 @@
+{
+  "id": "fixture-same-local-id-across-instances",
+  "input": {
+    "modules": [
+      {
+        "packageId": "@maya/data-lab-module",
+        "moduleApiVersion": "0.1",
+        "instanceId": "data-lab-prod",
+        "runtime": {
+          "instanceId": "data-lab-prod",
+          "status": "ready",
+          "grants": [],
+          "missing": [],
+          "actions": []
+        },
+        "contributions": {
+          "routes": [
+            {
+              "id": "home",
+              "path": "/data-lab",
+              "renderHandle": {
+                "renderHandleVersion": "0.1",
+                "kind": "route",
+                "id": "data-lab.home"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "packageId": "@maya/warehouse-module",
+        "moduleApiVersion": "0.1",
+        "instanceId": "warehouse-prod",
+        "runtime": {
+          "instanceId": "warehouse-prod",
+          "status": "ready",
+          "grants": [],
+          "missing": [],
+          "actions": []
+        },
+        "contributions": {
+          "routes": [
+            {
+              "id": "home",
+              "path": "/warehouse",
+              "renderHandle": {
+                "renderHandleVersion": "0.1",
+                "kind": "route",
+                "id": "warehouse.home"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "expect": {
+    "ok": true,
+    "diagnostics": []
+  }
+}

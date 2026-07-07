@@ -1,0 +1,793 @@
+{
+  "schemaVersion": 2,
+  "generatedFrom": "projects/claude-workspace/dist public entry declaration graph",
+  "policy": [
+    "Package exports and public declarations are the Claude workspace product-kit ABI.",
+    "Update this snapshot only for an intentional Claude workspace type contract change.",
+    "The public API verifier classifies declaration changes by required release impact."
+  ],
+  "fileCount": 5,
+  "sha256": "1771834d38b6c8438f22cd9fb585b64abcc3ce0cc5d817274e3cf3135bf1e97f",
+  "modelSha256": "f3324f6ece6b3909aeb2e309dc12f4b0c6615047fa27f0dff349827477946c58",
+  "files": [
+    {
+      "file": "dist/builtins.d.ts",
+      "bytes": 15765,
+      "sha256": "9381db0ef7580524401634b7d3712949b477614cb898c7bf6159512fdbc14056"
+    },
+    {
+      "file": "dist/index.d.ts",
+      "bytes": 838,
+      "sha256": "237263cf6f693e184d458ed6fda49dc9b957f4b1e676f3f3fe5315f095472d20"
+    },
+    {
+      "file": "dist/policy.d.ts",
+      "bytes": 225,
+      "sha256": "08ebb66950d4321ec55e4a443d812c3b459010760acdc38f1335e75a480c5615"
+    },
+    {
+      "file": "dist/render-pack.d.ts",
+      "bytes": 1572,
+      "sha256": "27d34015e0487777768a33db528d964d941571c9b83774ddd6bd2160a1e932eb"
+    },
+    {
+      "file": "dist/runtime.d.ts",
+      "bytes": 2751,
+      "sha256": "26ff8361fdf5ccefc59f3befa87585008370eb22db8143e223e728139ca8098a"
+    }
+  ],
+  "entries": [
+    {
+      "specifier": ".",
+      "file": "dist/index.d.ts",
+      "exportedNames": [
+        "ClaudeBuiltinRouteRenderPack",
+        "ClaudeBuiltinRouteRenderPackController",
+        "ClaudeBuiltinRouteRenderProvider",
+        "ClaudeRouteRenderPreloadMode",
+        "ClaudeRouteRenderTrustTier",
+        "ClaudeWorkspaceRenderCoverageResult",
+        "ClaudeWorkspaceRenderRuntimeFactory",
+        "ClaudeWorkspaceRenderRuntimeOptions",
+        "ClaudeWorkspaceRenderableRuntime",
+        "ClaudeWorkspaceRuntime",
+        "CreateClaudeBuiltinRouteRenderPackOptions",
+        "CreateClaudeWorkspaceRuntimeOptions",
+        "claudeWorkspaceBuiltinOwner",
+        "claudeWorkspaceBuiltins",
+        "claudeWorkspaceDefaultPolicy",
+        "claudeWorkspaceRouteOnlyPolicy",
+        "createClaudeBuiltinRouteRenderPack",
+        "createClaudeWorkspaceRouteOnlyPolicy",
+        "createClaudeWorkspaceRuntime"
+      ],
+      "typeExportedNames": [
+        "ClaudeBuiltinRouteRenderPack",
+        "ClaudeBuiltinRouteRenderPackController",
+        "ClaudeBuiltinRouteRenderProvider",
+        "ClaudeRouteRenderPreloadMode",
+        "ClaudeRouteRenderTrustTier",
+        "ClaudeWorkspaceRenderCoverageResult",
+        "ClaudeWorkspaceRenderRuntimeFactory",
+        "ClaudeWorkspaceRenderRuntimeOptions",
+        "ClaudeWorkspaceRenderableRuntime",
+        "ClaudeWorkspaceRuntime",
+        "CreateClaudeBuiltinRouteRenderPackOptions",
+        "CreateClaudeWorkspaceRuntimeOptions"
+      ],
+      "valueExportedNames": [
+        "claudeWorkspaceBuiltinOwner",
+        "claudeWorkspaceBuiltins",
+        "claudeWorkspaceDefaultPolicy",
+        "claudeWorkspaceRouteOnlyPolicy",
+        "createClaudeBuiltinRouteRenderPack",
+        "createClaudeWorkspaceRouteOnlyPolicy",
+        "createClaudeWorkspaceRuntime"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "key": ".:ClaudeBuiltinRouteRenderPack",
+      "specifier": ".",
+      "name": "ClaudeBuiltinRouteRenderPack",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/render-pack.d.ts",
+      "declarationHeaderHash": "7d96f666ed06d8b82b40d9e371c6f50f9ee16bb75d186bfb3c74068fb19c66ac",
+      "referencedDeclarations": [
+        {
+          "name": "ClaudeBuiltinRouteRenderPackController",
+          "hash": "fec01b333a7b0f1a0d891107d79b2e75f691776ee589f1e7c0a359d95f7d622f"
+        },
+        {
+          "name": "ClaudeBuiltinRouteRenderProvider",
+          "hash": "76b50100349369a59414eb630f8caba845eaf035cb7627aa504e2182c4b0ab05"
+        },
+        {
+          "name": "ClaudeRouteRenderTrustTier",
+          "hash": "944514574f9748daffdfd606707dc106cc9869a36660835175b5257bfc8af16a"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "74e1e0053f62603401dc9ce0709dd803cec6fcd5d586f538ff7ad7c02eb5cc12",
+      "members": [
+        {
+          "name": "controller",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "2f0762e4ccb9963a14f030cc4322ef027d235850b78f9b55667a669b417ce80c"
+        },
+        {
+          "name": "owner",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "82a5ecb9fcb2784594874634e2a1de6a9c5a4517812e465d0bea9a0dc290a42c"
+        },
+        {
+          "name": "packageId",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "91ecf790c274bf8095495f4aecf9f6435e68679ae00bd72a69d07a2722c589e0"
+        },
+        {
+          "name": "packageVersion",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        },
+        {
+          "name": "providers",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ClaudeBuiltinRouteRenderProvider",
+              "hash": "76b50100349369a59414eb630f8caba845eaf035cb7627aa504e2182c4b0ab05"
+            }
+          ],
+          "typeHash": "d0738d8aca2f33a03fe4d4be7bc81e9bef8b7dc94e6ef14a9682dff89dbe09c0"
+        },
+        {
+          "name": "renderRuntimeSchemaVersion",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "771e3e4006c5a6346611121e32b1eb240c3db55770a3512d4f55e8daa3b85cff"
+        },
+        {
+          "name": "trustTier",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ClaudeRouteRenderTrustTier",
+              "hash": "944514574f9748daffdfd606707dc106cc9869a36660835175b5257bfc8af16a"
+            }
+          ],
+          "typeHash": "55035dedbcb689a744b94e2cb0af5740d6d2a047d908b44c4ad29b8935274773"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:ClaudeBuiltinRouteRenderPackController",
+      "specifier": ".",
+      "name": "ClaudeBuiltinRouteRenderPackController",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/render-pack.d.ts",
+      "declarationHeaderHash": "b88b75f69c22c294b6a470f6e907c1b911d83fe300ff516918c2087e7758f738",
+      "referencedDeclarations": [],
+      "kind": "interface",
+      "signatureHash": "29b2980f587908f87c07bc01a169265b00cc8cfa81556b942e2d28a972e25418",
+      "members": [
+        {
+          "name": "surface",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "a3bb079fefcf27e79cbba71727b6303402e6a73d911d962ab7e5b8d55454ca11"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:ClaudeBuiltinRouteRenderProvider",
+      "specifier": ".",
+      "name": "ClaudeBuiltinRouteRenderProvider",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/render-pack.d.ts",
+      "declarationHeaderHash": "c1b36b94f0093a641d8c2c9f9cf8030c99e6d6febee221bc71ca5e3c5338d966",
+      "referencedDeclarations": [
+        {
+          "name": "ClaudeRouteRenderPreloadMode",
+          "hash": "69e9dd72deeb131500723c9c93cc9e7ea584d95a38419408837460357165cf7f"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "a95284e591a9eb3a146955144f3dc7aed3ede9ee64bbd2de40e1cb99336ae26a",
+      "members": [
+        {
+          "name": "handle",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ae55e3c41cc57cf782dafb2cf58622d77d5d2044ee22264b44e58a50e8c54c85"
+        },
+        {
+          "name": "load",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "3498d3985c345b594576d29c8e0a5283dce42de0bc3a8f7320bcd94caeed9e09"
+        },
+        {
+          "name": "preloadHint",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ClaudeRouteRenderPreloadMode",
+              "hash": "69e9dd72deeb131500723c9c93cc9e7ea584d95a38419408837460357165cf7f"
+            }
+          ],
+          "typeHash": "98d06502f5c1a99ca568ac42de1afcc7d5b613978b92c0451e7cfc8477a8a8d4"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:ClaudeRouteRenderPreloadMode",
+      "specifier": ".",
+      "name": "ClaudeRouteRenderPreloadMode",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/render-pack.d.ts",
+      "declarationHeaderHash": "fae483cbbbce1f0d52af3a3dee9f788ad71a8b56dc55c56adf8f3583dd5f8811",
+      "referencedDeclarations": [],
+      "kind": "type-alias",
+      "signatureHash": "ce44ffc82b0fa6c36ca4751ab5cd3dc7bafc2f4dfd53c8029951a178a09c8f5b",
+      "members": [],
+      "typeHash": "8922800cf40a10a762b39aec5f7573ea154117728af110b57d29f77195e87743",
+      "unionLiterals": [
+        "'eager'",
+        "'intent'",
+        "'manual'",
+        "'never'",
+        "'route'",
+        "'visible'"
+      ]
+    },
+    {
+      "key": ".:ClaudeRouteRenderTrustTier",
+      "specifier": ".",
+      "name": "ClaudeRouteRenderTrustTier",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/render-pack.d.ts",
+      "declarationHeaderHash": "78daa9832c6d15fd69e7271d9ee94ed21a12bf9f784f36b50cbd9182a6b4dfd1",
+      "referencedDeclarations": [],
+      "kind": "type-alias",
+      "signatureHash": "ff710bf981d8b6b5a8f299782bb24ba7ae4e49db30c4885b8a43117995c4566a",
+      "members": [],
+      "typeHash": "01beb02a136199fd7dd9d620a32af03e83c292c093a6cbb7efbc84700a84c73c",
+      "unionLiterals": [
+        "'core'",
+        "'external'",
+        "'trusted'"
+      ]
+    },
+    {
+      "key": ".:claudeWorkspaceBuiltinOwner",
+      "specifier": ".",
+      "name": "claudeWorkspaceBuiltinOwner",
+      "exportKinds": [
+        "value"
+      ],
+      "declaredIn": "dist/builtins.d.ts",
+      "declarationHeaderHash": "e742bac99c7eae28747a40bde1b99d1f0a9b3ff637056efea988566a494cef62",
+      "referencedDeclarations": [],
+      "kind": "value",
+      "signatureHash": "c8d52e11fac18647a483c46f8b731d72398a862985f20f72caad5e5e26481714",
+      "members": [],
+      "typeHash": "03774d21420209634cae2ef6f833f43b753895807ca20da70f5b1409faec3234",
+      "unionLiterals": []
+    },
+    {
+      "key": ".:claudeWorkspaceBuiltins",
+      "specifier": ".",
+      "name": "claudeWorkspaceBuiltins",
+      "exportKinds": [
+        "value"
+      ],
+      "declaredIn": "dist/builtins.d.ts",
+      "declarationHeaderHash": "39d86b257c11de2a9f3858393f2a382ac07bf6647f586d131d2344f2e95fd36d",
+      "referencedDeclarations": [],
+      "kind": "value",
+      "signatureHash": "81e661f38e60fd190467f3eaf52d60e6ccdad6625c7875918a555a81ed23e54a",
+      "members": [],
+      "typeHash": "84611859ffc4817b2a48510097f55a75a3eb397c0a8bf3a155ea5ba06d071a49",
+      "unionLiterals": []
+    },
+    {
+      "key": ".:claudeWorkspaceDefaultPolicy",
+      "specifier": ".",
+      "name": "claudeWorkspaceDefaultPolicy",
+      "exportKinds": [
+        "value"
+      ],
+      "declaredIn": "dist/builtins.d.ts",
+      "declarationHeaderHash": "ebab70cb0a7e3e5a13dccc2593aa68d51205409dad1864d19993b60707a1c15e",
+      "referencedDeclarations": [],
+      "kind": "value",
+      "signatureHash": "f067c3052d1fb4967f2e56266fa97fccc7bf697a6a50f45294ce2046f5e43aa8",
+      "members": [],
+      "typeHash": "68bba2c7c9c3743e66b379e37ee49bd64db7f34d0a9fb7d54451a89589976205",
+      "unionLiterals": []
+    },
+    {
+      "key": ".:ClaudeWorkspaceRenderableRuntime",
+      "specifier": ".",
+      "name": "ClaudeWorkspaceRenderableRuntime",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/runtime.d.ts",
+      "declarationHeaderHash": "7e55f2a0c66a2b84bcab4a2929290949838a6e7daac77422553e054d4fe5ba10",
+      "referencedDeclarations": [
+        {
+          "name": "ClaudeWorkspaceRenderCoverageResult",
+          "hash": "7b2fe27869fa7af7d1fce191f9532153bea1180d46b06d4a6275b4524d2d4a01"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "a478f1a59b236963a93b23a394b9eea85c69636fb17431b37edb17edffd453e3",
+      "members": [
+        {
+          "name": "validateCoverage",
+          "kind": "method",
+          "optional": false,
+          "readonly": false,
+          "referencedDeclarations": [],
+          "typeHash": "9f46a04f55123607aadea260d19e97f4ca6528e82e034e600ba805ed94f42aea"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:ClaudeWorkspaceRenderCoverageResult",
+      "specifier": ".",
+      "name": "ClaudeWorkspaceRenderCoverageResult",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/runtime.d.ts",
+      "declarationHeaderHash": "51cb846c9480d16f2ce400c2b6c1c42d93ea5aab3d12281d3f4132262b22c02c",
+      "referencedDeclarations": [],
+      "kind": "interface",
+      "signatureHash": "7a0e280889b5525678b84080230f4f75bfb95f03878a65780f8e72829aa64d8b",
+      "members": [
+        {
+          "name": "diagnostics",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "cde245e952e51c8e4638673246b92117ecbb27a01de4bd1555042ccccd4193f5"
+        },
+        {
+          "name": "ok",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "77d5e5bf78d72221e9fa13f4e493099d90914c99e88d2d3183cc98696a85c8ba"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:ClaudeWorkspaceRenderRuntimeFactory",
+      "specifier": ".",
+      "name": "ClaudeWorkspaceRenderRuntimeFactory",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/runtime.d.ts",
+      "declarationHeaderHash": "7da1eec2bfa7665c1ff17f4c6e61afe770dd214a20c06c496ae682ec50941b73",
+      "referencedDeclarations": [
+        {
+          "name": "ClaudeWorkspaceRenderableRuntime",
+          "hash": "f69b2d35cdecd9b6963dd44527baae58d5a73d087a89d72af0819586dc21ae34"
+        },
+        {
+          "name": "ClaudeWorkspaceRenderRuntimeOptions",
+          "hash": "ac636f3c97a05357c2868b1d9252e4ceea88861a243c14799d16ce0ba9990b0b"
+        }
+      ],
+      "kind": "type-alias",
+      "signatureHash": "2bed753681915de4831a605fdc7e8d3080d7ee650a50a089704f0e57d6c4b468",
+      "members": [],
+      "typeHash": "9e5a5d9e6de40cf04eb60f4486c7d9eb6b9f2f4486c006c52ad65d80ec3f08eb",
+      "unionLiterals": []
+    },
+    {
+      "key": ".:ClaudeWorkspaceRenderRuntimeOptions",
+      "specifier": ".",
+      "name": "ClaudeWorkspaceRenderRuntimeOptions",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/runtime.d.ts",
+      "declarationHeaderHash": "6af866a49efa685ba42b8d7d04b0974ecd0ad1735dd235576b488e11fb8ce879",
+      "referencedDeclarations": [],
+      "kind": "type-alias",
+      "signatureHash": "bda0424346271f918ca7545706ea212d6ea5ab6f23c62034dc1fcc6e2800ba6c",
+      "members": [
+        {
+          "name": "packs",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "55b2713d222d9093dd6eab00b6a152f2f8e84ac80d61241e791aab07d96cd5fe"
+        }
+      ],
+      "typeHash": "7940812bfc0a6b2e367573be49a3684c8620a8d91fb805757303124cdee6e7e3",
+      "unionLiterals": []
+    },
+    {
+      "key": ".:claudeWorkspaceRouteOnlyPolicy",
+      "specifier": ".",
+      "name": "claudeWorkspaceRouteOnlyPolicy",
+      "exportKinds": [
+        "value"
+      ],
+      "declaredIn": "dist/policy.d.ts",
+      "declarationHeaderHash": "0f1db7ab548387d965c18a5fa24eb0d40ba6df907381964a9156f8ed00c71a29",
+      "referencedDeclarations": [],
+      "kind": "value",
+      "signatureHash": "3db091413190d7f686273cc4223e2a382b26d66b47e2940b70bd2d6acef80be4",
+      "members": [],
+      "typeHash": "b8528e30180045a239ca69e24785bc684e7d3ba5350aade4fc1389ccc42870a1",
+      "unionLiterals": []
+    },
+    {
+      "key": ".:ClaudeWorkspaceRuntime",
+      "specifier": ".",
+      "name": "ClaudeWorkspaceRuntime",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/runtime.d.ts",
+      "declarationHeaderHash": "f53691ab961b48e3e17d48896182796cbce0573fefe5473c3f4f7967884cb073",
+      "referencedDeclarations": [
+        {
+          "name": "ClaudeWorkspaceRenderableRuntime",
+          "hash": "f69b2d35cdecd9b6963dd44527baae58d5a73d087a89d72af0819586dc21ae34"
+        },
+        {
+          "name": "ClaudeWorkspaceRuntimeCoverage",
+          "hash": "ff09cdafe27072270883bbb88e5770c8e24c1211559ef71a69f1abce8465806d"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "647d2d93d51180de6e7e7723548853aa9c4e8148caa662e161043b5c1a3d0b80",
+      "members": [
+        {
+          "name": "composition",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "fb9e097630c134790626e776312d42d42d00eaeedf4fc370ce8b31d73eecb6e8"
+        },
+        {
+          "name": "compositionOk",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "77d5e5bf78d72221e9fa13f4e493099d90914c99e88d2d3183cc98696a85c8ba"
+        },
+        {
+          "name": "diagnostics",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "cde245e952e51c8e4638673246b92117ecbb27a01de4bd1555042ccccd4193f5"
+        },
+        {
+          "name": "ok",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "77d5e5bf78d72221e9fa13f4e493099d90914c99e88d2d3183cc98696a85c8ba"
+        },
+        {
+          "name": "policyEffects",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "03473c5194b2250c7e3e77c2a683c7c7988603dc5261418fd8cead8497bf25e1"
+        },
+        {
+          "name": "renderRuntime",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "4d2bf1859b4cefaa4e4331f6d2a73cc27c5bc99be4c5441076de43eb9554cf40"
+        },
+        {
+          "name": "requiredHandleCoverage",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ClaudeWorkspaceRuntimeCoverage",
+              "hash": "ff09cdafe27072270883bbb88e5770c8e24c1211559ef71a69f1abce8465806d"
+            }
+          ],
+          "typeHash": "17f4c088b767c08b009e4cf23ed45ed58a5946bdb7dfec2d4706831c8756d3b2"
+        },
+        {
+          "name": "requiredRenderHandles",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "575df8d622c9c1619fc75cc2b66346ad81ab6b7a7223451a05e7aacfa8e850f3"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:createClaudeBuiltinRouteRenderPack",
+      "specifier": ".",
+      "name": "createClaudeBuiltinRouteRenderPack",
+      "exportKinds": [
+        "value"
+      ],
+      "declaredIn": "dist/render-pack.d.ts",
+      "declarationHeaderHash": "033e1c4c89eddd8bef97ed6a7b56fd131dec1e4c3cebe52a75e11c224e5d2c6b",
+      "referencedDeclarations": [
+        {
+          "name": "ClaudeBuiltinRouteRenderPack",
+          "hash": "05dae36b1b9d438a174aea1ca961c1c16920e64411921cadfcb69ff233eef358"
+        },
+        {
+          "name": "CreateClaudeBuiltinRouteRenderPackOptions",
+          "hash": "615e44dc1130cd492a2849627c6b1706b9784cd8fc2ec693f3ce60ef3d117648"
+        }
+      ],
+      "kind": "function",
+      "signatureHash": "4424c8da140dc9a6b21ed313fd4d4fd01c60d031d3cdf4f4a8c0dc9423eb56f7",
+      "members": [],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:CreateClaudeBuiltinRouteRenderPackOptions",
+      "specifier": ".",
+      "name": "CreateClaudeBuiltinRouteRenderPackOptions",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/render-pack.d.ts",
+      "declarationHeaderHash": "8399745ef4ba5c5f0b9924e0bae075df1976c51b4b2e1a84c9684cbf3e545c31",
+      "referencedDeclarations": [
+        {
+          "name": "ClaudeBuiltinRouteRenderPackController",
+          "hash": "fec01b333a7b0f1a0d891107d79b2e75f691776ee589f1e7c0a359d95f7d622f"
+        },
+        {
+          "name": "ClaudeRouteRenderTrustTier",
+          "hash": "944514574f9748daffdfd606707dc106cc9869a36660835175b5257bfc8af16a"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "c49e223feb92aa705a85fcc86231e8bc64cedc5cd7d042f6a9dd523b22134013",
+      "members": [
+        {
+          "name": "controller",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ClaudeBuiltinRouteRenderPackController",
+              "hash": "fec01b333a7b0f1a0d891107d79b2e75f691776ee589f1e7c0a359d95f7d622f"
+            }
+          ],
+          "typeHash": "1c4f4c7221c7c4e46cc5d6b080c8dba3a6db3f4c019a71ed8237ad8114969847"
+        },
+        {
+          "name": "routeSurface",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "137ab75772dde3c6fc35cba94795b2138b9cc212075374395d1b45b5c83200f7"
+        },
+        {
+          "name": "trustTier",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ClaudeRouteRenderTrustTier",
+              "hash": "944514574f9748daffdfd606707dc106cc9869a36660835175b5257bfc8af16a"
+            }
+          ],
+          "typeHash": "55035dedbcb689a744b94e2cb0af5740d6d2a047d908b44c4ad29b8935274773"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:createClaudeWorkspaceRouteOnlyPolicy",
+      "specifier": ".",
+      "name": "createClaudeWorkspaceRouteOnlyPolicy",
+      "exportKinds": [
+        "value"
+      ],
+      "declaredIn": "dist/policy.d.ts",
+      "declarationHeaderHash": "602a5a8c22eb45d0e3a0aba574abe16b879162fbf7a1d5f6b566c4f77d2159af",
+      "referencedDeclarations": [],
+      "kind": "function",
+      "signatureHash": "ba5adeafdb6d14d796fc61e3386f3d7d84b9bbf10bbfcea1aeaff12724611da1",
+      "members": [],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:createClaudeWorkspaceRuntime",
+      "specifier": ".",
+      "name": "createClaudeWorkspaceRuntime",
+      "exportKinds": [
+        "value"
+      ],
+      "declaredIn": "dist/runtime.d.ts",
+      "declarationHeaderHash": "d52a58c7f6ebe1a7c95f9b2d65257c75b539571a681a1c5f1bb673b7b8355853",
+      "referencedDeclarations": [
+        {
+          "name": "ClaudeWorkspaceRenderableRuntime",
+          "hash": "f69b2d35cdecd9b6963dd44527baae58d5a73d087a89d72af0819586dc21ae34"
+        },
+        {
+          "name": "ClaudeWorkspaceRenderRuntimeOptions",
+          "hash": "ac636f3c97a05357c2868b1d9252e4ceea88861a243c14799d16ce0ba9990b0b"
+        },
+        {
+          "name": "ClaudeWorkspaceRuntime",
+          "hash": "cd8679a77e11a861ffc308804fa424a50359cf22f068ef4f497c9aeb6fb5b266"
+        },
+        {
+          "name": "CreateClaudeWorkspaceRuntimeOptions",
+          "hash": "c1c920d17241ceed27a04911a239a6914fec561627c91e3f3952f3245e00085c"
+        }
+      ],
+      "kind": "function",
+      "signatureHash": "b706d0ccb6a73ce1c5918ca520ebc67ef2044cd43ef4defdcecd21f718bcb52f",
+      "members": [],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:CreateClaudeWorkspaceRuntimeOptions",
+      "specifier": ".",
+      "name": "CreateClaudeWorkspaceRuntimeOptions",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/runtime.d.ts",
+      "declarationHeaderHash": "fc925e0e43d54894118848c8d51293633e29b2310f771ea42d8f5d0c016b131d",
+      "referencedDeclarations": [
+        {
+          "name": "ClaudeWorkspaceRenderableRuntime",
+          "hash": "f69b2d35cdecd9b6963dd44527baae58d5a73d087a89d72af0819586dc21ae34"
+        },
+        {
+          "name": "ClaudeWorkspaceRenderRuntimeFactory",
+          "hash": "0ae6286caec559bfa7b96cfc106b1b89cdc981801220aac2c10342ef071e2c2f"
+        },
+        {
+          "name": "ClaudeWorkspaceRenderRuntimeOptions",
+          "hash": "ac636f3c97a05357c2868b1d9252e4ceea88861a243c14799d16ce0ba9990b0b"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "4d8a489d152e7f1740ae182d70ff5e9b541a6929c150fae6cea64253d5aa2a54",
+      "members": [
+        {
+          "name": "createRenderRuntime",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ClaudeWorkspaceRenderRuntimeFactory",
+              "hash": "0ae6286caec559bfa7b96cfc106b1b89cdc981801220aac2c10342ef071e2c2f"
+            }
+          ],
+          "typeHash": "a4e2c8000c43219286389b9d9110df08ca1807f75fa444d2584e1519361b049b"
+        },
+        {
+          "name": "modules",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "f6556c5b2f3f8757a303a5c5a78f51c56e849c7d6291ba81d9fc9026fb24b288"
+        },
+        {
+          "name": "policy",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "b8528e30180045a239ca69e24785bc684e7d3ba5350aade4fc1389ccc42870a1"
+        },
+        {
+          "name": "renderPacks",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "55b2713d222d9093dd6eab00b6a152f2f8e84ac80d61241e791aab07d96cd5fe"
+        },
+        {
+          "name": "renderRuntimeOptions",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "5adbffe7d0cde61b64ce4de468e11bc3ab303844d7aa5c466e15b72727b4a8db"
+        },
+        {
+          "name": "supportedVersions",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "da9c426e543a6968120b54fc386f0d39d320340bc4ba2e47b283bcf304cad46d"
+        }
+      ],
+      "unionLiterals": []
+    }
+  ],
+  "releaseImpact": {
+    "levels": [
+      "none",
+      "patch",
+      "minor",
+      "major"
+    ],
+    "classifier": "tools/public-api-contract.mjs"
+  }
+}

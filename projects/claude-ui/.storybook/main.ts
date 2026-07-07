@@ -11,6 +11,7 @@ const publicEntryAliases = [
   'dialog',
   'menu',
   'route-list',
+  'render-runtime',
   'routes',
   'settings-dialog',
   'share',

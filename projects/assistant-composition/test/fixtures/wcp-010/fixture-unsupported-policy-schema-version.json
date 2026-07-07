@@ -1,0 +1,56 @@
+{
+  "id": "fixture-unsupported-policy-schema-version",
+  "input": {
+    "graph": {
+      "contributions": [],
+      "references": []
+    },
+    "policy": {
+      "policySchemaVersion": "9.9",
+      "operations": []
+    }
+  },
+  "expect": {
+    "validate": {
+      "ok": false,
+      "diagnostics": [
+        {
+          "diagnosticSchemaVersion": "0.1",
+          "code": "WCP-VERSION-005",
+          "severity": "error",
+          "origin": "composer",
+          "category": "version",
+          "subjects": [{ "ownerKind": "host" }],
+          "details": {
+            "field": "policy.policySchemaVersion",
+            "received": "9.9",
+            "supported": ["0.1"]
+          },
+          "decisionIds": ["WCP-ADR-010", "WCP-ADR-015"],
+          "docsAnchor": "diagnostic-code-registry"
+        }
+      ]
+    },
+    "apply": {
+      "ok": false,
+      "diagnostics": [
+        {
+          "diagnosticSchemaVersion": "0.1",
+          "code": "WCP-VERSION-005",
+          "severity": "error",
+          "origin": "composer",
+          "category": "version",
+          "subjects": [{ "ownerKind": "host" }],
+          "details": {
+            "field": "policy.policySchemaVersion",
+            "received": "9.9",
+            "supported": ["0.1"]
+          },
+          "decisionIds": ["WCP-ADR-010", "WCP-ADR-015"],
+          "docsAnchor": "diagnostic-code-registry"
+        }
+      ],
+      "policyEffects": []
+    }
+  }
+}

@@ -1,0 +1,1227 @@
+{
+  "id": "fixture-runtime-status-and-fallbacks",
+  "input": {
+    "builtins": [],
+    "modules": [
+      {
+        "packageId": "@maya/ready-lab-module",
+        "moduleApiVersion": "0.1",
+        "instanceId": "ready-lab",
+        "runtime": {
+          "instanceId": "ready-lab",
+          "status": "ready",
+          "grants": [],
+          "missing": [],
+          "actions": []
+        },
+        "contributions": {
+          "routes": [
+            {
+              "id": "home",
+              "path": "/ready-lab",
+              "renderHandle": {
+                "renderHandleVersion": "0.1",
+                "kind": "route",
+                "id": "ready.home"
+              }
+            }
+          ],
+          "integrationSurfaces": [
+            {
+              "id": "summary",
+              "purpose": "customize-card",
+              "renderHandle": {
+                "renderHandleVersion": "0.1",
+                "kind": "integration-surface",
+                "id": "ready.summary"
+              }
+            }
+          ],
+          "fallbackSurfaces": [
+            {
+              "id": "any",
+              "status": "anyNonReady",
+              "renderHandle": {
+                "renderHandleVersion": "0.1",
+                "kind": "fallback-surface",
+                "id": "ready.any"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "packageId": "@maya/readonly-lab-module",
+        "moduleApiVersion": "0.1",
+        "instanceId": "readonly-lab",
+        "runtime": {
+          "instanceId": "readonly-lab",
+          "status": "readOnly",
+          "grants": [],
+          "missing": [],
+          "actions": []
+        },
+        "contributions": {
+          "routes": [
+            {
+              "id": "home",
+              "path": "/readonly-lab",
+              "renderHandle": {
+                "renderHandleVersion": "0.1",
+                "kind": "route",
+                "id": "readonly.home"
+              }
+            }
+          ],
+          "configurationSurfaces": [
+            {
+              "id": "connection",
+              "purpose": "connection",
+              "renderHandle": {
+                "renderHandleVersion": "0.1",
+                "kind": "configuration-surface",
+                "id": "readonly.connection"
+              }
+            }
+          ],
+          "integrationSurfaces": [
+            {
+              "id": "summary",
+              "purpose": "customize-card",
+              "renderHandle": {
+                "renderHandleVersion": "0.1",
+                "kind": "integration-surface",
+                "id": "readonly.summary"
+              }
+            }
+          ],
+          "fallbackSurfaces": [
+            {
+              "id": "any",
+              "status": "anyNonReady",
+              "renderHandle": {
+                "renderHandleVersion": "0.1",
+                "kind": "fallback-surface",
+                "id": "readonly.any"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "packageId": "@maya/config-lab-module",
+        "moduleApiVersion": "0.1",
+        "instanceId": "config-lab",
+        "runtime": {
+          "instanceId": "config-lab",
+          "status": "needsConfiguration",
+          "grants": [],
+          "missing": [],
+          "actions": []
+        },
+        "contributions": {
+          "routes": [
+            {
+              "id": "home",
+              "path": "/config-lab",
+              "renderHandle": {
+                "renderHandleVersion": "0.1",
+                "kind": "route",
+                "id": "config.home"
+              }
+            }
+          ],
+          "configurationSurfaces": [
+            {
+              "id": "connection",
+              "purpose": "connection",
+              "renderHandle": {
+                "renderHandleVersion": "0.1",
+                "kind": "configuration-surface",
+                "id": "config.connection"
+              }
+            }
+          ],
+          "integrationSurfaces": [
+            {
+              "id": "summary",
+              "purpose": "customize-card",
+              "renderHandle": {
+                "renderHandleVersion": "0.1",
+                "kind": "integration-surface",
+                "id": "config.summary"
+              }
+            }
+          ],
+          "fallbackSurfaces": [
+            {
+              "id": "needs-config",
+              "status": "needsConfiguration",
+              "renderHandle": {
+                "renderHandleVersion": "0.1",
+                "kind": "fallback-surface",
+                "id": "config.needs"
+              }
+            },
+            {
+              "id": "any",
+              "status": "anyNonReady",
+              "renderHandle": {
+                "renderHandleVersion": "0.1",
+                "kind": "fallback-surface",
+                "id": "config.any"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "packageId": "@maya/auth-lab-module",
+        "moduleApiVersion": "0.1",
+        "instanceId": "auth-lab",
+        "runtime": {
+          "instanceId": "auth-lab",
+          "status": "unauthorized",
+          "grants": [],
+          "missing": [],
+          "actions": []
+        },
+        "contributions": {
+          "routes": [
+            {
+              "id": "home",
+              "path": "/auth-lab",
+              "renderHandle": {
+                "renderHandleVersion": "0.1",
+                "kind": "route",
+                "id": "auth.home"
+              }
+            }
+          ],
+          "integrationSurfaces": [
+            {
+              "id": "summary",
+              "purpose": "customize-card",
+              "renderHandle": {
+                "renderHandleVersion": "0.1",
+                "kind": "integration-surface",
+                "id": "auth.summary"
+              }
+            }
+          ],
+          "fallbackSurfaces": [
+            {
+              "id": "unauthorized",
+              "status": "unauthorized",
+              "renderHandle": {
+                "renderHandleVersion": "0.1",
+                "kind": "fallback-surface",
+                "id": "auth.unauthorized"
+              }
+            },
+            {
+              "id": "any",
+              "status": "anyNonReady",
+              "renderHandle": {
+                "renderHandleVersion": "0.1",
+                "kind": "fallback-surface",
+                "id": "auth.any"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "packageId": "@maya/disabled-lab-module",
+        "moduleApiVersion": "0.1",
+        "instanceId": "disabled-lab",
+        "runtime": {
+          "instanceId": "disabled-lab",
+          "status": "disabled",
+          "grants": [],
+          "missing": [],
+          "actions": []
+        },
+        "contributions": {
+          "routes": [
+            {
+              "id": "home",
+              "path": "/disabled-lab",
+              "renderHandle": {
+                "renderHandleVersion": "0.1",
+                "kind": "route",
+                "id": "disabled.home"
+              }
+            }
+          ],
+          "configurationSurfaces": [
+            {
+              "id": "connection",
+              "purpose": "connection",
+              "activeWhen": [
+                "disabled"
+              ],
+              "renderHandle": {
+                "renderHandleVersion": "0.1",
+                "kind": "configuration-surface",
+                "id": "disabled.connection"
+              }
+            }
+          ],
+          "fallbackSurfaces": [
+            {
+              "id": "disabled",
+              "status": "disabled",
+              "renderHandle": {
+                "renderHandleVersion": "0.1",
+                "kind": "fallback-surface",
+                "id": "disabled.disabled"
+              }
+            },
+            {
+              "id": "any",
+              "status": "anyNonReady",
+              "renderHandle": {
+                "renderHandleVersion": "0.1",
+                "kind": "fallback-surface",
+                "id": "disabled.any"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "packageId": "@maya/error-lab-module",
+        "moduleApiVersion": "0.1",
+        "instanceId": "error-lab",
+        "runtime": {
+          "instanceId": "error-lab",
+          "status": "error",
+          "grants": [],
+          "missing": [
+            "backend.health"
+          ],
+          "actions": [
+            {
+              "id": "retry",
+              "label": "Retry",
+              "kind": "retry"
+            }
+          ]
+        },
+        "contributions": {
+          "routes": [
+            {
+              "id": "home",
+              "path": "/error-lab",
+              "renderHandle": {
+                "renderHandleVersion": "0.1",
+                "kind": "route",
+                "id": "error.home"
+              }
+            }
+          ],
+          "integrationSurfaces": [
+            {
+              "id": "summary",
+              "purpose": "customize-card",
+              "renderHandle": {
+                "renderHandleVersion": "0.1",
+                "kind": "integration-surface",
+                "id": "error.summary"
+              }
+            }
+          ],
+          "fallbackSurfaces": [
+            {
+              "id": "error",
+              "status": "error",
+              "renderHandle": {
+                "renderHandleVersion": "0.1",
+                "kind": "fallback-surface",
+                "id": "error.error"
+              }
+            },
+            {
+              "id": "any",
+              "status": "anyNonReady",
+              "renderHandle": {
+                "renderHandleVersion": "0.1",
+                "kind": "fallback-surface",
+                "id": "error.any"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "expect": {
+    "ok": true,
+    "composition": {
+      "compositionSchemaVersion": "0.1",
+      "policySchemaVersion": "0.1",
+      "owners": [
+        {
+          "ownerKind": "module",
+          "ownerId": "auth-lab",
+          "packageId": "@maya/auth-lab-module"
+        },
+        {
+          "ownerKind": "module",
+          "ownerId": "config-lab",
+          "packageId": "@maya/config-lab-module"
+        },
+        {
+          "ownerKind": "module",
+          "ownerId": "disabled-lab",
+          "packageId": "@maya/disabled-lab-module"
+        },
+        {
+          "ownerKind": "module",
+          "ownerId": "error-lab",
+          "packageId": "@maya/error-lab-module"
+        },
+        {
+          "ownerKind": "module",
+          "ownerId": "readonly-lab",
+          "packageId": "@maya/readonly-lab-module"
+        },
+        {
+          "ownerKind": "module",
+          "ownerId": "ready-lab",
+          "packageId": "@maya/ready-lab-module"
+        }
+      ],
+      "modules": [
+        {
+          "owner": {
+            "ownerKind": "module",
+            "ownerId": "auth-lab",
+            "packageId": "@maya/auth-lab-module"
+          },
+          "instanceId": "auth-lab",
+          "packageId": "@maya/auth-lab-module",
+          "moduleApiVersion": "0.1",
+          "runtime": {
+            "status": "unauthorized",
+            "grants": [],
+            "missing": [],
+            "actions": [],
+            "readOnly": false
+          }
+        },
+        {
+          "owner": {
+            "ownerKind": "module",
+            "ownerId": "config-lab",
+            "packageId": "@maya/config-lab-module"
+          },
+          "instanceId": "config-lab",
+          "packageId": "@maya/config-lab-module",
+          "moduleApiVersion": "0.1",
+          "runtime": {
+            "status": "needsConfiguration",
+            "grants": [],
+            "missing": [],
+            "actions": [],
+            "readOnly": false
+          }
+        },
+        {
+          "owner": {
+            "ownerKind": "module",
+            "ownerId": "disabled-lab",
+            "packageId": "@maya/disabled-lab-module"
+          },
+          "instanceId": "disabled-lab",
+          "packageId": "@maya/disabled-lab-module",
+          "moduleApiVersion": "0.1",
+          "runtime": {
+            "status": "disabled",
+            "grants": [],
+            "missing": [],
+            "actions": [],
+            "readOnly": false
+          }
+        },
+        {
+          "owner": {
+            "ownerKind": "module",
+            "ownerId": "error-lab",
+            "packageId": "@maya/error-lab-module"
+          },
+          "instanceId": "error-lab",
+          "packageId": "@maya/error-lab-module",
+          "moduleApiVersion": "0.1",
+          "runtime": {
+            "status": "error",
+            "grants": [],
+            "missing": [
+              "backend.health"
+            ],
+            "actions": [
+              {
+                "id": "retry",
+                "label": "Retry",
+                "kind": "retry"
+              }
+            ],
+            "readOnly": false
+          }
+        },
+        {
+          "owner": {
+            "ownerKind": "module",
+            "ownerId": "readonly-lab",
+            "packageId": "@maya/readonly-lab-module"
+          },
+          "instanceId": "readonly-lab",
+          "packageId": "@maya/readonly-lab-module",
+          "moduleApiVersion": "0.1",
+          "runtime": {
+            "status": "readOnly",
+            "grants": [],
+            "missing": [],
+            "actions": [],
+            "readOnly": true
+          }
+        },
+        {
+          "owner": {
+            "ownerKind": "module",
+            "ownerId": "ready-lab",
+            "packageId": "@maya/ready-lab-module"
+          },
+          "instanceId": "ready-lab",
+          "packageId": "@maya/ready-lab-module",
+          "moduleApiVersion": "0.1",
+          "runtime": {
+            "status": "ready",
+            "grants": [],
+            "missing": [],
+            "actions": [],
+            "readOnly": false
+          }
+        }
+      ],
+      "routes": [
+        {
+          "key": "ready-lab:routes/home",
+          "kind": "routes",
+          "owner": {
+            "ownerKind": "module",
+            "ownerId": "ready-lab",
+            "packageId": "@maya/ready-lab-module"
+          },
+          "localId": "home",
+          "runtime": {
+            "status": "ready",
+            "grants": [],
+            "missing": [],
+            "actions": [],
+            "readOnly": false
+          },
+          "policyIds": [],
+          "declaredPath": "/ready-lab",
+          "effectivePath": "/ready-lab",
+          "renderHandle": {
+            "renderHandleVersion": "0.1",
+            "kind": "route",
+            "id": "ready.home"
+          }
+        }
+      ],
+      "sidebarItems": [],
+      "configurationSurfaces": [
+        {
+          "key": "config-lab:configuration-surfaces/connection",
+          "kind": "configuration-surfaces",
+          "owner": {
+            "ownerKind": "module",
+            "ownerId": "config-lab",
+            "packageId": "@maya/config-lab-module"
+          },
+          "localId": "connection",
+          "runtime": {
+            "status": "needsConfiguration",
+            "grants": [],
+            "missing": [],
+            "actions": [],
+            "readOnly": false
+          },
+          "policyIds": [],
+          "purpose": "connection",
+          "renderHandle": {
+            "renderHandleVersion": "0.1",
+            "kind": "configuration-surface",
+            "id": "config.connection"
+          }
+        },
+        {
+          "key": "readonly-lab:configuration-surfaces/connection",
+          "kind": "configuration-surfaces",
+          "owner": {
+            "ownerKind": "module",
+            "ownerId": "readonly-lab",
+            "packageId": "@maya/readonly-lab-module"
+          },
+          "localId": "connection",
+          "runtime": {
+            "status": "readOnly",
+            "grants": [],
+            "missing": [],
+            "actions": [],
+            "readOnly": true
+          },
+          "policyIds": [],
+          "purpose": "connection",
+          "renderHandle": {
+            "renderHandleVersion": "0.1",
+            "kind": "configuration-surface",
+            "id": "readonly.connection"
+          }
+        }
+      ],
+      "integrationSurfaces": [
+        {
+          "key": "auth-lab:integration-surfaces/summary",
+          "kind": "integration-surfaces",
+          "owner": {
+            "ownerKind": "module",
+            "ownerId": "auth-lab",
+            "packageId": "@maya/auth-lab-module"
+          },
+          "localId": "summary",
+          "runtime": {
+            "status": "unauthorized",
+            "grants": [],
+            "missing": [],
+            "actions": [],
+            "readOnly": false
+          },
+          "policyIds": [],
+          "purpose": "customize-card",
+          "renderHandle": {
+            "renderHandleVersion": "0.1",
+            "kind": "integration-surface",
+            "id": "auth.summary"
+          }
+        },
+        {
+          "key": "config-lab:integration-surfaces/summary",
+          "kind": "integration-surfaces",
+          "owner": {
+            "ownerKind": "module",
+            "ownerId": "config-lab",
+            "packageId": "@maya/config-lab-module"
+          },
+          "localId": "summary",
+          "runtime": {
+            "status": "needsConfiguration",
+            "grants": [],
+            "missing": [],
+            "actions": [],
+            "readOnly": false
+          },
+          "policyIds": [],
+          "purpose": "customize-card",
+          "renderHandle": {
+            "renderHandleVersion": "0.1",
+            "kind": "integration-surface",
+            "id": "config.summary"
+          }
+        },
+        {
+          "key": "error-lab:integration-surfaces/summary",
+          "kind": "integration-surfaces",
+          "owner": {
+            "ownerKind": "module",
+            "ownerId": "error-lab",
+            "packageId": "@maya/error-lab-module"
+          },
+          "localId": "summary",
+          "runtime": {
+            "status": "error",
+            "grants": [],
+            "missing": [
+              "backend.health"
+            ],
+            "actions": [
+              {
+                "id": "retry",
+                "label": "Retry",
+                "kind": "retry"
+              }
+            ],
+            "readOnly": false
+          },
+          "policyIds": [],
+          "purpose": "customize-card",
+          "renderHandle": {
+            "renderHandleVersion": "0.1",
+            "kind": "integration-surface",
+            "id": "error.summary"
+          }
+        },
+        {
+          "key": "readonly-lab:integration-surfaces/summary",
+          "kind": "integration-surfaces",
+          "owner": {
+            "ownerKind": "module",
+            "ownerId": "readonly-lab",
+            "packageId": "@maya/readonly-lab-module"
+          },
+          "localId": "summary",
+          "runtime": {
+            "status": "readOnly",
+            "grants": [],
+            "missing": [],
+            "actions": [],
+            "readOnly": true
+          },
+          "policyIds": [],
+          "purpose": "customize-card",
+          "renderHandle": {
+            "renderHandleVersion": "0.1",
+            "kind": "integration-surface",
+            "id": "readonly.summary"
+          }
+        },
+        {
+          "key": "ready-lab:integration-surfaces/summary",
+          "kind": "integration-surfaces",
+          "owner": {
+            "ownerKind": "module",
+            "ownerId": "ready-lab",
+            "packageId": "@maya/ready-lab-module"
+          },
+          "localId": "summary",
+          "runtime": {
+            "status": "ready",
+            "grants": [],
+            "missing": [],
+            "actions": [],
+            "readOnly": false
+          },
+          "policyIds": [],
+          "purpose": "customize-card",
+          "renderHandle": {
+            "renderHandleVersion": "0.1",
+            "kind": "integration-surface",
+            "id": "ready.summary"
+          }
+        }
+      ],
+      "messageRenderers": [],
+      "messageAppenders": [],
+      "toolRenderers": [],
+      "activityRenderers": [],
+      "fallbackSurfaces": [
+        {
+          "key": "readonly-lab:fallback-surfaces/any",
+          "kind": "fallback-surfaces",
+          "owner": {
+            "ownerKind": "module",
+            "ownerId": "readonly-lab",
+            "packageId": "@maya/readonly-lab-module"
+          },
+          "localId": "any",
+          "runtime": {
+            "status": "readOnly",
+            "grants": [],
+            "missing": [],
+            "actions": [],
+            "readOnly": true
+          },
+          "policyIds": [],
+          "status": "anyNonReady",
+          "matchedStatus": "readOnly",
+          "renderHandle": {
+            "renderHandleVersion": "0.1",
+            "kind": "fallback-surface",
+            "id": "readonly.any"
+          }
+        },
+        {
+          "key": "config-lab:fallback-surfaces/needs-config",
+          "kind": "fallback-surfaces",
+          "owner": {
+            "ownerKind": "module",
+            "ownerId": "config-lab",
+            "packageId": "@maya/config-lab-module"
+          },
+          "localId": "needs-config",
+          "runtime": {
+            "status": "needsConfiguration",
+            "grants": [],
+            "missing": [],
+            "actions": [],
+            "readOnly": false
+          },
+          "policyIds": [],
+          "status": "needsConfiguration",
+          "matchedStatus": "needsConfiguration",
+          "renderHandle": {
+            "renderHandleVersion": "0.1",
+            "kind": "fallback-surface",
+            "id": "config.needs"
+          }
+        },
+        {
+          "key": "config-lab:fallback-surfaces/any",
+          "kind": "fallback-surfaces",
+          "owner": {
+            "ownerKind": "module",
+            "ownerId": "config-lab",
+            "packageId": "@maya/config-lab-module"
+          },
+          "localId": "any",
+          "runtime": {
+            "status": "needsConfiguration",
+            "grants": [],
+            "missing": [],
+            "actions": [],
+            "readOnly": false
+          },
+          "policyIds": [],
+          "status": "anyNonReady",
+          "matchedStatus": "needsConfiguration",
+          "renderHandle": {
+            "renderHandleVersion": "0.1",
+            "kind": "fallback-surface",
+            "id": "config.any"
+          }
+        },
+        {
+          "key": "auth-lab:fallback-surfaces/unauthorized",
+          "kind": "fallback-surfaces",
+          "owner": {
+            "ownerKind": "module",
+            "ownerId": "auth-lab",
+            "packageId": "@maya/auth-lab-module"
+          },
+          "localId": "unauthorized",
+          "runtime": {
+            "status": "unauthorized",
+            "grants": [],
+            "missing": [],
+            "actions": [],
+            "readOnly": false
+          },
+          "policyIds": [],
+          "status": "unauthorized",
+          "matchedStatus": "unauthorized",
+          "renderHandle": {
+            "renderHandleVersion": "0.1",
+            "kind": "fallback-surface",
+            "id": "auth.unauthorized"
+          }
+        },
+        {
+          "key": "auth-lab:fallback-surfaces/any",
+          "kind": "fallback-surfaces",
+          "owner": {
+            "ownerKind": "module",
+            "ownerId": "auth-lab",
+            "packageId": "@maya/auth-lab-module"
+          },
+          "localId": "any",
+          "runtime": {
+            "status": "unauthorized",
+            "grants": [],
+            "missing": [],
+            "actions": [],
+            "readOnly": false
+          },
+          "policyIds": [],
+          "status": "anyNonReady",
+          "matchedStatus": "unauthorized",
+          "renderHandle": {
+            "renderHandleVersion": "0.1",
+            "kind": "fallback-surface",
+            "id": "auth.any"
+          }
+        },
+        {
+          "key": "disabled-lab:fallback-surfaces/disabled",
+          "kind": "fallback-surfaces",
+          "owner": {
+            "ownerKind": "module",
+            "ownerId": "disabled-lab",
+            "packageId": "@maya/disabled-lab-module"
+          },
+          "localId": "disabled",
+          "runtime": {
+            "status": "disabled",
+            "grants": [],
+            "missing": [],
+            "actions": [],
+            "readOnly": false
+          },
+          "policyIds": [],
+          "status": "disabled",
+          "matchedStatus": "disabled",
+          "renderHandle": {
+            "renderHandleVersion": "0.1",
+            "kind": "fallback-surface",
+            "id": "disabled.disabled"
+          }
+        },
+        {
+          "key": "disabled-lab:fallback-surfaces/any",
+          "kind": "fallback-surfaces",
+          "owner": {
+            "ownerKind": "module",
+            "ownerId": "disabled-lab",
+            "packageId": "@maya/disabled-lab-module"
+          },
+          "localId": "any",
+          "runtime": {
+            "status": "disabled",
+            "grants": [],
+            "missing": [],
+            "actions": [],
+            "readOnly": false
+          },
+          "policyIds": [],
+          "status": "anyNonReady",
+          "matchedStatus": "disabled",
+          "renderHandle": {
+            "renderHandleVersion": "0.1",
+            "kind": "fallback-surface",
+            "id": "disabled.any"
+          }
+        },
+        {
+          "key": "error-lab:fallback-surfaces/error",
+          "kind": "fallback-surfaces",
+          "owner": {
+            "ownerKind": "module",
+            "ownerId": "error-lab",
+            "packageId": "@maya/error-lab-module"
+          },
+          "localId": "error",
+          "runtime": {
+            "status": "error",
+            "grants": [],
+            "missing": [
+              "backend.health"
+            ],
+            "actions": [
+              {
+                "id": "retry",
+                "label": "Retry",
+                "kind": "retry"
+              }
+            ],
+            "readOnly": false
+          },
+          "policyIds": [],
+          "status": "error",
+          "matchedStatus": "error",
+          "renderHandle": {
+            "renderHandleVersion": "0.1",
+            "kind": "fallback-surface",
+            "id": "error.error"
+          }
+        },
+        {
+          "key": "error-lab:fallback-surfaces/any",
+          "kind": "fallback-surfaces",
+          "owner": {
+            "ownerKind": "module",
+            "ownerId": "error-lab",
+            "packageId": "@maya/error-lab-module"
+          },
+          "localId": "any",
+          "runtime": {
+            "status": "error",
+            "grants": [],
+            "missing": [
+              "backend.health"
+            ],
+            "actions": [
+              {
+                "id": "retry",
+                "label": "Retry",
+                "kind": "retry"
+              }
+            ],
+            "readOnly": false
+          },
+          "policyIds": [],
+          "status": "anyNonReady",
+          "matchedStatus": "error",
+          "renderHandle": {
+            "renderHandleVersion": "0.1",
+            "kind": "fallback-surface",
+            "id": "error.any"
+          }
+        }
+      ],
+      "rendererClaims": [],
+      "requiredRenderHandles": [
+        {
+          "owner": {
+            "ownerKind": "module",
+            "ownerId": "auth-lab",
+            "packageId": "@maya/auth-lab-module"
+          },
+          "handle": {
+            "renderHandleVersion": "0.1",
+            "kind": "fallback-surface",
+            "id": "auth.any"
+          },
+          "usedBy": [
+            "auth-lab:fallback-surfaces/any"
+          ]
+        },
+        {
+          "owner": {
+            "ownerKind": "module",
+            "ownerId": "auth-lab",
+            "packageId": "@maya/auth-lab-module"
+          },
+          "handle": {
+            "renderHandleVersion": "0.1",
+            "kind": "integration-surface",
+            "id": "auth.summary"
+          },
+          "usedBy": [
+            "auth-lab:integration-surfaces/summary"
+          ]
+        },
+        {
+          "owner": {
+            "ownerKind": "module",
+            "ownerId": "auth-lab",
+            "packageId": "@maya/auth-lab-module"
+          },
+          "handle": {
+            "renderHandleVersion": "0.1",
+            "kind": "fallback-surface",
+            "id": "auth.unauthorized"
+          },
+          "usedBy": [
+            "auth-lab:fallback-surfaces/unauthorized"
+          ]
+        },
+        {
+          "owner": {
+            "ownerKind": "module",
+            "ownerId": "config-lab",
+            "packageId": "@maya/config-lab-module"
+          },
+          "handle": {
+            "renderHandleVersion": "0.1",
+            "kind": "fallback-surface",
+            "id": "config.any"
+          },
+          "usedBy": [
+            "config-lab:fallback-surfaces/any"
+          ]
+        },
+        {
+          "owner": {
+            "ownerKind": "module",
+            "ownerId": "config-lab",
+            "packageId": "@maya/config-lab-module"
+          },
+          "handle": {
+            "renderHandleVersion": "0.1",
+            "kind": "configuration-surface",
+            "id": "config.connection"
+          },
+          "usedBy": [
+            "config-lab:configuration-surfaces/connection"
+          ]
+        },
+        {
+          "owner": {
+            "ownerKind": "module",
+            "ownerId": "config-lab",
+            "packageId": "@maya/config-lab-module"
+          },
+          "handle": {
+            "renderHandleVersion": "0.1",
+            "kind": "fallback-surface",
+            "id": "config.needs"
+          },
+          "usedBy": [
+            "config-lab:fallback-surfaces/needs-config"
+          ]
+        },
+        {
+          "owner": {
+            "ownerKind": "module",
+            "ownerId": "config-lab",
+            "packageId": "@maya/config-lab-module"
+          },
+          "handle": {
+            "renderHandleVersion": "0.1",
+            "kind": "integration-surface",
+            "id": "config.summary"
+          },
+          "usedBy": [
+            "config-lab:integration-surfaces/summary"
+          ]
+        },
+        {
+          "owner": {
+            "ownerKind": "module",
+            "ownerId": "disabled-lab",
+            "packageId": "@maya/disabled-lab-module"
+          },
+          "handle": {
+            "renderHandleVersion": "0.1",
+            "kind": "fallback-surface",
+            "id": "disabled.any"
+          },
+          "usedBy": [
+            "disabled-lab:fallback-surfaces/any"
+          ]
+        },
+        {
+          "owner": {
+            "ownerKind": "module",
+            "ownerId": "disabled-lab",
+            "packageId": "@maya/disabled-lab-module"
+          },
+          "handle": {
+            "renderHandleVersion": "0.1",
+            "kind": "fallback-surface",
+            "id": "disabled.disabled"
+          },
+          "usedBy": [
+            "disabled-lab:fallback-surfaces/disabled"
+          ]
+        },
+        {
+          "owner": {
+            "ownerKind": "module",
+            "ownerId": "error-lab",
+            "packageId": "@maya/error-lab-module"
+          },
+          "handle": {
+            "renderHandleVersion": "0.1",
+            "kind": "fallback-surface",
+            "id": "error.any"
+          },
+          "usedBy": [
+            "error-lab:fallback-surfaces/any"
+          ]
+        },
+        {
+          "owner": {
+            "ownerKind": "module",
+            "ownerId": "error-lab",
+            "packageId": "@maya/error-lab-module"
+          },
+          "handle": {
+            "renderHandleVersion": "0.1",
+            "kind": "fallback-surface",
+            "id": "error.error"
+          },
+          "usedBy": [
+            "error-lab:fallback-surfaces/error"
+          ]
+        },
+        {
+          "owner": {
+            "ownerKind": "module",
+            "ownerId": "error-lab",
+            "packageId": "@maya/error-lab-module"
+          },
+          "handle": {
+            "renderHandleVersion": "0.1",
+            "kind": "integration-surface",
+            "id": "error.summary"
+          },
+          "usedBy": [
+            "error-lab:integration-surfaces/summary"
+          ]
+        },
+        {
+          "owner": {
+            "ownerKind": "module",
+            "ownerId": "readonly-lab",
+            "packageId": "@maya/readonly-lab-module"
+          },
+          "handle": {
+            "renderHandleVersion": "0.1",
+            "kind": "fallback-surface",
+            "id": "readonly.any"
+          },
+          "usedBy": [
+            "readonly-lab:fallback-surfaces/any"
+          ]
+        },
+        {
+          "owner": {
+            "ownerKind": "module",
+            "ownerId": "readonly-lab",
+            "packageId": "@maya/readonly-lab-module"
+          },
+          "handle": {
+            "renderHandleVersion": "0.1",
+            "kind": "configuration-surface",
+            "id": "readonly.connection"
+          },
+          "usedBy": [
+            "readonly-lab:configuration-surfaces/connection"
+          ]
+        },
+        {
+          "owner": {
+            "ownerKind": "module",
+            "ownerId": "readonly-lab",
+            "packageId": "@maya/readonly-lab-module"
+          },
+          "handle": {
+            "renderHandleVersion": "0.1",
+            "kind": "integration-surface",
+            "id": "readonly.summary"
+          },
+          "usedBy": [
+            "readonly-lab:integration-surfaces/summary"
+          ]
+        },
+        {
+          "owner": {
+            "ownerKind": "module",
+            "ownerId": "ready-lab",
+            "packageId": "@maya/ready-lab-module"
+          },
+          "handle": {
+            "renderHandleVersion": "0.1",
+            "kind": "route",
+            "id": "ready.home"
+          },
+          "usedBy": [
+            "ready-lab:routes/home"
+          ]
+        },
+        {
+          "owner": {
+            "ownerKind": "module",
+            "ownerId": "ready-lab",
+            "packageId": "@maya/ready-lab-module"
+          },
+          "handle": {
+            "renderHandleVersion": "0.1",
+            "kind": "integration-surface",
+            "id": "ready.summary"
+          },
+          "usedBy": [
+            "ready-lab:integration-surfaces/summary"
+          ]
+        }
+      ],
+      "appliedPolicy": [],
+      "diagnostics": []
+    },
+    "diagnostics": [],
+    "policyEffects": []
+  }
+}

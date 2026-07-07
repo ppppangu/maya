@@ -1,0 +1,140 @@
+{
+  "id": "fixture-happy-single-module",
+  "input": {
+    "builtins": [],
+    "modules": [
+      {
+        "packageId": "@maya/data-lab-module",
+        "packageVersion": "0.1.0",
+        "moduleApiVersion": "0.1",
+        "instanceId": "data-lab-prod",
+        "runtime": {
+          "instanceId": "data-lab-prod",
+          "status": "ready",
+          "grants": ["dataLab.query"],
+          "missing": [],
+          "actions": []
+        },
+        "contributions": {
+          "routes": [
+            {
+              "id": "home",
+              "path": "/data-lab",
+              "renderHandle": { "renderHandleVersion": "0.1", "kind": "route", "id": "data-lab.home" }
+            }
+          ],
+          "sidebarItems": [
+            { "id": "home", "label": "Data Lab", "routeKey": "data-lab-prod:routes/home" }
+          ]
+        }
+      }
+    ]
+  },
+  "expect": {
+    "ok": true,
+    "composition": {
+      "compositionSchemaVersion": "0.1",
+      "policySchemaVersion": "0.1",
+      "owners": [
+        {
+          "ownerKind": "module",
+          "ownerId": "data-lab-prod",
+          "packageId": "@maya/data-lab-module",
+          "packageVersion": "0.1.0"
+        }
+      ],
+      "modules": [
+        {
+          "owner": {
+            "ownerKind": "module",
+            "ownerId": "data-lab-prod",
+            "packageId": "@maya/data-lab-module",
+            "packageVersion": "0.1.0"
+          },
+          "instanceId": "data-lab-prod",
+          "packageId": "@maya/data-lab-module",
+          "packageVersion": "0.1.0",
+          "moduleApiVersion": "0.1",
+          "runtime": {
+            "status": "ready",
+            "grants": ["dataLab.query"],
+            "missing": [],
+            "actions": [],
+            "readOnly": false
+          }
+        }
+      ],
+      "routes": [
+        {
+          "key": "data-lab-prod:routes/home",
+          "kind": "routes",
+          "owner": {
+            "ownerKind": "module",
+            "ownerId": "data-lab-prod",
+            "packageId": "@maya/data-lab-module",
+            "packageVersion": "0.1.0"
+          },
+          "localId": "home",
+          "runtime": {
+            "status": "ready",
+            "grants": ["dataLab.query"],
+            "missing": [],
+            "actions": [],
+            "readOnly": false
+          },
+          "policyIds": [],
+          "declaredPath": "/data-lab",
+          "effectivePath": "/data-lab",
+          "renderHandle": { "renderHandleVersion": "0.1", "kind": "route", "id": "data-lab.home" }
+        }
+      ],
+      "sidebarItems": [
+        {
+          "key": "data-lab-prod:sidebar-items/home",
+          "kind": "sidebar-items",
+          "owner": {
+            "ownerKind": "module",
+            "ownerId": "data-lab-prod",
+            "packageId": "@maya/data-lab-module",
+            "packageVersion": "0.1.0"
+          },
+          "localId": "home",
+          "label": "Data Lab",
+          "runtime": {
+            "status": "ready",
+            "grants": ["dataLab.query"],
+            "missing": [],
+            "actions": [],
+            "readOnly": false
+          },
+          "policyIds": [],
+          "routeKey": "data-lab-prod:routes/home"
+        }
+      ],
+      "configurationSurfaces": [],
+      "integrationSurfaces": [],
+      "messageRenderers": [],
+      "messageAppenders": [],
+      "toolRenderers": [],
+      "activityRenderers": [],
+      "fallbackSurfaces": [],
+      "rendererClaims": [],
+      "requiredRenderHandles": [
+        {
+          "owner": {
+            "ownerKind": "module",
+            "ownerId": "data-lab-prod",
+            "packageId": "@maya/data-lab-module",
+            "packageVersion": "0.1.0"
+          },
+          "handle": { "renderHandleVersion": "0.1", "kind": "route", "id": "data-lab.home" },
+          "usedBy": ["data-lab-prod:routes/home"]
+        }
+      ],
+      "appliedPolicy": [],
+      "diagnostics": []
+    },
+    "diagnostics": [],
+    "policyEffects": []
+  }
+}

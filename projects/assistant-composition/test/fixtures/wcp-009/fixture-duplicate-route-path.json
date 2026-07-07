@@ -1,0 +1,105 @@
+{
+  "id": "fixture-duplicate-route-path",
+  "input": {
+    "builtins": [
+      {
+        "owner": {
+          "ownerKind": "builtin",
+          "ownerId": "builtin-claude-chat",
+          "packageId": "@maya/claude-workspace"
+        },
+        "contributions": {
+          "routes": [
+            {
+              "id": "data-lab",
+              "path": "/data-lab",
+              "renderHandle": {
+                "renderHandleVersion": "0.1",
+                "kind": "route",
+                "id": "builtin.data-lab"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "modules": [
+      {
+        "packageId": "@maya/data-lab-module",
+        "moduleApiVersion": "0.1",
+        "instanceId": "data-lab-prod",
+        "runtime": {
+          "instanceId": "data-lab-prod",
+          "status": "ready",
+          "grants": [],
+          "missing": [],
+          "actions": []
+        },
+        "contributions": {
+          "routes": [
+            {
+              "id": "home",
+              "path": "/data-lab",
+              "renderHandle": {
+                "renderHandleVersion": "0.1",
+                "kind": "route",
+                "id": "data-lab.home"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "expect": {
+    "ok": false,
+    "diagnostics": [
+      {
+        "diagnosticSchemaVersion": "0.1",
+        "code": "WCP-ROUTE-001",
+        "severity": "error",
+        "origin": "composer",
+        "category": "route",
+        "subjects": [
+          {
+            "ownerKind": "builtin",
+            "ownerId": "builtin-claude-chat",
+            "packageId": "@maya/claude-workspace",
+            "contributionKind": "routes",
+            "localId": "data-lab",
+            "canonicalKey": "builtin-claude-chat:routes/data-lab",
+            "routePath": "/data-lab"
+          },
+          {
+            "ownerKind": "module",
+            "ownerId": "data-lab-prod",
+            "packageId": "@maya/data-lab-module",
+            "contributionKind": "routes",
+            "localId": "home",
+            "canonicalKey": "data-lab-prod:routes/home",
+            "routePath": "/data-lab"
+          }
+        ],
+        "details": {
+          "effectivePath": "/data-lab",
+          "owners": [
+            {
+              "canonicalKey": "builtin-claude-chat:routes/data-lab",
+              "ownerId": "builtin-claude-chat",
+              "ownerKind": "builtin",
+              "packageId": "@maya/claude-workspace"
+            },
+            {
+              "canonicalKey": "data-lab-prod:routes/home",
+              "ownerId": "data-lab-prod",
+              "ownerKind": "module",
+              "packageId": "@maya/data-lab-module"
+            }
+          ]
+        },
+        "decisionIds": ["WCP-ADR-006", "WCP-ADR-015"],
+        "docsAnchor": "diagnostic-code-registry"
+      }
+    ]
+  }
+}

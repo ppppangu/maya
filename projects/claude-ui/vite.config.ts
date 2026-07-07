@@ -19,6 +19,7 @@ export default defineConfig({
         index: resolve(packageRoot, 'src/index.ts'),
         menu: resolve(packageRoot, 'src/menu.ts'),
         'route-list': resolve(packageRoot, 'src/route-list.ts'),
+        'render-runtime': resolve(packageRoot, 'src/render-runtime.ts'),
         routes: resolve(packageRoot, 'src/routes.ts'),
         share: resolve(packageRoot, 'src/share.ts'),
         'settings-dialog': resolve(packageRoot, 'src/settings-dialog.ts'),

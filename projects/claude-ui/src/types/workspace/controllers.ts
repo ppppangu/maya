@@ -1,6 +1,8 @@
 import type { WorkspaceCustomizeView, WorkspaceRoute } from '../routes';
 import type { MaybePromise, Nullable } from '../shared';
 import type { AssistantUiLocalization } from '../localization';
+import type { CanonicalContributionKey, RoutePath, WorkspaceComposition } from '@maya/assistant-composition';
+import type { ReactRenderRuntime } from '../../renderRuntime/types';
 import type {
   WorkspaceAccountSession,
   WorkspaceActivity,
@@ -192,3 +194,19 @@ export interface AssistantWorkspaceGroupedProps {
   artifacts: AssistantWorkspaceArtifactsController;
   directory: AssistantWorkspaceDirectoryController;
 }
+
+export interface AssistantWorkspaceCompositionInput extends AssistantWorkspaceGroupedProps {
+  readonly composition: WorkspaceComposition;
+  readonly renderRuntime: ReactRenderRuntime;
+  readonly activeRouteKey?: CanonicalContributionKey;
+  readonly activeRoutePath?: RoutePath;
+}
+
+export type AssistantWorkspaceGroupedInput = AssistantWorkspaceGroupedProps & {
+  readonly composition?: never;
+  readonly renderRuntime?: never;
+  readonly activeRouteKey?: never;
+  readonly activeRoutePath?: never;
+};
+
+export type AssistantWorkspaceInput = AssistantWorkspaceGroupedInput | AssistantWorkspaceCompositionInput;

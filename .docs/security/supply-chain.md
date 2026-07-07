@@ -4,7 +4,7 @@ The Maya workspace keeps supply-chain checks static and offline. The verifier in
 
 ## Package Metadata
 
-Every `projects/*/package.json` package must declare:
+Every `apps/*/package.json` and `projects/*/package.json` package must declare:
 
 - `description`;
 - `license`;
@@ -14,13 +14,15 @@ Every `projects/*/package.json` package must declare:
 - `repository.directory`;
 - `keywords`.
 
-Publishable public packages must use a valid SPDX license and must not combine `publishConfig.access: "public"` with `UNLICENSED`. The current public component-library remediation uses MIT, backed by the root `LICENSE` file. Private workspace-only packages may remain `UNLICENSED`.
+Publishable public packages must use a valid SPDX license and must not combine `publishConfig.access: "public"` with `UNLICENSED`. The current public package set is `@maya/assistant-composition`, `@maya/assistant-protocol`, and `@maya/assistant-ui`; all use MIT, backed by the root `LICENSE` file. Private workspace-only packages may remain `UNLICENSED`.
+
+Package classification is machine-readable in `tools/workspace-package-registry.mjs`. `npmPublishable` controls npm release workflow participation. `publicAbiSnapshot` controls public declaration contract snapshots. These are separate axes: `@maya/claude-workspace` and `@maya/data-lab-module` have ABI snapshots for workspace-private validation, but they are not npm publishable in v0 and do not imply a plugin marketplace.
 
 Publishable package `homepage` values point to the canonical `.docs/packages/*` consumption guide for that package. Package-root README files are still disallowed so there is no duplicate truth.
 
 ## Workspace Configuration
 
-`pnpm-workspace.yaml` is part of the supply-chain allowlist. The `packages` list must stay approved as `["projects/*"]`, and `allowBuilds` must stay limited to reviewed native build packages. The current approved build allowlist is `esbuild: true`.
+`pnpm-workspace.yaml` is part of the supply-chain allowlist. The `packages` list must stay approved as `["apps/*", "projects/*"]`, and `allowBuilds` must stay limited to reviewed native build packages. The current approved build allowlist is `esbuild: true` and `core-js: true`.
 
 ## Dependency Specs
 
@@ -51,4 +53,4 @@ Root release, security, changelog, and ownership governance lives in `.docs/rele
 
 GitHub Actions must be pinned to commit SHAs in `.github/workflows/*.yml` and `.github/workflows/*.yaml`. Keep a short comment with the human version tag as the previous non-empty comment above each pinned external action so upgrades are reviewable without reintroducing tag drift.
 
-CI reads the Node runtime from `.node-version`. npm publish is manual, protected by the `npm-publish` environment, and guarded to `main` or semver `v*` tags. A semver tag must match both publishable package versions before the workflow can publish. The publish workflow must run `pnpm release:gate` for the exact commit before any dry-run or real publish step. It grants `id-token: write` for npm provenance, defaults to `npm publish --provenance --dry-run`, and only runs real `npm publish --provenance` steps when the manual `dry_run` input is disabled.
+CI reads the Node runtime from `.node-version`. npm publish is manual, protected by the `npm-publish` environment, and guarded to `main` or semver `v*` tags. A semver tag must match every package with `npmPublishable: true` in `tools/workspace-package-registry.mjs` before the workflow can publish. The publish workflow must run `pnpm release:gate` for the exact commit before any dry-run or real publish step. It grants `id-token: write` for npm provenance and publishes pnpm-packed tarballs so the release path matches `pnpm pack:dry-run` and `pnpm smoke:consumer`. Dry-run steps use `npm publish "$tarball" --access public --provenance --dry-run`; real publish steps use `npm publish "$tarball" --access public --provenance` only when the manual `dry_run` input is disabled.

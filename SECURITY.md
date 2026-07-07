@@ -4,7 +4,7 @@ Maya treats security issues as repository-level work, even when the affected cod
 
 ## Supported Scope
 
-Security review covers the current mainline workspace and the publishable `@maya/assistant-ui` and `@maya/assistant-protocol` packages. It also covers release automation, package metadata, evidence safety, credential handling, and supply-chain policy documented under `.docs/security/supply-chain.md`.
+Security review covers the current mainline workspace, the public `@maya/assistant-composition` headless contract package, the private `@maya/claude-workspace` product-kit package, the private `@maya/data-lab-module` trusted sample module and conformance canary, and the publishable `@maya/assistant-ui` and `@maya/assistant-protocol` packages. It also covers release automation, package metadata, evidence safety, credential handling, and supply-chain policy documented under `.docs/security/supply-chain.md`.
 
 Historical branches, local experiments, generated build output, ignored `.tmp` reports, and uncommitted evidence are not supported security surfaces unless maintainers explicitly promote them into release artifacts.
 

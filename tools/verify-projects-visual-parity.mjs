@@ -5562,7 +5562,7 @@ function checkSharedComposerSource() {
   compareString('projects.source.sharedComposerComponent', true, sharedComposerSource.includes('function SharedClaudeComposer'));
   compareString('projects.source.sharedComposerChatVariant', true, newChatSurfaceSource.includes('variant="chat"'));
   compareString('projects.source.sharedComposerProjectVariant', true, projectSurfacesSource.includes('variant="project"'));
-  compareString('projects.source.sharedComposerProjectPromptLabel', true, projectSurfacesSource.includes('ariaLabel="Project prompt"'));
+  compareString('projects.source.sharedComposerProjectPromptLabel', true, projectSurfacesSource.includes('ariaLabel={text.workspace.projectPromptLabel}'));
   compareString(
     'projects.source.sharedComposerSingleTextareaShortcut',
     1,
@@ -5595,7 +5595,7 @@ function checkSharedComposerSource() {
     'projects.source.modelMenu.morePanelNamed',
     true,
     modelMenuSource.includes('<KeyboardMenu className="aui-model-more-panel"') &&
-      modelMenuSource.includes('aria-label="More models"') &&
+      modelMenuSource.includes('aria-label={text.workspace.moreModels}') &&
       modelMenuSource.includes('onEscape={() => setMoreModelsOpen(false)}'),
   );
   compareJson(

@@ -1,6 +1,6 @@
 import { Suspense, useState } from 'react';
 import { workspaceHrefForCustomizeView } from '../workspaceRoutes';
-import type { AssistantWorkspaceGroupedProps } from '../types/workspace/controllers';
+import type { AssistantWorkspaceCompositionInput, AssistantWorkspaceInput } from '../types/workspace/controllers';
 import { AssistantUiTextProvider, useResolvedAssistantUiText } from './localizationContext';
 import {
   IncognitoGlyph,
@@ -12,13 +12,13 @@ import {
   useResolvedTheme,
 } from './workspace/WorkspaceSidebar';
 import { WorkspaceStatus } from './workspace/WorkspaceStatus';
-import {
-  useWorkspaceKeyboardShortcuts,
-  useWorkspaceMobileSidebarFocus,
-  useWorkspaceShareDialog,
-} from './workspace/workspaceShellState';
+import { useWorkspaceKeyboardShortcuts, useWorkspaceMobileSidebarFocus, useWorkspaceShareDialog } from './workspace/workspaceShellState';
 import { normalizeWorkspaceShellStatus } from './workspace/workspaceShellStatus';
 import { workspaceViewModelFromGroupedProps } from './workspace/workspaceViewModel';
+import {
+  isNewChatChromeCompositionRoute,
+  selectWorkspaceCompositionRouteForInput,
+} from '../workspaceCompositionRouting';
 import { WorkspaceMainSurface } from './workspace/WorkspaceMainSurface';
 import {
   emptyProjectDirectoryCardsBySection,
@@ -27,8 +27,11 @@ import {
   WorkspaceSurfaceFallback,
 } from './workspace/workspaceLazySurfaces';
 
-export function AssistantWorkspace(props: AssistantWorkspaceGroupedProps) {
+export function AssistantWorkspace(props: AssistantWorkspaceInput) {
   const viewModel = workspaceViewModelFromGroupedProps(props);
+  const compositionState = assistantWorkspaceCompositionState(props);
+  const compositionInput = compositionState.kind === 'ready' ? compositionState.input : undefined;
+  const selectedCompositionRoute = compositionInput ? selectWorkspaceCompositionRouteForInput(compositionInput, viewModel) : undefined;
   const {
   route,
   sidebarOpen,
@@ -175,6 +178,7 @@ export function AssistantWorkspace(props: AssistantWorkspaceGroupedProps) {
     isIncognito,
     isMobileSidebarMode,
   });
+  const shouldShowIncognitoButton = route === 'new' && (!compositionInput ? true : isNewChatChromeCompositionRoute(selectedCompositionRoute));
 
   return (
     <AssistantUiTextProvider text={text}>
@@ -229,7 +233,7 @@ export function AssistantWorkspace(props: AssistantWorkspaceGroupedProps) {
         data-mobile-drawer-covered={mobileDrawerCoveringMain ? 'true' : undefined}
         inert={mobileDrawerCoveringMain}
       >
-        {route === 'new' ? (
+        {shouldShowIncognitoButton ? (
           <button
             className="aui-incognito"
             type="button"
@@ -242,6 +246,9 @@ export function AssistantWorkspace(props: AssistantWorkspaceGroupedProps) {
         ) : null}
         <WorkspaceStatus status={normalizedWorkspaceStatus} onRetry={onWorkspaceRetry} />
         <WorkspaceMainSurface
+          compositionUnavailable={compositionState.kind === 'invalid'}
+          compositionInput={compositionInput}
+          compositionRoute={selectedCompositionRoute}
           resolvedProjectDirectoryCardsBySection={resolvedProjectDirectoryCardsBySection}
           shareConversation={shareConversation}
           viewModel={viewModel}
@@ -282,4 +289,27 @@ export function AssistantWorkspace(props: AssistantWorkspaceGroupedProps) {
     </div>
     </AssistantUiTextProvider>
   );
+}
+
+type AssistantWorkspaceCompositionState =
+  | { readonly kind: 'legacy' }
+  | { readonly kind: 'ready'; readonly input: AssistantWorkspaceCompositionInput }
+  | { readonly kind: 'invalid' };
+
+function assistantWorkspaceCompositionState(props: AssistantWorkspaceInput): AssistantWorkspaceCompositionState {
+  const hasComposition = 'composition' in props && Boolean(props.composition);
+  const hasRenderRuntime = 'renderRuntime' in props && Boolean(props.renderRuntime);
+  const hasCompositionRouteHint =
+    ('activeRouteKey' in props && Boolean(props.activeRouteKey)) ||
+    ('activeRoutePath' in props && Boolean(props.activeRoutePath));
+
+  if (hasComposition && hasRenderRuntime) {
+    return { kind: 'ready', input: props as AssistantWorkspaceCompositionInput };
+  }
+
+  if (hasComposition || hasRenderRuntime || hasCompositionRouteHint) {
+    return { kind: 'invalid' };
+  }
+
+  return { kind: 'legacy' };
 }

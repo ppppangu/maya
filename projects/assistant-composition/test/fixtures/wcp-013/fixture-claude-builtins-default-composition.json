@@ -1,0 +1,248 @@
+{
+  "id": "fixture-claude-builtins-default-composition",
+  "input": {
+    "builtins": [
+      {
+        "owner": {
+          "ownerKind": "builtin",
+          "ownerId": "builtin-claude-workspace",
+          "packageId": "@maya/claude-workspace"
+        },
+        "contributions": {
+          "routes": [
+            {
+              "id": "new",
+              "path": "/new",
+              "label": "New chat",
+              "metadata": { "sidebarSection": "primary", "iconGlyph": "E001", "pathMatchers": ["/new", "/settings"], "workspaceChromeRole": "new-chat" },
+              "renderHandle": { "renderHandleVersion": "0.1", "kind": "route", "id": "claude.route.new-chat" }
+            },
+            {
+              "id": "chats",
+              "path": "/recents",
+              "label": "Chats",
+              "metadata": { "sidebarSection": "primary", "iconGlyph": "E039", "pathMatchers": ["/recents", "/chats", "/chat/"] },
+              "renderHandle": { "renderHandleVersion": "0.1", "kind": "route", "id": "claude.route.chats" }
+            },
+            {
+              "id": "projects",
+              "path": "/projects",
+              "label": "Projects",
+              "metadata": { "sidebarSection": "primary", "iconGlyph": "E0C9", "pathMatchers": ["/projects", "/project/"] },
+              "renderHandle": { "renderHandleVersion": "0.1", "kind": "route", "id": "claude.route.projects" }
+            },
+            {
+              "id": "artifacts",
+              "path": "/artifacts",
+              "label": "Artifacts",
+              "metadata": { "requiredCapability": "artifacts", "sidebarSection": "primary", "iconGlyph": "E017", "pathMatchers": ["/artifacts"] },
+              "renderHandle": { "renderHandleVersion": "0.1", "kind": "route", "id": "claude.route.artifacts" }
+            },
+            {
+              "id": "customize",
+              "path": "/customize",
+              "label": "Customize",
+              "metadata": { "sidebarSection": "primary", "iconGlyph": "E100", "pathMatchers": ["/customize"] },
+              "renderHandle": { "renderHandleVersion": "0.1", "kind": "route", "id": "claude.route.customize" }
+            },
+            {
+              "id": "code",
+              "path": "/code",
+              "label": "Code",
+              "metadata": { "requiredCapability": "code", "sidebarSection": "product", "iconGlyph": "E048", "pathMatchers": ["/code"] },
+              "renderHandle": { "renderHandleVersion": "0.1", "kind": "route", "id": "claude.route.code" }
+            },
+            {
+              "id": "design",
+              "path": "/design",
+              "label": "Design",
+              "metadata": { "requiredCapability": "design", "sidebarSection": "product", "iconGlyph": "E0B8", "pathMatchers": ["/design"] },
+              "renderHandle": { "renderHandleVersion": "0.1", "kind": "route", "id": "claude.route.design" }
+            }
+          ],
+          "sidebarItems": [
+            { "id": "new", "label": "New chat", "section": "primary", "routeKey": "builtin-claude-workspace:routes/new" },
+            { "id": "chats", "label": "Chats", "section": "primary", "routeKey": "builtin-claude-workspace:routes/chats" },
+            { "id": "projects", "label": "Projects", "section": "primary", "routeKey": "builtin-claude-workspace:routes/projects" },
+            { "id": "artifacts", "label": "Artifacts", "section": "primary", "routeKey": "builtin-claude-workspace:routes/artifacts", "metadata": { "requiredCapability": "artifacts" } },
+            { "id": "customize", "label": "Customize", "section": "primary", "routeKey": "builtin-claude-workspace:routes/customize" },
+            { "id": "code", "label": "Code", "section": "product", "routeKey": "builtin-claude-workspace:routes/code", "metadata": { "requiredCapability": "code" } },
+            { "id": "design", "label": "Design", "section": "product", "routeKey": "builtin-claude-workspace:routes/design", "metadata": { "requiredCapability": "design" } }
+          ],
+          "configurationSurfaces": [
+            { "id": "settings.general", "label": "General", "purpose": "settings.general", "metadata": { "settingsHash": "general" }, "renderHandle": { "renderHandleVersion": "0.1", "kind": "configuration-surface", "id": "claude.settings.general" } },
+            { "id": "settings.account", "label": "Account", "purpose": "settings.account", "metadata": { "settingsHash": "account" }, "renderHandle": { "renderHandleVersion": "0.1", "kind": "configuration-surface", "id": "claude.settings.account" } },
+            { "id": "settings.privacy", "label": "Privacy", "purpose": "settings.privacy", "metadata": { "settingsHash": "data-privacy-controls" }, "renderHandle": { "renderHandleVersion": "0.1", "kind": "configuration-surface", "id": "claude.settings.privacy" } },
+            { "id": "settings.billing", "label": "Billing", "purpose": "settings.billing", "metadata": { "settingsHash": "billing" }, "renderHandle": { "renderHandleVersion": "0.1", "kind": "configuration-surface", "id": "claude.settings.billing" } },
+            { "id": "settings.usage", "label": "Usage", "purpose": "settings.usage", "metadata": { "settingsHash": "usage" }, "renderHandle": { "renderHandleVersion": "0.1", "kind": "configuration-surface", "id": "claude.settings.usage" } },
+            { "id": "settings.capabilities", "label": "Capabilities", "purpose": "settings.capabilities", "metadata": { "settingsHash": "capabilities" }, "renderHandle": { "renderHandleVersion": "0.1", "kind": "configuration-surface", "id": "claude.settings.capabilities" } },
+            { "id": "settings.skills", "label": "Skills", "purpose": "settings.skills", "metadata": { "settingsHash": "customize-skills" }, "renderHandle": { "renderHandleVersion": "0.1", "kind": "configuration-surface", "id": "claude.settings.skills" } },
+            { "id": "settings.connectors", "label": "Connectors", "purpose": "settings.connectors", "metadata": { "settingsHash": "customize-connectors" }, "renderHandle": { "renderHandleVersion": "0.1", "kind": "configuration-surface", "id": "claude.settings.connectors" } },
+            { "id": "settings.plugins", "label": "Plugins", "purpose": "settings.plugins", "metadata": { "settingsHash": "customize-plugins" }, "renderHandle": { "renderHandleVersion": "0.1", "kind": "configuration-surface", "id": "claude.settings.plugins" } },
+            { "id": "settings.developer", "label": "Developer", "purpose": "settings.developer", "metadata": { "settingsHash": "claude-code" }, "renderHandle": { "renderHandleVersion": "0.1", "kind": "configuration-surface", "id": "claude.settings.developer" } },
+            { "id": "settings.experience", "label": "Experience", "purpose": "settings.experience", "metadata": { "settingsHash": "browser-extension" }, "renderHandle": { "renderHandleVersion": "0.1", "kind": "configuration-surface", "id": "claude.settings.experience" } }
+          ],
+          "integrationSurfaces": [
+            { "id": "customize.overview", "label": "Plugins", "purpose": "customize.overview", "metadata": { "href": "/customize" }, "renderHandle": { "renderHandleVersion": "0.1", "kind": "integration-surface", "id": "claude.customize.overview" } },
+            { "id": "customize.skills", "label": "Skills", "purpose": "customize.skills", "metadata": { "href": "/customize/skills" }, "renderHandle": { "renderHandleVersion": "0.1", "kind": "integration-surface", "id": "claude.customize.skills" } },
+            { "id": "customize.connectors", "label": "Connectors", "purpose": "customize.connectors", "metadata": { "href": "/customize/connectors" }, "renderHandle": { "renderHandleVersion": "0.1", "kind": "integration-surface", "id": "claude.customize.connectors" } },
+            { "id": "customize.connect-apps-card", "label": "Connect apps", "purpose": "customize.card.connect-apps", "renderHandle": { "renderHandleVersion": "0.1", "kind": "integration-surface", "id": "claude.customize.connect-apps-card" } },
+            { "id": "customize.create-skills-card", "label": "Create skills", "purpose": "customize.card.create-skills", "renderHandle": { "renderHandleVersion": "0.1", "kind": "integration-surface", "id": "claude.customize.create-skills-card" } },
+            { "id": "customize.browse-plugins-card", "label": "Browse plugins", "purpose": "customize.card.browse-plugins", "renderHandle": { "renderHandleVersion": "0.1", "kind": "integration-surface", "id": "claude.customize.browse-plugins-card" } },
+            { "id": "customize.personal-plugins", "label": "Personal plugins", "purpose": "customize.personal-plugins", "renderHandle": { "renderHandleVersion": "0.1", "kind": "integration-surface", "id": "claude.customize.personal-plugins" } },
+            { "id": "directory.catalog", "label": "Directory catalog", "purpose": "directory.catalog", "renderHandle": { "renderHandleVersion": "0.1", "kind": "integration-surface", "id": "claude.directory.catalog" } },
+            { "id": "directory.custom-connector", "label": "Custom connector", "purpose": "directory.custom-connector", "renderHandle": { "renderHandleVersion": "0.1", "kind": "integration-surface", "id": "claude.directory.custom-connector" } }
+          ],
+          "messageRenderers": [
+            { "id": "assistant-error", "label": "Assistant error", "claim": "message:assistant-error", "renderHandle": { "renderHandleVersion": "0.1", "kind": "message-renderer", "id": "claude.message.assistant-error" } }
+          ],
+          "messageAppenders": [
+            { "id": "user-attachments", "targetMessageType": "user", "position": "after", "renderHandle": { "renderHandleVersion": "0.1", "kind": "message-appender", "id": "claude.message.user-attachments" } },
+            { "id": "user-actions", "targetMessageType": "user", "position": "after", "renderHandle": { "renderHandleVersion": "0.1", "kind": "message-appender", "id": "claude.message.user-actions" } },
+            { "id": "assistant-protocol-stack", "targetMessageType": "assistant", "position": "after", "renderHandle": { "renderHandleVersion": "0.1", "kind": "message-appender", "id": "claude.message.protocol-stack" } },
+            { "id": "assistant-artifacts", "targetMessageType": "assistant", "position": "after", "renderHandle": { "renderHandleVersion": "0.1", "kind": "message-appender", "id": "claude.message.artifacts" } },
+            { "id": "assistant-version-controls", "targetMessageType": "assistant", "position": "after", "renderHandle": { "renderHandleVersion": "0.1", "kind": "message-appender", "id": "claude.message.version-controls" } },
+            { "id": "assistant-actions", "targetMessageType": "assistant", "position": "after", "renderHandle": { "renderHandleVersion": "0.1", "kind": "message-appender", "id": "claude.message.actions" } }
+          ],
+          "toolRenderers": [
+            { "id": "web-search", "label": "Web search", "claim": "tool:web_search", "renderHandle": { "renderHandleVersion": "0.1", "kind": "tool-renderer", "id": "claude.tool.web-search" } },
+            { "id": "project-knowledge-search", "label": "Project knowledge search", "claim": "tool:project_knowledge_search", "renderHandle": { "renderHandleVersion": "0.1", "kind": "tool-renderer", "id": "claude.tool.project-knowledge-search" } }
+          ],
+          "activityRenderers": [
+            { "id": "tool", "label": "Tool activity", "claim": "activity:tool", "renderHandle": { "renderHandleVersion": "0.1", "kind": "activity-renderer", "id": "claude.activity.tool-card" } },
+            { "id": "agent", "label": "Agent activity", "claim": "activity:agent", "renderHandle": { "renderHandleVersion": "0.1", "kind": "activity-renderer", "id": "claude.activity.agent-card" } },
+            { "id": "workspace-status", "label": "Workspace status", "claim": "activity:workspace.status", "renderHandle": { "renderHandleVersion": "0.1", "kind": "activity-renderer", "id": "claude.activity.workspace-status" } }
+          ],
+          "fallbackSurfaces": [
+            { "id": "read-only", "label": "Read-only", "status": "readOnly", "renderHandle": { "renderHandleVersion": "0.1", "kind": "fallback-surface", "id": "claude.fallback.read-only" } },
+            { "id": "needs-configuration", "label": "Needs configuration", "status": "needsConfiguration", "renderHandle": { "renderHandleVersion": "0.1", "kind": "fallback-surface", "id": "claude.fallback.needs-configuration" } },
+            { "id": "unauthorized", "label": "Unauthorized", "status": "unauthorized", "renderHandle": { "renderHandleVersion": "0.1", "kind": "fallback-surface", "id": "claude.fallback.unauthorized" } },
+            { "id": "disabled", "label": "Disabled", "status": "disabled", "renderHandle": { "renderHandleVersion": "0.1", "kind": "fallback-surface", "id": "claude.fallback.disabled" } },
+            { "id": "error", "label": "Error", "status": "error", "renderHandle": { "renderHandleVersion": "0.1", "kind": "fallback-surface", "id": "claude.fallback.error" } }
+          ]
+        }
+      }
+    ],
+    "modules": []
+  },
+  "expect": {
+    "ok": true,
+    "snapshot": {
+      "ownerIds": ["builtin:builtin-claude-workspace:@maya/claude-workspace"],
+      "moduleIds": [],
+      "routePaths": [
+        "builtin-claude-workspace:routes/artifacts=/artifacts",
+        "builtin-claude-workspace:routes/code=/code",
+        "builtin-claude-workspace:routes/customize=/customize",
+        "builtin-claude-workspace:routes/design=/design",
+        "builtin-claude-workspace:routes/new=/new",
+        "builtin-claude-workspace:routes/projects=/projects",
+        "builtin-claude-workspace:routes/chats=/recents"
+      ],
+      "sidebarItems": [
+        "builtin-claude-workspace:sidebar-items/artifacts|primary|builtin-claude-workspace:routes/artifacts",
+        "builtin-claude-workspace:sidebar-items/chats|primary|builtin-claude-workspace:routes/chats",
+        "builtin-claude-workspace:sidebar-items/code|product|builtin-claude-workspace:routes/code",
+        "builtin-claude-workspace:sidebar-items/customize|primary|builtin-claude-workspace:routes/customize",
+        "builtin-claude-workspace:sidebar-items/design|product|builtin-claude-workspace:routes/design",
+        "builtin-claude-workspace:sidebar-items/new|primary|builtin-claude-workspace:routes/new",
+        "builtin-claude-workspace:sidebar-items/projects|primary|builtin-claude-workspace:routes/projects"
+      ],
+      "configurationSurfaceKeys": [
+        "builtin-claude-workspace:configuration-surfaces/settings.account",
+        "builtin-claude-workspace:configuration-surfaces/settings.billing",
+        "builtin-claude-workspace:configuration-surfaces/settings.capabilities",
+        "builtin-claude-workspace:configuration-surfaces/settings.connectors",
+        "builtin-claude-workspace:configuration-surfaces/settings.developer",
+        "builtin-claude-workspace:configuration-surfaces/settings.experience",
+        "builtin-claude-workspace:configuration-surfaces/settings.general",
+        "builtin-claude-workspace:configuration-surfaces/settings.plugins",
+        "builtin-claude-workspace:configuration-surfaces/settings.privacy",
+        "builtin-claude-workspace:configuration-surfaces/settings.skills",
+        "builtin-claude-workspace:configuration-surfaces/settings.usage"
+      ],
+      "integrationSurfaceKeys": [
+        "builtin-claude-workspace:integration-surfaces/customize.browse-plugins-card",
+        "builtin-claude-workspace:integration-surfaces/customize.connect-apps-card",
+        "builtin-claude-workspace:integration-surfaces/customize.connectors",
+        "builtin-claude-workspace:integration-surfaces/customize.create-skills-card",
+        "builtin-claude-workspace:integration-surfaces/customize.overview",
+        "builtin-claude-workspace:integration-surfaces/customize.personal-plugins",
+        "builtin-claude-workspace:integration-surfaces/customize.skills",
+        "builtin-claude-workspace:integration-surfaces/directory.catalog",
+        "builtin-claude-workspace:integration-surfaces/directory.custom-connector"
+      ],
+      "rendererClaims": [
+        "activity:agent->builtin-claude-workspace:activity-renderers/agent",
+        "activity:tool->builtin-claude-workspace:activity-renderers/tool",
+        "activity:workspace.status->builtin-claude-workspace:activity-renderers/workspace-status",
+        "message:assistant-error->builtin-claude-workspace:message-renderers/assistant-error",
+        "tool:project_knowledge_search->builtin-claude-workspace:tool-renderers/project-knowledge-search",
+        "tool:web_search->builtin-claude-workspace:tool-renderers/web-search"
+      ],
+      "messageAppenderKeys": [
+        "builtin-claude-workspace:message-appenders/assistant-actions|assistant|after",
+        "builtin-claude-workspace:message-appenders/assistant-artifacts|assistant|after",
+        "builtin-claude-workspace:message-appenders/assistant-protocol-stack|assistant|after",
+        "builtin-claude-workspace:message-appenders/assistant-version-controls|assistant|after",
+        "builtin-claude-workspace:message-appenders/user-actions|user|after",
+        "builtin-claude-workspace:message-appenders/user-attachments|user|after"
+      ],
+      "fallbackSurfaces": [
+        "builtin-claude-workspace:fallback-surfaces/read-only|readOnly|readOnly",
+        "builtin-claude-workspace:fallback-surfaces/needs-configuration|needsConfiguration|needsConfiguration",
+        "builtin-claude-workspace:fallback-surfaces/unauthorized|unauthorized|unauthorized",
+        "builtin-claude-workspace:fallback-surfaces/disabled|disabled|disabled",
+        "builtin-claude-workspace:fallback-surfaces/error|error|error"
+      ],
+      "requiredHandleIds": [
+        "builtin-claude-workspace|activity-renderer|claude.activity.agent-card",
+        "builtin-claude-workspace|activity-renderer|claude.activity.tool-card",
+        "builtin-claude-workspace|activity-renderer|claude.activity.workspace-status",
+        "builtin-claude-workspace|configuration-surface|claude.settings.account",
+        "builtin-claude-workspace|configuration-surface|claude.settings.billing",
+        "builtin-claude-workspace|configuration-surface|claude.settings.capabilities",
+        "builtin-claude-workspace|configuration-surface|claude.settings.connectors",
+        "builtin-claude-workspace|configuration-surface|claude.settings.developer",
+        "builtin-claude-workspace|configuration-surface|claude.settings.experience",
+        "builtin-claude-workspace|configuration-surface|claude.settings.general",
+        "builtin-claude-workspace|configuration-surface|claude.settings.plugins",
+        "builtin-claude-workspace|configuration-surface|claude.settings.privacy",
+        "builtin-claude-workspace|configuration-surface|claude.settings.skills",
+        "builtin-claude-workspace|configuration-surface|claude.settings.usage",
+        "builtin-claude-workspace|fallback-surface|claude.fallback.disabled",
+        "builtin-claude-workspace|fallback-surface|claude.fallback.error",
+        "builtin-claude-workspace|fallback-surface|claude.fallback.needs-configuration",
+        "builtin-claude-workspace|fallback-surface|claude.fallback.read-only",
+        "builtin-claude-workspace|fallback-surface|claude.fallback.unauthorized",
+        "builtin-claude-workspace|integration-surface|claude.customize.browse-plugins-card",
+        "builtin-claude-workspace|integration-surface|claude.customize.connect-apps-card",
+        "builtin-claude-workspace|integration-surface|claude.customize.connectors",
+        "builtin-claude-workspace|integration-surface|claude.customize.create-skills-card",
+        "builtin-claude-workspace|integration-surface|claude.customize.overview",
+        "builtin-claude-workspace|integration-surface|claude.customize.personal-plugins",
+        "builtin-claude-workspace|integration-surface|claude.customize.skills",
+        "builtin-claude-workspace|integration-surface|claude.directory.catalog",
+        "builtin-claude-workspace|integration-surface|claude.directory.custom-connector",
+        "builtin-claude-workspace|message-appender|claude.message.actions",
+        "builtin-claude-workspace|message-appender|claude.message.artifacts",
+        "builtin-claude-workspace|message-appender|claude.message.protocol-stack",
+        "builtin-claude-workspace|message-appender|claude.message.user-actions",
+        "builtin-claude-workspace|message-appender|claude.message.user-attachments",
+        "builtin-claude-workspace|message-appender|claude.message.version-controls",
+        "builtin-claude-workspace|message-renderer|claude.message.assistant-error",
+        "builtin-claude-workspace|route|claude.route.artifacts",
+        "builtin-claude-workspace|route|claude.route.chats",
+        "builtin-claude-workspace|route|claude.route.code",
+        "builtin-claude-workspace|route|claude.route.customize",
+        "builtin-claude-workspace|route|claude.route.design",
+        "builtin-claude-workspace|route|claude.route.new-chat",
+        "builtin-claude-workspace|route|claude.route.projects",
+        "builtin-claude-workspace|tool-renderer|claude.tool.project-knowledge-search",
+        "builtin-claude-workspace|tool-renderer|claude.tool.web-search"
+      ],
+      "appliedPolicy": []
+    },
+    "diagnostics": []
+  }
+}

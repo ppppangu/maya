@@ -1,0 +1,61 @@
+{
+  "id": "fixture-policy-reorder-cycle",
+  "input": {
+    "graph": {
+      "contributions": [
+        {
+          "key": "data-lab-prod:sidebar-items/a",
+          "kind": "sidebar-items",
+          "owner": { "ownerKind": "module", "ownerId": "data-lab-prod", "packageId": "@maya/data-lab-module" },
+          "localId": "a",
+          "active": true
+        },
+        {
+          "key": "data-lab-prod:sidebar-items/b",
+          "kind": "sidebar-items",
+          "owner": { "ownerKind": "module", "ownerId": "data-lab-prod", "packageId": "@maya/data-lab-module" },
+          "localId": "b",
+          "active": true
+        },
+        {
+          "key": "data-lab-prod:sidebar-items/c",
+          "kind": "sidebar-items",
+          "owner": { "ownerKind": "module", "ownerId": "data-lab-prod", "packageId": "@maya/data-lab-module" },
+          "localId": "c",
+          "active": true
+        }
+      ],
+      "references": []
+    },
+    "policy": {
+      "policySchemaVersion": "0.1",
+      "operations": [
+        {
+          "id": "a-after-b",
+          "kind": "reorder",
+          "target": "data-lab-prod:sidebar-items/a",
+          "position": "after",
+          "anchor": "data-lab-prod:sidebar-items/b"
+        },
+        {
+          "id": "b-after-a",
+          "kind": "reorder",
+          "target": "data-lab-prod:sidebar-items/b",
+          "position": "after",
+          "anchor": "data-lab-prod:sidebar-items/a"
+        }
+      ]
+    }
+  },
+  "expect": {
+    "validate": {
+      "ok": false,
+      "diagnosticReasons": ["reorder-cycle"]
+    },
+    "apply": {
+      "ok": false,
+      "diagnosticReasons": ["reorder-cycle"],
+      "policyEffects": []
+    }
+  }
+}

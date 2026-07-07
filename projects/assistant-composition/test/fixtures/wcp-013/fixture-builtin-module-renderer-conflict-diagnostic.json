@@ -1,0 +1,79 @@
+{
+  "id": "fixture-builtin-module-renderer-conflict-diagnostic",
+  "input": {
+    "builtins": [
+      {
+        "owner": { "ownerKind": "builtin", "ownerId": "builtin-claude-workspace", "packageId": "@maya/claude-workspace" },
+        "contributions": {
+          "toolRenderers": [
+            { "id": "web-search", "claim": "tool:web_search", "renderHandle": { "renderHandleVersion": "0.1", "kind": "tool-renderer", "id": "claude.tool.web-search" } }
+          ]
+        }
+      }
+    ],
+    "modules": [
+      {
+        "packageId": "@maya/search-module",
+        "moduleApiVersion": "0.1",
+        "instanceId": "search-module",
+        "runtime": { "instanceId": "search-module", "status": "ready", "grants": [], "missing": [], "actions": [] },
+        "contributions": {
+          "toolRenderers": [
+            { "id": "web-search", "claim": "tool:web_search", "renderHandle": { "renderHandleVersion": "0.1", "kind": "tool-renderer", "id": "search-module.tool.web-search" } }
+          ]
+        }
+      }
+    ]
+  },
+  "expect": {
+    "ok": false,
+    "diagnostics": [
+      {
+        "diagnosticSchemaVersion": "0.1",
+        "code": "WCP-RENDERER-001",
+        "severity": "error",
+        "origin": "composer",
+        "category": "renderer",
+        "subjects": [
+          {
+            "ownerKind": "builtin",
+            "ownerId": "builtin-claude-workspace",
+            "packageId": "@maya/claude-workspace",
+            "contributionKind": "tool-renderers",
+            "localId": "web-search",
+            "canonicalKey": "builtin-claude-workspace:tool-renderers/web-search",
+            "rendererClaim": "tool:web_search"
+          },
+          {
+            "ownerKind": "module",
+            "ownerId": "search-module",
+            "packageId": "@maya/search-module",
+            "contributionKind": "tool-renderers",
+            "localId": "web-search",
+            "canonicalKey": "search-module:tool-renderers/web-search",
+            "rendererClaim": "tool:web_search"
+          }
+        ],
+        "details": {
+          "rendererClaim": "tool:web_search",
+          "owners": [
+            {
+              "canonicalKey": "builtin-claude-workspace:tool-renderers/web-search",
+              "ownerId": "builtin-claude-workspace",
+              "ownerKind": "builtin",
+              "packageId": "@maya/claude-workspace"
+            },
+            {
+              "canonicalKey": "search-module:tool-renderers/web-search",
+              "ownerId": "search-module",
+              "ownerKind": "module",
+              "packageId": "@maya/search-module"
+            }
+          ]
+        },
+        "decisionIds": ["WCP-ADR-003", "WCP-ADR-015"],
+        "docsAnchor": "diagnostic-code-registry"
+      }
+    ]
+  }
+}

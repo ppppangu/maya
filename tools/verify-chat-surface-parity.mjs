@@ -326,7 +326,7 @@ compareAtLeast('modelMenu.radioChecked.count', countOccurrences(modelMenuSource,
 compareTruthy(
   'modelMenu.morePanelNamed',
   modelMenuSource.includes('<KeyboardMenu className="aui-model-more-panel"') &&
-    modelMenuSource.includes('aria-label="More models"') &&
+    modelMenuSource.includes('aria-label={text.workspace.moreModels}') &&
     modelMenuSource.includes('onEscape={() => setMoreModelsOpen(false)}'),
 );
 compareIncludes('modelMenu.keyboardMenuDefaultRole', keyboardMenuSource, "role = 'menu'");
@@ -344,7 +344,7 @@ compareIncludes(
 compareIncludes(
   'assistantWorkspace.dialogComponent.titleFallbackName',
   dialogSource,
-  "const computedAriaLabel = explicitLabel || (titleLabel && !ariaLabelledBy ? titleLabel : ariaLabelledBy ? undefined : 'Dialog');",
+  "const computedAriaLabel = explicitLabel || (titleLabel && !ariaLabelledBy ? titleLabel : ariaLabelledBy ? undefined : text.translate('dialog.label', 'Dialog'));",
 );
 compareIncludes('messageMarkdown.codeBlockOwner', messageMarkdownSource, '<MessageCodeBlock');
 compareTruthy(

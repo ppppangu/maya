@@ -1,0 +1,67 @@
+{
+  "id": "fixture-invalid-route-path",
+  "input": {
+    "modules": [
+      {
+        "packageId": "@maya/data-lab-module",
+        "moduleApiVersion": "0.1",
+        "instanceId": "data-lab-prod",
+        "runtime": {
+          "instanceId": "data-lab-prod",
+          "status": "ready",
+          "grants": [],
+          "missing": [],
+          "actions": []
+        },
+        "contributions": {
+          "routes": [
+            {
+              "id": "home",
+              "path": "/data-lab/",
+              "renderHandle": {
+                "renderHandleVersion": "0.1",
+                "kind": "route",
+                "id": "data-lab.home"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "expect": {
+    "ok": false,
+    "diagnostics": [
+      {
+        "diagnosticSchemaVersion": "0.1",
+        "code": "WCP-ROUTE-002",
+        "severity": "error",
+        "origin": "composer",
+        "category": "route",
+        "subjects": [
+          {
+            "ownerKind": "module",
+            "ownerId": "data-lab-prod",
+            "packageId": "@maya/data-lab-module",
+            "contributionKind": "routes",
+            "localId": "home",
+            "canonicalKey": "data-lab-prod:routes/home",
+            "routePath": "/data-lab/"
+          }
+        ],
+        "details": {
+          "owner": {
+            "canonicalKey": "data-lab-prod:routes/home",
+            "ownerId": "data-lab-prod",
+            "ownerKind": "module",
+            "packageId": "@maya/data-lab-module"
+          },
+          "reason": "trailing-slash",
+          "routePath": "/data-lab/"
+        },
+        "decisionIds": ["WCP-ADR-006", "WCP-ADR-015"],
+        "docsAnchor": "diagnostic-code-registry"
+      }
+    ]
+  }
+}

@@ -1,5 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, within } from 'storybook/test';
 import { AssistantWorkspace, type AssistantUiLocalization, type WorkspaceListItem } from '@maya/assistant-ui/workspace';
+import { createReactRenderRuntime, type ReactRenderPack, type ReactRenderProps } from '@maya/assistant-ui/render-runtime';
+import type { ContributionOwner, RenderHandle, WorkspaceComposition } from '@maya/assistant-composition';
 import {
   createWorkspaceProps,
   longRouteItems,
@@ -351,6 +354,68 @@ export const ReducedMotionCodeWorkspace: Story = {
   ),
 };
 
+export const CompositionParityWorkspace: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(await canvas.findByText('Composition route parity')).toBeVisible();
+    await expect(canvas.getByText('Host-owned route controller')).toBeVisible();
+  },
+  render: () => (
+    <AssistantWorkspace
+      {...createWorkspaceProps({
+        shell: {
+          route: 'new',
+          sidebarOpen: true,
+        },
+      })}
+      activeRouteKey={compositionParityRoute.key}
+      composition={compositionParityWorkspace}
+      renderRuntime={compositionParityRuntime}
+    />
+  ),
+};
+
+export const DefaultClaudeRoutesComposition: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(await canvas.findByText('Composed default route: Projects')).toBeVisible();
+    await expect(canvas.getByText('builtin-claude-workspace:routes/projects')).toBeVisible();
+  },
+  render: () => (
+    <AssistantWorkspace
+      {...createWorkspaceProps({
+        shell: {
+          route: 'projects',
+          sidebarOpen: true,
+        },
+      })}
+      activeRouteKey={compositionDefaultProjectRoute.key}
+      composition={compositionDefaultRoutesWorkspace}
+      renderRuntime={compositionDefaultRoutesRuntime}
+    />
+  ),
+};
+
+export const CompositionRouteMiss: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(await canvas.findByText('Route unavailable')).toBeVisible();
+  },
+  render: () => (
+    <AssistantWorkspace
+      {...createWorkspaceProps({
+        shell: {
+          route: 'projects',
+          sidebarOpen: true,
+        },
+      })}
+      activeRouteKey="builtin-claude-workspace:routes/missing"
+      composition={compositionDefaultRoutesWorkspace}
+      renderRuntime={compositionDefaultRoutesRuntime}
+    />
+  ),
+};
+
 function workspacePlaygroundMessages(messageMode: WorkspacePlaygroundArgs['messageMode']) {
   if (messageMode === 'empty') return [];
   if (messageMode === 'heavy') return messageStateMessages;
@@ -363,4 +428,162 @@ function workspacePlaygroundMessages(messageMode: WorkspacePlaygroundArgs['messa
   }
 
   return baseMessages;
+}
+
+const compositionParityOwner = {
+  ownerKind: 'builtin',
+  ownerId: 'builtin-claude-workspace',
+  packageId: '@maya/claude-workspace',
+} satisfies ContributionOwner;
+
+const compositionParityHandle = {
+  renderHandleVersion: '0.1',
+  kind: 'route',
+  id: 'claude.new-chat.composition-parity',
+} satisfies RenderHandle;
+
+const compositionParityRoute = {
+  key: 'builtin-claude-workspace:routes/new',
+  kind: 'routes',
+  owner: compositionParityOwner,
+  localId: 'new',
+  label: 'New chat',
+  policyIds: [],
+  declaredPath: '/new',
+  effectivePath: '/new',
+  renderHandle: compositionParityHandle,
+} satisfies WorkspaceComposition['routes'][number];
+
+const compositionParityWorkspace = {
+  compositionSchemaVersion: '0.1',
+  policySchemaVersion: '0.1',
+  owners: [compositionParityOwner],
+  modules: [],
+  routes: [compositionParityRoute],
+  sidebarItems: [],
+  configurationSurfaces: [],
+  integrationSurfaces: [],
+  messageRenderers: [],
+  messageAppenders: [],
+  toolRenderers: [],
+  activityRenderers: [],
+  fallbackSurfaces: [],
+  rendererClaims: [],
+  requiredRenderHandles: [{
+    owner: compositionParityOwner,
+    handle: compositionParityHandle,
+    usedBy: [compositionParityRoute.key],
+  }],
+  appliedPolicy: [],
+  diagnostics: [],
+} satisfies WorkspaceComposition;
+
+const compositionParityRuntime = createReactRenderRuntime({
+  packs: [
+    {
+      renderRuntimeSchemaVersion: '0.1',
+      owner: compositionParityOwner,
+      packageId: '@maya/claude-workspace',
+      controller: { label: 'Host-owned route controller' },
+      trustTier: 'core',
+      providers: [{
+        handle: compositionParityHandle,
+        load: {
+          kind: 'eager',
+          component: CompositionParityRoute,
+        },
+      }],
+    } satisfies ReactRenderPack<{ label: string }>,
+  ],
+});
+
+const compositionDefaultRouteSpecs = [
+  ['new', '/new', 'New chat', 'claude.route.new-chat'],
+  ['chats', '/recents', 'Chats', 'claude.route.chats'],
+  ['projects', '/projects', 'Projects', 'claude.route.projects'],
+  ['artifacts', '/artifacts', 'Artifacts', 'claude.route.artifacts'],
+  ['customize', '/customize', 'Customize', 'claude.route.customize'],
+  ['code', '/code', 'Code', 'claude.route.code'],
+  ['design', '/design', 'Design', 'claude.route.design'],
+] as const;
+
+const compositionDefaultRoutes = compositionDefaultRouteSpecs.map(([localId, path, label, handleId]) => ({
+  key: `builtin-claude-workspace:routes/${localId}`,
+  kind: 'routes' as const,
+  owner: compositionParityOwner,
+  localId,
+  label,
+  policyIds: [],
+  declaredPath: path,
+  effectivePath: path,
+  renderHandle: {
+    renderHandleVersion: '0.1',
+    kind: 'route',
+    id: handleId,
+  } satisfies RenderHandle,
+})) satisfies WorkspaceComposition['routes'];
+
+const compositionDefaultProjectRoute = compositionDefaultRoutes.find((route) => route.localId === 'projects') ?? compositionDefaultRoutes[0]!;
+
+const compositionDefaultRoutesWorkspace = {
+  compositionSchemaVersion: '0.1',
+  policySchemaVersion: '0.1',
+  owners: [compositionParityOwner],
+  modules: [],
+  routes: compositionDefaultRoutes,
+  sidebarItems: [],
+  configurationSurfaces: [],
+  integrationSurfaces: [],
+  messageRenderers: [],
+  messageAppenders: [],
+  toolRenderers: [],
+  activityRenderers: [],
+  fallbackSurfaces: [],
+  rendererClaims: [],
+  requiredRenderHandles: compositionDefaultRoutes.map((route) => ({
+    owner: compositionParityOwner,
+    handle: route.renderHandle,
+    usedBy: [route.key],
+  })),
+  appliedPolicy: [],
+  diagnostics: [],
+} satisfies WorkspaceComposition;
+
+const compositionDefaultRoutesRuntime = createReactRenderRuntime({
+  packs: [
+    {
+      renderRuntimeSchemaVersion: '0.1',
+      owner: compositionParityOwner,
+      packageId: '@maya/claude-workspace',
+      controller: { labelPrefix: 'Composed default route' },
+      trustTier: 'core',
+      providers: compositionDefaultRoutes.map((route) => ({
+        handle: route.renderHandle,
+        load: {
+          kind: 'eager',
+          component: DefaultClaudeRoute,
+        },
+      })),
+    } satisfies ReactRenderPack<{ labelPrefix: string }>,
+  ],
+});
+
+function CompositionParityRoute({ controller }: ReactRenderProps<{ label: string }>) {
+  return (
+    <section className="aui-route-surface" aria-labelledby="composition-parity-heading">
+      <p className="aui-route-eyebrow">WorkspaceComposition</p>
+      <h1 id="composition-parity-heading">Composition route parity</h1>
+      <p>{controller.label}</p>
+    </section>
+  );
+}
+
+function DefaultClaudeRoute({ contribution, contributionKey, controller }: ReactRenderProps<{ labelPrefix: string }>) {
+  return (
+    <section className="aui-route-surface" aria-labelledby="composition-default-route-heading">
+      <p className="aui-route-eyebrow">WorkspaceComposition</p>
+      <h1 id="composition-default-route-heading">{controller.labelPrefix}: {contribution.label}</h1>
+      <p>{contributionKey}</p>
+    </section>
+  );
 }

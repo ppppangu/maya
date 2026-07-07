@@ -1,0 +1,104 @@
+{
+  "id": "fixture-missing-policy-render-handle",
+  "input": {
+    "graph": {
+      "contributions": [
+        {
+          "key": "data-lab-prod:routes/default",
+          "kind": "routes",
+          "owner": { "ownerKind": "module", "ownerId": "data-lab-prod", "packageId": "@maya/data-lab-module" },
+          "localId": "default",
+          "active": true,
+          "declaredPath": "/default",
+          "renderHandle": { "renderHandleVersion": "0.1", "kind": "route", "id": "default" }
+        },
+        {
+          "key": "data-lab-prod:routes/no-handle",
+          "kind": "routes",
+          "owner": { "ownerKind": "module", "ownerId": "data-lab-prod", "packageId": "@maya/data-lab-module" },
+          "localId": "no-handle",
+          "active": true,
+          "declaredPath": "/no-handle"
+        },
+        {
+          "key": "data-lab-prod:tool-renderers/source",
+          "kind": "tool-renderers",
+          "owner": { "ownerKind": "module", "ownerId": "data-lab-prod", "packageId": "@maya/data-lab-module" },
+          "localId": "source",
+          "active": true,
+          "rendererClaim": "tool:data.query",
+          "renderHandle": { "renderHandleVersion": "0.1", "kind": "tool-renderer", "id": "source" }
+        },
+        {
+          "key": "data-lab-prod:tool-renderers/no-handle",
+          "kind": "tool-renderers",
+          "owner": { "ownerKind": "module", "ownerId": "data-lab-prod", "packageId": "@maya/data-lab-module" },
+          "localId": "no-handle",
+          "active": true,
+          "rendererClaim": "tool:no.handle"
+        }
+      ],
+      "references": []
+    },
+    "policy": {
+      "policySchemaVersion": "0.1",
+      "operations": [
+        {
+          "id": "replace-with-missing-handle",
+          "kind": "replace",
+          "target": "data-lab-prod:routes/default",
+          "replacement": "data-lab-prod:routes/no-handle"
+        },
+        {
+          "id": "override-with-missing-handle",
+          "kind": "rendererOverride",
+          "claim": "tool:no.handle",
+          "use": "data-lab-prod:tool-renderers/no-handle"
+        }
+      ]
+    }
+  },
+  "expect": {
+    "validate": {
+      "ok": false,
+      "diagnosticReasons": ["missing-render-handle", "missing-render-handle"],
+      "diagnosticSummaries": [
+        {
+          "code": "WCP-POLICY-001",
+          "policyId": "override-with-missing-handle",
+          "target": "tool:no.handle",
+          "reason": "missing-render-handle",
+          "use": "data-lab-prod:tool-renderers/no-handle"
+        },
+        {
+          "code": "WCP-POLICY-001",
+          "policyId": "replace-with-missing-handle",
+          "target": "data-lab-prod:routes/default",
+          "reason": "missing-render-handle",
+          "use": "data-lab-prod:routes/no-handle"
+        }
+      ]
+    },
+    "apply": {
+      "ok": false,
+      "diagnosticReasons": ["missing-render-handle", "missing-render-handle"],
+      "diagnosticSummaries": [
+        {
+          "code": "WCP-POLICY-001",
+          "policyId": "override-with-missing-handle",
+          "target": "tool:no.handle",
+          "reason": "missing-render-handle",
+          "use": "data-lab-prod:tool-renderers/no-handle"
+        },
+        {
+          "code": "WCP-POLICY-001",
+          "policyId": "replace-with-missing-handle",
+          "target": "data-lab-prod:routes/default",
+          "reason": "missing-render-handle",
+          "use": "data-lab-prod:routes/no-handle"
+        }
+      ],
+      "policyEffects": []
+    }
+  }
+}

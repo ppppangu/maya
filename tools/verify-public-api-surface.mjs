@@ -12,12 +12,376 @@ import {
   highestReleaseLevel,
   publicDeclarationModelHash,
 } from './public-api-contract.mjs';
+import { publicAbiPackages, registryPackageNames } from './workspace-package-registry.mjs';
 
 const workspace = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const checks = [];
+const updateDtsContracts = process.argv.includes('--update-dts-contracts');
 const updateUiDtsContract = process.argv.includes('--update-ui-dts-contract');
+const updateCompositionDtsContract = process.argv.includes('--update-composition-dts-contract');
+const updateProtocolDtsContract = process.argv.includes('--update-protocol-dts-contract');
+const updateClaudeWorkspaceDtsContract = process.argv.includes('--update-claude-workspace-dts-contract');
+const updateDataLabModuleDtsContract = process.argv.includes('--update-data-lab-module-dts-contract');
 
 const packages = [
+  {
+    name: '@maya/assistant-composition',
+    root: path.join(workspace, 'projects', 'assistant-composition'),
+    expectedExportKeys: ['.', './package.json'],
+    cssEntries: {},
+    exactExportNames: {
+      '.': [
+        'AppliedCompositionPolicyCandidate',
+        'AppliedCompositionPolicyGraph',
+        'AppliedCompositionPolicyOrderEntry',
+        'AppliedCompositionPolicyRendererClaimBinding',
+        'AssistantCompositionApiVersion',
+        'AssistantCompositionPackageInfo',
+        'AssistantCompositionPackageLayer',
+        'AssistantCompositionPackageStatus',
+        'BaseComposedContribution',
+        'BaseContribution',
+        'BuiltinContributionSet',
+        'CanonicalContributionKey',
+        'CanonicalContributionKeyParts',
+        'ComposedFallbackSurface',
+        'ComposedMessageAppender',
+        'ComposedRenderer',
+        'ComposedRendererClaimBinding',
+        'ComposedRoute',
+        'ComposedRuntimeSummary',
+        'ComposedSidebarItem',
+        'ComposedSurface',
+        'ComposeWorkspaceInput',
+        'ComposeWorkspaceResult',
+        'CompositionJsonArray',
+        'CompositionJsonObject',
+        'CompositionJsonPrimitive',
+        'CompositionJsonValue',
+        'CompositionPolicy',
+        'CompositionPolicyApplicationInput',
+        'CompositionPolicyApplicationResult',
+        'CompositionPolicyCandidate',
+        'CompositionPolicyEffect',
+        'CompositionPolicyGraph',
+        'CompositionPolicyOperation',
+        'CompositionPolicyReference',
+        'CompositionPolicyValidationInput',
+        'CompositionPolicyValidationResult',
+        'CompositionSchemaVersion',
+        'ContributionKind',
+        'ContributionOwner',
+        'DiagnosticSchemaVersion',
+        'DiagnosticSubject',
+        'FallbackSurfaceContribution',
+        'MessageAppenderContribution',
+        'MessageAppenderPosition',
+        'ModuleApiVersion',
+        'ModuleCapabilityRequirement',
+        'ModuleConfigurationKind',
+        'ModuleConfigurationRequirement',
+        'ModuleContract',
+        'ModuleFallbackSemantics',
+        'ModuleHostStorageDurability',
+        'ModuleHostStorageRequirement',
+        'ModulePermissionRequirement',
+        'ModuleRequirement',
+        'ModuleRequirementCollection',
+        'ModuleRequirementId',
+        'ModuleRuntimeStatus',
+        'PolicySchemaVersion',
+        'RenderHandle',
+        'RenderHandleData',
+        'RenderHandleVersion',
+        'RendererClaim',
+        'RendererClaimKind',
+        'RendererClaimParts',
+        'RendererContribution',
+        'RequiredRenderHandle',
+        'ResolvedModuleInstance',
+        'ResolvedModuleRuntime',
+        'RouteContribution',
+        'RoutePath',
+        'RuntimeAction',
+        'RuntimeActionKind',
+        'SidebarItemContribution',
+        'SurfaceContribution',
+        'SupportedCompositionVersions',
+        'WorkspaceComposition',
+        'WorkspaceCompositionModule',
+        'WorkspaceContributions',
+        'WorkspaceDiagnostic',
+        'WorkspaceDiagnosticCategory',
+        'WorkspaceDiagnosticCode',
+        'WorkspaceDiagnosticOrigin',
+        'WorkspaceDiagnosticSeverity',
+        'WorkspaceNamespaceValidationInput',
+        'WorkspaceNamespaceValidationResult',
+        'applyCompositionPolicy',
+        'assistantCompositionApiVersion',
+        'assistantCompositionPackageInfo',
+        'composeWorkspace',
+        'formatCanonicalContributionKey',
+        'getAssistantCompositionPackageInfo',
+        'isValidBuiltinOwnerId',
+        'isValidInstanceId',
+        'isValidLocalId',
+        'isValidRendererClaim',
+        'isValidRoutePath',
+        'parseCanonicalContributionKey',
+        'parseRendererClaim',
+        'validateCompositionPolicy',
+        'validateWorkspaceNamespace',
+      ],
+    },
+    forbiddenDeclarationPatterns: [
+      { name: 'protocol-import', pattern: /@maya\/assistant-protocol/ },
+      { name: 'ui-import', pattern: /@maya\/assistant-ui/ },
+      { name: 'web-import', pattern: /@maya\/assistant-web/ },
+      { name: 'backend-import', pattern: /@maya\/assistant-backend/ },
+      { name: 'react-type', pattern: /\bReact\b/ },
+      { name: 'jsx-type', pattern: /\bJSX\b/ },
+      {
+        name: 'web-platform-type',
+        pattern:
+          /\b(?:Window|Document|Element|Node|Event|EventTarget|HTMLElement|CSSStyleSheet|Storage|StorageEvent|Request|RequestInit|Response|Headers|FormData|Blob|File|AbortSignal|ReadableStream|XMLHttpRequest|WebSocket|IDB[A-Za-z0-9_]*)\b/,
+      },
+      { name: 'runtime-api', pattern: /\b(?:fetch|localStorage|sessionStorage|indexedDB)\b/ },
+      { name: 'function-type', pattern: /=>|\bFunction\b|\bCallableFunction\b|\bNewableFunction\b/ },
+      { name: 'react-executable-ui-type', pattern: /\b(?:ReactNode|ReactElement|ComponentType|FC|LazyExoticComponent)\b/ },
+      { name: 'executable-ui-field', pattern: /\b(?:component|render|renderer|loader|load|lazy)\??:/ },
+    ],
+    forbiddenSourcePatterns: [
+      { name: 'protocol-import', pattern: /@maya\/assistant-protocol/ },
+      { name: 'ui-import', pattern: /@maya\/assistant-ui/ },
+      { name: 'web-import', pattern: /@maya\/assistant-web/ },
+      { name: 'backend-import', pattern: /@maya\/assistant-backend/ },
+      { name: 'react-import', pattern: /from\s+['"]react(?:\/|['"])/ },
+      { name: 'react-dom-import', pattern: /from\s+['"]react-dom(?:\/|['"])/ },
+      { name: 'jsx-runtime-import', pattern: /from\s+['"]react\/jsx-runtime['"]/ },
+      { name: 'browser-global', pattern: /\b(?:window|document|navigator|fetch|localStorage|sessionStorage|indexedDB)\b/ },
+      { name: 'web-platform-constructor', pattern: /\b(?:Headers|FormData|Blob|File|AbortController|ReadableStream|XMLHttpRequest|WebSocket)\b/ },
+      { name: 'dynamic-import', pattern: /\bimport\s*\(/ },
+      { name: 'script-element', pattern: /\bdocument\.createElement\s*\(\s*['"]script['"]/ },
+      { name: 'eval', pattern: /\beval\s*\(/ },
+      { name: 'function-constructor', pattern: /\bnew\s+Function\b/ },
+      { name: 'executable-ui-field', pattern: /\b(?:component|render|renderer|loader|load|lazy)\??:/ },
+    ],
+    requiredExportNames: {
+      '.': [
+        'AssistantCompositionApiVersion',
+        'AssistantCompositionPackageInfo',
+        'AssistantCompositionPackageLayer',
+        'AssistantCompositionPackageStatus',
+        'CompositionPolicy',
+        'CompositionPolicyApplicationResult',
+        'CompositionPolicyEffect',
+        'CompositionPolicyGraph',
+        'CompositionPolicyOperation',
+        'CompositionPolicyValidationResult',
+        'CompositionSchemaVersion',
+        'ModuleApiVersion',
+        'ModuleContract',
+        'ModuleRequirementId',
+        'ModuleRuntimeStatus',
+        'WorkspaceNamespaceValidationResult',
+        'PolicySchemaVersion',
+        'RenderHandle',
+        'RenderHandleData',
+        'RenderHandleVersion',
+        'ResolvedModuleInstance',
+        'ResolvedModuleRuntime',
+        'RuntimeAction',
+        'WorkspaceComposition',
+        'WorkspaceContributions',
+        'WorkspaceDiagnostic',
+        'WorkspaceDiagnosticCode',
+        'validateWorkspaceNamespace',
+        'validateCompositionPolicy',
+        'applyCompositionPolicy',
+        'assistantCompositionApiVersion',
+        'assistantCompositionPackageInfo',
+        'getAssistantCompositionPackageInfo',
+      ],
+    },
+    verifyCompositionApiShape: true,
+    declarationContractPath: path.join(workspace, 'projects', 'assistant-composition', 'api-contract', 'public-dts-contract.json'),
+    declarationContractGeneratedFrom: 'projects/assistant-composition/dist public entry declaration graph',
+    declarationContractPolicy: [
+      'Package exports and the public declaration graph are the headless composition ABI.',
+      'Update this snapshot only for an intentional composition type contract change.',
+      'The public API verifier classifies declaration changes by required release impact.',
+    ],
+    declarationContractFiles: 'publicExportClosure',
+  },
+  {
+    name: '@maya/claude-workspace',
+    root: path.join(workspace, 'projects', 'claude-workspace'),
+    expectedExportKeys: ['.', './package.json'],
+    cssEntries: {},
+    exactExportNames: {
+      '.': [
+        'ClaudeBuiltinRouteRenderPack',
+        'ClaudeBuiltinRouteRenderPackController',
+        'ClaudeBuiltinRouteRenderProvider',
+        'ClaudeRouteRenderPreloadMode',
+        'ClaudeRouteRenderTrustTier',
+        'ClaudeWorkspaceRenderableRuntime',
+        'ClaudeWorkspaceRenderCoverageResult',
+        'ClaudeWorkspaceRenderRuntimeFactory',
+        'ClaudeWorkspaceRenderRuntimeOptions',
+        'ClaudeWorkspaceRuntime',
+        'CreateClaudeBuiltinRouteRenderPackOptions',
+        'CreateClaudeWorkspaceRuntimeOptions',
+        'claudeWorkspaceBuiltinOwner',
+        'claudeWorkspaceBuiltins',
+        'claudeWorkspaceDefaultPolicy',
+        'claudeWorkspaceRouteOnlyPolicy',
+        'createClaudeBuiltinRouteRenderPack',
+        'createClaudeWorkspaceRouteOnlyPolicy',
+        'createClaudeWorkspaceRuntime',
+      ],
+    },
+    forbiddenDeclarationPatterns: [
+      { name: 'protocol-import', pattern: /@maya\/assistant-protocol/ },
+      { name: 'ui-import', pattern: /@maya\/assistant-ui/ },
+      { name: 'web-import', pattern: /@maya\/assistant-web/ },
+      { name: 'backend-import', pattern: /@maya\/assistant-backend/ },
+      { name: 'storage-api', pattern: /\b(?:localStorage|sessionStorage|indexedDB)\b/ },
+      { name: 'network-api', pattern: /\b(?:fetch|Request|Response|Headers)\b/ },
+      { name: 'plugin-marketplace', pattern: /\b(?:marketplace|iframe|remoteEsm|moduleFederation|autoDiscover|globalRegistry)\b/i },
+    ],
+    forbiddenSourcePatterns: [
+      { name: 'protocol-import', pattern: /@maya\/assistant-protocol/ },
+      { name: 'ui-import', pattern: /@maya\/assistant-ui/ },
+      { name: 'web-import', pattern: /@maya\/assistant-web/ },
+      { name: 'backend-import', pattern: /@maya\/assistant-backend/ },
+      { name: 'browser-global', pattern: /\b(?:window|document|navigator|fetch|localStorage|sessionStorage|indexedDB)\b/ },
+      { name: 'dynamic-import', pattern: /\bimport\s*\(/ },
+      { name: 'eval', pattern: /\beval\s*\(/ },
+      { name: 'function-constructor', pattern: /\bnew\s+Function\b/ },
+      { name: 'hidden-global-registry', pattern: /\b(?:globalRegistry|registerModule|autoDiscover)\b/ },
+    ],
+    requiredExportNames: {
+      '.': [
+        'ClaudeWorkspaceRuntime',
+        'CreateClaudeWorkspaceRuntimeOptions',
+        'claudeWorkspaceBuiltins',
+        'claudeWorkspaceDefaultPolicy',
+        'createClaudeBuiltinRouteRenderPack',
+        'createClaudeWorkspaceRouteOnlyPolicy',
+        'createClaudeWorkspaceRuntime',
+      ],
+    },
+    declarationContractPath: path.join(workspace, 'projects', 'claude-workspace', 'api-contract', 'public-dts-contract.json'),
+    declarationContractGeneratedFrom: 'projects/claude-workspace/dist public entry declaration graph',
+    declarationContractPolicy: [
+      'Package exports and public declarations are the Claude workspace product-kit ABI.',
+      'Update this snapshot only for an intentional Claude workspace type contract change.',
+      'The public API verifier classifies declaration changes by required release impact.',
+    ],
+    declarationContractFiles: 'publicExportClosure',
+  },
+  {
+    name: '@maya/data-lab-module',
+    root: path.join(workspace, 'projects', 'data-lab-module'),
+    expectedExportKeys: ['.', './fixtures', './package.json', './render-pack', './styles.css'],
+    cssEntries: {
+      './styles.css': './dist/styles.css',
+    },
+    exactExportNames: {
+      '.': [
+        'CreateDataLabModuleOptions',
+        'DataLabContributionOptions',
+        'DataLabModuleCompatibility',
+        'DataLabModuleInstance',
+        'DataLabModulePackageMetadata',
+        'DataLabRuntimeDefinition',
+        'bindDataLabModuleRuntime',
+        'createDataLabContributions',
+        'createDataLabModule',
+        'dataLabDefaultRouteBasePath',
+        'dataLabDefaultToolClaim',
+        'dataLabModuleApiVersion',
+        'dataLabModuleCompatibility',
+        'dataLabModuleContract',
+        'dataLabModuleOwner',
+        'dataLabModulePackageMetadata',
+        'dataLabPackageId',
+        'dataLabPackageVersion',
+        'dataLabRenderHandles',
+        'defineDataLabRuntime',
+      ],
+      './fixtures': ['dataLabFixtureIds', 'dataLabModuleFixtures'],
+      './render-pack': [
+        'CreateDataLabRenderPackOptions',
+        'DataLabController',
+        'DataLabQueryInput',
+        'DataLabQueryResult',
+        'createDataLabRenderPack',
+      ],
+    },
+    forbiddenDeclarationPatterns: [
+      { name: 'protocol-import', pattern: /@maya\/assistant-protocol/ },
+      { name: 'claude-workspace-import', pattern: /@maya\/claude-workspace/ },
+      { name: 'web-import', pattern: /@maya\/assistant-web/ },
+      { name: 'backend-import', pattern: /@maya\/assistant-backend/ },
+      { name: 'storage-api', pattern: /\b(?:localStorage|sessionStorage|indexedDB)\b/ },
+      { name: 'network-api', pattern: /\b(?:fetch|Request|Response|Headers|WebSocket|XMLHttpRequest)\b/ },
+      { name: 'plugin-marketplace', pattern: /\b(?:marketplace|iframe|remoteEsm|moduleFederation|autoDiscover|globalRegistry)\b/i },
+    ],
+    entryDeclarationImportDenylist: {
+      '.': [
+        /@maya\/assistant-ui/,
+        /\breact(?:\/|['"])/,
+        /\.css/,
+      ],
+      './fixtures': [
+        /@maya\/assistant-ui/,
+        /\breact(?:\/|['"])/,
+        /\.css/,
+      ],
+    },
+    forbiddenSourcePatterns: [
+      { name: 'protocol-import', pattern: /@maya\/assistant-protocol/ },
+      { name: 'claude-workspace-import', pattern: /@maya\/claude-workspace/ },
+      { name: 'web-import', pattern: /@maya\/assistant-web/ },
+      { name: 'backend-import', pattern: /@maya\/assistant-backend/ },
+      { name: 'browser-global', pattern: /\b(?:window|document|navigator|localStorage|sessionStorage|indexedDB)\b/ },
+      { name: 'network-api', pattern: /\b(?:fetch\s*\(|WebSocket|XMLHttpRequest)\b/ },
+      { name: 'dynamic-import', pattern: /\bimport\s*\(/ },
+      { name: 'eval', pattern: /\beval\s*\(/ },
+      { name: 'function-constructor', pattern: /\bnew\s+Function\b/ },
+      { name: 'hidden-global-registry', pattern: /\b(?:globalRegistry|registerModule|registerRenderPack|discoverRenderPacks|autoDiscover|moduleFederation)\b/ },
+    ],
+    requiredExportNames: {
+      '.': [
+        'CreateDataLabModuleOptions',
+        'DataLabModuleInstance',
+        'bindDataLabModuleRuntime',
+        'createDataLabModule',
+        'dataLabModuleContract',
+        'dataLabModuleCompatibility',
+        'defineDataLabRuntime',
+      ],
+      './render-pack': [
+        'DataLabController',
+        'createDataLabRenderPack',
+      ],
+      './fixtures': [
+        'dataLabFixtureIds',
+        'dataLabModuleFixtures',
+      ],
+    },
+    declarationContractPath: path.join(workspace, 'projects', 'data-lab-module', 'api-contract', 'public-dts-contract.json'),
+    declarationContractGeneratedFrom: 'projects/data-lab-module/dist public entry declaration graph',
+    declarationContractPolicy: [
+      'Package exports and public declarations are the first-party sample module ABI.',
+      'Update this snapshot only for an intentional sample module authoring contract change.',
+      'The public API verifier classifies declaration changes by required release impact.',
+    ],
+    declarationContractFiles: 'publicExportClosure',
+  },
   {
     name: '@maya/assistant-protocol',
     root: path.join(workspace, 'projects', 'claude-protocol'),
@@ -74,6 +438,14 @@ const packages = [
         'officialSettingsSectionRoutes',
       ],
     },
+    declarationContractPath: path.join(workspace, 'projects', 'claude-protocol', 'api-contract', 'public-dts-contract.json'),
+    declarationContractGeneratedFrom: 'projects/claude-protocol/dist public entry declaration graph',
+    declarationContractPolicy: [
+      'Package exports and public declarations are the protocol ABI.',
+      'Update this snapshot only for an intentional protocol type contract change.',
+      'The public API verifier classifies declaration changes by required release impact.',
+    ],
+    declarationContractFiles: 'publicExportClosure',
   },
   {
     name: '@maya/assistant-ui',
@@ -90,6 +462,7 @@ const packages = [
       './dialog',
       './menu',
       './route-list',
+      './render-runtime',
       './settings-dialog',
       './auth.css',
       './composer.css',
@@ -137,8 +510,11 @@ const packages = [
         'AssistantWorkspace',
         'AssistantWorkspaceArtifactsController',
         'AssistantWorkspaceChatController',
+        'AssistantWorkspaceCompositionInput',
         'AssistantWorkspaceDirectoryController',
+        'AssistantWorkspaceGroupedInput',
         'AssistantWorkspaceGroupedProps',
+        'AssistantWorkspaceInput',
         'AssistantWorkspaceProjectsController',
         'AssistantWorkspaceSettingsController',
         'AssistantWorkspaceShellController',
@@ -179,6 +555,48 @@ const packages = [
         'RouteList',
         'RouteListItem',
         'RouteListProps',
+      ],
+      './render-runtime': [
+        'CreateReactRenderRuntimeOptions',
+        'ReactPreloadMode',
+        'ReactRenderableContribution',
+        'ReactRenderAdmissionDecision',
+        'ReactRenderAdmissionInput',
+        'ReactRenderAdmissionPolicy',
+        'ReactRenderBlockedHandle',
+        'ReactRenderComponent',
+        'ReactRenderComponentStackSummary',
+        'ReactRenderContext',
+        'ReactRenderCoverageEventSummary',
+        'ReactRenderCoverageResult',
+        'ReactRenderDuplicateProvider',
+        'ReactRenderErrorEvent',
+        'ReactRenderErrorSummary',
+        'ReactRenderEventHandleSummary',
+        'ReactRenderEventTargetSummary',
+        'ReactRenderFallbackProps',
+        'ReactRenderFallbackReason',
+        'ReactRenderModule',
+        'ReactRenderPack',
+        'ReactRenderPreloadOverride',
+        'ReactRenderPreloadPolicy',
+        'ReactRenderPreloadProps',
+        'ReactRenderPreloadRequest',
+        'ReactRenderPreloadResult',
+        'ReactRenderProps',
+        'ReactRenderProvider',
+        'ReactRenderProviderSummary',
+        'ReactRenderResolution',
+        'ReactRenderRuntime',
+        'ReactRenderRuntimeEvent',
+        'ReactRenderRuntimeListener',
+        'ReactRenderRuntimeMode',
+        'ReactRenderRuntimeSchemaVersion',
+        'ReactRenderTarget',
+        'ReactRenderTestOptions',
+        'ReactRenderTrustTier',
+        'ReactRenderUnsupportedProvider',
+        'createReactRenderRuntime',
       ],
       './routes': [
         'WorkspaceCustomizeView',
@@ -295,9 +713,13 @@ const packages = [
         'AssistantWorkspace',
         'AssistantWorkspaceArtifactsController',
         'AssistantWorkspaceChatController',
+        'AssistantWorkspaceCompositionInput',
         'AssistantWorkspaceDirectoryController',
+        'AssistantWorkspaceGroupedInput',
         'AssistantWorkspaceGroupedProps',
+        'AssistantWorkspaceInput',
         'AssistantWorkspaceProjectsController',
+        'AssistantWorkspaceRouteRenderSurface',
         'AssistantWorkspaceSettingsController',
         'AssistantWorkspaceShellController',
         'MaybePromise',
@@ -376,6 +798,10 @@ const packages = [
       { name: 'ui-stream-field-name', pattern: /\bstream(?:Tools|ToolResults|Artifacts|Interaction|Citations)\??:/ },
       { name: 'ui-wire-stop-field-name', pattern: /\bstopReason\??:/ },
       { name: 'ui-wire-limit-field-name', pattern: /\bmessageLimit\??:/ },
+      { name: 'composition-owned-contract-redeclaration', pattern: /\b(?:interface|type)\s+(?:RenderHandle|WorkspaceComposition|WorkspaceDiagnostic|ResolvedModuleInstance|ResolvedModuleRuntime)\b/ },
+    ],
+    requiredDeclarationPatterns: [
+      { name: 'composition-contract-external-import', pattern: /from ['"]@maya\/assistant-composition['"]/ },
     ],
     forbiddenExportNamePatterns: {
       '.': uiWireExportNamePatterns(),
@@ -410,6 +836,7 @@ const packages = [
     },
     verifyTokenApiShape: true,
     declarationContractPath: path.join(workspace, 'projects', 'claude-ui', 'api-contract', 'public-dts-contract.json'),
+    declarationContractFiles: 'publicExportClosure',
     requiredExportNames: {
       '.': [
         'AssistantSharedChatPage',
@@ -417,8 +844,11 @@ const packages = [
         'AssistantWorkspace',
         'AssistantWorkspaceArtifactsController',
         'AssistantWorkspaceChatController',
+        'AssistantWorkspaceCompositionInput',
         'AssistantWorkspaceDirectoryController',
+        'AssistantWorkspaceGroupedInput',
         'AssistantWorkspaceGroupedProps',
+        'AssistantWorkspaceInput',
         'AssistantWorkspaceProjectsController',
         'AssistantWorkspaceSettingsController',
         'AssistantWorkspaceShellController',
@@ -427,7 +857,11 @@ const packages = [
       ],
       './workspace': [
         'AssistantWorkspace',
+        'AssistantWorkspaceCompositionInput',
+        'AssistantWorkspaceGroupedInput',
         'AssistantWorkspaceGroupedProps',
+        'AssistantWorkspaceInput',
+        'AssistantWorkspaceRouteRenderSurface',
         'WorkspaceMessage',
         'WorkspaceSettingsSummary',
       ],
@@ -443,11 +877,49 @@ const packages = [
         'workspaceSettingsPathForSection',
         'workspaceSettingsSectionRoutes',
       ],
+      './render-runtime': [
+        'ReactRenderRuntime',
+        'ReactRenderPack',
+        'ReactRenderProvider',
+        'ReactRenderResolution',
+        'ReactRenderTarget',
+        'ReactRenderCoverageResult',
+        'ReactRenderRuntimeEvent',
+        'ReactRenderRuntimeListener',
+        'ReactRenderFallbackProps',
+        'ReactRenderErrorEvent',
+        'ReactRenderErrorSummary',
+        'ReactRenderComponentStackSummary',
+        'createReactRenderRuntime',
+      ],
     },
   },
 ];
 
 const packageSummaries = [];
+
+check('registry.public-api-packages.coverage', sameArray(
+  packages.map((pkg) => pkg.name).sort(),
+  registryPackageNames(publicAbiPackages).sort(),
+), {
+  actual: packages.map((pkg) => pkg.name).sort(),
+  expected: registryPackageNames(publicAbiPackages).sort(),
+});
+
+for (const packageConfig of packages) {
+  const registryPackage = publicAbiPackages.find((pkg) => pkg.name === packageConfig.name);
+  check(`${packageConfig.name}.registry.expected-exports`, sameArray(
+    [...(packageConfig.expectedExportKeys ?? [])].sort(),
+    [...(registryPackage?.expectedExportKeys ?? [])].sort(),
+  ), {
+    actual: packageConfig.expectedExportKeys,
+    expected: registryPackage?.expectedExportKeys,
+  });
+  check(`${packageConfig.name}.registry.contract-mode`, !registryPackage?.declarationContractMode || registryPackage.declarationContractMode === packageConfig.declarationContractFiles, {
+    actual: packageConfig.declarationContractFiles,
+    expected: registryPackage?.declarationContractMode,
+  });
+}
 
 for (const packageConfig of packages) {
   packageSummaries.push(await verifyPackage(packageConfig));
@@ -698,6 +1170,17 @@ async function verifyPackage(packageConfig) {
       forbiddenDeclarationMatches,
     });
   }
+  for (const { name, pattern } of packageConfig.requiredDeclarationPatterns ?? []) {
+    const matches = [];
+    for (const declarationFile of declarationFiles) {
+      const source = await readFile(declarationFile, 'utf8');
+      if (pattern.test(source)) matches.push(relativePath(declarationFile));
+    }
+    check(`${packageConfig.name}.dist-dts.required-pattern.${name}`, matches.length > 0, {
+      matches,
+      pattern: pattern.source,
+    });
+  }
   const cssExportKeys = exportKeys.filter((key) => key.endsWith('.css'));
   const packageMarksCssSideEffects =
     cssExportKeys.length === 0 ||
@@ -710,8 +1193,21 @@ async function verifyPackage(packageConfig) {
   if (packageConfig.verifyTokenApiShape) {
     await verifyAssistantUiTokenApiShape(packageConfig);
   }
+  if (packageConfig.verifyCompositionApiShape) {
+    await verifyCompositionApiShape(packageConfig);
+  }
   if (packageConfig.declarationContractPath) {
-    await verifyPublicDeclarationContract(packageConfig, publicDeclarationContractFiles);
+    const publicDeclarationContractEntryFiles = publicDeclarationContractFiles;
+    const declarationContractFiles = await declarationContractFilesForPackage(
+      packageConfig,
+      declarationFiles,
+      publicDeclarationContractEntryFiles,
+    );
+    await verifyPublicDeclarationContract(
+      packageConfig,
+      declarationContractFiles,
+      packageConfig.declarationContractFiles === 'allDistDts' ? declarationContractFiles : publicDeclarationContractEntryFiles,
+    );
   }
 
   return {
@@ -723,10 +1219,16 @@ async function verifyPackage(packageConfig) {
   };
 }
 
-async function verifyPublicDeclarationContract(packageConfig, files) {
-  const nextContract = await buildPublicDeclarationContract({ packageRoot: packageConfig.root, files });
+async function verifyPublicDeclarationContract(packageConfig, files, entryFiles) {
+  const nextContract = await buildPublicDeclarationContract({
+    packageRoot: packageConfig.root,
+    files,
+    entryFiles,
+    generatedFrom: packageConfig.declarationContractGeneratedFrom,
+    policy: packageConfig.declarationContractPolicy,
+  });
 
-  if (updateUiDtsContract) {
+  if (shouldUpdateDeclarationContract(packageConfig)) {
     await mkdir(path.dirname(packageConfig.declarationContractPath), { recursive: true });
     await writeFile(packageConfig.declarationContractPath, `${JSON.stringify(nextContract, null, 2)}\n`);
   }
@@ -756,6 +1258,26 @@ async function verifyPublicDeclarationContract(packageConfig, files) {
     actual: snapshot.generatedFrom,
     expected: nextContract.generatedFrom,
   });
+  const missingNextDeclarations = missingPublicDeclarationSymbols(nextContract);
+  const missingSnapshotDeclarations = missingPublicDeclarationSymbols(snapshot);
+  check(`${packageConfig.name}.public-dts-contract.no-missing-public-declarations`, missingNextDeclarations.length === 0, {
+    actual: missingNextDeclarations,
+    expected: [],
+  });
+  check(`${packageConfig.name}.public-dts-contract.snapshot-no-missing-public-declarations`, missingSnapshotDeclarations.length === 0, {
+    actual: missingSnapshotDeclarations,
+    expected: [],
+  });
+  if (packageConfig.declarationContractFiles !== 'allDistDts') {
+    const expectedEntrySpecifiers = publicDeclarationSpecifiersForPackage(packageConfig);
+    check(`${packageConfig.name}.public-dts-contract.entries-match-package-exports`, sameArray(
+      (snapshot.entries ?? []).map((entry) => entry.specifier).sort(),
+      expectedEntrySpecifiers,
+    ), {
+      actual: (snapshot.entries ?? []).map((entry) => entry.specifier).sort(),
+      expected: expectedEntrySpecifiers,
+    });
+  }
   const releaseChanges = classifyPublicApiReleaseImpact(snapshot, nextContract);
   check(`${packageConfig.name}.public-dts-contract.release-impact-classified`, true, {
     changes: releaseChanges,
@@ -783,6 +1305,365 @@ async function verifyPublicDeclarationContract(packageConfig, files) {
     actual: nextContract.files,
     expected: snapshot.files,
   });
+}
+
+function missingPublicDeclarationSymbols(contract) {
+  return (contract.symbols ?? [])
+    .filter((symbol) => symbol?.missingDeclaration)
+    .map((symbol) => `${symbol.specifier}:${symbol.name}`)
+    .sort();
+}
+
+async function declarationContractFilesForPackage(packageConfig, declarationFiles, publicDeclarationContractFiles) {
+  if (packageConfig.declarationContractFiles === 'allDistDts') return declarationFiles;
+  if (packageConfig.declarationContractFiles === 'publicExportClosure') {
+    return publicDeclarationClosureFiles(publicDeclarationContractFiles, declarationFiles);
+  }
+  return publicDeclarationContractFiles;
+}
+
+async function publicDeclarationClosureFiles(entryFiles, declarationFiles) {
+  const declarationByPath = new Map(declarationFiles.map((filePath) => [path.normalize(filePath), filePath]));
+  const seen = new Set();
+  const queue = entryFiles.map((filePath) => path.normalize(filePath));
+
+  while (queue.length) {
+    const current = queue.shift();
+    if (!current || seen.has(current) || !declarationByPath.has(current)) continue;
+    seen.add(current);
+
+    const source = await readFile(current, 'utf8');
+    for (const specifier of relativeSpecifiersIn(source)) {
+      const target = resolveDeclarationSpecifier(current, specifier, declarationByPath);
+      if (target && !seen.has(path.normalize(target))) queue.push(path.normalize(target));
+    }
+  }
+
+  return [...seen].map((filePath) => declarationByPath.get(filePath)).filter(Boolean).sort((a, b) => a.localeCompare(b));
+}
+
+function resolveDeclarationSpecifier(fromFilePath, specifier, declarationByPath) {
+  if (!specifier.startsWith('.')) return undefined;
+  const candidates = [
+    specifier,
+    specifier.replace(/\.js$/, '.d.ts'),
+    specifier.replace(/\.mjs$/, '.d.ts'),
+    `${specifier}.d.ts`,
+  ];
+
+  for (const candidate of candidates) {
+    const absolute = path.normalize(path.resolve(path.dirname(fromFilePath), candidate));
+    const match = declarationByPath.get(absolute);
+    if (match) return match;
+  }
+  return undefined;
+}
+
+function publicDeclarationSpecifiersForPackage(packageConfig) {
+  const expectedEntries = [];
+  for (const exportKey of packageConfig.expectedExportKeys ?? []) {
+    if (exportKey.endsWith('.css') || exportKey === './package.json') continue;
+    expectedEntries.push(exportKey);
+  }
+  return expectedEntries.sort();
+}
+
+function shouldUpdateDeclarationContract(packageConfig) {
+  if (updateDtsContracts) return true;
+  if (packageConfig.name === '@maya/assistant-ui') return updateUiDtsContract;
+  if (packageConfig.name === '@maya/assistant-composition') return updateCompositionDtsContract;
+  if (packageConfig.name === '@maya/assistant-protocol') return updateProtocolDtsContract;
+  if (packageConfig.name === '@maya/claude-workspace') return updateClaudeWorkspaceDtsContract;
+  if (packageConfig.name === '@maya/data-lab-module') return updateDataLabModuleDtsContract;
+  return false;
+}
+
+async function verifyCompositionApiShape(packageConfig) {
+  const compositionDeclarationPath = path.join(packageConfig.root, 'dist', 'composition.d.ts');
+  const composeWorkspaceDeclarationPath = path.join(packageConfig.root, 'dist', 'compose-workspace.d.ts');
+  const contributionsDeclarationPath = path.join(packageConfig.root, 'dist', 'contributions.d.ts');
+  const diagnosticsDeclarationPath = path.join(packageConfig.root, 'dist', 'diagnostics.d.ts');
+  const moduleContractDeclarationPath = path.join(packageConfig.root, 'dist', 'module-contract.d.ts');
+  const namespaceDeclarationPath = path.join(packageConfig.root, 'dist', 'namespace.d.ts');
+  const policyDeclarationPath = path.join(packageConfig.root, 'dist', 'policy.d.ts');
+  const renderHandleDeclarationPath = path.join(packageConfig.root, 'dist', 'render-handle.d.ts');
+  const runtimeDeclarationPath = path.join(packageConfig.root, 'dist', 'runtime.d.ts');
+  const compositionDeclaration = await tryReadFile(compositionDeclarationPath);
+  const composeWorkspaceDeclaration = await tryReadFile(composeWorkspaceDeclarationPath);
+  const contributionsDeclaration = await tryReadFile(contributionsDeclarationPath);
+  const diagnosticsDeclaration = await tryReadFile(diagnosticsDeclarationPath);
+  const moduleContractDeclaration = await tryReadFile(moduleContractDeclarationPath);
+  const namespaceDeclaration = await tryReadFile(namespaceDeclarationPath);
+  const policyDeclaration = await tryReadFile(policyDeclarationPath);
+  const renderHandleDeclaration = await tryReadFile(renderHandleDeclarationPath);
+  const runtimeDeclaration = await tryReadFile(runtimeDeclarationPath);
+
+  const renderHandleMembers = renderHandleDeclaration
+    ? interfaceMemberNames(renderHandleDeclaration, renderHandleDeclarationPath, 'RenderHandle')
+    : [];
+  const expectedRenderHandleMembers = ['data', 'id', 'kind', 'renderHandleVersion'];
+  check(`${packageConfig.name}.render-handle.opaque-members`, sameArray(renderHandleMembers.sort(), expectedRenderHandleMembers.sort()), {
+    actual: renderHandleMembers.sort(),
+    expected: expectedRenderHandleMembers.sort(),
+  });
+
+  const runtimeStatusLiterals = runtimeDeclaration
+    ? typeAliasUnionLiterals(runtimeDeclaration, runtimeDeclarationPath, 'ModuleRuntimeStatus')
+    : [];
+  const expectedRuntimeStatusLiterals = ["'disabled'", "'error'", "'needsConfiguration'", "'readOnly'", "'ready'", "'unauthorized'"];
+  check(`${packageConfig.name}.runtime-status.union-literals`, sameArray(runtimeStatusLiterals.sort(), expectedRuntimeStatusLiterals.sort()), {
+    actual: runtimeStatusLiterals.sort(),
+    expected: expectedRuntimeStatusLiterals.sort(),
+  });
+
+  const diagnosticOriginLiterals = diagnosticsDeclaration
+    ? typeAliasUnionLiterals(diagnosticsDeclaration, diagnosticsDeclarationPath, 'WorkspaceDiagnosticOrigin')
+    : [];
+  const expectedDiagnosticOriginLiterals = ["'composer'", "'host-helper'", "'module-conformance'", "'render-runtime'"];
+  check(`${packageConfig.name}.diagnostic-origin.union-literals`, sameArray(diagnosticOriginLiterals.sort(), expectedDiagnosticOriginLiterals.sort()), {
+    actual: diagnosticOriginLiterals.sort(),
+    expected: expectedDiagnosticOriginLiterals.sort(),
+  });
+
+  const diagnosticCategoryLiterals = diagnosticsDeclaration
+    ? typeAliasUnionLiterals(diagnosticsDeclaration, diagnosticsDeclarationPath, 'WorkspaceDiagnosticCategory')
+    : [];
+  const expectedDiagnosticCategoryLiterals = ["'handle'", "'namespace'", "'policy'", "'renderer'", "'route'", "'structure'", "'version'"];
+  check(`${packageConfig.name}.diagnostic-category.union-literals`, sameArray(diagnosticCategoryLiterals.sort(), expectedDiagnosticCategoryLiterals.sort()), {
+    actual: diagnosticCategoryLiterals.sort(),
+    expected: expectedDiagnosticCategoryLiterals.sort(),
+  });
+
+  const diagnosticSubjectMembers = diagnosticsDeclaration
+    ? interfaceMemberNames(diagnosticsDeclaration, diagnosticsDeclarationPath, 'DiagnosticSubject')
+    : [];
+  const expectedDiagnosticSubjectMembers = [
+    'canonicalKey',
+    'contributionKind',
+    'localId',
+    'ownerId',
+    'ownerKind',
+    'packageId',
+    'rendererClaim',
+    'routePath',
+  ];
+  check(`${packageConfig.name}.diagnostic-subject.canonical-members`, sameArray(diagnosticSubjectMembers.sort(), expectedDiagnosticSubjectMembers.sort()), {
+    actual: diagnosticSubjectMembers.sort(),
+    expected: expectedDiagnosticSubjectMembers.sort(),
+  });
+
+  const diagnosticMembers = diagnosticsDeclaration
+    ? interfaceMemberNames(diagnosticsDeclaration, diagnosticsDeclarationPath, 'WorkspaceDiagnostic')
+    : [];
+  const expectedDiagnosticMembers = [
+    'category',
+    'code',
+    'decisionIds',
+    'details',
+    'diagnosticSchemaVersion',
+    'docsAnchor',
+    'message',
+    'origin',
+    'severity',
+    'subjects',
+  ];
+  check(`${packageConfig.name}.workspace-diagnostic.canonical-members`, sameArray(diagnosticMembers.sort(), expectedDiagnosticMembers.sort()), {
+    actual: diagnosticMembers.sort(),
+    expected: expectedDiagnosticMembers.sort(),
+  });
+
+  const rendererContributionMembers = contributionsDeclaration
+    ? interfaceMemberNames(contributionsDeclaration, contributionsDeclarationPath, 'RendererContribution')
+    : [];
+  const expectedRendererContributionMembers = ['claim', 'renderHandle'];
+  check(`${packageConfig.name}.renderer-contribution.claim-only-shape`, sameArray(rendererContributionMembers.sort(), expectedRendererContributionMembers.sort()), {
+    actual: rendererContributionMembers.sort(),
+    expected: expectedRendererContributionMembers.sort(),
+  });
+
+  check(
+    `${packageConfig.name}.fallback-contribution.omits-active-when`,
+    Boolean(contributionsDeclaration && /export type FallbackSurfaceContribution = Omit<BaseContribution, 'activeWhen'>/.test(contributionsDeclaration)),
+    {
+      declaration: relativePath(contributionsDeclarationPath),
+    },
+  );
+
+  const moduleContractMembers = moduleContractDeclaration
+    ? interfaceMemberNames(moduleContractDeclaration, moduleContractDeclarationPath, 'ModuleContract')
+    : [];
+  const expectedModuleContractMembers = ['capabilities', 'configuration', 'fallback', 'grants', 'hostStorage', 'permissions', 'runtime'];
+  check(`${packageConfig.name}.module-contract.canonical-members`, sameArray(moduleContractMembers.sort(), expectedModuleContractMembers.sort()), {
+    actual: moduleContractMembers.sort(),
+    expected: expectedModuleContractMembers.sort(),
+  });
+
+  const moduleRequirementMembers = moduleContractDeclaration
+    ? interfaceMemberNames(moduleContractDeclaration, moduleContractDeclarationPath, 'ModuleRequirement')
+    : [];
+  const expectedModuleRequirementMembers = ['description', 'id', 'label'];
+  check(`${packageConfig.name}.module-requirement.canonical-members`, sameArray(moduleRequirementMembers.sort(), expectedModuleRequirementMembers.sort()), {
+    actual: moduleRequirementMembers.sort(),
+    expected: expectedModuleRequirementMembers.sort(),
+  });
+
+  const composeInputMembers = compositionDeclaration ? interfaceMemberNames(compositionDeclaration, compositionDeclarationPath, 'ComposeWorkspaceInput') : [];
+  const expectedComposeInputMembers = ['builtins', 'compositionSchemaVersion', 'modules', 'policy', 'supportedVersions'];
+  check(`${packageConfig.name}.compose-workspace.input-members`, sameArray(composeInputMembers.sort(), expectedComposeInputMembers.sort()), {
+    actual: composeInputMembers.sort(),
+    expected: expectedComposeInputMembers.sort(),
+  });
+
+  const supportedVersionsMembers = compositionDeclaration
+    ? interfaceMemberNames(compositionDeclaration, compositionDeclarationPath, 'SupportedCompositionVersions')
+    : [];
+  const expectedSupportedVersionsMembers = [
+    'compositionSchemaVersions',
+    'moduleApiVersions',
+    'policySchemaVersions',
+    'renderHandleVersions',
+  ];
+  check(`${packageConfig.name}.compose-workspace.supported-versions-members`, sameArray(supportedVersionsMembers.sort(), expectedSupportedVersionsMembers.sort()), {
+    actual: supportedVersionsMembers.sort(),
+    expected: expectedSupportedVersionsMembers.sort(),
+  });
+
+  const workspaceCompositionMembers = compositionDeclaration ? interfaceMemberNames(compositionDeclaration, compositionDeclarationPath, 'WorkspaceComposition') : [];
+  const expectedWorkspaceCompositionMembers = [
+    'activityRenderers',
+    'appliedPolicy',
+    'compositionSchemaVersion',
+    'configurationSurfaces',
+    'diagnostics',
+    'fallbackSurfaces',
+    'integrationSurfaces',
+    'messageAppenders',
+    'messageRenderers',
+    'modules',
+    'owners',
+    'policySchemaVersion',
+    'rendererClaims',
+    'requiredRenderHandles',
+    'routes',
+    'sidebarItems',
+    'toolRenderers',
+  ];
+  check(`${packageConfig.name}.workspace-composition.members`, sameArray(workspaceCompositionMembers.sort(), expectedWorkspaceCompositionMembers.sort()), {
+    actual: workspaceCompositionMembers.sort(),
+    expected: expectedWorkspaceCompositionMembers.sort(),
+  });
+
+  const composeWorkspaceChecks = {
+    hasComposeFunction: Boolean(
+      composeWorkspaceDeclaration &&
+        /\bexport declare function composeWorkspace\(input: ComposeWorkspaceInput\): ComposeWorkspaceResult;/.test(composeWorkspaceDeclaration),
+    ),
+    noReactExecution: !/\b(?:React|JSX|ComponentType|lazy|loader|dynamic import|import\(|document|window|fetch|localStorage)\b/i.test(
+      composeWorkspaceDeclaration ?? '',
+    ),
+  };
+  check(`${packageConfig.name}.compose-workspace.public-shape`, Object.values(composeWorkspaceChecks).every(Boolean), composeWorkspaceChecks);
+
+  const moduleConfigurationMembers = moduleContractDeclaration
+    ? interfaceMemberNames(moduleContractDeclaration, moduleContractDeclarationPath, 'ModuleConfigurationRequirement')
+    : [];
+  const expectedModuleConfigurationMembers = ['kind', 'secret'];
+  check(`${packageConfig.name}.module-configuration.canonical-members`, sameArray(moduleConfigurationMembers.sort(), expectedModuleConfigurationMembers.sort()), {
+    actual: moduleConfigurationMembers.sort(),
+    expected: expectedModuleConfigurationMembers.sort(),
+  });
+
+  const operationSource = policyDeclaration ? typeAliasDeclarationText(policyDeclaration, policyDeclarationPath, 'CompositionPolicyOperation') : '';
+  const operationChecks = {
+    hasId: /\breadonly id: string\b/.test(operationSource),
+    hasReorderPosition: /\breadonly position: 'first' \| 'last'/.test(operationSource) && /\breadonly position: 'before' \| 'after'/.test(operationSource),
+    hasReorderAnchor: /\breadonly anchor: CanonicalContributionKey\b/.test(operationSource),
+    hasRendererUse: /\breadonly use: CanonicalContributionKey\b/.test(operationSource),
+    noPolicyId: !/\bpolicyId\b/.test(operationSource),
+    noCollectionOrder: !/\breadonly (?:collection|order):/.test(operationSource),
+    noRendererKindSelected: !/\breadonly (?:rendererKind|selected):/.test(operationSource),
+  };
+  check(`${packageConfig.name}.policy-operation.canonical-shape`, Object.values(operationChecks).every(Boolean), operationChecks);
+
+  const policyGraphMembers = policyDeclaration ? interfaceMemberNames(policyDeclaration, policyDeclarationPath, 'CompositionPolicyGraph') : [];
+  const expectedPolicyGraphMembers = ['contributions', 'references'];
+  check(`${packageConfig.name}.policy-graph.members`, sameArray(policyGraphMembers.sort(), expectedPolicyGraphMembers.sort()), {
+    actual: policyGraphMembers.sort(),
+    expected: expectedPolicyGraphMembers.sort(),
+  });
+
+  const policyCandidateMembers = policyDeclaration ? interfaceMemberNames(policyDeclaration, policyDeclarationPath, 'CompositionPolicyCandidate') : [];
+  const expectedPolicyCandidateMembers = [
+    'active',
+    'declaredPath',
+    'key',
+    'kind',
+    'localId',
+    'orderGroup',
+    'owner',
+    'rendererClaim',
+    'renderHandle',
+  ];
+  check(`${packageConfig.name}.policy-candidate.members`, sameArray(policyCandidateMembers.sort(), expectedPolicyCandidateMembers.sort()), {
+    actual: policyCandidateMembers.sort(),
+    expected: expectedPolicyCandidateMembers.sort(),
+  });
+
+  const policyValidationInputMembers = policyDeclaration ? interfaceMemberNames(policyDeclaration, policyDeclarationPath, 'CompositionPolicyValidationInput') : [];
+  const expectedPolicyValidationInputMembers = ['graph', 'policy', 'supportedPolicySchemaVersions'];
+  check(`${packageConfig.name}.policy-validation.input-members`, sameArray(policyValidationInputMembers.sort(), expectedPolicyValidationInputMembers.sort()), {
+    actual: policyValidationInputMembers.sort(),
+    expected: expectedPolicyValidationInputMembers.sort(),
+  });
+
+  const policyValidationResultMembers = policyDeclaration ? interfaceMemberNames(policyDeclaration, policyDeclarationPath, 'CompositionPolicyValidationResult') : [];
+  const expectedPolicyValidationResultMembers = ['diagnostics', 'ok', 'policy'];
+  check(`${packageConfig.name}.policy-validation.result-members`, sameArray(policyValidationResultMembers.sort(), expectedPolicyValidationResultMembers.sort()), {
+    actual: policyValidationResultMembers.sort(),
+    expected: expectedPolicyValidationResultMembers.sort(),
+  });
+
+  const policyApplicationResultMembers = policyDeclaration ? interfaceMemberNames(policyDeclaration, policyDeclarationPath, 'CompositionPolicyApplicationResult') : [];
+  const expectedPolicyApplicationResultMembers = ['diagnostics', 'graph', 'ok', 'policy', 'policyEffects'];
+  check(`${packageConfig.name}.policy-application.result-members`, sameArray(policyApplicationResultMembers.sort(), expectedPolicyApplicationResultMembers.sort()), {
+    actual: policyApplicationResultMembers.sort(),
+    expected: expectedPolicyApplicationResultMembers.sort(),
+  });
+
+  const policyDeclarationChecks = {
+    hasValidateFunction: Boolean(policyDeclaration && /\bexport declare function validateCompositionPolicy\(input: CompositionPolicyValidationInput\): CompositionPolicyValidationResult;/.test(policyDeclaration)),
+    hasApplyFunction: Boolean(policyDeclaration && /\bexport declare function applyCompositionPolicy\(input: CompositionPolicyApplicationInput\): CompositionPolicyApplicationResult;/.test(policyDeclaration)),
+    noComposeWorkspace: !/\bcomposeWorkspace\b/.test(policyDeclaration ?? ''),
+    noWorkspaceCompositionOutput: !/\bWorkspaceComposition\b/.test(policyDeclaration ?? ''),
+    noPolicyDslFields: !/\b(?:condition|predicate|script|selector|patch|hook|marketplace|iframe|remoteEsm)\b/i.test(policyDeclaration ?? ''),
+  };
+  check(`${packageConfig.name}.policy-application.public-shape`, Object.values(policyDeclarationChecks).every(Boolean), policyDeclarationChecks);
+
+  const namespaceInputMembers = namespaceDeclaration
+    ? interfaceMemberNames(namespaceDeclaration, namespaceDeclarationPath, 'WorkspaceNamespaceValidationInput')
+    : [];
+  const expectedNamespaceInputMembers = ['builtins', 'modules'];
+  check(`${packageConfig.name}.namespace-validation.input-members`, sameArray(namespaceInputMembers.sort(), expectedNamespaceInputMembers.sort()), {
+    actual: namespaceInputMembers.sort(),
+    expected: expectedNamespaceInputMembers.sort(),
+  });
+
+  const namespaceResultMembers = namespaceDeclaration
+    ? interfaceMemberNames(namespaceDeclaration, namespaceDeclarationPath, 'WorkspaceNamespaceValidationResult')
+    : [];
+  const expectedNamespaceResultMembers = ['diagnostics', 'ok'];
+  check(`${packageConfig.name}.namespace-validation.result-members`, sameArray(namespaceResultMembers.sort(), expectedNamespaceResultMembers.sort()), {
+    actual: namespaceResultMembers.sort(),
+    expected: expectedNamespaceResultMembers.sort(),
+  });
+
+  const namespaceDeclarationChecks = {
+    hasValidateFunction: Boolean(namespaceDeclaration && /\bexport declare function validateWorkspaceNamespace\(input: WorkspaceNamespaceValidationInput\): WorkspaceNamespaceValidationResult;/.test(namespaceDeclaration)),
+    hasFormatFunction: Boolean(namespaceDeclaration && /\bexport declare function formatCanonicalContributionKey\(parts: CanonicalContributionKeyParts\): CanonicalContributionKey;/.test(namespaceDeclaration)),
+    noComposeWorkspace: !/\bcomposeWorkspace\b/.test(namespaceDeclaration ?? ''),
+    noCompositionOutput: !/\b(?:composition|policyEffects|WorkspaceComposition)\b/.test(namespaceDeclaration ?? ''),
+  };
+  check(`${packageConfig.name}.namespace-validation.public-shape`, Object.values(namespaceDeclarationChecks).every(Boolean), namespaceDeclarationChecks);
 }
 
 async function verifyAssistantUiTokenApiShape(packageConfig) {
@@ -951,6 +1832,42 @@ function interfaceMemberNames(source, filePath, interfaceName) {
   }
 
   return members.sort();
+}
+
+function typeAliasUnionLiterals(source, filePath, typeName) {
+  const sourceFile = ts.createSourceFile(filePath, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
+
+  for (const statement of sourceFile.statements) {
+    if (!ts.isTypeAliasDeclaration(statement) || statement.name.text !== typeName || !ts.isUnionTypeNode(statement.type)) continue;
+    const literals = [];
+    for (const member of statement.type.types) {
+      const literal = typeLiteralText(member, sourceFile);
+      if (literal === undefined) return [];
+      literals.push(literal);
+    }
+    return literals.sort();
+  }
+
+  return [];
+}
+
+function typeAliasDeclarationText(source, filePath, typeName) {
+  const sourceFile = ts.createSourceFile(filePath, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
+
+  for (const statement of sourceFile.statements) {
+    if (ts.isTypeAliasDeclaration(statement) && statement.name.text === typeName) {
+      return normalizeText(statement.getText(sourceFile));
+    }
+  }
+
+  return '';
+}
+
+function typeLiteralText(node, sourceFile) {
+  if (ts.isLiteralTypeNode(node)) return node.literal.getText(sourceFile);
+  if (node.kind === ts.SyntaxKind.TrueKeyword) return 'true';
+  if (node.kind === ts.SyntaxKind.FalseKeyword) return 'false';
+  return undefined;
 }
 
 function objectKeys(value) {
@@ -1192,6 +2109,10 @@ function stringLiteralText(node) {
 
 function hasExportModifier(node) {
   return Boolean(ts.getModifiers(node)?.some((modifier) => modifier.kind === ts.SyntaxKind.ExportKeyword));
+}
+
+function normalizeText(value) {
+  return String(value).replace(/\s+/g, ' ').trim();
 }
 
 async function fileExists(filePath) {

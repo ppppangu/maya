@@ -18,6 +18,7 @@
       "@maya/assistant-ui/dialog": ["./dist/dialog.d.ts"],
       "@maya/assistant-ui/menu": ["./dist/menu.d.ts"],
       "@maya/assistant-ui/route-list": ["./dist/route-list.d.ts"],
+      "@maya/assistant-ui/render-runtime": ["./dist/render-runtime.d.ts"],
       "@maya/assistant-ui/routes": ["./dist/routes.d.ts"],
       "@maya/assistant-ui/settings-dialog": ["./dist/settings-dialog.d.ts"],
       "@maya/assistant-ui/share": ["./dist/share.d.ts"],

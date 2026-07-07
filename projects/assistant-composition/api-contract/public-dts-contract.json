@@ -1,0 +1,4514 @@
+{
+  "schemaVersion": 2,
+  "generatedFrom": "projects/assistant-composition/dist public entry declaration graph",
+  "policy": [
+    "Package exports and the public declaration graph are the headless composition ABI.",
+    "Update this snapshot only for an intentional composition type contract change.",
+    "The public API verifier classifies declaration changes by required release impact."
+  ],
+  "fileCount": 12,
+  "sha256": "51ce9f47cedd624ea0f8a9693e6a4946ccfc22276ffe533cead4c71233aa412b",
+  "modelSha256": "304abdcbc5d01197ab62d39d521190148a6fec304d26b4f8d4e3e4e82a59f807",
+  "files": [
+    {
+      "file": "dist/compose-workspace.d.ts",
+      "bytes": 183,
+      "sha256": "e0b268fe85a1a3d9812bbc7f7973fbdd8a9a6f9ba16805a9995d52a5a2f8859b"
+    },
+    {
+      "file": "dist/composition.d.ts",
+      "bytes": 5691,
+      "sha256": "7d8c8e395b173514af1f2c4abee6602934901a3293e85312ae6fb673ed18b05f"
+    },
+    {
+      "file": "dist/contributions.d.ts",
+      "bytes": 2761,
+      "sha256": "64a7b6cb2576f0a92cd2844b6ea63c9e4de9ccd2008938d3785fabd8bab02a1d"
+    },
+    {
+      "file": "dist/diagnostics.d.ts",
+      "bytes": 1392,
+      "sha256": "68c11289ce981a496084d513614d6b20a7016966955dd46a4abe7cfd97b80065"
+    },
+    {
+      "file": "dist/index.d.ts",
+      "bytes": 3074,
+      "sha256": "07ee2cb45452fdf211b499fea30ccfb491698484e8d3c09d8aa4c67267f8e82e"
+    },
+    {
+      "file": "dist/json.d.ts",
+      "bytes": 342,
+      "sha256": "4340960ad457320bf24bc1b77a0f4c6cf0010db092e0dca967e2f96fc265d7a2"
+    },
+    {
+      "file": "dist/module-contract.d.ts",
+      "bytes": 1762,
+      "sha256": "6b5cf84988e7d4015ff710ed828ec5affc66e8b5bb38d73dc91ba8834d312a45"
+    },
+    {
+      "file": "dist/namespace.d.ts",
+      "bytes": 1656,
+      "sha256": "e58ab4978e19adbe4e030b7e0ee2634bb4547c4069e85e1ce8460c92c7430f98"
+    },
+    {
+      "file": "dist/policy.d.ts",
+      "bytes": 5083,
+      "sha256": "42b40f177adef76d0a387676525a22fa4e05b5b466526265897f490322a94fc9"
+    },
+    {
+      "file": "dist/render-handle.d.ts",
+      "bytes": 387,
+      "sha256": "53b4c390adbee2e2184932f1e50ebe6288767143f76fa8d1f2020501bb8c5e80"
+    },
+    {
+      "file": "dist/runtime.d.ts",
+      "bytes": 1168,
+      "sha256": "5cbf7b52e88b69ec5ce4476ab6e3cd0536be84346f0077e70a2ba28e9e5ed4a1"
+    },
+    {
+      "file": "dist/versions.d.ts",
+      "bytes": 1072,
+      "sha256": "c63048d6b43924949df8c3b233b77ce64bfb319e25f539914d3bf8b60080bbde"
+    }
+  ],
+  "entries": [
+    {
+      "specifier": ".",
+      "file": "dist/index.d.ts",
+      "exportedNames": [
+        "AppliedCompositionPolicyCandidate",
+        "AppliedCompositionPolicyGraph",
+        "AppliedCompositionPolicyOrderEntry",
+        "AppliedCompositionPolicyRendererClaimBinding",
+        "AssistantCompositionApiVersion",
+        "AssistantCompositionPackageInfo",
+        "AssistantCompositionPackageLayer",
+        "AssistantCompositionPackageStatus",
+        "BaseComposedContribution",
+        "BaseContribution",
+        "BuiltinContributionSet",
+        "CanonicalContributionKey",
+        "CanonicalContributionKeyParts",
+        "ComposeWorkspaceInput",
+        "ComposeWorkspaceResult",
+        "ComposedFallbackSurface",
+        "ComposedMessageAppender",
+        "ComposedRenderer",
+        "ComposedRendererClaimBinding",
+        "ComposedRoute",
+        "ComposedRuntimeSummary",
+        "ComposedSidebarItem",
+        "ComposedSurface",
+        "CompositionJsonArray",
+        "CompositionJsonObject",
+        "CompositionJsonPrimitive",
+        "CompositionJsonValue",
+        "CompositionPolicy",
+        "CompositionPolicyApplicationInput",
+        "CompositionPolicyApplicationResult",
+        "CompositionPolicyCandidate",
+        "CompositionPolicyEffect",
+        "CompositionPolicyGraph",
+        "CompositionPolicyOperation",
+        "CompositionPolicyReference",
+        "CompositionPolicyValidationInput",
+        "CompositionPolicyValidationResult",
+        "CompositionSchemaVersion",
+        "ContributionKind",
+        "ContributionOwner",
+        "DiagnosticSchemaVersion",
+        "DiagnosticSubject",
+        "FallbackSurfaceContribution",
+        "MessageAppenderContribution",
+        "MessageAppenderPosition",
+        "ModuleApiVersion",
+        "ModuleCapabilityRequirement",
+        "ModuleConfigurationKind",
+        "ModuleConfigurationRequirement",
+        "ModuleContract",
+        "ModuleFallbackSemantics",
+        "ModuleHostStorageDurability",
+        "ModuleHostStorageRequirement",
+        "ModulePermissionRequirement",
+        "ModuleRequirement",
+        "ModuleRequirementCollection",
+        "ModuleRequirementId",
+        "ModuleRuntimeStatus",
+        "PolicySchemaVersion",
+        "RenderHandle",
+        "RenderHandleData",
+        "RenderHandleVersion",
+        "RendererClaim",
+        "RendererClaimKind",
+        "RendererClaimParts",
+        "RendererContribution",
+        "RequiredRenderHandle",
+        "ResolvedModuleInstance",
+        "ResolvedModuleRuntime",
+        "RouteContribution",
+        "RoutePath",
+        "RuntimeAction",
+        "RuntimeActionKind",
+        "SidebarItemContribution",
+        "SupportedCompositionVersions",
+        "SurfaceContribution",
+        "WorkspaceComposition",
+        "WorkspaceCompositionModule",
+        "WorkspaceContributions",
+        "WorkspaceDiagnostic",
+        "WorkspaceDiagnosticCategory",
+        "WorkspaceDiagnosticCode",
+        "WorkspaceDiagnosticOrigin",
+        "WorkspaceDiagnosticSeverity",
+        "WorkspaceNamespaceValidationInput",
+        "WorkspaceNamespaceValidationResult",
+        "applyCompositionPolicy",
+        "assistantCompositionApiVersion",
+        "assistantCompositionPackageInfo",
+        "composeWorkspace",
+        "formatCanonicalContributionKey",
+        "getAssistantCompositionPackageInfo",
+        "isValidBuiltinOwnerId",
+        "isValidInstanceId",
+        "isValidLocalId",
+        "isValidRendererClaim",
+        "isValidRoutePath",
+        "parseCanonicalContributionKey",
+        "parseRendererClaim",
+        "validateCompositionPolicy",
+        "validateWorkspaceNamespace"
+      ],
+      "typeExportedNames": [
+        "AppliedCompositionPolicyCandidate",
+        "AppliedCompositionPolicyGraph",
+        "AppliedCompositionPolicyOrderEntry",
+        "AppliedCompositionPolicyRendererClaimBinding",
+        "AssistantCompositionApiVersion",
+        "AssistantCompositionPackageInfo",
+        "AssistantCompositionPackageLayer",
+        "AssistantCompositionPackageStatus",
+        "BaseComposedContribution",
+        "BaseContribution",
+        "BuiltinContributionSet",
+        "CanonicalContributionKey",
+        "CanonicalContributionKeyParts",
+        "ComposeWorkspaceInput",
+        "ComposeWorkspaceResult",
+        "ComposedFallbackSurface",
+        "ComposedMessageAppender",
+        "ComposedRenderer",
+        "ComposedRendererClaimBinding",
+        "ComposedRoute",
+        "ComposedRuntimeSummary",
+        "ComposedSidebarItem",
+        "ComposedSurface",
+        "CompositionJsonArray",
+        "CompositionJsonObject",
+        "CompositionJsonPrimitive",
+        "CompositionJsonValue",
+        "CompositionPolicy",
+        "CompositionPolicyApplicationInput",
+        "CompositionPolicyApplicationResult",
+        "CompositionPolicyCandidate",
+        "CompositionPolicyEffect",
+        "CompositionPolicyGraph",
+        "CompositionPolicyOperation",
+        "CompositionPolicyReference",
+        "CompositionPolicyValidationInput",
+        "CompositionPolicyValidationResult",
+        "CompositionSchemaVersion",
+        "ContributionKind",
+        "ContributionOwner",
+        "DiagnosticSchemaVersion",
+        "DiagnosticSubject",
+        "FallbackSurfaceContribution",
+        "MessageAppenderContribution",
+        "MessageAppenderPosition",
+        "ModuleApiVersion",
+        "ModuleCapabilityRequirement",
+        "ModuleConfigurationKind",
+        "ModuleConfigurationRequirement",
+        "ModuleContract",
+        "ModuleFallbackSemantics",
+        "ModuleHostStorageDurability",
+        "ModuleHostStorageRequirement",
+        "ModulePermissionRequirement",
+        "ModuleRequirement",
+        "ModuleRequirementCollection",
+        "ModuleRequirementId",
+        "ModuleRuntimeStatus",
+        "PolicySchemaVersion",
+        "RenderHandle",
+        "RenderHandleData",
+        "RenderHandleVersion",
+        "RendererClaim",
+        "RendererClaimKind",
+        "RendererClaimParts",
+        "RendererContribution",
+        "RequiredRenderHandle",
+        "ResolvedModuleInstance",
+        "ResolvedModuleRuntime",
+        "RouteContribution",
+        "RoutePath",
+        "RuntimeAction",
+        "RuntimeActionKind",
+        "SidebarItemContribution",
+        "SupportedCompositionVersions",
+        "SurfaceContribution",
+        "WorkspaceComposition",
+        "WorkspaceCompositionModule",
+        "WorkspaceContributions",
+        "WorkspaceDiagnostic",
+        "WorkspaceDiagnosticCategory",
+        "WorkspaceDiagnosticCode",
+        "WorkspaceDiagnosticOrigin",
+        "WorkspaceDiagnosticSeverity",
+        "WorkspaceNamespaceValidationInput",
+        "WorkspaceNamespaceValidationResult"
+      ],
+      "valueExportedNames": [
+        "applyCompositionPolicy",
+        "assistantCompositionApiVersion",
+        "assistantCompositionPackageInfo",
+        "composeWorkspace",
+        "formatCanonicalContributionKey",
+        "getAssistantCompositionPackageInfo",
+        "isValidBuiltinOwnerId",
+        "isValidInstanceId",
+        "isValidLocalId",
+        "isValidRendererClaim",
+        "isValidRoutePath",
+        "parseCanonicalContributionKey",
+        "parseRendererClaim",
+        "validateCompositionPolicy",
+        "validateWorkspaceNamespace"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "key": ".:AppliedCompositionPolicyCandidate",
+      "specifier": ".",
+      "name": "AppliedCompositionPolicyCandidate",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/policy.d.ts",
+      "declarationHeaderHash": "339d13226eb530a667ec4c1e9c935f69678a9cc61eb76bd2895c2ee312444007",
+      "referencedDeclarations": [
+        {
+          "name": "CompositionPolicyCandidate",
+          "hash": "03dbc01c7fcb75dfc07156e6e1d197294cde075af398595e6faa46bb1373d819"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "cf38e74831e5c75a5a271bcc8b2037c79cb0084f723f4fd5d29e2da022ccd417",
+      "members": [
+        {
+          "name": "effectivePath",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "40f8051679eb89a9290bb4e540ad0ed70d32e9513fe70b2ee89d43770953967a"
+        },
+        {
+          "name": "policyIds",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "7cd9e750dd58d5c66f326e33226df5bc73bb3ae5799bab57c72c9039d5fb08f7"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:AppliedCompositionPolicyGraph",
+      "specifier": ".",
+      "name": "AppliedCompositionPolicyGraph",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/policy.d.ts",
+      "declarationHeaderHash": "40d2ac4867e749f4dcfb4928da12dbd9cd4531a19ecefdc3c3c8ff6c52634129",
+      "referencedDeclarations": [
+        {
+          "name": "AppliedCompositionPolicyCandidate",
+          "hash": "a691734c67c79a4a8f8050bd0a5aeb2ffda3eff7d61e5383fd6798a0c7bff871"
+        },
+        {
+          "name": "AppliedCompositionPolicyOrderEntry",
+          "hash": "b1779d9004b16d1a90832bbae2cd4ffd221ba07ab1f92cb71231bd66f175747d"
+        },
+        {
+          "name": "AppliedCompositionPolicyRendererClaimBinding",
+          "hash": "d4bf9b995bd3452445e9f2b86a8c2031439222458d834f2882ddd53f6890cf63"
+        },
+        {
+          "name": "CompositionPolicyReference",
+          "hash": "09748e688ef7d299b00304a0a90d49aeda826b44408f8ff0dfe424ecde9a5409"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "eb1efd142d44e6ba4524c6d9d2fd664a4dbf04bedfaaa21e23881d0fc59d595d",
+      "members": [
+        {
+          "name": "contributions",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "AppliedCompositionPolicyCandidate",
+              "hash": "a691734c67c79a4a8f8050bd0a5aeb2ffda3eff7d61e5383fd6798a0c7bff871"
+            }
+          ],
+          "typeHash": "f883100f8e89e9ed57581db637852c99ad5336e2517cf9675d4cbe910032358f"
+        },
+        {
+          "name": "order",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "AppliedCompositionPolicyOrderEntry",
+              "hash": "b1779d9004b16d1a90832bbae2cd4ffd221ba07ab1f92cb71231bd66f175747d"
+            }
+          ],
+          "typeHash": "ce82cb4c4cd7ab4a0691fdd1a25553980058da86523e83ea1af6e178efb11665"
+        },
+        {
+          "name": "references",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "CompositionPolicyReference",
+              "hash": "09748e688ef7d299b00304a0a90d49aeda826b44408f8ff0dfe424ecde9a5409"
+            }
+          ],
+          "typeHash": "1906297854ea1e381f57585838f1b72f107b8625f00738c485a19c7bcbb83aad"
+        },
+        {
+          "name": "rendererClaimBindings",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "AppliedCompositionPolicyRendererClaimBinding",
+              "hash": "d4bf9b995bd3452445e9f2b86a8c2031439222458d834f2882ddd53f6890cf63"
+            }
+          ],
+          "typeHash": "a913c80b33626cc51a16d44c97b507d30ebb6a12f2bbb5864460b36ad0f85547"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:AppliedCompositionPolicyOrderEntry",
+      "specifier": ".",
+      "name": "AppliedCompositionPolicyOrderEntry",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/policy.d.ts",
+      "declarationHeaderHash": "0f510df4b18fbe49a6791b575674764f06adc33e77d65ed3aa6fca9244286a52",
+      "referencedDeclarations": [],
+      "kind": "interface",
+      "signatureHash": "80f23a95b1b7a18846878ec588c2ebbda95de9fedf1c2ecf598e22c923ed4d0d",
+      "members": [
+        {
+          "name": "keys",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "3522e3c54f9e42bd93a56877d49d1b4cb7c2a2103e0c364f280f025dda695d81"
+        },
+        {
+          "name": "orderGroup",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:AppliedCompositionPolicyRendererClaimBinding",
+      "specifier": ".",
+      "name": "AppliedCompositionPolicyRendererClaimBinding",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/policy.d.ts",
+      "declarationHeaderHash": "011e45fdf53b6035a61d7e9aa3ed56409d3a3d73558d5fd692a3e7f067d29a1e",
+      "referencedDeclarations": [],
+      "kind": "interface",
+      "signatureHash": "4182a945f422b14789b76a347d80377398e36c92f0d9f697402bb19defac0a92",
+      "members": [
+        {
+          "name": "claim",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "412a5e70d33827383f9f7748f73a9d4eda5b3538ae1a98f2ef04c992dcf3eb26"
+        },
+        {
+          "name": "overridden",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "3522e3c54f9e42bd93a56877d49d1b4cb7c2a2103e0c364f280f025dda695d81"
+        },
+        {
+          "name": "policyId",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        },
+        {
+          "name": "rendererKind",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "c37dae460266bdc37d59543a81208113c92a7cb7ac7e4e152102152bfd54ea73"
+        },
+        {
+          "name": "selected",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "1e14164e836b3a60c1654e9f9aca79dc641a29df9ec34b50282f65e7ea23bf4a"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:applyCompositionPolicy",
+      "specifier": ".",
+      "name": "applyCompositionPolicy",
+      "exportKinds": [
+        "value"
+      ],
+      "declaredIn": "dist/policy.d.ts",
+      "declarationHeaderHash": "c1d4280d2cf8e74f335891c129bba66c3bdcfa8ff5396449c0a6a0ed5276d9b6",
+      "referencedDeclarations": [
+        {
+          "name": "CompositionPolicyApplicationInput",
+          "hash": "7648e840e98dc3d6368d802c2ff014fecdc75d2821d87401984d7d3487e9ee92"
+        },
+        {
+          "name": "CompositionPolicyApplicationResult",
+          "hash": "c01a04c15957038aefd92a8b34a4901c21a688e834bb739906f7a4c545d53964"
+        }
+      ],
+      "kind": "function",
+      "signatureHash": "8374b983a4d0c4c210770eda4c4f61bc7eca34a2a2dc557f563d1cee5626088e",
+      "members": [],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:assistantCompositionApiVersion",
+      "specifier": ".",
+      "name": "assistantCompositionApiVersion",
+      "exportKinds": [
+        "value"
+      ],
+      "declaredIn": "dist/versions.d.ts",
+      "declarationHeaderHash": "2cd7ca57b2ab9bed6298e38097627dd11386e9b02331fbdf7c44b1ab158945e8",
+      "referencedDeclarations": [],
+      "kind": "value",
+      "signatureHash": "e8a157d7cb450ff777e9e714c53b74eeab651d79d22e71e893f56602d4778c6f",
+      "members": [],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:AssistantCompositionApiVersion",
+      "specifier": ".",
+      "name": "AssistantCompositionApiVersion",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/versions.d.ts",
+      "declarationHeaderHash": "2864182fefa709b01d7200deeb56914f36c6a0bf11314dfaa0fbf63393f248d2",
+      "referencedDeclarations": [],
+      "kind": "type-alias",
+      "signatureHash": "f9ada4d71eb576bf4a77b529706ec0f2e6ac420963f99536c0112c9838eae453",
+      "members": [],
+      "typeHash": "771e3e4006c5a6346611121e32b1eb240c3db55770a3512d4f55e8daa3b85cff",
+      "unionLiterals": []
+    },
+    {
+      "key": ".:assistantCompositionPackageInfo",
+      "specifier": ".",
+      "name": "assistantCompositionPackageInfo",
+      "exportKinds": [
+        "value"
+      ],
+      "declaredIn": "dist/versions.d.ts",
+      "declarationHeaderHash": "b3d2f4c8d4d325887bb97e4e65d046f65cba4fd53df2dd9e9660e5f62c39045c",
+      "referencedDeclarations": [],
+      "kind": "value",
+      "signatureHash": "035e1eddb59cf29055084d8817c944ab7a47bca6d963bd0c531e3244ab7366b4",
+      "members": [],
+      "typeHash": "7bd5a7f1d17267187f2f2faf31345c48b16dbe5f3ee3232455d071482a94ffa8",
+      "unionLiterals": []
+    },
+    {
+      "key": ".:AssistantCompositionPackageInfo",
+      "specifier": ".",
+      "name": "AssistantCompositionPackageInfo",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/versions.d.ts",
+      "declarationHeaderHash": "5738708c0f306f87d492d17801a21c9b856cc043c842e8ef17baae5eabb23665",
+      "referencedDeclarations": [
+        {
+          "name": "AssistantCompositionApiVersion",
+          "hash": "dada92bf9e503522bd58707cd4003ff6ebf56e2a19e1638b820c63e3759239ed"
+        },
+        {
+          "name": "AssistantCompositionPackageLayer",
+          "hash": "e8b6f0f6ddd33cdd707c12f5a35df93c22d125ca38f21a26caa72f5e3858a038"
+        },
+        {
+          "name": "AssistantCompositionPackageStatus",
+          "hash": "5cfd196510753981de0ad7016252860786cf78becef189d62adc2936e5d36de1"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "11e400915fd3bcf44d2b8c7c8112246d1dfd097050312eb730f7663fc4639154",
+      "members": [
+        {
+          "name": "apiVersion",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "AssistantCompositionApiVersion",
+              "hash": "dada92bf9e503522bd58707cd4003ff6ebf56e2a19e1638b820c63e3759239ed"
+            }
+          ],
+          "typeHash": "456c26cdcb6f27ae54ebf92c3dfeef29ddf3df205db7e4173bdb48bdb5f5f921"
+        },
+        {
+          "name": "layer",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "AssistantCompositionPackageLayer",
+              "hash": "e8b6f0f6ddd33cdd707c12f5a35df93c22d125ca38f21a26caa72f5e3858a038"
+            }
+          ],
+          "typeHash": "32748429e6a1f3a348cd92abde2cdff9559ae05dad88014fd409567937b1f5f9"
+        },
+        {
+          "name": "packageName",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "f12faa214b35c4e63718d342968a2063b1fca8b2cc26b7f39f2b379cc7cb7c9d"
+        },
+        {
+          "name": "status",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "AssistantCompositionPackageStatus",
+              "hash": "5cfd196510753981de0ad7016252860786cf78becef189d62adc2936e5d36de1"
+            }
+          ],
+          "typeHash": "672dc0d987317d7d26828d7d77a5a73898595ac4ab5370f69c9435481ecb59d8"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:AssistantCompositionPackageLayer",
+      "specifier": ".",
+      "name": "AssistantCompositionPackageLayer",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/versions.d.ts",
+      "declarationHeaderHash": "c7518de9b784b7260e80d6d788d2e9a07d8de82959a974942de2badd57c5d43c",
+      "referencedDeclarations": [],
+      "kind": "type-alias",
+      "signatureHash": "b0662ed2fd047202abf2a65e80a0ce13f9b1c65e5e56644e3da05e6e56162a7a",
+      "members": [],
+      "typeHash": "31de341689d2d1683d8c7afaca80abcae044bb72d1826444c4a211adfe482175",
+      "unionLiterals": []
+    },
+    {
+      "key": ".:AssistantCompositionPackageStatus",
+      "specifier": ".",
+      "name": "AssistantCompositionPackageStatus",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/versions.d.ts",
+      "declarationHeaderHash": "160cbc0e568ddefdf1f1c1f83b9b487101bc3c133041e5a53fd5f4ce2f8877ba",
+      "referencedDeclarations": [],
+      "kind": "type-alias",
+      "signatureHash": "4bd4e4db5461ab99099b6b8b18d747abe33070450f6ad9300176120425307d79",
+      "members": [],
+      "typeHash": "ee7bbb62e1b7400ce95be0d76342143eb1dc86d9e024c8dbe6bb5864d930f8c7",
+      "unionLiterals": []
+    },
+    {
+      "key": ".:BaseComposedContribution",
+      "specifier": ".",
+      "name": "BaseComposedContribution",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/composition.d.ts",
+      "declarationHeaderHash": "94c6cdb8db86fe64104c56f47592de0e28e265091ccdc5903fea1b3e95d3cfbc",
+      "referencedDeclarations": [
+        {
+          "name": "ComposedRuntimeSummary",
+          "hash": "904b8ff073ec8a0afbcb4ddf05303e60d83db0e8fe0d9b8875d69f8282cad8f4"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "3c3ad2037fb465981f96769ef5f4ac2a06e5ba42f481d8903eb183643c9b111a",
+      "members": [
+        {
+          "name": "key",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "1e14164e836b3a60c1654e9f9aca79dc641a29df9ec34b50282f65e7ea23bf4a"
+        },
+        {
+          "name": "kind",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "a7ef5627d8ffef8bb68f4840d3bd55019cf93eda98ffc4f70d84628f8ebae03c"
+        },
+        {
+          "name": "label",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        },
+        {
+          "name": "localId",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        },
+        {
+          "name": "metadata",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "23f0d5001c67675c1ef550afb33225fc1d59574509cf66483a76b827623cc506"
+        },
+        {
+          "name": "owner",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "c0f3540148c944dd91b9cb3ce11311c98f605590cdf4ce1ee18f8fa4d3c59416"
+        },
+        {
+          "name": "policyIds",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "7cd9e750dd58d5c66f326e33226df5bc73bb3ae5799bab57c72c9039d5fb08f7"
+        },
+        {
+          "name": "runtime",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ComposedRuntimeSummary",
+              "hash": "904b8ff073ec8a0afbcb4ddf05303e60d83db0e8fe0d9b8875d69f8282cad8f4"
+            }
+          ],
+          "typeHash": "1ec515754a4a0d82f6d97cbc6cd2f3bd2fc5c8c630512d4b1c93706819783f77"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:BaseContribution",
+      "specifier": ".",
+      "name": "BaseContribution",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/contributions.d.ts",
+      "declarationHeaderHash": "bd0bc976c25b74ffe72e70953a4713d73cf47670de0464d369a1f1648ed55f44",
+      "referencedDeclarations": [],
+      "kind": "interface",
+      "signatureHash": "7d4f4f91d8e96744df44eb8f924c541c46c560bac0ea948d164d9fd9e78d5c9e",
+      "members": [
+        {
+          "name": "activeWhen",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "6ddcc79cb87268ad255f128934f78bfa31b1794e5deee53b6e88a26438f47753"
+        },
+        {
+          "name": "id",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        },
+        {
+          "name": "label",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        },
+        {
+          "name": "metadata",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "23f0d5001c67675c1ef550afb33225fc1d59574509cf66483a76b827623cc506"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:BuiltinContributionSet",
+      "specifier": ".",
+      "name": "BuiltinContributionSet",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/contributions.d.ts",
+      "declarationHeaderHash": "fddcb99c1cd4896ed263606d4f19d254b729eba88f24515d34f751da49b853f4",
+      "referencedDeclarations": [
+        {
+          "name": "ContributionOwner",
+          "hash": "8c91ed17c2079d85856dbc97306e2169aa8dfe78601f6a48729b6a052e78a29e"
+        },
+        {
+          "name": "WorkspaceContributions",
+          "hash": "4eeee3ed9f10836366063306789306cb86c3a99d62a631faec07186bf56ebfb6"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "1c03f74642867fa9ecb9727bc4293684c07e250a0db84b6fbda0cfe010f7b21d",
+      "members": [
+        {
+          "name": "contributions",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "WorkspaceContributions",
+              "hash": "4eeee3ed9f10836366063306789306cb86c3a99d62a631faec07186bf56ebfb6"
+            }
+          ],
+          "typeHash": "0932995c87e83255e73756d7a820b7f0f040ec0e9895e1a497cc52c434aecaf3"
+        },
+        {
+          "name": "owner",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ContributionOwner",
+              "hash": "8c91ed17c2079d85856dbc97306e2169aa8dfe78601f6a48729b6a052e78a29e"
+            }
+          ],
+          "typeHash": "30b121132f79b1cc36c27974eeeaa442dd54c3908412b11997050a6937f1570b"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:CanonicalContributionKey",
+      "specifier": ".",
+      "name": "CanonicalContributionKey",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/contributions.d.ts",
+      "declarationHeaderHash": "0fc2c62b8bd209d131add9733a90e99802f50f90823c09b8d8052a9b66a370d4",
+      "referencedDeclarations": [],
+      "kind": "type-alias",
+      "signatureHash": "efd4e99a846f43be92064d80d7420d097a1a17d7a28d5c586c1054644ab97d27",
+      "members": [],
+      "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234",
+      "unionLiterals": []
+    },
+    {
+      "key": ".:CanonicalContributionKeyParts",
+      "specifier": ".",
+      "name": "CanonicalContributionKeyParts",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/namespace.d.ts",
+      "declarationHeaderHash": "22b7240433b2a5b4ae65bd0cce02a87076cd3e795439503f4a2d66d09e240b99",
+      "referencedDeclarations": [],
+      "kind": "interface",
+      "signatureHash": "fa23f2da03083a0d24fe2f992229a02ba606eda66ea7bf8083d369ac32064e12",
+      "members": [
+        {
+          "name": "contributionKind",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "a7ef5627d8ffef8bb68f4840d3bd55019cf93eda98ffc4f70d84628f8ebae03c"
+        },
+        {
+          "name": "localId",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        },
+        {
+          "name": "ownerId",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:ComposedFallbackSurface",
+      "specifier": ".",
+      "name": "ComposedFallbackSurface",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/composition.d.ts",
+      "declarationHeaderHash": "16aa579fab46f1e45b3789ec5ba1f94bc2afda85673cc370ab18e9d2a97f0e62",
+      "referencedDeclarations": [
+        {
+          "name": "BaseComposedContribution",
+          "hash": "fe33a3e2771339161a7a624c5c973961a2b4e2d5cf6e2dac2328421b41d05ae8"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "048daf80bd5c3aabf446323ea0c18e22a956f8e3fed2bbff413f03f9fdfb347b",
+      "members": [
+        {
+          "name": "kind",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "1dded46c5cbd9c98c887a7fd679dcf60a64a5071c274284d9fc7e6786e341953"
+        },
+        {
+          "name": "matchedStatus",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "d64c0d3be9f827aebc05b64d77dde8cd1c342de9176ccbceea720495d4f67a15"
+        },
+        {
+          "name": "renderHandle",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ae55e3c41cc57cf782dafb2cf58622d77d5d2044ee22264b44e58a50e8c54c85"
+        },
+        {
+          "name": "status",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ad236eac2da95fe7d6737d8f582df4d8dc82fc39a78c55d6fbe09859ceb3fb69"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:ComposedMessageAppender",
+      "specifier": ".",
+      "name": "ComposedMessageAppender",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/composition.d.ts",
+      "declarationHeaderHash": "3e14bc487ab8a99a8c77b9822a00657af3b99bb8f0de0a7b7f2cf3d27b7e1fb2",
+      "referencedDeclarations": [
+        {
+          "name": "BaseComposedContribution",
+          "hash": "fe33a3e2771339161a7a624c5c973961a2b4e2d5cf6e2dac2328421b41d05ae8"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "b55ea206593304a463dadf9fb0eb9b08aaa4111868ffd24948b8fd48182cdbd3",
+      "members": [
+        {
+          "name": "kind",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "207d0bec91472a49505598557ce702e855c1f57f40b7ba04fe323ad90a6b2321"
+        },
+        {
+          "name": "position",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "d30c627f969f3f9b55bf6a13d7e1ddd9fd5e562f518cf981a8ee656b63908981"
+        },
+        {
+          "name": "renderHandle",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ae55e3c41cc57cf782dafb2cf58622d77d5d2044ee22264b44e58a50e8c54c85"
+        },
+        {
+          "name": "targetMessageType",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:ComposedRenderer",
+      "specifier": ".",
+      "name": "ComposedRenderer",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/composition.d.ts",
+      "declarationHeaderHash": "f1369c8fa0942150d9d4ff2df8cc15567fbd60b19e306b00700892c1c6e619a2",
+      "referencedDeclarations": [
+        {
+          "name": "BaseComposedContribution",
+          "hash": "fe33a3e2771339161a7a624c5c973961a2b4e2d5cf6e2dac2328421b41d05ae8"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "3cad63105936687159a46054b37351614b5702530e8cee03fd7db1accc36fb14",
+      "members": [
+        {
+          "name": "claim",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "412a5e70d33827383f9f7748f73a9d4eda5b3538ae1a98f2ef04c992dcf3eb26"
+        },
+        {
+          "name": "kind",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "4e13cf500f8a816e454e5d8c4e78523069a00ff1c942c16f562a39e75c25ca5d"
+        },
+        {
+          "name": "renderHandle",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ae55e3c41cc57cf782dafb2cf58622d77d5d2044ee22264b44e58a50e8c54c85"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:ComposedRendererClaimBinding",
+      "specifier": ".",
+      "name": "ComposedRendererClaimBinding",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/composition.d.ts",
+      "declarationHeaderHash": "281471e8b0d8ab4f4d11732a341f202bbd10341d78bcc9cab42e72d0d8fa9d63",
+      "referencedDeclarations": [],
+      "kind": "interface",
+      "signatureHash": "29b1bea0d209fce7fae9b73f07114c44415fed9fe02e36d43ee265d81806c5cc",
+      "members": [
+        {
+          "name": "claim",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "412a5e70d33827383f9f7748f73a9d4eda5b3538ae1a98f2ef04c992dcf3eb26"
+        },
+        {
+          "name": "owner",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "c0f3540148c944dd91b9cb3ce11311c98f605590cdf4ce1ee18f8fa4d3c59416"
+        },
+        {
+          "name": "policyId",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        },
+        {
+          "name": "rendererKey",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "1e14164e836b3a60c1654e9f9aca79dc641a29df9ec34b50282f65e7ea23bf4a"
+        },
+        {
+          "name": "rendererKind",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "c37dae460266bdc37d59543a81208113c92a7cb7ac7e4e152102152bfd54ea73"
+        },
+        {
+          "name": "renderHandle",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ae55e3c41cc57cf782dafb2cf58622d77d5d2044ee22264b44e58a50e8c54c85"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:ComposedRoute",
+      "specifier": ".",
+      "name": "ComposedRoute",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/composition.d.ts",
+      "declarationHeaderHash": "fab8348fc14598effa82c2d96b4f29b4c67e622aa6c921a7d8a1f3af371880b7",
+      "referencedDeclarations": [
+        {
+          "name": "BaseComposedContribution",
+          "hash": "fe33a3e2771339161a7a624c5c973961a2b4e2d5cf6e2dac2328421b41d05ae8"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "6c733007f3be13f6b042f02c6390af4c3e55948cfee88ae36aaf92e65dc364e2",
+      "members": [
+        {
+          "name": "declaredPath",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "40f8051679eb89a9290bb4e540ad0ed70d32e9513fe70b2ee89d43770953967a"
+        },
+        {
+          "name": "effectivePath",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "40f8051679eb89a9290bb4e540ad0ed70d32e9513fe70b2ee89d43770953967a"
+        },
+        {
+          "name": "kind",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "2f9ec85a31ac68bb0ab0a27d06642c1ca7628b2a19c992ebcf9d7206372af119"
+        },
+        {
+          "name": "renderHandle",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ae55e3c41cc57cf782dafb2cf58622d77d5d2044ee22264b44e58a50e8c54c85"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:ComposedRuntimeSummary",
+      "specifier": ".",
+      "name": "ComposedRuntimeSummary",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/composition.d.ts",
+      "declarationHeaderHash": "6972db7b7e17a32d6db787009a37dcff98752128648e3fed5b9766ff345fa313",
+      "referencedDeclarations": [],
+      "kind": "interface",
+      "signatureHash": "0a9bf3bc74c88c144d3da5c6053b1765a8df8c85011b66a94b460a7949d4cf37",
+      "members": [
+        {
+          "name": "actions",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "c5bfcaa90e3b821acdc026fa38cd335b96c852b49f57e7153b1ba4fe451e517c"
+        },
+        {
+          "name": "data",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "23f0d5001c67675c1ef550afb33225fc1d59574509cf66483a76b827623cc506"
+        },
+        {
+          "name": "grants",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "7cd9e750dd58d5c66f326e33226df5bc73bb3ae5799bab57c72c9039d5fb08f7"
+        },
+        {
+          "name": "message",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        },
+        {
+          "name": "missing",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "7cd9e750dd58d5c66f326e33226df5bc73bb3ae5799bab57c72c9039d5fb08f7"
+        },
+        {
+          "name": "readOnly",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "77d5e5bf78d72221e9fa13f4e493099d90914c99e88d2d3183cc98696a85c8ba"
+        },
+        {
+          "name": "status",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "94d4eac2ee71f0e14861295f113138c887ddfb26a416a19dd331b62e4df49237"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:ComposedSidebarItem",
+      "specifier": ".",
+      "name": "ComposedSidebarItem",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/composition.d.ts",
+      "declarationHeaderHash": "cf28a8d2cd50be65a6881ffc3375fa35f7889ee26478bd218e659f1872cda733",
+      "referencedDeclarations": [
+        {
+          "name": "BaseComposedContribution",
+          "hash": "fe33a3e2771339161a7a624c5c973961a2b4e2d5cf6e2dac2328421b41d05ae8"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "e350cb7e91dd17efdb8bdd68d02aca1ad9053a52ac0f0ef30403786c749d79c0",
+      "members": [
+        {
+          "name": "kind",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "85fc56c1f13566b2bb322c00150367ba17d8db99a62901487a62ce4927585e57"
+        },
+        {
+          "name": "label",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        },
+        {
+          "name": "routeKey",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "1e14164e836b3a60c1654e9f9aca79dc641a29df9ec34b50282f65e7ea23bf4a"
+        },
+        {
+          "name": "section",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:ComposedSurface",
+      "specifier": ".",
+      "name": "ComposedSurface",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/composition.d.ts",
+      "declarationHeaderHash": "804cdd89e48589e25bf67b19a87fb2ebcebc37dbeb32277f7d33767b82dc8917",
+      "referencedDeclarations": [
+        {
+          "name": "BaseComposedContribution",
+          "hash": "fe33a3e2771339161a7a624c5c973961a2b4e2d5cf6e2dac2328421b41d05ae8"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "e5fc56bc19bcb90afb648bab5c68c37b55cd910ab741a8217201b8860f60f17a",
+      "members": [
+        {
+          "name": "kind",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "313e34b84c1c5f5799da76b78e96d1e5f0405e0dc6b554993b0d665bfdce2152"
+        },
+        {
+          "name": "purpose",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        },
+        {
+          "name": "renderHandle",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ae55e3c41cc57cf782dafb2cf58622d77d5d2044ee22264b44e58a50e8c54c85"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:composeWorkspace",
+      "specifier": ".",
+      "name": "composeWorkspace",
+      "exportKinds": [
+        "value"
+      ],
+      "declaredIn": "dist/compose-workspace.d.ts",
+      "declarationHeaderHash": "b0d0c4ae20f3c7a155bc3d009cdd2acd882f50ac4f2f1d7bcd30625e6beead65",
+      "referencedDeclarations": [],
+      "kind": "function",
+      "signatureHash": "5fdd2f745e054776cc00a8910d01031ff4adccd353edfaba220d793b6afe6576",
+      "members": [],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:ComposeWorkspaceInput",
+      "specifier": ".",
+      "name": "ComposeWorkspaceInput",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/composition.d.ts",
+      "declarationHeaderHash": "f37f6cc5ec000c9e268d9398dfbe92c39b94b4f352f4c984274928875a86a542",
+      "referencedDeclarations": [
+        {
+          "name": "SupportedCompositionVersions",
+          "hash": "284d103a7494543197c2a11279cbf672e2726a26da1bd8cb264c3a314001ae16"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "bab04e34fdc8da8571d652c58b118fa24bcf2d37c2a709e3123333bab7247122",
+      "members": [
+        {
+          "name": "builtins",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "07ef2c06114f819dda79ce472e7b937109f58feda05e526c7d9a0c8a8559d329"
+        },
+        {
+          "name": "compositionSchemaVersion",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "93740177e433145ccbce31fec0896010ed703d2ce15a9107249fa12b76071f15"
+        },
+        {
+          "name": "modules",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "f6556c5b2f3f8757a303a5c5a78f51c56e849c7d6291ba81d9fc9026fb24b288"
+        },
+        {
+          "name": "policy",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "b8528e30180045a239ca69e24785bc684e7d3ba5350aade4fc1389ccc42870a1"
+        },
+        {
+          "name": "supportedVersions",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "SupportedCompositionVersions",
+              "hash": "284d103a7494543197c2a11279cbf672e2726a26da1bd8cb264c3a314001ae16"
+            }
+          ],
+          "typeHash": "400afca6554f379eeb439edddf2ccc08fa4342c95adc4279b4ee1fa7fc4f3ba1"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:ComposeWorkspaceResult",
+      "specifier": ".",
+      "name": "ComposeWorkspaceResult",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/composition.d.ts",
+      "declarationHeaderHash": "2b10028f0e1280b9800aa03ae092eab1ac58c0a837a8c6e4c08421ed89dc4f44",
+      "referencedDeclarations": [
+        {
+          "name": "WorkspaceComposition",
+          "hash": "034f531bfe6846bb3e26ec306404287cb294cb2f9cd1b40b716e1001559f0aa3"
+        }
+      ],
+      "kind": "type-alias",
+      "signatureHash": "d31a6bf2b11c148683640b2c0103c2d4fc8db9ce5f47f10a832ff40443c1cbad",
+      "members": [],
+      "typeHash": "2943789f254118acffdf1b5044d97a50cf00b5f998e9d7360c169ddf79c4c25d",
+      "unionLiterals": []
+    },
+    {
+      "key": ".:CompositionJsonArray",
+      "specifier": ".",
+      "name": "CompositionJsonArray",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/json.d.ts",
+      "declarationHeaderHash": "7caddd51162bb99947c106edb1a4fc04d2242519953171a530d6f26653bf1844",
+      "referencedDeclarations": [
+        {
+          "name": "CompositionJsonValue",
+          "hash": "bd8911937a43b3036493c6a807f63452706221ac41f5571ea26bf8674002e14e"
+        }
+      ],
+      "kind": "type-alias",
+      "signatureHash": "8367cd2f56f9f78da7802faa0f0cce14fea3c061087102fcc527b9a179b05580",
+      "members": [],
+      "typeHash": "9b7bac5d327ca32deb37244097d05adf46b3abb7bd332df9473a2b339b9cb969",
+      "unionLiterals": []
+    },
+    {
+      "key": ".:CompositionJsonObject",
+      "specifier": ".",
+      "name": "CompositionJsonObject",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/json.d.ts",
+      "declarationHeaderHash": "338676f15d39103b1a4f9bda810320024f9bdecaab08c1a04689128367f8e2ad",
+      "referencedDeclarations": [
+        {
+          "name": "CompositionJsonValue",
+          "hash": "890ba65600f8ad020dc8587ff0f754be6bc61d38437b01b54569daaad605cdcd"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "fa5b970e128985f1a76b706ee5d3485eb1430547d18187039993a7d77b0e72ee",
+      "members": [
+        {
+          "name": "182",
+          "kind": "index",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "CompositionJsonValue",
+              "hash": "890ba65600f8ad020dc8587ff0f754be6bc61d38437b01b54569daaad605cdcd"
+            }
+          ],
+          "typeHash": "aca2a8d40243e5e4a4468ce6e75415449fffcdbc1e55f76bb5aad44c3f40ef24"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:CompositionJsonPrimitive",
+      "specifier": ".",
+      "name": "CompositionJsonPrimitive",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/json.d.ts",
+      "declarationHeaderHash": "1723d59a460db6e49856d51d8728ca709c054540ed1a6ad1ac681c4933aadd07",
+      "referencedDeclarations": [],
+      "kind": "type-alias",
+      "signatureHash": "712c9de8524b1e95945faa51de17e14ea59370e68b2367886fd4e1b97f1553c2",
+      "members": [],
+      "typeHash": "64d46041d40b480bf18d52ff95a4716ab2c5eb16b5b4ebf7861faee61b038c6d",
+      "unionLiterals": []
+    },
+    {
+      "key": ".:CompositionJsonValue",
+      "specifier": ".",
+      "name": "CompositionJsonValue",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/json.d.ts",
+      "declarationHeaderHash": "4a30b2cd5b396f739a9bd206c3afc2080970826ef4f77b48c503dc1064615759",
+      "referencedDeclarations": [
+        {
+          "name": "CompositionJsonArray",
+          "hash": "1ce40be4c96eb1f37411b78ca0849b90c8a8c47abbb6419d75e3db3221fbbb41"
+        },
+        {
+          "name": "CompositionJsonObject",
+          "hash": "900d66cfdd0d4e4b5ff08d9fdd5da8081edcb847ac97b5e7b8429704cb8337ca"
+        },
+        {
+          "name": "CompositionJsonPrimitive",
+          "hash": "0aec154afcf5b291623937f1f920bb5a82dfab8a96be7cdf34dcb311bdfbc002"
+        }
+      ],
+      "kind": "type-alias",
+      "signatureHash": "d6f87d2e9e81c00946b5df34e88e139563833049c6f2870d43a4ac2fb8a7ec96",
+      "members": [],
+      "typeHash": "58af1d4beadb5efe92fa205ca6e88e25d205cd3c00f589a36a9babe61cb65fb6",
+      "unionLiterals": []
+    },
+    {
+      "key": ".:CompositionPolicy",
+      "specifier": ".",
+      "name": "CompositionPolicy",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/policy.d.ts",
+      "declarationHeaderHash": "031d710b4af9463bd1d54e9b2d9a8073bb39fef98b7c02f1f6ef02616873017a",
+      "referencedDeclarations": [
+        {
+          "name": "CompositionPolicyOperation",
+          "hash": "641eba707ed19b5f30e365e7c6e09f6d3775787ce49a89002682f494201472e7"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "cc9cd011b217f015c54e6fb28b4c2a65001d2e47ff15dcb40be4c877542b03e5",
+      "members": [
+        {
+          "name": "operations",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "CompositionPolicyOperation",
+              "hash": "641eba707ed19b5f30e365e7c6e09f6d3775787ce49a89002682f494201472e7"
+            }
+          ],
+          "typeHash": "14cd05dc521a6bbfad4b1e23f2c7d825db1f2955ff7fb408bfc9ee1b623ab6c2"
+        },
+        {
+          "name": "policySchemaVersion",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "e52bc4e5396c580c3d000deaf69fe1cbb4fdf7893cc0b66414af850a03e8baf5"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:CompositionPolicyApplicationInput",
+      "specifier": ".",
+      "name": "CompositionPolicyApplicationInput",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/policy.d.ts",
+      "declarationHeaderHash": "f43380bcf62aab7ab05b7e75d8025e236108c9a8f8a3fc65d22e7229188a0acf",
+      "referencedDeclarations": [
+        {
+          "name": "CompositionPolicyValidationInput",
+          "hash": "59031cc7fba5ff25ae659723c2b9abd67b358357bc33d38d429f1890c61d6004"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "64e074cdb8d7b431396f0fcb6c46c58e918ee6a9a0299b7325c0b9226af18503",
+      "members": [],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:CompositionPolicyApplicationResult",
+      "specifier": ".",
+      "name": "CompositionPolicyApplicationResult",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/policy.d.ts",
+      "declarationHeaderHash": "ab96fcb161a4f96657e20bb36fbafbd2d9b8c71983d50bb24a492b6799f5223c",
+      "referencedDeclarations": [
+        {
+          "name": "AppliedCompositionPolicyGraph",
+          "hash": "35d0d00b16ca9df294bbe50393ac3683610087a911124a374c8afb0890cee70b"
+        },
+        {
+          "name": "CompositionPolicy",
+          "hash": "c81a90304715c61bd051240f617869c8a17361be6adf54f889d8c45df9764f92"
+        },
+        {
+          "name": "CompositionPolicyEffect",
+          "hash": "70e93502d7ffa5af327ed25c8b5e72a5727f5384151963efe4c259fcc5b46ec4"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "9db7dd09a78cac9dad3e0702583d262f7ebfbda545ce396487cd4187fb231a18",
+      "members": [
+        {
+          "name": "diagnostics",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "cde245e952e51c8e4638673246b92117ecbb27a01de4bd1555042ccccd4193f5"
+        },
+        {
+          "name": "graph",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "AppliedCompositionPolicyGraph",
+              "hash": "35d0d00b16ca9df294bbe50393ac3683610087a911124a374c8afb0890cee70b"
+            }
+          ],
+          "typeHash": "6236cb7103eb3b1cb9d6266e2b139bee1b493e4a0b7aa8796d4c816d4794f482"
+        },
+        {
+          "name": "ok",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "77d5e5bf78d72221e9fa13f4e493099d90914c99e88d2d3183cc98696a85c8ba"
+        },
+        {
+          "name": "policy",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "CompositionPolicy",
+              "hash": "c81a90304715c61bd051240f617869c8a17361be6adf54f889d8c45df9764f92"
+            }
+          ],
+          "typeHash": "0008c5c71b55aca84a4cb21010ffdc9bd6728a96e7cd606c2dfce1a4925325a6"
+        },
+        {
+          "name": "policyEffects",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "CompositionPolicyEffect",
+              "hash": "70e93502d7ffa5af327ed25c8b5e72a5727f5384151963efe4c259fcc5b46ec4"
+            }
+          ],
+          "typeHash": "f8c7a34b82b3f6ab8ce879cca386b1dc596fc85ea84f37fcfda99ffed608de0d"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:CompositionPolicyCandidate",
+      "specifier": ".",
+      "name": "CompositionPolicyCandidate",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/policy.d.ts",
+      "declarationHeaderHash": "bac028c71e0d5b823dab462fd317047daf2bd3fd96a94b759a14c96cd3bff4d7",
+      "referencedDeclarations": [],
+      "kind": "interface",
+      "signatureHash": "fb168cff27cf12e6ced32442492e9dfe6e34e5b6e8ab2f5a43ac927e954b00e0",
+      "members": [
+        {
+          "name": "active",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "77d5e5bf78d72221e9fa13f4e493099d90914c99e88d2d3183cc98696a85c8ba"
+        },
+        {
+          "name": "declaredPath",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "40f8051679eb89a9290bb4e540ad0ed70d32e9513fe70b2ee89d43770953967a"
+        },
+        {
+          "name": "key",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "1e14164e836b3a60c1654e9f9aca79dc641a29df9ec34b50282f65e7ea23bf4a"
+        },
+        {
+          "name": "kind",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "a7ef5627d8ffef8bb68f4840d3bd55019cf93eda98ffc4f70d84628f8ebae03c"
+        },
+        {
+          "name": "localId",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        },
+        {
+          "name": "orderGroup",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        },
+        {
+          "name": "owner",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "c0f3540148c944dd91b9cb3ce11311c98f605590cdf4ce1ee18f8fa4d3c59416"
+        },
+        {
+          "name": "rendererClaim",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "412a5e70d33827383f9f7748f73a9d4eda5b3538ae1a98f2ef04c992dcf3eb26"
+        },
+        {
+          "name": "renderHandle",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ae55e3c41cc57cf782dafb2cf58622d77d5d2044ee22264b44e58a50e8c54c85"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:CompositionPolicyEffect",
+      "specifier": ".",
+      "name": "CompositionPolicyEffect",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/policy.d.ts",
+      "declarationHeaderHash": "7e7133992c23f44eced31731918fc4cc14a2961ea2d794b104cdd831b6cdb79c",
+      "referencedDeclarations": [],
+      "kind": "type-alias",
+      "signatureHash": "22291b1574fc0721157c5c379dc4bad09a992af564d78cd5d11d8e0875b9479f",
+      "members": [],
+      "typeHash": "0efc1bd2ecbb75cf54daa7e61046a5395d4f8df8dc15498c92cbbfd4ff9bfe0f",
+      "unionLiterals": []
+    },
+    {
+      "key": ".:CompositionPolicyGraph",
+      "specifier": ".",
+      "name": "CompositionPolicyGraph",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/policy.d.ts",
+      "declarationHeaderHash": "10f51c2b6868192b219ccdd6cf29b8416d31952fdcda824267d96a13e453bc54",
+      "referencedDeclarations": [
+        {
+          "name": "CompositionPolicyCandidate",
+          "hash": "03dbc01c7fcb75dfc07156e6e1d197294cde075af398595e6faa46bb1373d819"
+        },
+        {
+          "name": "CompositionPolicyReference",
+          "hash": "09748e688ef7d299b00304a0a90d49aeda826b44408f8ff0dfe424ecde9a5409"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "830bf05462433d6038dc5bf03eed48794252f2b5f8bc7dcc93f0aa1f63a5753e",
+      "members": [
+        {
+          "name": "contributions",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "CompositionPolicyCandidate",
+              "hash": "03dbc01c7fcb75dfc07156e6e1d197294cde075af398595e6faa46bb1373d819"
+            }
+          ],
+          "typeHash": "189bdbc4a4b8ebeb3c0d34f600ad75cb7d1929d984ba59653063b6b75486df52"
+        },
+        {
+          "name": "references",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "CompositionPolicyReference",
+              "hash": "09748e688ef7d299b00304a0a90d49aeda826b44408f8ff0dfe424ecde9a5409"
+            }
+          ],
+          "typeHash": "1906297854ea1e381f57585838f1b72f107b8625f00738c485a19c7bcbb83aad"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:CompositionPolicyOperation",
+      "specifier": ".",
+      "name": "CompositionPolicyOperation",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/policy.d.ts",
+      "declarationHeaderHash": "8d596855e0ab6413efd556f3d989420b477631bb1a9344361b46d84be3882441",
+      "referencedDeclarations": [],
+      "kind": "type-alias",
+      "signatureHash": "249e9c2d3cab178f5bf1d6b096048b06af1d5a37597f33d89728e181a9091644",
+      "members": [],
+      "typeHash": "e819da0172d6e3fc56d9b2903b4c60c863a0d09539552c33ae987e4c5407dd3d",
+      "unionLiterals": []
+    },
+    {
+      "key": ".:CompositionPolicyReference",
+      "specifier": ".",
+      "name": "CompositionPolicyReference",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/policy.d.ts",
+      "declarationHeaderHash": "bf92f12c638869f999e6add81711b1d52a2feda6823ad2bafca93c9cc42ddcc0",
+      "referencedDeclarations": [],
+      "kind": "interface",
+      "signatureHash": "c313f226e9b7bf40d01122930ccd6a4535b74f58499fc49226415be5855bbb72",
+      "members": [
+        {
+          "name": "field",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        },
+        {
+          "name": "from",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "1e14164e836b3a60c1654e9f9aca79dc641a29df9ec34b50282f65e7ea23bf4a"
+        },
+        {
+          "name": "to",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "1e14164e836b3a60c1654e9f9aca79dc641a29df9ec34b50282f65e7ea23bf4a"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:CompositionPolicyValidationInput",
+      "specifier": ".",
+      "name": "CompositionPolicyValidationInput",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/policy.d.ts",
+      "declarationHeaderHash": "2f8ef776286bff49d94b3a47a85926a49a58772997f0f5e77546ace2c1639d9b",
+      "referencedDeclarations": [
+        {
+          "name": "CompositionPolicy",
+          "hash": "c81a90304715c61bd051240f617869c8a17361be6adf54f889d8c45df9764f92"
+        },
+        {
+          "name": "CompositionPolicyGraph",
+          "hash": "455d3013ee82ffebba3edae50a986d0aac5b06c4ec2fccaafdabe3b0d3b4e011"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "bbbcb23d841c25856d22a6d92c93c171e514ef610d01740814e8791585d50e67",
+      "members": [
+        {
+          "name": "graph",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "CompositionPolicyGraph",
+              "hash": "455d3013ee82ffebba3edae50a986d0aac5b06c4ec2fccaafdabe3b0d3b4e011"
+            }
+          ],
+          "typeHash": "eb9b0b13a9533fcfae27a07dbd4a77da65a872a93b9bafed648cc5d24fb0fd68"
+        },
+        {
+          "name": "policy",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "CompositionPolicy",
+              "hash": "c81a90304715c61bd051240f617869c8a17361be6adf54f889d8c45df9764f92"
+            }
+          ],
+          "typeHash": "0008c5c71b55aca84a4cb21010ffdc9bd6728a96e7cd606c2dfce1a4925325a6"
+        },
+        {
+          "name": "supportedPolicySchemaVersions",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "8fdbc7cb43afddfb63ccefd29931405b595025845574926ebc5035de3ba17580"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:CompositionPolicyValidationResult",
+      "specifier": ".",
+      "name": "CompositionPolicyValidationResult",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/policy.d.ts",
+      "declarationHeaderHash": "784aa585afd6bb4cc0bf5bafa9abf41304ea28936be3a8a13190574e3118cc9a",
+      "referencedDeclarations": [
+        {
+          "name": "CompositionPolicy",
+          "hash": "c81a90304715c61bd051240f617869c8a17361be6adf54f889d8c45df9764f92"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "de0cc13733a6125f4629cc0d2e4f6d1d0370754c0d1ad3c6c4309aaa251d3572",
+      "members": [
+        {
+          "name": "diagnostics",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "cde245e952e51c8e4638673246b92117ecbb27a01de4bd1555042ccccd4193f5"
+        },
+        {
+          "name": "ok",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "77d5e5bf78d72221e9fa13f4e493099d90914c99e88d2d3183cc98696a85c8ba"
+        },
+        {
+          "name": "policy",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "CompositionPolicy",
+              "hash": "c81a90304715c61bd051240f617869c8a17361be6adf54f889d8c45df9764f92"
+            }
+          ],
+          "typeHash": "0008c5c71b55aca84a4cb21010ffdc9bd6728a96e7cd606c2dfce1a4925325a6"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:CompositionSchemaVersion",
+      "specifier": ".",
+      "name": "CompositionSchemaVersion",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/versions.d.ts",
+      "declarationHeaderHash": "2aa20d860e46b78ed22c4a081da4366d4d23070c66236d18eacdca1ca3d24a01",
+      "referencedDeclarations": [],
+      "kind": "type-alias",
+      "signatureHash": "8dc6e065d975ffec7099a5a57e7c0231398d48b7014e5ece201a03ef38b97e11",
+      "members": [],
+      "typeHash": "771e3e4006c5a6346611121e32b1eb240c3db55770a3512d4f55e8daa3b85cff",
+      "unionLiterals": []
+    },
+    {
+      "key": ".:ContributionKind",
+      "specifier": ".",
+      "name": "ContributionKind",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/contributions.d.ts",
+      "declarationHeaderHash": "ad1dab1823bb8f982325f1e35b8e4c6a6df9f6ca6b8d495ab03b6b51ab64f632",
+      "referencedDeclarations": [],
+      "kind": "type-alias",
+      "signatureHash": "0e28488ac281ec868062e6c12de2624c2047b2e24e078000ccb87381fdfeff58",
+      "members": [],
+      "typeHash": "2dd38ac4e6bd3cbfe633b82282bc2a9a9e2c4f4c4dbf794652d53a8e8e25da36",
+      "unionLiterals": [
+        "'activity-renderers'",
+        "'configuration-surfaces'",
+        "'fallback-surfaces'",
+        "'integration-surfaces'",
+        "'message-appenders'",
+        "'message-renderers'",
+        "'routes'",
+        "'sidebar-items'",
+        "'tool-renderers'"
+      ]
+    },
+    {
+      "key": ".:ContributionOwner",
+      "specifier": ".",
+      "name": "ContributionOwner",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/contributions.d.ts",
+      "declarationHeaderHash": "e1c8705abedd81f7ba35f046c37001772b85ee1f78c581b26d56f3f30a880f42",
+      "referencedDeclarations": [],
+      "kind": "interface",
+      "signatureHash": "456824e576b715d736cf796ae473eec8b94b921cc9062b3027f9cdf6768e42be",
+      "members": [
+        {
+          "name": "ownerId",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        },
+        {
+          "name": "ownerKind",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "f67e4599924e968712e7df11d9945051b30dbeb6dc2aba2313fd7bc58342beb1"
+        },
+        {
+          "name": "packageId",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        },
+        {
+          "name": "packageVersion",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:DiagnosticSchemaVersion",
+      "specifier": ".",
+      "name": "DiagnosticSchemaVersion",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/versions.d.ts",
+      "declarationHeaderHash": "8d3a8b47c6c17a97d1a73949d260e50631b3da618b07b1ce44a7ceb0753184d5",
+      "referencedDeclarations": [],
+      "kind": "type-alias",
+      "signatureHash": "9b1a826032bb66b7c3d7e34dbeb77d9d38d620319c67c73de4567db64fc9294d",
+      "members": [],
+      "typeHash": "771e3e4006c5a6346611121e32b1eb240c3db55770a3512d4f55e8daa3b85cff",
+      "unionLiterals": []
+    },
+    {
+      "key": ".:DiagnosticSubject",
+      "specifier": ".",
+      "name": "DiagnosticSubject",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/diagnostics.d.ts",
+      "declarationHeaderHash": "7fd94c71c5d04025e117be94fc7729662bef6201553fa7fbef462a86c71bc1e2",
+      "referencedDeclarations": [],
+      "kind": "interface",
+      "signatureHash": "dce196a40dc7cef94004a77baca21b6ee2dab5247c2b52f4649be1c4c65c9015",
+      "members": [
+        {
+          "name": "canonicalKey",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        },
+        {
+          "name": "contributionKind",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        },
+        {
+          "name": "localId",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        },
+        {
+          "name": "ownerId",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        },
+        {
+          "name": "ownerKind",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "494ebbae7b755497c3ac46f65b280113ce6d8f88df78c0b845b8f7c7c9b3b702"
+        },
+        {
+          "name": "packageId",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        },
+        {
+          "name": "rendererClaim",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "412a5e70d33827383f9f7748f73a9d4eda5b3538ae1a98f2ef04c992dcf3eb26"
+        },
+        {
+          "name": "routePath",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "40f8051679eb89a9290bb4e540ad0ed70d32e9513fe70b2ee89d43770953967a"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:FallbackSurfaceContribution",
+      "specifier": ".",
+      "name": "FallbackSurfaceContribution",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/contributions.d.ts",
+      "declarationHeaderHash": "5bc849cbb50f87f2d49241ff90a90302cfec0ed78a83bb17639481b130d3f8d7",
+      "referencedDeclarations": [
+        {
+          "name": "BaseContribution",
+          "hash": "201b3cfcbd8ef3711d54a61ecb5eb962b16c9f2e82e664e3ecd6784787b93f94"
+        }
+      ],
+      "kind": "type-alias",
+      "signatureHash": "cd8dc4f04df9e4180a4e736ae8c4ffc10cad7a6917a1c018a29c80901a39151d",
+      "members": [],
+      "typeHash": "001715473e2f049232d375969ef519d0479751fe0603827122ac9c1bfaa21ce1",
+      "unionLiterals": []
+    },
+    {
+      "key": ".:formatCanonicalContributionKey",
+      "specifier": ".",
+      "name": "formatCanonicalContributionKey",
+      "exportKinds": [
+        "value"
+      ],
+      "declaredIn": "dist/namespace.d.ts",
+      "declarationHeaderHash": "d3391167b5cd53fc852955d90524b055e03856034c520741035ff41f5e00b597",
+      "referencedDeclarations": [
+        {
+          "name": "CanonicalContributionKeyParts",
+          "hash": "5b962ad577671d29e632f7705a6d2d04b8ac9e8081a3bc7b692966c254c21cb6"
+        }
+      ],
+      "kind": "function",
+      "signatureHash": "bf99899d6b9d00c0b675f4e15b98c9e21f6e8608f28f6ccb283dd3c8ebe62ecf",
+      "members": [],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:getAssistantCompositionPackageInfo",
+      "specifier": ".",
+      "name": "getAssistantCompositionPackageInfo",
+      "exportKinds": [
+        "value"
+      ],
+      "declaredIn": "dist/versions.d.ts",
+      "declarationHeaderHash": "d045d89043218647a6a83df9eb901323a92b29577373427630001a1edcf0f6e3",
+      "referencedDeclarations": [
+        {
+          "name": "AssistantCompositionPackageInfo",
+          "hash": "433801bf31497bc21d687574cb79a23ee43374eccf353ec0ecc311d80a82e02a"
+        }
+      ],
+      "kind": "function",
+      "signatureHash": "65108f9fade6b7a901b254df086d76432e1eec898a19ce4a2d38dbe6ac9974c4",
+      "members": [],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:isValidBuiltinOwnerId",
+      "specifier": ".",
+      "name": "isValidBuiltinOwnerId",
+      "exportKinds": [
+        "value"
+      ],
+      "declaredIn": "dist/namespace.d.ts",
+      "declarationHeaderHash": "c02ac8c3d42ff46e1be64b30c57d4df86785ba5e6d5915b026daed5f107a275e",
+      "referencedDeclarations": [],
+      "kind": "function",
+      "signatureHash": "52fc908cddab75c78f92cc691d5af7d0b6f172939d25685ef83d6b058158f8c7",
+      "members": [],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:isValidInstanceId",
+      "specifier": ".",
+      "name": "isValidInstanceId",
+      "exportKinds": [
+        "value"
+      ],
+      "declaredIn": "dist/namespace.d.ts",
+      "declarationHeaderHash": "0e5766dda3f4bb2b1657d551797e9dc899adc5f569b58cb3e2c12708f0620eb0",
+      "referencedDeclarations": [],
+      "kind": "function",
+      "signatureHash": "9114b463eae97e2ac0a9991856df4f752cc0551ee623526286ecf0b6dc15c0a2",
+      "members": [],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:isValidLocalId",
+      "specifier": ".",
+      "name": "isValidLocalId",
+      "exportKinds": [
+        "value"
+      ],
+      "declaredIn": "dist/namespace.d.ts",
+      "declarationHeaderHash": "50bf19dae441adfcc685205b2614a3d1fdd0681f7b547e7b22a660434b837c2d",
+      "referencedDeclarations": [],
+      "kind": "function",
+      "signatureHash": "2c1ee7e8cf6835bdbdfbac91c992b03b33a9e9403ffd022f8cdd0f8f00404606",
+      "members": [],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:isValidRendererClaim",
+      "specifier": ".",
+      "name": "isValidRendererClaim",
+      "exportKinds": [
+        "value"
+      ],
+      "declaredIn": "dist/namespace.d.ts",
+      "declarationHeaderHash": "0634df533dcc415ca75f705ae5a310e8bf75fa3bee304504451244458ccdd2bc",
+      "referencedDeclarations": [],
+      "kind": "function",
+      "signatureHash": "5ca7b0549526cd955174197ffae71a08a3e71aad5e369fb9c5c237c858473575",
+      "members": [],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:isValidRoutePath",
+      "specifier": ".",
+      "name": "isValidRoutePath",
+      "exportKinds": [
+        "value"
+      ],
+      "declaredIn": "dist/namespace.d.ts",
+      "declarationHeaderHash": "8f94fca02c96277d707037f4f1c7f7cb4059b2a807c42fb6f3017ce80bbfb387",
+      "referencedDeclarations": [],
+      "kind": "function",
+      "signatureHash": "f10406c6fc7674ad3947253c5d64e246583dfa81ead5d9cf2a4499a8db67800d",
+      "members": [],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:MessageAppenderContribution",
+      "specifier": ".",
+      "name": "MessageAppenderContribution",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/contributions.d.ts",
+      "declarationHeaderHash": "bbdfe0d777c68fb6777518f0e6f33c8b40d00ae154e51f1a3d49e30904166dc7",
+      "referencedDeclarations": [
+        {
+          "name": "BaseContribution",
+          "hash": "201b3cfcbd8ef3711d54a61ecb5eb962b16c9f2e82e664e3ecd6784787b93f94"
+        },
+        {
+          "name": "MessageAppenderPosition",
+          "hash": "093470454a12051aec2c188967032f0fc92c4f1545fc77dfeee3e031605f4f1b"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "b0fe6c70da57678fd094fe10e889703eab4f742ab8d2900e845fca4a235ec97b",
+      "members": [
+        {
+          "name": "position",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "MessageAppenderPosition",
+              "hash": "093470454a12051aec2c188967032f0fc92c4f1545fc77dfeee3e031605f4f1b"
+            }
+          ],
+          "typeHash": "df3f2a58bee01eb339f9514d6e190f14010ddbd4b4077bb67192365e11a6727b"
+        },
+        {
+          "name": "renderHandle",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ae55e3c41cc57cf782dafb2cf58622d77d5d2044ee22264b44e58a50e8c54c85"
+        },
+        {
+          "name": "targetMessageType",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:MessageAppenderPosition",
+      "specifier": ".",
+      "name": "MessageAppenderPosition",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/contributions.d.ts",
+      "declarationHeaderHash": "73f1df2107a95ea7490b44078e0baa81e523950948a41cb7b281ccd6838c21bc",
+      "referencedDeclarations": [],
+      "kind": "type-alias",
+      "signatureHash": "85fa39aa5b3ed68d5c353e5e47eece2c9ef23d42718508636e2661c2cbe7db4f",
+      "members": [],
+      "typeHash": "d30c627f969f3f9b55bf6a13d7e1ddd9fd5e562f518cf981a8ee656b63908981",
+      "unionLiterals": [
+        "'after'",
+        "'before'"
+      ]
+    },
+    {
+      "key": ".:ModuleApiVersion",
+      "specifier": ".",
+      "name": "ModuleApiVersion",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/versions.d.ts",
+      "declarationHeaderHash": "8126297dec780b1810c94cc3ae226268f6905deec084aa098ebafb4dab0deca7",
+      "referencedDeclarations": [],
+      "kind": "type-alias",
+      "signatureHash": "dd70b143b96bb52eefb9f8ef2be5d998ff6fbdf063b9ef3d896a76adccf87f68",
+      "members": [],
+      "typeHash": "771e3e4006c5a6346611121e32b1eb240c3db55770a3512d4f55e8daa3b85cff",
+      "unionLiterals": []
+    },
+    {
+      "key": ".:ModuleCapabilityRequirement",
+      "specifier": ".",
+      "name": "ModuleCapabilityRequirement",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/module-contract.d.ts",
+      "declarationHeaderHash": "baf679e4908108e3b07b3ad5e30fd0be30661c72e30e7370c258901146940212",
+      "referencedDeclarations": [
+        {
+          "name": "ModuleRequirement",
+          "hash": "74ae8b63c1c5fa187f18233ef02b56d9bdd50579b48f908c12dc18095dfb1a10"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "5f2ae1ed336dc396abf305455ae239879d9e6bb2fb5415ecb6794b157723db2f",
+      "members": [],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:ModuleConfigurationKind",
+      "specifier": ".",
+      "name": "ModuleConfigurationKind",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/module-contract.d.ts",
+      "declarationHeaderHash": "87336216fcdf42230ee6c343d6e509f9433f4c67e056a3d77c58d41c21f956cf",
+      "referencedDeclarations": [],
+      "kind": "type-alias",
+      "signatureHash": "0aa9122143427ffb4de2e2c65ce293485b94b08ddaea61c61be9b7b65de71880",
+      "members": [],
+      "typeHash": "3ba15203c4d88d7c0f5a04ca43f14b0dd428877fab8a1a0c8523329c8de25091",
+      "unionLiterals": [
+        "'api-key'",
+        "'base-url'",
+        "'custom'",
+        "'model'",
+        "'tenant-policy'"
+      ]
+    },
+    {
+      "key": ".:ModuleConfigurationRequirement",
+      "specifier": ".",
+      "name": "ModuleConfigurationRequirement",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/module-contract.d.ts",
+      "declarationHeaderHash": "c0683da4e3da5bfc20cd1ca949d0b4ea490f2500edba2d9e092f8eb570dcb9b6",
+      "referencedDeclarations": [
+        {
+          "name": "ModuleConfigurationKind",
+          "hash": "5d304b0fdc6d7a9ae1bd68afa21b054c95bf1547e4f94cda8b405d4f9cce5d9a"
+        },
+        {
+          "name": "ModuleRequirement",
+          "hash": "74ae8b63c1c5fa187f18233ef02b56d9bdd50579b48f908c12dc18095dfb1a10"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "0bc8a29a21bf34c577f3aa69be1c9b34beb5b692a4a4c4f6d0e7c671f7c5ee11",
+      "members": [
+        {
+          "name": "kind",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ModuleConfigurationKind",
+              "hash": "5d304b0fdc6d7a9ae1bd68afa21b054c95bf1547e4f94cda8b405d4f9cce5d9a"
+            }
+          ],
+          "typeHash": "f3b309f1ba2f2412c43c521f83d7ec94b551cb8b9ec570436e10ce865551e344"
+        },
+        {
+          "name": "secret",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "77d5e5bf78d72221e9fa13f4e493099d90914c99e88d2d3183cc98696a85c8ba"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:ModuleContract",
+      "specifier": ".",
+      "name": "ModuleContract",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/module-contract.d.ts",
+      "declarationHeaderHash": "7fe104038409c6a949e10aa2a5282e211d71db99e4547f55509baaa7b4d82491",
+      "referencedDeclarations": [
+        {
+          "name": "ModuleConfigurationRequirement",
+          "hash": "c85cc09c8acdd95974713d9b90698a4c77f9a11e9f522d35d28b217939863300"
+        },
+        {
+          "name": "ModuleFallbackSemantics",
+          "hash": "c2501b7b2bfb3297be11163a7a6c2fc71a62ec353044ecab2fc168cd460035de"
+        },
+        {
+          "name": "ModuleHostStorageRequirement",
+          "hash": "07f66c89d745eeadf324c4a638e129dbff963fa8bded5482213ac564a3880ad1"
+        },
+        {
+          "name": "ModulePermissionRequirement",
+          "hash": "790a85a11a3611d56317a6de377d5025824cec9043810688a763e241a40d5cb8"
+        },
+        {
+          "name": "ModuleRequirementCollection",
+          "hash": "f03adc424183035a881b80adecc8983ae85e3f1caee90108cb6b4c196b1f7ed3"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "02289dd1be745a3bf82b34d61c548dddb94bdc320dc8055b6e1777d5f88b1a73",
+      "members": [
+        {
+          "name": "capabilities",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ModuleRequirementCollection",
+              "hash": "f03adc424183035a881b80adecc8983ae85e3f1caee90108cb6b4c196b1f7ed3"
+            }
+          ],
+          "typeHash": "7d38b5696a5c82ef72618f3fb6c39bdd3c4a25cedd849594bcf64cf7224b5961"
+        },
+        {
+          "name": "configuration",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ModuleConfigurationRequirement",
+              "hash": "c85cc09c8acdd95974713d9b90698a4c77f9a11e9f522d35d28b217939863300"
+            }
+          ],
+          "typeHash": "77534ec967fa9848d3b3fe8745522cd2ec7ca67a94c581194eceec87d689a00a"
+        },
+        {
+          "name": "fallback",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ModuleFallbackSemantics",
+              "hash": "c2501b7b2bfb3297be11163a7a6c2fc71a62ec353044ecab2fc168cd460035de"
+            }
+          ],
+          "typeHash": "532c985416cd93623207dcf9ce8f08dd741103510fcf3687824aff92ea430e5a"
+        },
+        {
+          "name": "grants",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ModuleRequirementCollection",
+              "hash": "f03adc424183035a881b80adecc8983ae85e3f1caee90108cb6b4c196b1f7ed3"
+            }
+          ],
+          "typeHash": "7d38b5696a5c82ef72618f3fb6c39bdd3c4a25cedd849594bcf64cf7224b5961"
+        },
+        {
+          "name": "hostStorage",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ModuleHostStorageRequirement",
+              "hash": "07f66c89d745eeadf324c4a638e129dbff963fa8bded5482213ac564a3880ad1"
+            }
+          ],
+          "typeHash": "25ac50b44838cb3f281ca09d2469f23c06aefe3126a7cb0281bc499274bfb824"
+        },
+        {
+          "name": "permissions",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ModulePermissionRequirement",
+              "hash": "790a85a11a3611d56317a6de377d5025824cec9043810688a763e241a40d5cb8"
+            }
+          ],
+          "typeHash": "dffce520790b4ab67b888dae855fd94311fa049f59586489b620b81a14ac47bc"
+        },
+        {
+          "name": "runtime",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "d8064519084ffecfb74d3330cb613647d6ab3878a45e76ed7ccfd4ec020fe786"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:ModuleFallbackSemantics",
+      "specifier": ".",
+      "name": "ModuleFallbackSemantics",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/module-contract.d.ts",
+      "declarationHeaderHash": "f6f548c55961401c817527c327adfaeda3fdca2a74037297fba2202ea1b86391",
+      "referencedDeclarations": [],
+      "kind": "interface",
+      "signatureHash": "a7cd77ed39a10719037ce893fa7715c324d744d6a4fd4117a4262a8384e2e35d",
+      "members": [
+        {
+          "name": "disabled",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        },
+        {
+          "name": "error",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        },
+        {
+          "name": "needsConfiguration",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        },
+        {
+          "name": "readOnly",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        },
+        {
+          "name": "unauthorized",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:ModuleHostStorageDurability",
+      "specifier": ".",
+      "name": "ModuleHostStorageDurability",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/module-contract.d.ts",
+      "declarationHeaderHash": "5c6bdd3243cbf8695ec1328df9fd045339670fc13a3ffc052b98052963020a52",
+      "referencedDeclarations": [],
+      "kind": "type-alias",
+      "signatureHash": "2d3eaeb26dbe3caa98143d151923b9ab58fae3386ebfd141f07259177bdde31a",
+      "members": [],
+      "typeHash": "6afab28a665e603f55e168ba375212588956a4de6ead77456b12c9eec61d1dcb",
+      "unionLiterals": [
+        "'persistent'",
+        "'session'"
+      ]
+    },
+    {
+      "key": ".:ModuleHostStorageRequirement",
+      "specifier": ".",
+      "name": "ModuleHostStorageRequirement",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/module-contract.d.ts",
+      "declarationHeaderHash": "c2f12fa9e29e16bd16630f1e4d4cd830dd2c17f3c9cc8e1ba585a255b59ec318",
+      "referencedDeclarations": [
+        {
+          "name": "ModuleHostStorageDurability",
+          "hash": "7695e98638fdf44e444b0930b0bfc85da9a43f6dcc39af1a95a80454c95ba491"
+        },
+        {
+          "name": "ModuleRequirement",
+          "hash": "74ae8b63c1c5fa187f18233ef02b56d9bdd50579b48f908c12dc18095dfb1a10"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "4436d72b1cabaaf1f062ee8a95fe6fe4b64be803b8967ea28e79cf3afea780f9",
+      "members": [
+        {
+          "name": "durability",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ModuleHostStorageDurability",
+              "hash": "7695e98638fdf44e444b0930b0bfc85da9a43f6dcc39af1a95a80454c95ba491"
+            }
+          ],
+          "typeHash": "0d63275cdd9eccd12b2847843d2a2ed6c71f2c8bac4c70034128decba319b05a"
+        },
+        {
+          "name": "owner",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "98557a23ff480af1bbc07cb30bb43ad8077e664410de526bd40933f0dce03e8a"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:ModulePermissionRequirement",
+      "specifier": ".",
+      "name": "ModulePermissionRequirement",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/module-contract.d.ts",
+      "declarationHeaderHash": "b2fa43e533f7df7f58b969887209863d601741e082bdd0ae25c822db7338fe71",
+      "referencedDeclarations": [
+        {
+          "name": "ModuleRequirement",
+          "hash": "74ae8b63c1c5fa187f18233ef02b56d9bdd50579b48f908c12dc18095dfb1a10"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "8dc7475a27eb8c17c2cb437e1bb1ed934dc6e369ace7b03284a4b52327636890",
+      "members": [
+        {
+          "name": "scope",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:ModuleRequirement",
+      "specifier": ".",
+      "name": "ModuleRequirement",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/module-contract.d.ts",
+      "declarationHeaderHash": "d3b69ef46dedefb8b36440291c3bb2de8ba117007ba3f748661f639e3837162c",
+      "referencedDeclarations": [
+        {
+          "name": "ModuleRequirementId",
+          "hash": "10ba3ee98d92b351bff50be4dfdd2dbe25f4099033f33d6b2b4bdac1b3cd43b8"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "54328a0b382c24d501c1d9ecc850c53178c4a0dc94db3956de9196dd748c7da0",
+      "members": [
+        {
+          "name": "description",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        },
+        {
+          "name": "id",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ModuleRequirementId",
+              "hash": "10ba3ee98d92b351bff50be4dfdd2dbe25f4099033f33d6b2b4bdac1b3cd43b8"
+            }
+          ],
+          "typeHash": "a68c6e8a69fb6501089b01f298be0b99333604639694ea5fa9063ebf47201aa1"
+        },
+        {
+          "name": "label",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:ModuleRequirementCollection",
+      "specifier": ".",
+      "name": "ModuleRequirementCollection",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/module-contract.d.ts",
+      "declarationHeaderHash": "44b3eb7adf6f026fc8228fefc1beb38b1d66aa6866da6145979e452ed8ec3b9a",
+      "referencedDeclarations": [
+        {
+          "name": "ModuleRequirement",
+          "hash": "74ae8b63c1c5fa187f18233ef02b56d9bdd50579b48f908c12dc18095dfb1a10"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "636b73d0c8c9be36909995e6c52688dea49d9c199f11a6bf0903fa6910e3db08",
+      "members": [
+        {
+          "name": "optional",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ModuleRequirement",
+              "hash": "74ae8b63c1c5fa187f18233ef02b56d9bdd50579b48f908c12dc18095dfb1a10"
+            }
+          ],
+          "typeHash": "ef4d255707a1081c6a91dff076c012e1f637c70f20262104ff1c1093de0eef87"
+        },
+        {
+          "name": "required",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ModuleRequirement",
+              "hash": "74ae8b63c1c5fa187f18233ef02b56d9bdd50579b48f908c12dc18095dfb1a10"
+            }
+          ],
+          "typeHash": "ef4d255707a1081c6a91dff076c012e1f637c70f20262104ff1c1093de0eef87"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:ModuleRequirementId",
+      "specifier": ".",
+      "name": "ModuleRequirementId",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/module-contract.d.ts",
+      "declarationHeaderHash": "e7a93e7955c593ae51ac9e04ce59d4590fd787b3e4cef269c5529dc0b5ccaa36",
+      "referencedDeclarations": [],
+      "kind": "type-alias",
+      "signatureHash": "10f2bab56f443a1d5554de62f8e284246e8e28ef353fcc4668c0337031c0e67f",
+      "members": [],
+      "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234",
+      "unionLiterals": []
+    },
+    {
+      "key": ".:ModuleRuntimeStatus",
+      "specifier": ".",
+      "name": "ModuleRuntimeStatus",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/runtime.d.ts",
+      "declarationHeaderHash": "1f5458729c152d6bb7fb20b36a92dd424e19234aff09f4eaceb5539e19515487",
+      "referencedDeclarations": [],
+      "kind": "type-alias",
+      "signatureHash": "c0b3b65c823ac52b49a5e05a3fb1ee7283874d4b3180885f8aba1f11697eb341",
+      "members": [],
+      "typeHash": "bd5954c6a20fbc3c6ce859e05493046fbccc02ccb20c2540670c240a317ec2df",
+      "unionLiterals": [
+        "'disabled'",
+        "'error'",
+        "'needsConfiguration'",
+        "'readOnly'",
+        "'ready'",
+        "'unauthorized'"
+      ]
+    },
+    {
+      "key": ".:parseCanonicalContributionKey",
+      "specifier": ".",
+      "name": "parseCanonicalContributionKey",
+      "exportKinds": [
+        "value"
+      ],
+      "declaredIn": "dist/namespace.d.ts",
+      "declarationHeaderHash": "5aa52cfd3f49d214db0d3a8f77dcc0019fd7f12e799437edeff7bcc73997ecec",
+      "referencedDeclarations": [
+        {
+          "name": "CanonicalContributionKeyParts",
+          "hash": "5b962ad577671d29e632f7705a6d2d04b8ac9e8081a3bc7b692966c254c21cb6"
+        }
+      ],
+      "kind": "function",
+      "signatureHash": "ddbc59b7766898476b3289743bd4e1aa74808782648001d50727f5ed85607ce3",
+      "members": [],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:parseRendererClaim",
+      "specifier": ".",
+      "name": "parseRendererClaim",
+      "exportKinds": [
+        "value"
+      ],
+      "declaredIn": "dist/namespace.d.ts",
+      "declarationHeaderHash": "8b754cf0a703b970345987f5568455257c478a83ad5d23ed8398fd6da0659f98",
+      "referencedDeclarations": [
+        {
+          "name": "RendererClaimParts",
+          "hash": "c5043738d2f2b515efb2893581cad9e2a23982cbc6b533d31a06765e48138f7c"
+        }
+      ],
+      "kind": "function",
+      "signatureHash": "9ea788b373bb7fb8082fb95adeb51710e2c4aaed76ecbf9f7c3b8cc3bca0cac7",
+      "members": [],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:PolicySchemaVersion",
+      "specifier": ".",
+      "name": "PolicySchemaVersion",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/versions.d.ts",
+      "declarationHeaderHash": "d88bc920fe3c869f0cb222f9103ac9976a6c94a662f5f0338d378760c8f6613b",
+      "referencedDeclarations": [],
+      "kind": "type-alias",
+      "signatureHash": "ff049dfb7f56a4eb97341e92006be5dbbbd97615a02d332c4c737166bd61b28f",
+      "members": [],
+      "typeHash": "771e3e4006c5a6346611121e32b1eb240c3db55770a3512d4f55e8daa3b85cff",
+      "unionLiterals": []
+    },
+    {
+      "key": ".:RendererClaim",
+      "specifier": ".",
+      "name": "RendererClaim",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/contributions.d.ts",
+      "declarationHeaderHash": "4b316f30a692c4f1105debbd96ca5014de226203d8c4de7f75ef51615425a336",
+      "referencedDeclarations": [],
+      "kind": "type-alias",
+      "signatureHash": "1f24ec6f8cf2e58e24920177be11efa03d20dba667bbd5cd578784f0b39ef07f",
+      "members": [],
+      "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234",
+      "unionLiterals": []
+    },
+    {
+      "key": ".:RendererClaimKind",
+      "specifier": ".",
+      "name": "RendererClaimKind",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/namespace.d.ts",
+      "declarationHeaderHash": "73267578a10a5266ea0a0bb19d100d8f54371660fb8b51d33bb0f7adae350d4e",
+      "referencedDeclarations": [],
+      "kind": "type-alias",
+      "signatureHash": "2d31c21166168e3c76931a631b64697806d17c47877813c522b4716404565f7a",
+      "members": [],
+      "typeHash": "c37dae460266bdc37d59543a81208113c92a7cb7ac7e4e152102152bfd54ea73",
+      "unionLiterals": [
+        "'activity'",
+        "'message'",
+        "'tool'"
+      ]
+    },
+    {
+      "key": ".:RendererClaimParts",
+      "specifier": ".",
+      "name": "RendererClaimParts",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/namespace.d.ts",
+      "declarationHeaderHash": "64fceda7c679bc66fb7e1bc2f03711b7040c86da83b3bb5511847d6ffc9b5149",
+      "referencedDeclarations": [
+        {
+          "name": "RendererClaimKind",
+          "hash": "21f13b3de249401b8ee3cd203ec65b8905c9e19b9862d7397bdccd4ab0e741f7"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "669e5beba6826f03f34a61d50f6e2064c8d3db9309b7842281680fb996055de3",
+      "members": [
+        {
+          "name": "kind",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "RendererClaimKind",
+              "hash": "21f13b3de249401b8ee3cd203ec65b8905c9e19b9862d7397bdccd4ab0e741f7"
+            }
+          ],
+          "typeHash": "b79e67aa107db1562c0546a2734b7bcb3203827ce5a51091eaebc5250694e134"
+        },
+        {
+          "name": "value",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:RendererContribution",
+      "specifier": ".",
+      "name": "RendererContribution",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/contributions.d.ts",
+      "declarationHeaderHash": "86dac7a6c8982059570e4a53ce65fa59d28edd761f5a7ed96de0cfee36f42af4",
+      "referencedDeclarations": [
+        {
+          "name": "BaseContribution",
+          "hash": "201b3cfcbd8ef3711d54a61ecb5eb962b16c9f2e82e664e3ecd6784787b93f94"
+        },
+        {
+          "name": "RendererClaim",
+          "hash": "bc6e367805ff5f6fde6addbb33b9dd4e99a5dd9159f493d97f69d0c8be09e63d"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "38e1e4f91b477635a1a59cf1f7afa15208980c9026afcc10913c757a3f19db8d",
+      "members": [
+        {
+          "name": "claim",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "RendererClaim",
+              "hash": "bc6e367805ff5f6fde6addbb33b9dd4e99a5dd9159f493d97f69d0c8be09e63d"
+            }
+          ],
+          "typeHash": "2681d2515b2ed34bc6b1bf0cb910e9295fa8c080161bf32e655249b58f2e840d"
+        },
+        {
+          "name": "renderHandle",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ae55e3c41cc57cf782dafb2cf58622d77d5d2044ee22264b44e58a50e8c54c85"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:RenderHandle",
+      "specifier": ".",
+      "name": "RenderHandle",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/render-handle.d.ts",
+      "declarationHeaderHash": "6312e4ad3723b599b001a93e708967b8c9da2157d6d33c2723467188b452d7cb",
+      "referencedDeclarations": [
+        {
+          "name": "RenderHandleData",
+          "hash": "28bc977b57173ef0cddeb4aef14c078db88331879cb9883b89b6d2b8d5515eba"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "aa950ebe29d55a921593f42e8e94f813bba485c5cdda2551f867801cb5e59669",
+      "members": [
+        {
+          "name": "data",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "474c7bb9dbe7f8203c461a8ab44c28bbbc3d05f29801e36597d5454f6a23e9ed"
+        },
+        {
+          "name": "id",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        },
+        {
+          "name": "kind",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        },
+        {
+          "name": "renderHandleVersion",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "1d21f58f145007487d55cb9142659920feb30f32c586173a27296ecc1b3fa92d"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:RenderHandleData",
+      "specifier": ".",
+      "name": "RenderHandleData",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/render-handle.d.ts",
+      "declarationHeaderHash": "20ce56ba8a933aaed2b52065b53c3a06e34b888deaef481d98035813792ffb79",
+      "referencedDeclarations": [],
+      "kind": "type-alias",
+      "signatureHash": "b6100c2e0494960d34352ea65ff6b605df83817f7976242525dc0b429fa6656c",
+      "members": [],
+      "typeHash": "23f0d5001c67675c1ef550afb33225fc1d59574509cf66483a76b827623cc506",
+      "unionLiterals": []
+    },
+    {
+      "key": ".:RenderHandleVersion",
+      "specifier": ".",
+      "name": "RenderHandleVersion",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/versions.d.ts",
+      "declarationHeaderHash": "51314327092e14fb28b9e52fd408ca4a58b79c6bf6cd6d0f1098ecc24a2c3362",
+      "referencedDeclarations": [],
+      "kind": "type-alias",
+      "signatureHash": "03ee6d289a11e98ed6524d7542ff0cb748c6f028efff0accf5caf76e4230b23a",
+      "members": [],
+      "typeHash": "771e3e4006c5a6346611121e32b1eb240c3db55770a3512d4f55e8daa3b85cff",
+      "unionLiterals": []
+    },
+    {
+      "key": ".:RequiredRenderHandle",
+      "specifier": ".",
+      "name": "RequiredRenderHandle",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/composition.d.ts",
+      "declarationHeaderHash": "be350d1417e83f849da1ffb58430d591f82f50076fa6dbdc4377829324386653",
+      "referencedDeclarations": [],
+      "kind": "interface",
+      "signatureHash": "adc208bb4e3e63a5cb596c83c498dc9834a610f232629817d03e04b2f862e05a",
+      "members": [
+        {
+          "name": "handle",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ae55e3c41cc57cf782dafb2cf58622d77d5d2044ee22264b44e58a50e8c54c85"
+        },
+        {
+          "name": "owner",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "c0f3540148c944dd91b9cb3ce11311c98f605590cdf4ce1ee18f8fa4d3c59416"
+        },
+        {
+          "name": "usedBy",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "3522e3c54f9e42bd93a56877d49d1b4cb7c2a2103e0c364f280f025dda695d81"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:ResolvedModuleInstance",
+      "specifier": ".",
+      "name": "ResolvedModuleInstance",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/runtime.d.ts",
+      "declarationHeaderHash": "35b3c56d42af7cc7ff7a070d2dbac8529101b6bb0950ae025465b17e584bdfbe",
+      "referencedDeclarations": [
+        {
+          "name": "ResolvedModuleRuntime",
+          "hash": "d6349d678919aae54759f904fabac7df33cb1aff42947a0eb6b4a6e1e53d3509"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "d53eeefd7203cc273a41121077382fb6396162284a4bcd7a0a4d3be03f09b988",
+      "members": [
+        {
+          "name": "contributions",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "c04d2283e5b994ada21e241e6e660610e751cd485b73950941d7f53aa5ab361e"
+        },
+        {
+          "name": "instanceId",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        },
+        {
+          "name": "moduleApiVersion",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "e4ddf9f76531637e5435c76bd6d862f24faf810b0a9feafbcb0ac8f5ee15ad0d"
+        },
+        {
+          "name": "packageId",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        },
+        {
+          "name": "packageVersion",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        },
+        {
+          "name": "runtime",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ResolvedModuleRuntime",
+              "hash": "d6349d678919aae54759f904fabac7df33cb1aff42947a0eb6b4a6e1e53d3509"
+            }
+          ],
+          "typeHash": "52d7c891cb6355ec25909f98253c9fc77eff4c0e69660f44f7fd5a6374d5a46a"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:ResolvedModuleRuntime",
+      "specifier": ".",
+      "name": "ResolvedModuleRuntime",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/runtime.d.ts",
+      "declarationHeaderHash": "f65fede3b6bc66691468e41cedf8533e3a0f950c939b9b7ed2c757b86f6498ac",
+      "referencedDeclarations": [
+        {
+          "name": "ModuleRuntimeStatus",
+          "hash": "4d9f4b7d46f777ff22e5ae4d89a943321e14b15d0f48f9d0110e1b6632f08cab"
+        },
+        {
+          "name": "RuntimeAction",
+          "hash": "9fa209dad72a89eaaf39aabb4b42f91a9306b8de48de4c9967177e1bb8dbc64b"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "893a55f841b56c9c0f30fe96ab6a69d67a42f3d6bdf52e5f7fb80dde01cebbde",
+      "members": [
+        {
+          "name": "actions",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "RuntimeAction",
+              "hash": "9fa209dad72a89eaaf39aabb4b42f91a9306b8de48de4c9967177e1bb8dbc64b"
+            }
+          ],
+          "typeHash": "391185df01df01d5f8c54be3bb20d277fba3210e94e864151d78552efc5456b6"
+        },
+        {
+          "name": "data",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "23f0d5001c67675c1ef550afb33225fc1d59574509cf66483a76b827623cc506"
+        },
+        {
+          "name": "grants",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "7cd9e750dd58d5c66f326e33226df5bc73bb3ae5799bab57c72c9039d5fb08f7"
+        },
+        {
+          "name": "instanceId",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        },
+        {
+          "name": "message",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        },
+        {
+          "name": "missing",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "7cd9e750dd58d5c66f326e33226df5bc73bb3ae5799bab57c72c9039d5fb08f7"
+        },
+        {
+          "name": "status",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ModuleRuntimeStatus",
+              "hash": "4d9f4b7d46f777ff22e5ae4d89a943321e14b15d0f48f9d0110e1b6632f08cab"
+            }
+          ],
+          "typeHash": "8d089abd95b727587377fe2999fc9310310232042831c2457ca349ebd8699c87"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:RouteContribution",
+      "specifier": ".",
+      "name": "RouteContribution",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/contributions.d.ts",
+      "declarationHeaderHash": "328792a5a78b8a386455524f1aa8b22d5ca8214f1636e40ff265a53b035eb8c9",
+      "referencedDeclarations": [
+        {
+          "name": "BaseContribution",
+          "hash": "201b3cfcbd8ef3711d54a61ecb5eb962b16c9f2e82e664e3ecd6784787b93f94"
+        },
+        {
+          "name": "RoutePath",
+          "hash": "d54184e54b4a70b54c28d0f9539603e5c0d2b6eba670a93616bd174c1b8294e2"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "a026221de8bbe0452573abac5fd2f9fb411ba609ed8563cbd49375f035131b15",
+      "members": [
+        {
+          "name": "path",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "RoutePath",
+              "hash": "d54184e54b4a70b54c28d0f9539603e5c0d2b6eba670a93616bd174c1b8294e2"
+            }
+          ],
+          "typeHash": "9847c606ea841140fe447ffc9a07acde7b9f18fd15bd164f457aedf09bcdaf65"
+        },
+        {
+          "name": "renderHandle",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ae55e3c41cc57cf782dafb2cf58622d77d5d2044ee22264b44e58a50e8c54c85"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:RoutePath",
+      "specifier": ".",
+      "name": "RoutePath",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/contributions.d.ts",
+      "declarationHeaderHash": "e0fc1e9f7f02efc353a79ff30daa66b3b39f11a5aff9ef51695885f92a0a1bf5",
+      "referencedDeclarations": [],
+      "kind": "type-alias",
+      "signatureHash": "6ab8fa8a6c1a95d2c9b95070af4eebe65e11c57427fba30ef19c5125f6ee977f",
+      "members": [],
+      "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234",
+      "unionLiterals": []
+    },
+    {
+      "key": ".:RuntimeAction",
+      "specifier": ".",
+      "name": "RuntimeAction",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/runtime.d.ts",
+      "declarationHeaderHash": "b78be1826e5c3a8ecfef312e4c7d755cf04847d2593e4386ad5cfe5fc58f5617",
+      "referencedDeclarations": [
+        {
+          "name": "RuntimeActionKind",
+          "hash": "dcc36ff342c41467cd90eae5b5c012e559b979d6b934275f36e3b991451ecd57"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "41537cb64202f5eef29076d40c3f9dbad26a71525c545378cd4234485debca19",
+      "members": [
+        {
+          "name": "data",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "23f0d5001c67675c1ef550afb33225fc1d59574509cf66483a76b827623cc506"
+        },
+        {
+          "name": "id",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        },
+        {
+          "name": "kind",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "RuntimeActionKind",
+              "hash": "dcc36ff342c41467cd90eae5b5c012e559b979d6b934275f36e3b991451ecd57"
+            }
+          ],
+          "typeHash": "e7c4151f1ddfc66ccb15681a0337a5c50e9dcab427608b929ef8af1fe2445d89"
+        },
+        {
+          "name": "label",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:RuntimeActionKind",
+      "specifier": ".",
+      "name": "RuntimeActionKind",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/runtime.d.ts",
+      "declarationHeaderHash": "d3aec98cbb76c4690c78ff65f0a9063c2682ab9fbe7e7618388305522a9658b5",
+      "referencedDeclarations": [],
+      "kind": "type-alias",
+      "signatureHash": "c88d898da7ea35dcfc5359c5243d537215b78010db8b9a128643472ba54c5576",
+      "members": [],
+      "typeHash": "5b4616e16d7f84cdc46d602667ef948627cb669f69b0282e857b491cd273ac8b",
+      "unionLiterals": [
+        "'authorize'",
+        "'configure'",
+        "'custom'",
+        "'open'",
+        "'retry'"
+      ]
+    },
+    {
+      "key": ".:SidebarItemContribution",
+      "specifier": ".",
+      "name": "SidebarItemContribution",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/contributions.d.ts",
+      "declarationHeaderHash": "a71ac9295f6757c8f34fe0145f6184d8ac0851af1d0d96ac4674177fb65d9995",
+      "referencedDeclarations": [
+        {
+          "name": "BaseContribution",
+          "hash": "201b3cfcbd8ef3711d54a61ecb5eb962b16c9f2e82e664e3ecd6784787b93f94"
+        },
+        {
+          "name": "CanonicalContributionKey",
+          "hash": "09c92813807b392e91ab3c626ddda76877c75ffce98a89bbb70cdb65ae243770"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "ad3620512ce6f9355a35a33680f6184920698f6bbf6167d0c1e5c55c05c859a3",
+      "members": [
+        {
+          "name": "label",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        },
+        {
+          "name": "routeKey",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "CanonicalContributionKey",
+              "hash": "09c92813807b392e91ab3c626ddda76877c75ffce98a89bbb70cdb65ae243770"
+            }
+          ],
+          "typeHash": "5495940acf2358e2060356ce43dd939561dddf190aac96264a4e38b51f523b37"
+        },
+        {
+          "name": "section",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:SupportedCompositionVersions",
+      "specifier": ".",
+      "name": "SupportedCompositionVersions",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/composition.d.ts",
+      "declarationHeaderHash": "f22ef24831b4eec1d94aa73d307e4d5eba4b0e29730ecba02b784ffa29a0eeb9",
+      "referencedDeclarations": [],
+      "kind": "interface",
+      "signatureHash": "f301e3e8f01fd2968a43521b5462a4be9cef6b991a699ea3676c0390bd59d6e3",
+      "members": [
+        {
+          "name": "compositionSchemaVersions",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "eb5aee4438f019595e42aac97622ba2db53adf9b659180d8051110b938104ddd"
+        },
+        {
+          "name": "moduleApiVersions",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "eea85780bb6f8c8826c00d490c330fad643056f2a315b985c214f3ffdab0c383"
+        },
+        {
+          "name": "policySchemaVersions",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "8fdbc7cb43afddfb63ccefd29931405b595025845574926ebc5035de3ba17580"
+        },
+        {
+          "name": "renderHandleVersions",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "2bae66e56c484b7bb09c8e33d54b64124fd29ca6fa61707680c6e346b58a5218"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:SurfaceContribution",
+      "specifier": ".",
+      "name": "SurfaceContribution",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/contributions.d.ts",
+      "declarationHeaderHash": "ef1312c0a1bcc3e59cda3d9dd0c2e14a9669a53e5eec5153fab2af798e623a4d",
+      "referencedDeclarations": [
+        {
+          "name": "BaseContribution",
+          "hash": "201b3cfcbd8ef3711d54a61ecb5eb962b16c9f2e82e664e3ecd6784787b93f94"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "b3a2cfbc45eba41fcf4e798f7110286b89f2ea8ca2c1e9eda411e87b8f91b1c6",
+      "members": [
+        {
+          "name": "purpose",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        },
+        {
+          "name": "renderHandle",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ae55e3c41cc57cf782dafb2cf58622d77d5d2044ee22264b44e58a50e8c54c85"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:validateCompositionPolicy",
+      "specifier": ".",
+      "name": "validateCompositionPolicy",
+      "exportKinds": [
+        "value"
+      ],
+      "declaredIn": "dist/policy.d.ts",
+      "declarationHeaderHash": "17c6ce777bd1a3b5a5e514e9d096b6fef6034ced0798d0b385a6e32c93592f27",
+      "referencedDeclarations": [
+        {
+          "name": "CompositionPolicyValidationInput",
+          "hash": "59031cc7fba5ff25ae659723c2b9abd67b358357bc33d38d429f1890c61d6004"
+        },
+        {
+          "name": "CompositionPolicyValidationResult",
+          "hash": "25f7f21f80e2aa656674151dbe9cc2fd13dfd0fcd2fa64bfb19b49b15676f285"
+        }
+      ],
+      "kind": "function",
+      "signatureHash": "b73e28c66e4ea1c51ff8037ebc5dff4bd7fcb08e87a6fb7056bdcb72b08850a3",
+      "members": [],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:validateWorkspaceNamespace",
+      "specifier": ".",
+      "name": "validateWorkspaceNamespace",
+      "exportKinds": [
+        "value"
+      ],
+      "declaredIn": "dist/namespace.d.ts",
+      "declarationHeaderHash": "d79f5bbce4a4858b729c8eced88152c96b1294dd0534c1acafb02baf18a2031e",
+      "referencedDeclarations": [
+        {
+          "name": "WorkspaceNamespaceValidationInput",
+          "hash": "2f31be3e040df838b817b1089fc0809f83fcf55fdc6d9386d1260b659435a0db"
+        },
+        {
+          "name": "WorkspaceNamespaceValidationResult",
+          "hash": "9c01e60d841e57576d594a08ca607a78fbe9c746ead8e2e3aea40370de64ab68"
+        }
+      ],
+      "kind": "function",
+      "signatureHash": "73ddf9cb6868ea9a3c108df0a5836d138a197465f0660351020ebe510ff50f2c",
+      "members": [],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:WorkspaceComposition",
+      "specifier": ".",
+      "name": "WorkspaceComposition",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/composition.d.ts",
+      "declarationHeaderHash": "9e05632992a9728071bb35991f1b7fc01267db917e834643c87a029c1a8f856a",
+      "referencedDeclarations": [
+        {
+          "name": "ComposedFallbackSurface",
+          "hash": "b49551dd096cd7d5a6be63cb370f12bcbf4c16f09e56a13dc868872e8167021b"
+        },
+        {
+          "name": "ComposedMessageAppender",
+          "hash": "c29188bbc5e7a8131081d6de74d951699d0eef36edf86bef1e6e02715af28dcf"
+        },
+        {
+          "name": "ComposedRenderer",
+          "hash": "0d701f3f809dca26b2ea3c46259f16930355a1851c9ec54dc063d6a81c38ff8c"
+        },
+        {
+          "name": "ComposedRendererClaimBinding",
+          "hash": "1a89e6a35761715ed43291da715e263425b1ba04258549d240fb095d07600b41"
+        },
+        {
+          "name": "ComposedRoute",
+          "hash": "7978bd21e7cdb083a7082ef63f680e41cd92106f2fd2536f798a32e9633ba413"
+        },
+        {
+          "name": "ComposedSidebarItem",
+          "hash": "1873ea5f13a3d27cd2043a56cd0a2239f953ea7f52afa4bc4aae224310e8d4b3"
+        },
+        {
+          "name": "ComposedSurface",
+          "hash": "8c1aff0a6cc7868e12a0b6b226d7b58e606a3789f0b692f1c5dba46353400b39"
+        },
+        {
+          "name": "RequiredRenderHandle",
+          "hash": "b78c5921a956427e22a06d6d19c0ab21c8fef405c3eaf9ff600c8cd601db503a"
+        },
+        {
+          "name": "WorkspaceCompositionModule",
+          "hash": "fab00271219699b95bcf13c003e1962c5a045de9056737dd1f6326c24c07764d"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "595e9b35c47c4105975cdc88cb961d22e87dc9c273608e8de8a0e8f6fea74af1",
+      "members": [
+        {
+          "name": "activityRenderers",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ComposedRenderer",
+              "hash": "0d701f3f809dca26b2ea3c46259f16930355a1851c9ec54dc063d6a81c38ff8c"
+            }
+          ],
+          "typeHash": "a6dd25694099b07abe9a31c92edf47683f610f53abb79ffcab3c564ccbcedb9f"
+        },
+        {
+          "name": "appliedPolicy",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "03473c5194b2250c7e3e77c2a683c7c7988603dc5261418fd8cead8497bf25e1"
+        },
+        {
+          "name": "compositionSchemaVersion",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "93740177e433145ccbce31fec0896010ed703d2ce15a9107249fa12b76071f15"
+        },
+        {
+          "name": "configurationSurfaces",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ComposedSurface",
+              "hash": "8c1aff0a6cc7868e12a0b6b226d7b58e606a3789f0b692f1c5dba46353400b39"
+            }
+          ],
+          "typeHash": "a5ecd5ef8d7611450fdafa577d45b9300974b05f583cd2d37baa12b7ab342e18"
+        },
+        {
+          "name": "diagnostics",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "cde245e952e51c8e4638673246b92117ecbb27a01de4bd1555042ccccd4193f5"
+        },
+        {
+          "name": "fallbackSurfaces",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ComposedFallbackSurface",
+              "hash": "b49551dd096cd7d5a6be63cb370f12bcbf4c16f09e56a13dc868872e8167021b"
+            }
+          ],
+          "typeHash": "898b3e592203ea500ad7595da32efe6eda30f6d7f5013c7604cbd6e7ca477854"
+        },
+        {
+          "name": "integrationSurfaces",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ComposedSurface",
+              "hash": "8c1aff0a6cc7868e12a0b6b226d7b58e606a3789f0b692f1c5dba46353400b39"
+            }
+          ],
+          "typeHash": "a5ecd5ef8d7611450fdafa577d45b9300974b05f583cd2d37baa12b7ab342e18"
+        },
+        {
+          "name": "messageAppenders",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ComposedMessageAppender",
+              "hash": "c29188bbc5e7a8131081d6de74d951699d0eef36edf86bef1e6e02715af28dcf"
+            }
+          ],
+          "typeHash": "358678d34747e8619e2e49bf7e053b9af451cba67d3a29b4aadf32641392791d"
+        },
+        {
+          "name": "messageRenderers",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ComposedRenderer",
+              "hash": "0d701f3f809dca26b2ea3c46259f16930355a1851c9ec54dc063d6a81c38ff8c"
+            }
+          ],
+          "typeHash": "a6dd25694099b07abe9a31c92edf47683f610f53abb79ffcab3c564ccbcedb9f"
+        },
+        {
+          "name": "modules",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "WorkspaceCompositionModule",
+              "hash": "fab00271219699b95bcf13c003e1962c5a045de9056737dd1f6326c24c07764d"
+            }
+          ],
+          "typeHash": "d80b82651050708309ba6bb1be40556f4682f8b252cf6161f854b1d21fd6df30"
+        },
+        {
+          "name": "owners",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "55c0c1ec7b0f4a3b3068e1cb8ba75a9270edba421653e212c306bc264c641b66"
+        },
+        {
+          "name": "policySchemaVersion",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "e52bc4e5396c580c3d000deaf69fe1cbb4fdf7893cc0b66414af850a03e8baf5"
+        },
+        {
+          "name": "rendererClaims",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ComposedRendererClaimBinding",
+              "hash": "1a89e6a35761715ed43291da715e263425b1ba04258549d240fb095d07600b41"
+            }
+          ],
+          "typeHash": "347ff50c38b92109e8be1e82323a6354041f4bbddc4bb9d3314cfbf862e82839"
+        },
+        {
+          "name": "requiredRenderHandles",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "RequiredRenderHandle",
+              "hash": "b78c5921a956427e22a06d6d19c0ab21c8fef405c3eaf9ff600c8cd601db503a"
+            }
+          ],
+          "typeHash": "f4952072f114b354123de41dce380348e48555a3c7b0539bbfd43bca3e18f23a"
+        },
+        {
+          "name": "routes",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ComposedRoute",
+              "hash": "7978bd21e7cdb083a7082ef63f680e41cd92106f2fd2536f798a32e9633ba413"
+            }
+          ],
+          "typeHash": "f978eca0c85009aad4264c7a8df6fe669259df8a885080f98f80d6d02d608bbb"
+        },
+        {
+          "name": "sidebarItems",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ComposedSidebarItem",
+              "hash": "1873ea5f13a3d27cd2043a56cd0a2239f953ea7f52afa4bc4aae224310e8d4b3"
+            }
+          ],
+          "typeHash": "b0242dc6bf2dc89bd750e5ca9c73c35da96389bf30d0f5ab43d44753cf315f87"
+        },
+        {
+          "name": "toolRenderers",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ComposedRenderer",
+              "hash": "0d701f3f809dca26b2ea3c46259f16930355a1851c9ec54dc063d6a81c38ff8c"
+            }
+          ],
+          "typeHash": "a6dd25694099b07abe9a31c92edf47683f610f53abb79ffcab3c564ccbcedb9f"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:WorkspaceCompositionModule",
+      "specifier": ".",
+      "name": "WorkspaceCompositionModule",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/composition.d.ts",
+      "declarationHeaderHash": "300d14febddba1b27a34682481040c06b9df453c05fede60bede26202cbbdcab",
+      "referencedDeclarations": [
+        {
+          "name": "ComposedRuntimeSummary",
+          "hash": "904b8ff073ec8a0afbcb4ddf05303e60d83db0e8fe0d9b8875d69f8282cad8f4"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "4a93d9e4c942e6439127516eb3fa3c960ba276911d73b36adea2c15db1cb4a01",
+      "members": [
+        {
+          "name": "instanceId",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        },
+        {
+          "name": "moduleApiVersion",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "e4ddf9f76531637e5435c76bd6d862f24faf810b0a9feafbcb0ac8f5ee15ad0d"
+        },
+        {
+          "name": "owner",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "15777eb43be2a22537b653c7f08d6fccdb65c22be6e64e76b269797da8507bc6"
+        },
+        {
+          "name": "packageId",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        },
+        {
+          "name": "packageVersion",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        },
+        {
+          "name": "runtime",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ComposedRuntimeSummary",
+              "hash": "904b8ff073ec8a0afbcb4ddf05303e60d83db0e8fe0d9b8875d69f8282cad8f4"
+            }
+          ],
+          "typeHash": "1ec515754a4a0d82f6d97cbc6cd2f3bd2fc5c8c630512d4b1c93706819783f77"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:WorkspaceContributions",
+      "specifier": ".",
+      "name": "WorkspaceContributions",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/contributions.d.ts",
+      "declarationHeaderHash": "b95da964dc11d17936874e799ebc78c8e981b60050f1a14d12fd51ea24146e90",
+      "referencedDeclarations": [
+        {
+          "name": "FallbackSurfaceContribution",
+          "hash": "090adee57ce74eb5618e0f3be2b4916522944afc29473f7b66d31c8eaf06ff75"
+        },
+        {
+          "name": "MessageAppenderContribution",
+          "hash": "bcd0905f294c7dc23a62de71340311cceb1557e36c760eb1c6f943250a7f6fa3"
+        },
+        {
+          "name": "RendererContribution",
+          "hash": "aae9eab0a7d638ba82be4d843c6b31e1ca47dfd361a15c39f36180d3e27f3463"
+        },
+        {
+          "name": "RouteContribution",
+          "hash": "ca674792108938e72022bac01351b317c92323d347218cf1d4e921fb1bd2a402"
+        },
+        {
+          "name": "SidebarItemContribution",
+          "hash": "c39ac0c421cc9302b2e2518bf6a5a71a2e6af5d4b94fe830d4b06db5c48eee4a"
+        },
+        {
+          "name": "SurfaceContribution",
+          "hash": "10e83bd0f6d4af45d1867911d8f551fccdedfbd43e0775c83f1524abf701dddd"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "9aedaf1005d62df08d0908c5b15222422bf5ecca8e3017be4cd6270e25d53b9e",
+      "members": [
+        {
+          "name": "activityRenderers",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "RendererContribution",
+              "hash": "aae9eab0a7d638ba82be4d843c6b31e1ca47dfd361a15c39f36180d3e27f3463"
+            }
+          ],
+          "typeHash": "b6c8eafd9096fa20f653b88ec4ae4ebeeb4bf2635a11b05c3f12dac27540e941"
+        },
+        {
+          "name": "configurationSurfaces",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "SurfaceContribution",
+              "hash": "10e83bd0f6d4af45d1867911d8f551fccdedfbd43e0775c83f1524abf701dddd"
+            }
+          ],
+          "typeHash": "8a099d353109aef433efe953ba095ce8e209a8003eb3b02148cfcac47b0a0fa8"
+        },
+        {
+          "name": "fallbackSurfaces",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "FallbackSurfaceContribution",
+              "hash": "090adee57ce74eb5618e0f3be2b4916522944afc29473f7b66d31c8eaf06ff75"
+            }
+          ],
+          "typeHash": "dc92a40f82943c791c1a0f508fc80fdadc5bb46fd2a80260bea7a5be2cb7588f"
+        },
+        {
+          "name": "integrationSurfaces",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "SurfaceContribution",
+              "hash": "10e83bd0f6d4af45d1867911d8f551fccdedfbd43e0775c83f1524abf701dddd"
+            }
+          ],
+          "typeHash": "8a099d353109aef433efe953ba095ce8e209a8003eb3b02148cfcac47b0a0fa8"
+        },
+        {
+          "name": "messageAppenders",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "MessageAppenderContribution",
+              "hash": "bcd0905f294c7dc23a62de71340311cceb1557e36c760eb1c6f943250a7f6fa3"
+            }
+          ],
+          "typeHash": "7542871ccbb5f528eb439aebfc14f62f46b4e3022cc41acc7b871d76953c31c4"
+        },
+        {
+          "name": "messageRenderers",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "RendererContribution",
+              "hash": "aae9eab0a7d638ba82be4d843c6b31e1ca47dfd361a15c39f36180d3e27f3463"
+            }
+          ],
+          "typeHash": "b6c8eafd9096fa20f653b88ec4ae4ebeeb4bf2635a11b05c3f12dac27540e941"
+        },
+        {
+          "name": "routes",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "RouteContribution",
+              "hash": "ca674792108938e72022bac01351b317c92323d347218cf1d4e921fb1bd2a402"
+            }
+          ],
+          "typeHash": "ba5f636f7187b5e56628f9ef43618b42f7251f1bfb5c881643ed2993a5d6379b"
+        },
+        {
+          "name": "sidebarItems",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "SidebarItemContribution",
+              "hash": "c39ac0c421cc9302b2e2518bf6a5a71a2e6af5d4b94fe830d4b06db5c48eee4a"
+            }
+          ],
+          "typeHash": "62cd4bbaac653d6be282da076dec58b1817388e8e9f1964bcc162cc5aff0af98"
+        },
+        {
+          "name": "toolRenderers",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "RendererContribution",
+              "hash": "aae9eab0a7d638ba82be4d843c6b31e1ca47dfd361a15c39f36180d3e27f3463"
+            }
+          ],
+          "typeHash": "b6c8eafd9096fa20f653b88ec4ae4ebeeb4bf2635a11b05c3f12dac27540e941"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:WorkspaceDiagnostic",
+      "specifier": ".",
+      "name": "WorkspaceDiagnostic",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/diagnostics.d.ts",
+      "declarationHeaderHash": "8fff5103173c27a73168402ab14e95ef4d1ded0847aa78df747fb70ae7529028",
+      "referencedDeclarations": [
+        {
+          "name": "DiagnosticSubject",
+          "hash": "46bf40306b3cb24b34866f59893b348c8dff64b0843f3cf930323be37d4bea33"
+        },
+        {
+          "name": "WorkspaceDiagnosticCategory",
+          "hash": "9317b4bd5958148b938c132f4431825735117daf954c5784b0df30b551ad26b7"
+        },
+        {
+          "name": "WorkspaceDiagnosticCode",
+          "hash": "041e2399a34b8afb4cc4531862627ee2568a46e41ae6404dc5151f9b0cc32c69"
+        },
+        {
+          "name": "WorkspaceDiagnosticOrigin",
+          "hash": "7d5f1420716fd041924dc95e05a859e2d37d17f93addcf62c9bac055131f8931"
+        },
+        {
+          "name": "WorkspaceDiagnosticSeverity",
+          "hash": "527066523d19d2bc93dbce1a4bef1d7e0aade73dc2292a488cf08f7cfdcc8ffb"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "2a75deace9b71627e4f9bd9ae85bfa9ff0e25128e1f62b91d0634a5e315ccc9e",
+      "members": [
+        {
+          "name": "category",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "WorkspaceDiagnosticCategory",
+              "hash": "9317b4bd5958148b938c132f4431825735117daf954c5784b0df30b551ad26b7"
+            }
+          ],
+          "typeHash": "35a4a389e9a46a1e58842770a2fdfab22c3698db759f0ad427796b558dc960b7"
+        },
+        {
+          "name": "code",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "WorkspaceDiagnosticCode",
+              "hash": "041e2399a34b8afb4cc4531862627ee2568a46e41ae6404dc5151f9b0cc32c69"
+            }
+          ],
+          "typeHash": "e737e179570bcb635c4a1db9c4f6ae7e60311734aea2f087bcb60f94ebcceb4f"
+        },
+        {
+          "name": "decisionIds",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "7cd9e750dd58d5c66f326e33226df5bc73bb3ae5799bab57c72c9039d5fb08f7"
+        },
+        {
+          "name": "details",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "23f0d5001c67675c1ef550afb33225fc1d59574509cf66483a76b827623cc506"
+        },
+        {
+          "name": "diagnosticSchemaVersion",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "a275a8928ef4b8560876871e301c28aed280c518d2f7d90f45da3cb2607186b4"
+        },
+        {
+          "name": "docsAnchor",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        },
+        {
+          "name": "message",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        },
+        {
+          "name": "origin",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "WorkspaceDiagnosticOrigin",
+              "hash": "7d5f1420716fd041924dc95e05a859e2d37d17f93addcf62c9bac055131f8931"
+            }
+          ],
+          "typeHash": "695de40eb108f074939b7c91d7d382596137ea59b2c9582c5c6726e7f238ee36"
+        },
+        {
+          "name": "severity",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "WorkspaceDiagnosticSeverity",
+              "hash": "527066523d19d2bc93dbce1a4bef1d7e0aade73dc2292a488cf08f7cfdcc8ffb"
+            }
+          ],
+          "typeHash": "3e4f989b81ec800c10fe9af4c71fb0330e882c34baa41d08f4a8085a52a9da90"
+        },
+        {
+          "name": "subjects",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "DiagnosticSubject",
+              "hash": "46bf40306b3cb24b34866f59893b348c8dff64b0843f3cf930323be37d4bea33"
+            }
+          ],
+          "typeHash": "eb051b3203af764c3dba2dd61c5bb36295e586e929ac2b4f3680382cfc186868"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:WorkspaceDiagnosticCategory",
+      "specifier": ".",
+      "name": "WorkspaceDiagnosticCategory",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/diagnostics.d.ts",
+      "declarationHeaderHash": "a2ab6cbd718f777c13f61ea605457f1f1ee771c07896859c0528f49145bc047d",
+      "referencedDeclarations": [],
+      "kind": "type-alias",
+      "signatureHash": "2baacafd0b8e6ea238b9679a82a904292da3ae8eac95086d74fc8bed5f38b894",
+      "members": [],
+      "typeHash": "bb5538e64f5604c1222897899e226e944b78805870f44676fa1684eb684bfd3d",
+      "unionLiterals": [
+        "'handle'",
+        "'namespace'",
+        "'policy'",
+        "'renderer'",
+        "'route'",
+        "'structure'",
+        "'version'"
+      ]
+    },
+    {
+      "key": ".:WorkspaceDiagnosticCode",
+      "specifier": ".",
+      "name": "WorkspaceDiagnosticCode",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/diagnostics.d.ts",
+      "declarationHeaderHash": "5b6942de5583bd4c1d6eace04c431ea1fb923f5e987ac53bb747ca743b75bd71",
+      "referencedDeclarations": [],
+      "kind": "type-alias",
+      "signatureHash": "d69116eafb28503ea2119a9133f16d08f8d08af4f8f942f8bd0db6fdae53f8ab",
+      "members": [],
+      "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234",
+      "unionLiterals": []
+    },
+    {
+      "key": ".:WorkspaceDiagnosticOrigin",
+      "specifier": ".",
+      "name": "WorkspaceDiagnosticOrigin",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/diagnostics.d.ts",
+      "declarationHeaderHash": "eb02a9faab224eeb2e7523ae2fc4280038e3e6b28c85da042aac1839dbe6b060",
+      "referencedDeclarations": [],
+      "kind": "type-alias",
+      "signatureHash": "22f9753e8da0b4f0cf825be63d1ce2b3ebf726dbc32189baea0cf6c6386fda27",
+      "members": [],
+      "typeHash": "f7ce788ed04aa1d57162d064acf3960452a6c92573040014c2fe11fe69223ee3",
+      "unionLiterals": [
+        "'composer'",
+        "'host-helper'",
+        "'module-conformance'",
+        "'render-runtime'"
+      ]
+    },
+    {
+      "key": ".:WorkspaceDiagnosticSeverity",
+      "specifier": ".",
+      "name": "WorkspaceDiagnosticSeverity",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/diagnostics.d.ts",
+      "declarationHeaderHash": "94cfad9484fbbd3c92c8c277017fa322b6b0f7089437cacff0f9d2d0d3cded4f",
+      "referencedDeclarations": [],
+      "kind": "type-alias",
+      "signatureHash": "3b26adb9711da40c161c68e15df7aada5d5700a48b733b121179e034cb698acc",
+      "members": [],
+      "typeHash": "df8fc0d905ec07b124046d4730dd243ab5fa339fec008b2d354ed0525c27eae0",
+      "unionLiterals": [
+        "'error'",
+        "'info'",
+        "'warning'"
+      ]
+    },
+    {
+      "key": ".:WorkspaceNamespaceValidationInput",
+      "specifier": ".",
+      "name": "WorkspaceNamespaceValidationInput",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/namespace.d.ts",
+      "declarationHeaderHash": "9117b8300742b2f5cb3c194bdff0a2ea89af0d23029879e1ad3f19d6188ab537",
+      "referencedDeclarations": [],
+      "kind": "interface",
+      "signatureHash": "8492890ffc2791458c537432606bf45ef7de3ae5c27381edcbd222512ab34387",
+      "members": [
+        {
+          "name": "builtins",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "07ef2c06114f819dda79ce472e7b937109f58feda05e526c7d9a0c8a8559d329"
+        },
+        {
+          "name": "modules",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "f6556c5b2f3f8757a303a5c5a78f51c56e849c7d6291ba81d9fc9026fb24b288"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:WorkspaceNamespaceValidationResult",
+      "specifier": ".",
+      "name": "WorkspaceNamespaceValidationResult",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/namespace.d.ts",
+      "declarationHeaderHash": "1f64f33fa3c2ed6665e8e74d89753c333cf74fb149ee2aa6bb56cf979a30ceb2",
+      "referencedDeclarations": [],
+      "kind": "interface",
+      "signatureHash": "75ae934a1c9c719cc1ba047ea7eadf6f849339384df4501a4a7f9436899f86e1",
+      "members": [
+        {
+          "name": "diagnostics",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "cde245e952e51c8e4638673246b92117ecbb27a01de4bd1555042ccccd4193f5"
+        },
+        {
+          "name": "ok",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "77d5e5bf78d72221e9fa13f4e493099d90914c99e88d2d3183cc98696a85c8ba"
+        }
+      ],
+      "unionLiterals": []
+    }
+  ],
+  "releaseImpact": {
+    "levels": [
+      "none",
+      "patch",
+      "minor",
+      "major"
+    ],
+    "classifier": "tools/public-api-contract.mjs"
+  }
+}

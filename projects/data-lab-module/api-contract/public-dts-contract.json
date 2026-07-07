@@ -1,0 +1,954 @@
+{
+  "schemaVersion": 2,
+  "generatedFrom": "projects/data-lab-module/dist public entry declaration graph",
+  "policy": [
+    "Package exports and public declarations are the first-party sample module ABI.",
+    "Update this snapshot only for an intentional sample module authoring contract change.",
+    "The public API verifier classifies declaration changes by required release impact."
+  ],
+  "fileCount": 9,
+  "sha256": "e336e53ccec7c3f5c2c582193d9e10e9761bc63d6432fa2c9b626fae7fd24e84",
+  "modelSha256": "b3f4052fca1ea4c320615e016fe4edfcc87bbff64a101cee0344c047be46d1dc",
+  "files": [
+    {
+      "file": "dist/contract.d.ts",
+      "bytes": 2440,
+      "sha256": "32b0339b59a08abd741e28f83ef37f606a4ed281273bbed37a29c4d573f2a552"
+    },
+    {
+      "file": "dist/contributions.d.ts",
+      "bytes": 538,
+      "sha256": "39b8b4e20b2597ff6450db9ffd384e13b2a508accdd1e3275724e562b68a9de3"
+    },
+    {
+      "file": "dist/controller.d.ts",
+      "bytes": 1056,
+      "sha256": "83533f4663a8fd9a51de8fdcacb806812bf5ee155c651143688d9dce70f27893"
+    },
+    {
+      "file": "dist/fixtures.d.ts",
+      "bytes": 1524,
+      "sha256": "7b3de03b6b2f74159ec17d542260881cb31dbb838eee90fe9eabcc85a8e724ef"
+    },
+    {
+      "file": "dist/handles.d.ts",
+      "bytes": 1080,
+      "sha256": "f0cbf51edc96a990e99415ea19c6f2a3709432b56d99dd59580ee0624ef4994b"
+    },
+    {
+      "file": "dist/index.d.ts",
+      "bytes": 1652,
+      "sha256": "584d05069120ddbeb260bf82d85427c3417d712646cfee9acbaafff6e5ac4d54"
+    },
+    {
+      "file": "dist/metadata.d.ts",
+      "bytes": 1653,
+      "sha256": "ad5d6632ed7e148221648bc45db051907aa52273cd58f5b75ecf1da67f84cd1e"
+    },
+    {
+      "file": "dist/render-pack.d.ts",
+      "bytes": 554,
+      "sha256": "e798f59a5a7306ddb7c6e392a6c0dbcdef41a16bfc6322333e3321eaf57accfd"
+    },
+    {
+      "file": "dist/runtime-adapter.d.ts",
+      "bytes": 458,
+      "sha256": "ac795db0f198c5d7e6229c1e3793bf261f0135dfe8504819741c90276bbfed04"
+    }
+  ],
+  "entries": [
+    {
+      "specifier": ".",
+      "file": "dist/index.d.ts",
+      "exportedNames": [
+        "CreateDataLabModuleOptions",
+        "DataLabContributionOptions",
+        "DataLabModuleCompatibility",
+        "DataLabModuleInstance",
+        "DataLabModulePackageMetadata",
+        "DataLabRuntimeDefinition",
+        "bindDataLabModuleRuntime",
+        "createDataLabContributions",
+        "createDataLabModule",
+        "dataLabDefaultRouteBasePath",
+        "dataLabDefaultToolClaim",
+        "dataLabModuleApiVersion",
+        "dataLabModuleCompatibility",
+        "dataLabModuleContract",
+        "dataLabModuleOwner",
+        "dataLabModulePackageMetadata",
+        "dataLabPackageId",
+        "dataLabPackageVersion",
+        "dataLabRenderHandles",
+        "defineDataLabRuntime"
+      ],
+      "typeExportedNames": [
+        "CreateDataLabModuleOptions",
+        "DataLabContributionOptions",
+        "DataLabModuleCompatibility",
+        "DataLabModuleInstance",
+        "DataLabModulePackageMetadata",
+        "DataLabRuntimeDefinition"
+      ],
+      "valueExportedNames": [
+        "bindDataLabModuleRuntime",
+        "createDataLabContributions",
+        "createDataLabModule",
+        "dataLabDefaultRouteBasePath",
+        "dataLabDefaultToolClaim",
+        "dataLabModuleApiVersion",
+        "dataLabModuleCompatibility",
+        "dataLabModuleContract",
+        "dataLabModuleOwner",
+        "dataLabModulePackageMetadata",
+        "dataLabPackageId",
+        "dataLabPackageVersion",
+        "dataLabRenderHandles",
+        "defineDataLabRuntime"
+      ]
+    },
+    {
+      "specifier": "./fixtures",
+      "file": "dist/fixtures.d.ts",
+      "exportedNames": [
+        "dataLabFixtureIds",
+        "dataLabModuleFixtures"
+      ],
+      "typeExportedNames": [],
+      "valueExportedNames": [
+        "dataLabFixtureIds",
+        "dataLabModuleFixtures"
+      ]
+    },
+    {
+      "specifier": "./render-pack",
+      "file": "dist/render-pack.d.ts",
+      "exportedNames": [
+        "CreateDataLabRenderPackOptions",
+        "DataLabController",
+        "DataLabQueryInput",
+        "DataLabQueryResult",
+        "createDataLabRenderPack"
+      ],
+      "typeExportedNames": [
+        "CreateDataLabRenderPackOptions",
+        "DataLabController",
+        "DataLabQueryInput",
+        "DataLabQueryResult"
+      ],
+      "valueExportedNames": [
+        "createDataLabRenderPack"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "key": ".:bindDataLabModuleRuntime",
+      "specifier": ".",
+      "name": "bindDataLabModuleRuntime",
+      "exportKinds": [
+        "value"
+      ],
+      "declaredIn": "dist/runtime-adapter.d.ts",
+      "declarationHeaderHash": "15a0eb6436fb9f52f965aa4201df98fd4fd3f3e5370b75962bb272764f021765",
+      "referencedDeclarations": [],
+      "kind": "function",
+      "signatureHash": "d0e7ccd2f8abe0117d6f594b044e8a47e3463909271ff09c6894c5970d2e8e3b",
+      "members": [],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:createDataLabContributions",
+      "specifier": ".",
+      "name": "createDataLabContributions",
+      "exportKinds": [
+        "value"
+      ],
+      "declaredIn": "dist/contributions.d.ts",
+      "declarationHeaderHash": "2c15f589167afef705a410e349443a8e811df47dd9d3887390d9ebc00315ea94",
+      "referencedDeclarations": [
+        {
+          "name": "DataLabContributionOptions",
+          "hash": "3a6420ed87d9762cb2f82fbb8e84343b8ba45d511e8245695b6b195f285049fe"
+        }
+      ],
+      "kind": "function",
+      "signatureHash": "70ccdc0b615785a3949e3e81777827e1f01bac6c77d439390944da6ee77fec0a",
+      "members": [],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:createDataLabModule",
+      "specifier": ".",
+      "name": "createDataLabModule",
+      "exportKinds": [
+        "value"
+      ],
+      "declarationHeaderHash": "e87cb3645b4117a8697c316029a1237872373a2299587f52e5cabb8639e17a4d",
+      "referencedDeclarations": [
+        {
+          "name": "CreateDataLabModuleOptions",
+          "hash": "c755e8f76e97733a8213cc1a8da94502b3f3e6a86524c511b6385a80b72d785d"
+        },
+        {
+          "name": "DataLabModuleInstance",
+          "hash": "e4669880083a95142ff19db5d2195969819ecc0146ba801228159d53d7f17702"
+        }
+      ],
+      "kind": "function",
+      "signatureHash": "1c86786675842fba7abf02bf7ac634067585073a736edfd5f5a6df117f1a0fa7",
+      "members": [],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:CreateDataLabModuleOptions",
+      "specifier": ".",
+      "name": "CreateDataLabModuleOptions",
+      "exportKinds": [
+        "type"
+      ],
+      "declarationHeaderHash": "aca649049283e270e8312fd5a515b4f6ecd7da6bc43c0f50903c6a28b419af8c",
+      "referencedDeclarations": [],
+      "kind": "interface",
+      "signatureHash": "de11d6d4fe9dbfc74d21b5c233062a6f99fea64e4092349eef2e8bd7502aa194",
+      "members": [
+        {
+          "name": "instanceId",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        },
+        {
+          "name": "label",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        },
+        {
+          "name": "routeBasePath",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "40f8051679eb89a9290bb4e540ad0ed70d32e9513fe70b2ee89d43770953967a"
+        },
+        {
+          "name": "toolClaim",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "412a5e70d33827383f9f7748f73a9d4eda5b3538ae1a98f2ef04c992dcf3eb26"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:DataLabContributionOptions",
+      "specifier": ".",
+      "name": "DataLabContributionOptions",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/contributions.d.ts",
+      "declarationHeaderHash": "393fb9077baf39ea510582be4e76726e5fa0f3a986e1a56eae1e55eea87d9c3f",
+      "referencedDeclarations": [],
+      "kind": "interface",
+      "signatureHash": "ff016194beae5a297298fc4b945960156e7932c2cdd84a91fd63ac207ea9e54b",
+      "members": [
+        {
+          "name": "instanceId",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        },
+        {
+          "name": "label",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        },
+        {
+          "name": "routeBasePath",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "40f8051679eb89a9290bb4e540ad0ed70d32e9513fe70b2ee89d43770953967a"
+        },
+        {
+          "name": "toolClaim",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "412a5e70d33827383f9f7748f73a9d4eda5b3538ae1a98f2ef04c992dcf3eb26"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:dataLabDefaultRouteBasePath",
+      "specifier": ".",
+      "name": "dataLabDefaultRouteBasePath",
+      "exportKinds": [
+        "value"
+      ],
+      "declaredIn": "dist/contributions.d.ts",
+      "declarationHeaderHash": "b95532df1127b9ddc150ca7bf6fc8efed30952238bd910ca6e750d6903089832",
+      "referencedDeclarations": [],
+      "kind": "value",
+      "signatureHash": "c64fc58f1d7f8c4bc7deeeb2ee4ac9f802199d6d99978156a72bca83fcd58543",
+      "members": [],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:dataLabDefaultToolClaim",
+      "specifier": ".",
+      "name": "dataLabDefaultToolClaim",
+      "exportKinds": [
+        "value"
+      ],
+      "declaredIn": "dist/contributions.d.ts",
+      "declarationHeaderHash": "f2a9d6500b8db582529e8ff014c3a2f047a58d75ca016fe128bee3baa59b4d71",
+      "referencedDeclarations": [],
+      "kind": "value",
+      "signatureHash": "d8f06ba38eda180ecfc4d6a24f913e926770a4e3916381d229f0b8973d6c17db",
+      "members": [],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:dataLabModuleApiVersion",
+      "specifier": ".",
+      "name": "dataLabModuleApiVersion",
+      "exportKinds": [
+        "value"
+      ],
+      "declaredIn": "dist/metadata.d.ts",
+      "declarationHeaderHash": "21ff4e5e9f0327b8ee5d9c46245f19f0b0d0e8814768a78c7c8d703fb51b5491",
+      "referencedDeclarations": [],
+      "kind": "value",
+      "signatureHash": "10f5c950dd4b1207e164fae3ad7679cd6e8cb78a4feff936d49f3403eba7924b",
+      "members": [],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:dataLabModuleCompatibility",
+      "specifier": ".",
+      "name": "dataLabModuleCompatibility",
+      "exportKinds": [
+        "value"
+      ],
+      "declaredIn": "dist/metadata.d.ts",
+      "declarationHeaderHash": "52f5c4c7a1f012d6a819de9476f1d370aeb14e27b358ad890f10a5d48f4a8ec2",
+      "referencedDeclarations": [],
+      "kind": "value",
+      "signatureHash": "8f23296ad20d33682d3ce5f39925880c6047ccc4d99c787483342fd2bb571f75",
+      "members": [],
+      "typeHash": "7cf65cbe32371add654ceea2b8211c366b80e6f834d053afe8b012ffbd2a5f03",
+      "unionLiterals": []
+    },
+    {
+      "key": ".:DataLabModuleCompatibility",
+      "specifier": ".",
+      "name": "DataLabModuleCompatibility",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/metadata.d.ts",
+      "declarationHeaderHash": "e7a1defc15964745cc153ca6b7d29575bc894416b014d2ddddaaaa5e2ea7cfea",
+      "referencedDeclarations": [
+        {
+          "name": "dataLabPackageId",
+          "hash": "9d1c957cc1a631fe42f40423d23faa4cafa77aef4e11465d45edacf07972c6f0"
+        },
+        {
+          "name": "dataLabPackageVersion",
+          "hash": "8b19571901e314c633aafcfe0377369bfc783cf967a0af4721fcc8b86b311e05"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "be44aa5fad0f92e649bb555ed649d2be383c90ae54a7b3ce574e0e3dccc98566",
+      "members": [
+        {
+          "name": "compositionSchemaVersions",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "eb5aee4438f019595e42aac97622ba2db53adf9b659180d8051110b938104ddd"
+        },
+        {
+          "name": "diagnosticSchemaVersions",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "f2c57b3505f4bd9146c385fa09880b171cd0a9ae02b118c8ed5351986c3e85dc"
+        },
+        {
+          "name": "moduleApiVersions",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "eea85780bb6f8c8826c00d490c330fad643056f2a315b985c214f3ffdab0c383"
+        },
+        {
+          "name": "packageId",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "dataLabPackageId",
+              "hash": "9d1c957cc1a631fe42f40423d23faa4cafa77aef4e11465d45edacf07972c6f0"
+            }
+          ],
+          "typeHash": "ef33fe31345fc4a02905991fc2daa58fa375f90e425d95d9fed0f6a97fe1ddf3"
+        },
+        {
+          "name": "packageVersion",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "dataLabPackageVersion",
+              "hash": "8b19571901e314c633aafcfe0377369bfc783cf967a0af4721fcc8b86b311e05"
+            }
+          ],
+          "typeHash": "62c6a3b322ce569266fa7ed66682594bd8b7b24f46c308dee52c190639ef1b9a"
+        },
+        {
+          "name": "renderHandleVersions",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "2bae66e56c484b7bb09c8e33d54b64124fd29ca6fa61707680c6e346b58a5218"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:dataLabModuleContract",
+      "specifier": ".",
+      "name": "dataLabModuleContract",
+      "exportKinds": [
+        "value"
+      ],
+      "declaredIn": "dist/contract.d.ts",
+      "declarationHeaderHash": "64b6652e0836a8f6989cc0d6823f193f9898e2724c71086f604ebaf97738f0c8",
+      "referencedDeclarations": [],
+      "kind": "value",
+      "signatureHash": "7e24d1d296f925d06cc9b9a8e0ae9d87dee42b391fbfb0fbcdfd822c08cb67ee",
+      "members": [],
+      "typeHash": "7d04f62b555491a0460d5178da73a5ac5cd2e93d81739667e759492d62e2456b",
+      "unionLiterals": []
+    },
+    {
+      "key": ".:DataLabModuleInstance",
+      "specifier": ".",
+      "name": "DataLabModuleInstance",
+      "exportKinds": [
+        "type"
+      ],
+      "declarationHeaderHash": "1927cf32e3b71914d88d24935ff09f5c94edc71dffad0244e0c166676a34b85d",
+      "referencedDeclarations": [],
+      "kind": "interface",
+      "signatureHash": "15d16e5c9408ec42d305042ad91709c4bc1ca8b3110eceb62d9b6949c9b924d5",
+      "members": [
+        {
+          "name": "contract",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "a5778aea56675144fa6dcc34b0635e825ff464c26b336f4bca0bb848a75808fd"
+        },
+        {
+          "name": "contributions",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "c04d2283e5b994ada21e241e6e660610e751cd485b73950941d7f53aa5ab361e"
+        },
+        {
+          "name": "instanceId",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        },
+        {
+          "name": "label",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        },
+        {
+          "name": "metadata",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "23f0d5001c67675c1ef550afb33225fc1d59574509cf66483a76b827623cc506"
+        },
+        {
+          "name": "moduleApiVersion",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "e4ddf9f76531637e5435c76bd6d862f24faf810b0a9feafbcb0ac8f5ee15ad0d"
+        },
+        {
+          "name": "packageId",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ea3c015a9169a36bdf03767f6a96aa5d5f93e87b34105d53b00c3c9ea3c9959a"
+        },
+        {
+          "name": "packageVersion",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "41e5b3a1f14cb86eb4491791c793407f2061fabcd645c510c30ae1206e4d3d64"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:dataLabModuleOwner",
+      "specifier": ".",
+      "name": "dataLabModuleOwner",
+      "exportKinds": [
+        "value"
+      ],
+      "declaredIn": "dist/metadata.d.ts",
+      "declarationHeaderHash": "dc86186179b77b80a8de296034f4724244daf15f64bd37b96276aed3f68942b2",
+      "referencedDeclarations": [],
+      "kind": "function",
+      "signatureHash": "96bb6cf9987dd72fd7488ff62141fcd83ef848be6a5a3318f11ae71f79b2c36c",
+      "members": [],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:dataLabModulePackageMetadata",
+      "specifier": ".",
+      "name": "dataLabModulePackageMetadata",
+      "exportKinds": [
+        "value"
+      ],
+      "declaredIn": "dist/metadata.d.ts",
+      "declarationHeaderHash": "902e6ec30cd81e484be0b63a358c863a86be1d7535eab4b1b64e6ed26a62054c",
+      "referencedDeclarations": [],
+      "kind": "value",
+      "signatureHash": "38ead687867b972fae892563fa1ba4177a13e2b6cc527804b9e208fac81953cb",
+      "members": [],
+      "typeHash": "845d6dea72258ad753675e163a48d79f7da59ab351c7df55557b9155057d6dac",
+      "unionLiterals": []
+    },
+    {
+      "key": ".:DataLabModulePackageMetadata",
+      "specifier": ".",
+      "name": "DataLabModulePackageMetadata",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/metadata.d.ts",
+      "declarationHeaderHash": "7d9829059399113e0d74a3b8ceffb011beeaf8bf5a4d5356edd74d6b180df3d7",
+      "referencedDeclarations": [
+        {
+          "name": "dataLabModuleApiVersion",
+          "hash": "d6af75edf3186dda7046bfb6c648f575c0ee395d09f19eded21b96b84d89951b"
+        },
+        {
+          "name": "dataLabPackageId",
+          "hash": "9d1c957cc1a631fe42f40423d23faa4cafa77aef4e11465d45edacf07972c6f0"
+        },
+        {
+          "name": "dataLabPackageVersion",
+          "hash": "8b19571901e314c633aafcfe0377369bfc783cf967a0af4721fcc8b86b311e05"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "a3e0e41ad46306258016d0e395eb4e66ae64256e9c98072c1a96b9bb28c7d208",
+      "members": [
+        {
+          "name": "moduleApiVersion",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "dataLabModuleApiVersion",
+              "hash": "d6af75edf3186dda7046bfb6c648f575c0ee395d09f19eded21b96b84d89951b"
+            }
+          ],
+          "typeHash": "a4384af09714e1605175e4124de56617d763bcaf0ddad0c3320fe40c485bd81e"
+        },
+        {
+          "name": "packageId",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "dataLabPackageId",
+              "hash": "9d1c957cc1a631fe42f40423d23faa4cafa77aef4e11465d45edacf07972c6f0"
+            }
+          ],
+          "typeHash": "ef33fe31345fc4a02905991fc2daa58fa375f90e425d95d9fed0f6a97fe1ddf3"
+        },
+        {
+          "name": "packageVersion",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "dataLabPackageVersion",
+              "hash": "8b19571901e314c633aafcfe0377369bfc783cf967a0af4721fcc8b86b311e05"
+            }
+          ],
+          "typeHash": "62c6a3b322ce569266fa7ed66682594bd8b7b24f46c308dee52c190639ef1b9a"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:dataLabPackageId",
+      "specifier": ".",
+      "name": "dataLabPackageId",
+      "exportKinds": [
+        "value"
+      ],
+      "declaredIn": "dist/metadata.d.ts",
+      "declarationHeaderHash": "d459d02efd023419a25ae477941e846533517801b42f6addf6dd36bf19a96bab",
+      "referencedDeclarations": [],
+      "kind": "value",
+      "signatureHash": "99b63cb5f4e6a39ea8ecf9d73e813198bd3156547478faceddd41d314d2c28e0",
+      "members": [],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:dataLabPackageVersion",
+      "specifier": ".",
+      "name": "dataLabPackageVersion",
+      "exportKinds": [
+        "value"
+      ],
+      "declaredIn": "dist/metadata.d.ts",
+      "declarationHeaderHash": "63931dab5aaa5693705478e1bd9c7a3bf709b937b25df36592c819cadcd4767d",
+      "referencedDeclarations": [],
+      "kind": "value",
+      "signatureHash": "99326796947035ac547f11a8104849b24e2d85966a09df4b3888e3c0d999b681",
+      "members": [],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:dataLabRenderHandles",
+      "specifier": ".",
+      "name": "dataLabRenderHandles",
+      "exportKinds": [
+        "value"
+      ],
+      "declaredIn": "dist/handles.d.ts",
+      "declarationHeaderHash": "4b00d9511d2c867a1aea186d633daa494614656cf641bddbf1ccd4d9367f15fd",
+      "referencedDeclarations": [],
+      "kind": "value",
+      "signatureHash": "084f079a9e31f57491cd40991e1db59fe2516e9fdec5601911896efa83c0c6bc",
+      "members": [],
+      "typeHash": "9a7373d5ad7d3eef15768b2fb3ee56cbb5181c5c5d9147255918c012db26572f",
+      "unionLiterals": []
+    },
+    {
+      "key": ".:DataLabRuntimeDefinition",
+      "specifier": ".",
+      "name": "DataLabRuntimeDefinition",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/runtime-adapter.d.ts",
+      "declarationHeaderHash": "a1f576174a5534802b9e0dd5436d0183a0d7eac5fa9d87f9fc7660916031eac3",
+      "referencedDeclarations": [],
+      "kind": "type-alias",
+      "signatureHash": "c2bd5cdd0effef087288d2bf1cbf25570f27ac14dce10cec47eeedb8dfbcd1f0",
+      "members": [],
+      "typeHash": "66071d035c9ea28cb3ac2e1eedcc7cf4ec1a66289b5f236b9878218b86cac2e5",
+      "unionLiterals": []
+    },
+    {
+      "key": ".:defineDataLabRuntime",
+      "specifier": ".",
+      "name": "defineDataLabRuntime",
+      "exportKinds": [
+        "value"
+      ],
+      "declaredIn": "dist/runtime-adapter.d.ts",
+      "declarationHeaderHash": "df0b723a6a4b1db032d78e9e0bb433d6051934b404be6db4028a6b297dc91982",
+      "referencedDeclarations": [
+        {
+          "name": "DataLabRuntimeDefinition",
+          "hash": "6170d0f4db1a20cae43743f6c4e2eba1e13c13d382e4339ce19900e943b16489"
+        }
+      ],
+      "kind": "function",
+      "signatureHash": "7c23ca9ac2b22acd8d62625364fada2af8168d18f7f449dc751acaca011a4aee",
+      "members": [],
+      "unionLiterals": []
+    },
+    {
+      "key": "./fixtures:dataLabFixtureIds",
+      "specifier": "./fixtures",
+      "name": "dataLabFixtureIds",
+      "exportKinds": [
+        "value"
+      ],
+      "declarationHeaderHash": "16e7373d21d8e62fde2a86554fb6dde9b3e2e02b29419ab0614ec63d3e54ff61",
+      "referencedDeclarations": [],
+      "kind": "value",
+      "signatureHash": "3d067ccec552e5b599ba16347cfb54b4c66c1730c2fca7018f31a7cbb18142ca",
+      "members": [],
+      "typeHash": "ec178c63082ac156a760957321140252ca24fb7be3fa3311c29cafa5a1034ca6",
+      "unionLiterals": []
+    },
+    {
+      "key": "./fixtures:dataLabModuleFixtures",
+      "specifier": "./fixtures",
+      "name": "dataLabModuleFixtures",
+      "exportKinds": [
+        "value"
+      ],
+      "declarationHeaderHash": "fca0032e689e56518e3fa426f9fa215fbe8af24740d1e288604fbe17c4832289",
+      "referencedDeclarations": [],
+      "kind": "value",
+      "signatureHash": "910b4f1c7b5edad9bfa82858d90906fdbd021be0c54182a500abd6ddd7b799f0",
+      "members": [],
+      "typeHash": "b669170bf81dde24775daa0e53ee7d85af2e8045e790c34ba62520314bec86b0",
+      "unionLiterals": []
+    },
+    {
+      "key": "./render-pack:createDataLabRenderPack",
+      "specifier": "./render-pack",
+      "name": "createDataLabRenderPack",
+      "exportKinds": [
+        "value"
+      ],
+      "declarationHeaderHash": "054c003a16898a3b82cb15a50d9c7a1f124b228d26d6c9678228f912d94967a4",
+      "referencedDeclarations": [
+        {
+          "name": "CreateDataLabRenderPackOptions",
+          "hash": "484b318486d8a28a6cd246d4eb6eac1823c4d98cdcc1c35b7774ebfd9fcba540"
+        }
+      ],
+      "kind": "function",
+      "signatureHash": "b06621703d5c8848a6203c92555642e6f3fb5efba0d750ddbb0e61fa7493ab3a",
+      "members": [],
+      "unionLiterals": []
+    },
+    {
+      "key": "./render-pack:CreateDataLabRenderPackOptions",
+      "specifier": "./render-pack",
+      "name": "CreateDataLabRenderPackOptions",
+      "exportKinds": [
+        "type"
+      ],
+      "declarationHeaderHash": "efb86da0effb2165827bbc7b2379114ab87e1a74a189ab8f69dbf1d076bd22a8",
+      "referencedDeclarations": [],
+      "kind": "interface",
+      "signatureHash": "eda2b95015171756d02982bb662f9a68ef7d9caf5d405b9e1d3577765f99228e",
+      "members": [
+        {
+          "name": "controller",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "2f2651721d581509868dc9ca5429b43ffc70525e201c05d98733f360f83e9603"
+        },
+        {
+          "name": "instanceId",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        },
+        {
+          "name": "trustTier",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "9435e5e10192a6a3435093f85743d59a25af3f28864ab0b680b2dbf63944f9d7"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": "./render-pack:DataLabController",
+      "specifier": "./render-pack",
+      "name": "DataLabController",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/controller.d.ts",
+      "declarationHeaderHash": "4aeb98fced4a8b2afd063418aafece10e1ef5d42fead3291252e82f541faab55",
+      "referencedDeclarations": [
+        {
+          "name": "DataLabQueryInput",
+          "hash": "93270859445ace2e62fa535c930d5a31045310302f028fd23850e1b9247c82ba"
+        },
+        {
+          "name": "DataLabQueryResult",
+          "hash": "584c8c7b6195fd454f79d962bb6730f9bc284d653a5f542b2a0435499d591e6b"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "9913fc12ab9fc39d140e67460e73bfc1a01f6e46657c383377f6b7461e177e58",
+      "members": [
+        {
+          "name": "actions",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "DataLabQueryInput",
+              "hash": "93270859445ace2e62fa535c930d5a31045310302f028fd23850e1b9247c82ba"
+            },
+            {
+              "name": "DataLabQueryResult",
+              "hash": "584c8c7b6195fd454f79d962bb6730f9bc284d653a5f542b2a0435499d591e6b"
+            }
+          ],
+          "typeHash": "028b9f12c3cf2d31900f95daa089868e8f499a31cbdc9a9d8a20216f8da650a4"
+        },
+        {
+          "name": "connection",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "2635c735ec4c7cebbe2713fb0f5c64430ee420971cf2cec865a47e7466e1a3f6"
+        },
+        {
+          "name": "instanceId",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        },
+        {
+          "name": "label",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        },
+        {
+          "name": "metrics",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "588162d485b98f7ca7d24fbbbc699cb9996775a2c279b8b97623f0eda56d825d"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": "./render-pack:DataLabQueryInput",
+      "specifier": "./render-pack",
+      "name": "DataLabQueryInput",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/controller.d.ts",
+      "declarationHeaderHash": "d11ab13a19e82735f3006e0f44eab19260b429758df42e5270ba7fc69ad61fe7",
+      "referencedDeclarations": [],
+      "kind": "interface",
+      "signatureHash": "8b4195b864aa78456dbc48d13cebdc0ca3e263cc2c0bbca118c68a06e31ee35c",
+      "members": [
+        {
+          "name": "query",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": "./render-pack:DataLabQueryResult",
+      "specifier": "./render-pack",
+      "name": "DataLabQueryResult",
+      "exportKinds": [
+        "type"
+      ],
+      "declaredIn": "dist/controller.d.ts",
+      "declarationHeaderHash": "c61917d849e16ab852a671e5572ad6ef9a59e95aaaac93f7154e57388873bb60",
+      "referencedDeclarations": [],
+      "kind": "interface",
+      "signatureHash": "0b808e736206a9f05edf8146f1cc4ea614a4dda75a02402796dda9c1276c540c",
+      "members": [
+        {
+          "name": "rows",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "70e1cc16b97a490667a0745cf177794b42d591cfb41d4585f69f23fb1c705b00"
+        },
+        {
+          "name": "summary",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        },
+        {
+          "name": "title",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        }
+      ],
+      "unionLiterals": []
+    }
+  ],
+  "releaseImpact": {
+    "levels": [
+      "none",
+      "patch",
+      "minor",
+      "major"
+    ],
+    "classifier": "tools/public-api-contract.mjs"
+  }
+}

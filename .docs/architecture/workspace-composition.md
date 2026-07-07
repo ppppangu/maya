@@ -2,14 +2,14 @@
 
 This document records the first-phase direction for turning Maya's Claude-like UI from a closed product shell into a developer-composable workspace platform.
 
-The goal is not an end-user plugin marketplace. The first phase targets trusted developer modules installed at build time with package-manager workflows such as `pnpm add @maya/data-lab-module`, then imported explicitly by the host application.
+The goal is not an end-user plugin marketplace. The first phase targets trusted developer modules installed at build time and imported explicitly by the host application. In this repository, the first-party Data Lab sample is consumed as a workspace-private package, for example `pnpm --filter your-host add @maya/data-lab-module@workspace:*`; external npm installability opens only when the package registry marks it `npmPublishable`.
 
 ## North Star
 
 The architecture follows four responsibilities:
 
 ```txt
-Modules declare. Host resolves. Composer composes. Workspace renders.
+Modules declare. Host resolves. Composer composes. Render runtime executes UI.
 ```
 
 Expanded:
@@ -18,7 +18,7 @@ Expanded:
 Module declares contract.
 Host resolves runtime.
 @maya/assistant-composition composes workspace.
-@maya/assistant-ui renders composition.
+@maya/assistant-ui renders composition through a scoped render runtime.
 Module adapts to granted runtime.
 ```
 
@@ -92,20 +92,23 @@ It should not own Claude-specific built-in routes, product pages, or default Cla
 
 ### `@maya/claude-workspace`
 
-This is the Claude Web product kit.
+This is the Claude Web product kit. The current package root exports Claude built-in descriptors, the default policy, `createClaudeWorkspaceRuntime()`, route-only policy helpers, and the route-only built-in render pack factory. React facade entries, non-route built-in render packs, CSS assets, npm publishability, and simple host resolution helpers remain deferred.
+
+The canonical package boundary is `.docs/packages/claude-workspace.md`.
 
 It owns:
 
 - Claude-like built-in route contributions
 - Claude-like sidebar, settings, customize, transcript, tool, and activity contributions
-- Claude-like render pack
-- Claude workspace CSS composition
-- high-level `ClaudeWorkspace` convenience facade
-- lower-level `ClaudeWorkspaceRenderer`
 - `createClaudeWorkspaceRuntime()`
-- B-lite runtime helper for simple hosts
+- route-only Claude-like render pack
+- future non-route Claude-like render packs
+- future Claude workspace CSS composition
+- future high-level `ClaudeWorkspace` convenience facade
+- future lower-level `ClaudeWorkspaceRenderer`
+- future B-lite runtime helper for simple hosts
 
-It depends on `@maya/assistant-composition` and `@maya/assistant-ui`.
+It depends on `@maya/assistant-composition`. React hosts import `@maya/assistant-ui/render-runtime` themselves and inject the runtime factory.
 
 ### `@maya/*-module`
 
@@ -119,7 +122,11 @@ Typical modules depend on:
 Modules expose typed factories such as:
 
 ```ts
-export function createDataLabModule(controller: DataLabController): ModuleInstance;
+export function createDataLabModule(options: CreateDataLabModuleOptions): DataLabModuleInstance;
+export function bindDataLabModuleRuntime(
+  module: DataLabModuleInstance,
+  runtime: DataLabRuntimeDefinition,
+): ResolvedModuleInstance;
 ```
 
 They expose CSS through explicit subentries:
@@ -137,16 +144,10 @@ The system is modeled around module instances, not packages.
 
 `packageId` identifies code origin. `instanceId` identifies one enabled instance in a workspace.
 
-```ts
-type ModuleInstance = {
-  packageId: string;
-  packageVersion?: string;
-  instanceId: string;
-  title: string;
-  contract: ModuleContract;
-  contributions: ModuleContributions;
-};
-```
+The canonical `ResolvedModuleInstance` and module factory shapes live in
+`workspace-composition-module-authoring.md` and the `@maya/assistant-composition`
+public type contract. This overview only records ownership semantics, so it must
+not duplicate the full source type.
 
 All contributions are namespaced by `instanceId`.
 
@@ -161,7 +162,7 @@ The composition kernel turns them into canonical keys such as:
 
 ```txt
 data-lab-prod:routes/home
-data-lab-prod:configuration/connection
+data-lab-prod:configuration-surfaces/connection
 ```
 
 Default conflict behavior is fail-fast:
@@ -221,48 +222,20 @@ Any state that needs persistence, synchronization, auditing, or permission contr
 
 Modules declare contracts. Hosts resolve runtime.
 
-A module contract describes the module's needs and fallback semantics:
-
-```ts
-type ModuleContract = {
-  capabilities?: {
-    required?: ModuleCapabilityRequirement[];
-    optional?: ModuleCapabilityRequirement[];
-  };
-  permissions?: ModulePermissionRequirement[];
-  configuration?: ModuleConfigurationRequirement[];
-  storageScopes?: ModuleStorageScopeRequirement[];
-  fallback?: ModuleFallbackSemantics;
-};
-```
+A module contract describes the module's capabilities, grants, permissions, configuration requirements, host-owned storage requests, supported runtime statuses, and fallback semantics. The canonical `ModuleContract` shape lives in `workspace-composition-module-authoring.md` and in the `@maya/assistant-composition` public type contract.
 
 The host uses the contract plus deployment capabilities, tenant policy, user permissions, module configuration, and backend health to produce resolved module runtime:
 
-```ts
-type ModuleRuntime = {
-  instanceId: string;
-  status:
-    | 'ready'
-    | 'readOnly'
-    | 'needsConfiguration'
-    | 'unauthorized'
-    | 'disabled'
-    | 'error';
-  grants: string[];
-  missing: ModuleRuntimeMissing[];
-  actions: ModuleRuntimeAction[];
-};
-```
+The canonical `ResolvedModuleRuntime` shape lives in
+`workspace-composition-module-authoring.md` and the `@maya/assistant-composition`
+public type contract. Its v0 statuses are `ready`, `readOnly`,
+`needsConfiguration`, `unauthorized`, `disabled`, and `error`; `missing` is a
+string list and `actions` is a list of `RuntimeAction` descriptors.
 
 Runtime resolution is host-owned. Neither `@maya/assistant-ui` nor `@maya/assistant-composition` decides whether a user has a permission, whether an API key is valid, or whether a backend service is healthy.
 
-The composition kernel consumes already resolved module instances:
-
-```ts
-type ResolvedModuleInstance = ModuleInstance & {
-  runtime: ModuleRuntime;
-};
-```
+The composition kernel consumes already resolved `ResolvedModuleInstance`
+descriptors from the `@maya/assistant-composition` public type contract.
 
 Modules adapt to their granted runtime and render ready, disabled, needs-configuration, unauthorized, read-only, or error states through explicit fallback surfaces.
 
@@ -306,6 +279,8 @@ They declare surfaces by semantic purpose:
 
 The product kit maps these surfaces into Settings, Customize, Admin Console, or other host surfaces. This keeps module APIs stable if the Claude workspace layout changes.
 
+The current source-level migration map for Claude UI surfaces is `workspace-composition-surface-migration-map.md`. That WCP-014 map is the canonical place for route, sidebar, settings, customize, transcript, tool, activity, fallback, unsupported surfaces, and first safe visual parity milestone details.
+
 ## Message And Renderer Policy
 
 Phase one renderer rules:
@@ -337,10 +312,12 @@ It owns:
 - ordering policy
 - route path conflict detection
 - renderer claim conflict detection
-- built-in hide, reorder, and future replace policy
+- explicit v0 policy operations: `hide`, `reorder`, `replace`, `pathAlias`, and `rendererOverride`
 - fallback surface selection
 - diagnostics and error reports
 - disabled, unauthorized, needs-configuration, read-only, and error composition entries
+
+The `replace` and `rendererOverride` operations are descriptor-level composition policy only. They do not publish a built-in page replacement API, local DOM patching model, or page-internal slot system in v0.
 
 It does not own:
 
@@ -357,15 +334,11 @@ It does not own:
 
 `WorkspaceComposition` contains typed opaque render handles. It does not contain React components.
 
-```ts
-type RenderHandle = {
-  kind: string;
-  id: string;
-  moduleInstanceId?: string;
-  trustTier?: 'core' | 'trusted' | 'external';
-  preload?: 'route' | 'visible' | 'intent' | 'never';
-};
-```
+The canonical `RenderHandle` shape lives in
+`workspace-composition-kernel.md` and the `@maya/assistant-composition` public
+type contract. It contains `renderHandleVersion`, `kind`, `id`, and optional
+JSON-only `data`; ownership, trust tier, preload, and component loading belong
+to composition output or the scoped React render runtime, not to the handle.
 
 The composition kernel validates render claims and structure, but it never imports React or executes render functions.
 
@@ -374,7 +347,7 @@ The host explicitly creates a scoped React render runtime:
 ```ts
 const renderRuntime = createReactRenderRuntime({
   packs: [
-    claudeWorkspaceRenderPack,
+    hostProvidedClaudeRenderPack,
     dataLabRenderPack,
   ],
   trustPolicy,
@@ -394,9 +367,32 @@ const renderRuntime = createReactRenderRuntime({
 
 No global render registry or import-time auto-registration is allowed in phase one.
 
-## Claude Workspace Facades
+## Claude Workspace Product Entry
 
-Default developers should enter through `@maya/claude-workspace`, not the low-level kernel.
+After WCP-015 and WCP-018 made the render runtime and composition renderer executable, WCP-019 adds the first product-kit entry through `createClaudeWorkspaceRuntime()`.
+
+Current builder use:
+
+```ts
+const runtime = createClaudeWorkspaceRuntime({
+  createRenderRuntime,
+  modules: resolvedModules,
+  policy,
+  renderPacks: [hostProvidedClaudeRenderPack, dataLabRenderPack],
+});
+```
+
+Lowest-level renderer use:
+
+```tsx
+<AssistantWorkspace
+  {...workspaceControllers}
+  composition={runtime.composition}
+  renderRuntime={runtime.renderRuntime}
+/>
+```
+
+The React facade snippets below are future target shapes, not current runnable imports.
 
 High-level facade:
 
@@ -413,7 +409,8 @@ It internally calls the same deterministic builder:
 
 ```ts
 const runtime = createClaudeWorkspaceRuntime({
-  modules,
+  createRenderRuntime,
+  modules: resolvedModules,
   policy,
   renderPacks,
 });
@@ -423,23 +420,14 @@ Lower-level facade:
 
 ```tsx
 const runtime = createClaudeWorkspaceRuntime({
-  modules,
+  createRenderRuntime,
+  modules: resolvedModules,
   policy,
   renderPacks,
 });
 
 <ClaudeWorkspaceRenderer
-  controllers={controllers}
-  composition={runtime.composition}
-  renderRuntime={runtime.renderRuntime}
-/>
-```
-
-Lowest-level renderer:
-
-```tsx
-<AssistantWorkspace
-  controllers={controllers}
+  {...workspaceControllers}
   composition={runtime.composition}
   renderRuntime={runtime.renderRuntime}
 />
@@ -449,7 +437,7 @@ All facades must use one composition/render pipeline. Convenience components can
 
 ## B-Lite Runtime Helper
 
-`@maya/claude-workspace` may provide a minimal helper for simple hosts:
+`@maya/claude-workspace` may later provide a minimal helper for simple hosts:
 
 ```ts
 const resolvedModules = resolveClaudeWorkspaceModules({
@@ -457,7 +445,7 @@ const resolvedModules = resolveClaudeWorkspaceModules({
   runtime: {
     'data-lab-prod': {
       status: 'ready',
-      grants: ['dataLab.query'],
+      grants: ['data-lab.query'],
       missing: [],
       actions: [],
     },
@@ -473,6 +461,7 @@ This helper is intentionally thin. It can validate shape, instance IDs, and stat
 
 - Add this architecture document.
 - Keep current UI implementation unchanged.
+- Add `workspace-composition-surface-migration-map.md` so current source-level surfaces have one canonical descriptor migration map before code moves.
 - Align package docs and verification docs around the future package boundary without publishing new APIs yet.
 
 ### Stage 1: Headless Composition Package Skeleton
@@ -484,15 +473,15 @@ This helper is intentionally thin. It can validate shape, instance IDs, and stat
 
 ### Stage 2: Claude Built-ins As Contributions
 
-- Add `@maya/claude-workspace`.
+- Define the `@maya/claude-workspace` package boundary and model Claude built-ins as contributions.
 - Move current built-in route/sidebar/settings/customize/transcript contribution descriptions into Claude workspace built-ins.
 - Keep React render implementations in the existing UI source until render-pack extraction is ready.
 
 ### Stage 3: Render Runtime
 
 - Add React render runtime in `@maya/assistant-ui`.
-- Introduce render packs and handle resolution.
-- Convert built-in pages and renderers to render handles plus Claude render pack.
+- Introduce generic render packs and handle resolution for module and host-provided UI.
+- Keep Claude built-in render-pack extraction and `@maya/claude-workspace` render-pack export as post-v0 product-kit work.
 - Add preload, unknown-handle diagnostics, and ErrorBoundary behavior.
 
 ### Stage 4: Composition-Based Workspace Rendering
@@ -511,15 +500,17 @@ This helper is intentionally thin. It can validate shape, instance IDs, and stat
 
 ### Stage 6: Product Facades
 
-- Publish `ClaudeWorkspace`, `ClaudeWorkspaceRenderer`, `createClaudeWorkspaceRuntime()`, and B-lite resolution helper.
-- Document the default product-kit path for developers.
+- Document the current default product-kit path through `createClaudeWorkspaceRuntime(...)` and explicit `AssistantWorkspace` composition/render-runtime wiring.
+- Keep `ClaudeWorkspace`, `ClaudeWorkspaceRenderer`, non-route Claude built-in render packs, CSS assets, and B-lite resolution helper as future convenience APIs until their contracts are explicit.
 - Keep low-level composition and UI renderer APIs available for advanced hosts.
 
-## Open Decisions
+## Closed And Remaining Decisions
 
-- Exact `RenderHandle.kind` taxonomy.
-- Exact `CompositionPolicy` schema.
-- Exact controller shape for composition-based `AssistantWorkspace`.
-- Whether route replacement becomes a public API and what context it receives.
-- How diagnostics are exposed in production versus development.
-- Whether future untrusted external modules require iframe, worker, or server-side sandboxing.
+The v0 diagnostic registry, `CompositionPolicy` JSON shape, `AssistantWorkspaceCompositionInput` controller shape, package registry classification, and grant semantics are no longer open architecture questions; their canonical homes are the namespace/diagnostics spec, composition kernel spec, assistant-ui package guide, release governance, and security trust model.
+
+The remaining post-v0 decisions are narrower:
+
+- future closed/extended registry for `RenderHandle.kind` values beyond the current contribution-to-handle mapping
+- SSR contract for `ReactRenderRuntime`
+- public built-in route replacement timing and route context shape after v0
+- future untrusted external module architecture, including marketplace, sandbox, remote loading, and permission enforcement

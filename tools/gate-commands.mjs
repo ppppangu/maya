@@ -1,13 +1,17 @@
+import {
+  packageBoundaryBuiltCommands,
+  packageBuildScripts,
+  packageTypecheckCommands,
+} from './workspace-package-registry.mjs';
+
 export const gateSequences = {
   build: [
     'pnpm build:packages',
+    'pnpm docs:build',
     'pnpm build:web',
     'pnpm build:backend',
   ],
-  'build-packages': [
-    'pnpm build:protocol',
-    'pnpm build:ui',
-  ],
+  'build-packages': packageBuildScripts,
   release: [
     'pnpm install --frozen-lockfile',
     'pnpm verify:clean-worktree',
@@ -33,12 +37,7 @@ export const gateSequences = {
     'pnpm build:packages',
     'pnpm typecheck:all',
   ],
-  'typecheck-all': [
-    'pnpm --filter @maya/assistant-protocol typecheck',
-    'pnpm --filter @maya/assistant-ui typecheck',
-    'pnpm --filter @maya/assistant-web typecheck',
-    'pnpm --filter @maya/assistant-backend typecheck',
-  ],
+  'typecheck-all': packageTypecheckCommands,
   verify: [
     'pnpm build:packages',
     'pnpm verify:built',
@@ -94,7 +93,11 @@ export const gateSequences = {
     'pnpm smoke:consumer',
   ],
   'package-boundary-built': [
+    'pnpm verify:package-registry',
     'node tools/verify-public-api-surface.mjs',
+    ...packageBoundaryBuiltCommands,
+    'pnpm verify:render-runtime-foundation',
+    'pnpm verify:workspace-composition-rendering',
     'node tools/verify-ui-single-implementation.mjs',
     'node projects/claude-ui/scripts/copy-assets.mjs --check',
     'node projects/claude-ui/scripts/strip-output-markers.mjs --check',
@@ -104,8 +107,18 @@ export const gateSequences = {
   ],
   'docs-dx': [
     'node tools/verify-docs-structure.mjs',
+    'pnpm verify:surface-migration-map',
+    'node tools/verify-docs-content-registry.mjs',
     'node tools/verify-docs-api-parity.mjs',
     'node tools/verify-agent-capability-map.mjs',
+    'pnpm verify:docs-site',
+  ],
+  'docs-site': [
+    'pnpm verify:docs-site-source',
+    'pnpm verify:docs-playgrounds',
+    'pnpm docs:typecheck',
+    'pnpm docs:build',
+    'node tools/verify-docs-visual.mjs',
   ],
 };
 

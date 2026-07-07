@@ -1,0 +1,160 @@
+{
+  "id": "fixture-required-render-handles-dedupe-and-policy",
+  "input": {
+    "builtins": [],
+    "modules": [
+      {
+        "packageId": "@maya/handles-lab",
+        "moduleApiVersion": "0.1",
+        "instanceId": "handles-lab",
+        "runtime": { "instanceId": "handles-lab", "status": "ready", "grants": [], "missing": [], "actions": [] },
+        "contributions": {
+          "routes": [
+            {
+              "id": "primary",
+              "path": "/handles",
+              "renderHandle": {
+                "renderHandleVersion": "0.1",
+                "kind": "route",
+                "id": "shared.route",
+                "data": { "b": true, "a": 1 }
+              }
+            },
+            {
+              "id": "secondary",
+              "path": "/handles-secondary",
+              "renderHandle": {
+                "renderHandleVersion": "0.1",
+                "kind": "route",
+                "id": "shared.route",
+                "data": { "a": 1, "b": true }
+              }
+            },
+            {
+              "id": "hidden",
+              "path": "/handles-hidden",
+              "renderHandle": { "renderHandleVersion": "0.1", "kind": "route", "id": "hidden.route" }
+            }
+          ],
+          "integrationSurfaces": [
+            {
+              "id": "summary",
+              "purpose": "customize-card",
+              "renderHandle": { "renderHandleVersion": "0.1", "kind": "integration-surface", "id": "handles.summary" }
+            }
+          ]
+        }
+      }
+    ],
+    "policy": {
+      "policySchemaVersion": "0.1",
+      "operations": [{ "id": "hide-hidden-route", "kind": "hide", "target": "handles-lab:routes/hidden" }]
+    }
+  },
+  "expect": {
+    "ok": true,
+    "composition": {
+      "compositionSchemaVersion": "0.1",
+      "policySchemaVersion": "0.1",
+      "owners": [{ "ownerKind": "module", "ownerId": "handles-lab", "packageId": "@maya/handles-lab" }],
+      "modules": [
+        {
+          "owner": { "ownerKind": "module", "ownerId": "handles-lab", "packageId": "@maya/handles-lab" },
+          "instanceId": "handles-lab",
+          "packageId": "@maya/handles-lab",
+          "moduleApiVersion": "0.1",
+          "runtime": { "status": "ready", "grants": [], "missing": [], "actions": [], "readOnly": false }
+        }
+      ],
+      "routes": [
+        {
+          "key": "handles-lab:routes/primary",
+          "kind": "routes",
+          "owner": { "ownerKind": "module", "ownerId": "handles-lab", "packageId": "@maya/handles-lab" },
+          "localId": "primary",
+          "runtime": { "status": "ready", "grants": [], "missing": [], "actions": [], "readOnly": false },
+          "policyIds": [],
+          "declaredPath": "/handles",
+          "effectivePath": "/handles",
+          "renderHandle": {
+            "renderHandleVersion": "0.1",
+            "kind": "route",
+            "id": "shared.route",
+            "data": { "a": 1, "b": true }
+          }
+        },
+        {
+          "key": "handles-lab:routes/secondary",
+          "kind": "routes",
+          "owner": { "ownerKind": "module", "ownerId": "handles-lab", "packageId": "@maya/handles-lab" },
+          "localId": "secondary",
+          "runtime": { "status": "ready", "grants": [], "missing": [], "actions": [], "readOnly": false },
+          "policyIds": [],
+          "declaredPath": "/handles-secondary",
+          "effectivePath": "/handles-secondary",
+          "renderHandle": {
+            "renderHandleVersion": "0.1",
+            "kind": "route",
+            "id": "shared.route",
+            "data": { "a": 1, "b": true }
+          }
+        }
+      ],
+      "sidebarItems": [],
+      "configurationSurfaces": [],
+      "integrationSurfaces": [
+        {
+          "key": "handles-lab:integration-surfaces/summary",
+          "kind": "integration-surfaces",
+          "owner": { "ownerKind": "module", "ownerId": "handles-lab", "packageId": "@maya/handles-lab" },
+          "localId": "summary",
+          "runtime": { "status": "ready", "grants": [], "missing": [], "actions": [], "readOnly": false },
+          "policyIds": [],
+          "purpose": "customize-card",
+          "renderHandle": { "renderHandleVersion": "0.1", "kind": "integration-surface", "id": "handles.summary" }
+        }
+      ],
+      "messageRenderers": [],
+      "messageAppenders": [],
+      "toolRenderers": [],
+      "activityRenderers": [],
+      "fallbackSurfaces": [],
+      "rendererClaims": [],
+      "requiredRenderHandles": [
+        {
+          "owner": { "ownerKind": "module", "ownerId": "handles-lab", "packageId": "@maya/handles-lab" },
+          "handle": {
+            "renderHandleVersion": "0.1",
+            "kind": "route",
+            "id": "shared.route",
+            "data": { "a": 1, "b": true }
+          },
+          "usedBy": ["handles-lab:routes/primary", "handles-lab:routes/secondary"]
+        },
+        {
+          "owner": { "ownerKind": "module", "ownerId": "handles-lab", "packageId": "@maya/handles-lab" },
+          "handle": { "renderHandleVersion": "0.1", "kind": "integration-surface", "id": "handles.summary" },
+          "usedBy": ["handles-lab:integration-surfaces/summary"]
+        }
+      ],
+      "appliedPolicy": [
+        {
+          "policyId": "hide-hidden-route",
+          "kind": "hide",
+          "target": "handles-lab:routes/hidden",
+          "removed": "handles-lab:routes/hidden"
+        }
+      ],
+      "diagnostics": []
+    },
+    "diagnostics": [],
+    "policyEffects": [
+      {
+        "policyId": "hide-hidden-route",
+        "kind": "hide",
+        "target": "handles-lab:routes/hidden",
+        "removed": "handles-lab:routes/hidden"
+      }
+    ]
+  }
+}

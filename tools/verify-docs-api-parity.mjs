@@ -10,11 +10,26 @@ const packageJsonPath = path.join(packageRoot, 'package.json');
 const protocolDocsPath = path.join(workspace, '.docs', 'packages', 'assistant-protocol.md');
 const protocolPackageRoot = path.join(workspace, 'projects', 'claude-protocol');
 const protocolPackageJsonPath = path.join(protocolPackageRoot, 'package.json');
+const compositionDocsPath = path.join(workspace, '.docs', 'packages', 'assistant-composition.md');
+const compositionPackageRoot = path.join(workspace, 'projects', 'assistant-composition');
+const compositionPackageJsonPath = path.join(compositionPackageRoot, 'package.json');
+const claudeWorkspaceDocsPath = path.join(workspace, '.docs', 'packages', 'claude-workspace.md');
+const claudeWorkspacePackageRoot = path.join(workspace, 'projects', 'claude-workspace');
+const claudeWorkspacePackageJsonPath = path.join(claudeWorkspacePackageRoot, 'package.json');
+const dataLabDocsPath = path.join(workspace, '.docs', 'packages', 'data-lab-module.md');
+const dataLabPackageRoot = path.join(workspace, 'projects', 'data-lab-module');
+const dataLabPackageJsonPath = path.join(dataLabPackageRoot, 'package.json');
 
 const docs = await readFile(docsPath, 'utf8');
 const packageJson = JSON.parse(await readFile(packageJsonPath, 'utf8'));
 const protocolDocs = await readFile(protocolDocsPath, 'utf8');
 const protocolPackageJson = JSON.parse(await readFile(protocolPackageJsonPath, 'utf8'));
+const compositionDocs = await readFile(compositionDocsPath, 'utf8');
+const compositionPackageJson = JSON.parse(await readFile(compositionPackageJsonPath, 'utf8'));
+const claudeWorkspaceDocs = await readFile(claudeWorkspaceDocsPath, 'utf8');
+const claudeWorkspacePackageJson = JSON.parse(await readFile(claudeWorkspacePackageJsonPath, 'utf8'));
+const dataLabDocs = await readFile(dataLabDocsPath, 'utf8');
+const dataLabPackageJson = JSON.parse(await readFile(dataLabPackageJsonPath, 'utf8'));
 const checks = [];
 
 check('docs.single-source-path', docs.includes('`.docs/packages/assistant-ui.md`'), {
@@ -58,6 +73,26 @@ for (const expected of [
   '`onWorkspaceRetry` receives the current `WorkspaceShellStatus`',
 ]) {
   check(`docs.grouped-controllers.status-semantics.${slug(expected)}`, groupedControllers.includes(expected), { expected });
+}
+
+const compositionRendering = sectionForHeading(docs, '## Composition Rendering Happy Path');
+for (const expected of [
+  'the main route outlet is all-or-nothing',
+  'renders the selected composed route through `renderRuntime.render(...)`',
+  'renders an explicit composition route-miss fallback',
+  'must not silently fall back to the grouped-controller route switch',
+  'Built-in product parent routes may use their descriptor `pathMatchers`',
+  'module routes are still selected by explicit key or static path only',
+  'invalid half-mode fallback',
+  'does not accept raw modules',
+  'does not use a global registry',
+  'does not create iframe plugin surfaces',
+  'does not provide a plugin marketplace',
+  'does not load remote ESM',
+  'does not support local patching built-in pages',
+  'Hosts wire `WorkspaceComposition` and scoped render runtimes explicitly',
+]) {
+  check(`docs.composition-rendering.${slug(expected)}`, compositionRendering.includes(expected), { expected });
 }
 
 for (const heading of [
@@ -194,10 +229,234 @@ for (const exportKey of Object.keys(protocolPackageJson.exports ?? {})) {
   check(`protocol.docs.export-entry.${specifier}`, hasCodeSpanIn(protocolDocs, specifier), { specifier });
 }
 
+check('composition.docs.single-source-path', compositionDocs.includes('`.docs/packages/assistant-composition.md`'), {
+  expected: 'Composition documentation source points at .docs/packages/assistant-composition.md',
+});
+for (const expected of [
+  'public headless composition contract package',
+  'publishable as the shared headless contract',
+  'Claude Workspace and Data Lab remain workspace-private in v0',
+  '@maya/assistant-composition',
+  '@maya/assistant-composition/package.json',
+  'Headless Boundary',
+  'Public Core Type Exports',
+  'ModuleContract',
+  'ResolvedModuleRuntime',
+  'ResolvedModuleInstance',
+  'WorkspaceComposition',
+  'RenderHandle',
+  'ready',
+  'readOnly',
+  'needsConfiguration',
+  'unauthorized',
+  'disabled',
+  'error',
+  'render handles cannot carry executable UI',
+  'hide',
+  'reorder',
+  'replace',
+  'pathAlias',
+  'rendererOverride',
+  'Policy Validation And Application',
+  'validateCompositionPolicy',
+  'applyCompositionPolicy',
+  'CompositionPolicyGraph',
+  'AppliedCompositionPolicyGraph',
+  'Invalid policy is atomic',
+  'Composition Kernel',
+  'composeWorkspace',
+  'requiredRenderHandles',
+  'WCP-011 fixtures',
+  'WCP-013 fixtures',
+  'fixture-claude-builtins-default-composition',
+  'fixture-kernel-builtins-and-modules-same-pipeline',
+  'fixture-builtin-any-non-ready-fallback-omitted',
+  'builtin-claude-workspace',
+  'WCP-011 policy fixtures continue to cover built-in `hide` and `replace` behavior',
+  'Namespace Validation',
+  'validateWorkspaceNamespace',
+  'pnpm --filter @maya/assistant-composition pack:check',
+  'pnpm verify:package-registry',
+]) {
+  check(`composition.docs.includes.${slug(expected)}`, compositionDocs.includes(expected), { expected });
+}
+for (const exportKey of Object.keys(compositionPackageJson.exports ?? {})) {
+  const specifier = packageSpecifier(compositionPackageJson.name, exportKey);
+  check(`composition.docs.export-entry.${specifier}`, hasCodeSpanIn(compositionDocs, specifier), { specifier });
+}
+const compositionExportedNames = await collectEntryExportNames(path.join(compositionPackageRoot, 'src', 'index.ts'));
+for (const exportedName of compositionExportedNames) {
+  check(`composition.docs.export-symbol.${exportedName}`, hasCodeSpanIn(compositionDocs, exportedName), {
+    exportedName,
+    sourcePath: 'projects/assistant-composition/src/index.ts',
+  });
+}
+
+check('claude-workspace.docs.single-source-path', claudeWorkspaceDocs.includes('`.docs/packages/claude-workspace.md`'), {
+  expected: 'Claude workspace documentation source points at .docs/packages/claude-workspace.md',
+});
+for (const expected of [
+  '@maya/claude-workspace',
+  'WCP-019 implements a private package root',
+  'Implemented In WCP-019',
+  'Implemented In WCP-027',
+  'Implemented In WCP-025',
+  'Deferred Beyond WCP-019',
+  'Host applications resolve runtime',
+  '@maya/assistant-composition` composes workspace structure',
+  '@maya/assistant-ui` executes React rendering through a scoped render runtime',
+  '@maya/claude-workspace` packages Claude Web product defaults',
+  'Dependency Boundary',
+  '@maya/claude-workspace -> @maya/assistant-composition',
+  'Host apps that render React import `@maya/assistant-ui/render-runtime` themselves',
+  'must not depend on',
+  '@maya/assistant-protocol',
+  '@maya/assistant-ui',
+  'projects/web',
+  'projects/claude-webbackend',
+  'Owned Product Defaults',
+  'builtin-claude-workspace',
+  'Descriptor Fixture Boundary',
+  'fixture-claude-builtins-default-composition',
+  'fixture-kernel-builtins-and-modules-same-pipeline',
+  'fixture-builtin-any-non-ready-fallback-omitted',
+  'fixture-builtin-module-route-conflict-diagnostic',
+  'fixture-builtin-module-renderer-conflict-diagnostic',
+  'fixture-builtin-owner-shape-diagnostics',
+  'five status-specific fallback surfaces',
+  'pnpm verify:claude-builtins-fixture-parity',
+  'Export Status',
+  'createClaudeWorkspaceRuntime',
+  'workspace-private product-kit consumer smoke',
+  'claudeWorkspaceBuiltins',
+  'claudeWorkspaceBuiltinOwner',
+  'claudeWorkspaceDefaultPolicy',
+  '@maya/claude-workspace/package.json',
+  'Runtime Builder',
+  '`createClaudeWorkspaceRuntime({ createRenderRuntime, modules, policy, renderPacks, renderRuntimeOptions })`',
+  'requires explicit render packs',
+  'does not discover packages',
+  'does not mutate a global render registry',
+  'does not resolve grants',
+  'does not render React',
+  'ClaudeWorkspace',
+  'ClaudeWorkspaceRenderer',
+  '@maya/claude-workspace/styles.css',
+  'must not bypass `composeWorkspace`',
+  'create a package-level runtime singleton',
+  'hidden global state',
+  'package auto-discovery',
+  'Render Pack Ownership',
+  'Host-Owned Runtime',
+  'Frontend grants remain UI activation contracts',
+  'Current Surface Migration Map',
+  '.docs/architecture/workspace-composition-surface-migration-map.md',
+  'Descriptor-To-Render Shell Parity',
+  'first safe visual parity milestone',
+  'host-owned message controls',
+  'generic tool fallback',
+  'runtime-untrusted-plugin-loading',
+  'suspense-loading-as-runtime-fallback',
+  'pnpm verify:claude-workspace-runtime',
+  'no second documentation truth',
+]) {
+  check(`claude-workspace.docs.includes.${slug(expected)}`, claudeWorkspaceDocs.includes(expected), { expected });
+}
+for (const exportKey of Object.keys(claudeWorkspacePackageJson.exports ?? {})) {
+  const specifier = packageSpecifier(claudeWorkspacePackageJson.name, exportKey);
+  check(`claude-workspace.docs.export-entry.${specifier}`, hasCodeSpanIn(claudeWorkspaceDocs, specifier), { specifier });
+}
+const claudeWorkspaceExportedNames = await collectEntryExportNames(path.join(claudeWorkspacePackageRoot, 'src', 'index.ts'));
+for (const exportedName of claudeWorkspaceExportedNames) {
+  check(`claude-workspace.docs.export-symbol.${exportedName}`, hasCodeSpanIn(claudeWorkspaceDocs, exportedName), {
+    exportedName,
+    sourcePath: 'projects/claude-workspace/src/index.ts',
+  });
+}
+for (const stale of [
+  'claudeWorkspaceRenderPack',
+  'resolveClaudeWorkspaceModules',
+  'no package root is created',
+  'not implemented or published through WCP-013',
+  'Once an executable package root exists',
+]) {
+  check(`claude-workspace.docs.no-stale.${slug(stale)}`, !claudeWorkspaceDocs.includes(stale), { stale });
+}
+for (const forbidden of [
+  'pnpm add @maya/claude-workspace',
+  'npm install @maya/claude-workspace',
+  'yarn add @maya/claude-workspace',
+  'bun add @maya/claude-workspace',
+]) {
+  check(`claude-workspace.docs.no-install.${slug(forbidden)}`, !claudeWorkspaceDocs.includes(forbidden), { forbidden });
+}
+
+check('data-lab.docs.single-source-path', dataLabDocs.includes('`.docs/packages/data-lab-module.md`'), {
+  expected: 'Data Lab module documentation source points at .docs/packages/data-lab-module.md',
+});
+for (const expected of [
+  '@maya/data-lab-module',
+  'first-party trusted sample module',
+  'WCP-021',
+  'Module root declares',
+  'Host resolves runtime',
+  'Composer composes structure',
+  'React render runtime executes UI',
+  'root export is headless and inert',
+  'does not import React, CSS, storage, network clients, render packs, or Claude product-kit code',
+  'createDataLabModule',
+  'bindDataLabModuleRuntime',
+  'createDataLabRenderPack',
+  'createClaudeWorkspaceRuntime',
+  'multi-instance',
+  'distinct `instanceId`, route path, host-resolved runtime, controller, and render pack',
+  'one instance\'s render pack cannot satisfy another instance\'s handles',
+  'does not own persistent state',
+  'Frontend grants remain UI activation contracts',
+  'pnpm verify:sample-module',
+  'no second spec',
+]) {
+  check(`data-lab.docs.includes.${slug(expected)}`, dataLabDocs.includes(expected), { expected });
+}
+for (const exportKey of Object.keys(dataLabPackageJson.exports ?? {})) {
+  const specifier = packageSpecifier(dataLabPackageJson.name, exportKey);
+  check(`data-lab.docs.export-entry.${specifier}`, hasCodeSpanIn(dataLabDocs, specifier), { specifier });
+
+  if (exportKey.endsWith('.css') || exportKey === './package.json') continue;
+  const exportedNames = await collectEntryExportNames(dataLabSourcePathForExportKey(exportKey));
+  for (const exportedName of exportedNames) {
+    check(`data-lab.docs.export-symbol.${exportedName}`, hasCodeSpanIn(dataLabDocs, exportedName), {
+      exportedName,
+      exportKey,
+    });
+  }
+}
+for (const forbidden of [
+  'plugin marketplace',
+  'remote ESM',
+  'iframe sandbox',
+  'global registry',
+  'module-owned persistent storage',
+]) {
+  check(`data-lab.docs.no-forbidden.${slug(forbidden)}`, !dataLabDocs.includes(forbidden), { forbidden });
+}
+
 const summary = {
   ok: checks.every((result) => result.ok),
-  docs: [relativePath(docsPath), relativePath(protocolDocsPath)],
-  packages: [packageJson.name, protocolPackageJson.name],
+  docs: [
+    relativePath(docsPath),
+    relativePath(protocolDocsPath),
+    relativePath(compositionDocsPath),
+    relativePath(claudeWorkspaceDocsPath),
+    relativePath(dataLabDocsPath),
+  ],
+  packages: [
+    packageJson.name,
+    protocolPackageJson.name,
+    compositionPackageJson.name,
+    claudeWorkspacePackageJson.name,
+    dataLabPackageJson.name,
+  ],
   documentedEntries,
   documentedSymbolCount: new Set(documentedSymbols).size,
   failures: checks.filter((result) => !result.ok),
@@ -253,6 +512,13 @@ async function collectEntryExportNames(filePath) {
 function sourcePathForExportKey(exportKey) {
   if (exportKey === '.') return path.join(packageRoot, 'src', 'index.ts');
   return path.join(packageRoot, 'src', `${exportKey.slice(2)}.ts`);
+}
+
+function dataLabSourcePathForExportKey(exportKey) {
+  if (exportKey === '.') return path.join(dataLabPackageRoot, 'src', 'index.ts');
+  if (exportKey === './render-pack') return path.join(dataLabPackageRoot, 'src', 'render-pack.tsx');
+  if (exportKey === './fixtures') return path.join(dataLabPackageRoot, 'src', 'fixtures.ts');
+  throw new Error(`No Data Lab source path for export key ${exportKey}`);
 }
 
 function packageSpecifier(packageName, exportKey) {

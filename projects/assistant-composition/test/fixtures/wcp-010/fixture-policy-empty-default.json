@@ -1,0 +1,67 @@
+{
+  "id": "fixture-policy-empty-default",
+  "input": {
+    "graph": {
+      "contributions": [
+        {
+          "key": "builtin-claude-chat:routes/chat",
+          "kind": "routes",
+          "owner": {
+            "ownerKind": "builtin",
+            "ownerId": "builtin-claude-chat"
+          },
+          "localId": "chat",
+          "active": true,
+          "declaredPath": "/",
+          "renderHandle": {
+            "renderHandleVersion": "0.1",
+            "kind": "route",
+            "id": "claude.chat"
+          }
+        }
+      ],
+      "references": []
+    }
+  },
+  "expect": {
+    "validate": {
+      "ok": true,
+      "diagnostics": []
+    },
+    "apply": {
+      "ok": true,
+      "diagnostics": [],
+      "policyEffects": [],
+      "graph": {
+        "contributions": [
+          {
+            "key": "builtin-claude-chat:routes/chat",
+            "kind": "routes",
+            "owner": {
+              "ownerKind": "builtin",
+              "ownerId": "builtin-claude-chat"
+            },
+            "localId": "chat",
+            "active": true,
+            "declaredPath": "/",
+            "renderHandle": {
+              "renderHandleVersion": "0.1",
+              "kind": "route",
+              "id": "claude.chat"
+            },
+            "effectivePath": "/",
+            "policyIds": []
+          }
+        ],
+        "references": [],
+        "order": [
+          {
+            "orderGroup": "routes",
+            "keys": ["builtin-claude-chat:routes/chat"]
+          }
+        ],
+        "rendererClaimBindings": []
+      }
+    }
+  }
+}

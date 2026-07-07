@@ -1,0 +1,92 @@
+{
+  "id": "fixture-duplicate-canonical-key",
+  "input": {
+    "modules": [
+      {
+        "packageId": "@maya/data-lab-module",
+        "moduleApiVersion": "0.1",
+        "instanceId": "data-lab-prod",
+        "runtime": {
+          "instanceId": "data-lab-prod",
+          "status": "ready",
+          "grants": [],
+          "missing": [],
+          "actions": []
+        },
+        "contributions": {
+          "routes": [
+            {
+              "id": "home",
+              "path": "/data-lab",
+              "renderHandle": {
+                "renderHandleVersion": "0.1",
+                "kind": "route",
+                "id": "data-lab.home"
+              }
+            },
+            {
+              "id": "home",
+              "path": "/data-lab-alt",
+              "renderHandle": {
+                "renderHandleVersion": "0.1",
+                "kind": "route",
+                "id": "data-lab.alt"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "expect": {
+    "ok": false,
+    "diagnostics": [
+      {
+        "diagnosticSchemaVersion": "0.1",
+        "code": "WCP-NS-003",
+        "severity": "error",
+        "origin": "composer",
+        "category": "namespace",
+        "subjects": [
+          {
+            "ownerKind": "module",
+            "ownerId": "data-lab-prod",
+            "packageId": "@maya/data-lab-module",
+            "contributionKind": "routes",
+            "localId": "home",
+            "canonicalKey": "data-lab-prod:routes/home",
+            "routePath": "/data-lab"
+          },
+          {
+            "ownerKind": "module",
+            "ownerId": "data-lab-prod",
+            "packageId": "@maya/data-lab-module",
+            "contributionKind": "routes",
+            "localId": "home",
+            "canonicalKey": "data-lab-prod:routes/home",
+            "routePath": "/data-lab-alt"
+          }
+        ],
+        "details": {
+          "canonicalKey": "data-lab-prod:routes/home",
+          "owners": [
+            {
+              "canonicalKey": "data-lab-prod:routes/home",
+              "ownerId": "data-lab-prod",
+              "ownerKind": "module",
+              "packageId": "@maya/data-lab-module"
+            },
+            {
+              "canonicalKey": "data-lab-prod:routes/home",
+              "ownerId": "data-lab-prod",
+              "ownerKind": "module",
+              "packageId": "@maya/data-lab-module"
+            }
+          ]
+        },
+        "decisionIds": ["WCP-ADR-006", "WCP-ADR-015"],
+        "docsAnchor": "diagnostic-code-registry"
+      }
+    ]
+  }
+}

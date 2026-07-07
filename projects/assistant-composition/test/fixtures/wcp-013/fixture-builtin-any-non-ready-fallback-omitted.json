@@ -1,0 +1,46 @@
+{
+  "id": "fixture-builtin-any-non-ready-fallback-omitted",
+  "input": {
+    "builtins": [
+      {
+        "owner": {
+          "ownerKind": "builtin",
+          "ownerId": "builtin-claude-workspace",
+          "packageId": "@maya/claude-workspace"
+        },
+        "contributions": {
+          "fallbackSurfaces": [
+            {
+              "id": "any-non-ready",
+              "label": "Any non-ready",
+              "status": "anyNonReady",
+              "renderHandle": {
+                "renderHandleVersion": "0.1",
+                "kind": "fallback-surface",
+                "id": "claude.fallback.any-non-ready"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "modules": []
+  },
+  "expect": {
+    "ok": true,
+    "snapshot": {
+      "ownerIds": ["builtin:builtin-claude-workspace:@maya/claude-workspace"],
+      "moduleIds": [],
+      "routePaths": [],
+      "sidebarItems": [],
+      "configurationSurfaceKeys": [],
+      "integrationSurfaceKeys": [],
+      "rendererClaims": [],
+      "messageAppenderKeys": [],
+      "fallbackSurfaces": [],
+      "requiredHandleIds": [],
+      "appliedPolicy": []
+    },
+    "diagnostics": []
+  }
+}

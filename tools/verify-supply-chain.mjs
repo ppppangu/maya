@@ -3,9 +3,9 @@
 import { mkdir, readFile, readdir, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { publishablePackages } from './workspace-package-registry.mjs';
 
 const workspace = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const projectsRoot = path.join(workspace, 'projects');
 const workspaceConfigPath = path.join(workspace, 'pnpm-workspace.yaml');
 const lockfilePath = path.join(workspace, 'pnpm-lock.yaml');
 const nodeVersionPath = path.join(workspace, '.node-version');
@@ -14,9 +14,11 @@ const workflowsRoot = path.join(workspace, '.github', 'workflows');
 const releaseGateWorkflowPath = path.join(workflowsRoot, 'release-gate.yml');
 const npmPublishWorkflowPath = path.join(workflowsRoot, 'npm-publish.yml');
 const licensePath = path.join(workspace, 'LICENSE');
+const storybookHeadersPath = path.join(workspace, 'projects', 'claude-ui', 'storybook-static-headers');
 const reportPath = path.join(workspace, '.tmp', 'reports', 'supply-chain.json');
-const approvedWorkspacePackages = ['projects/*'];
-const approvedAllowBuilds = { esbuild: true };
+const workspacePackageRootNames = ['apps', 'projects'];
+const approvedWorkspacePackages = ['apps/*', 'projects/*'];
+const approvedAllowBuilds = { esbuild: true, 'core-js': true };
 const protocolLikeDependencySpec = /^[a-z][a-z0-9+.-]*:/i;
 const forbiddenInstallScripts = new Set(['preinstall', 'install', 'postinstall', 'prepare']);
 const allowedPublishFiles = ['dist', 'LICENSE'];
@@ -55,6 +57,7 @@ async function main() {
   checkWorkspaceConfig(workspaceConfig);
   compareEquals('lockfile.exists', true, await fileExists(lockfilePath));
   compareEquals('license.exists', true, hasLicenseFile);
+  compareEquals('storybook.headers.exists', true, await fileExists(storybookHeadersPath));
   compareEquals('license.mit', true, licenseText.includes('MIT License'));
   compareEquals('license.policy.documented', true, supplyChainDoc.includes('valid SPDX license') && supplyChainDoc.includes('UNLICENSED'));
   compareEquals('docs.supplyChain.staticOffline', true, supplyChainDoc.includes('static and offline'));
@@ -68,7 +71,7 @@ async function main() {
   compareEquals('docs.supplyChain.workspaceConfig', true, supplyChainDoc.includes('pnpm-workspace.yaml') && supplyChainDoc.includes('allowBuilds'));
   compareEquals('docs.supplyChain.dependencyAllowlist', true, supplyChainDoc.includes('allowlist') && supplyChainDoc.includes('registry') && supplyChainDoc.includes('npm:'));
   compareEquals('docs.supplyChain.nodeVersion', true, supplyChainDoc.includes('.node-version'));
-  compareEquals('docs.supplyChain.publishProvenance', true, supplyChainDoc.includes('npm publish --provenance'));
+  compareEquals('docs.supplyChain.publishProvenance', true, supplyChainDoc.includes('pnpm-packed tarballs') && supplyChainDoc.includes('npm publish "$tarball" --access public --provenance'));
   checkScripts('root', rootPackageJson.scripts ?? {});
   checkDependencySpecs('root', rootPackageJson);
   for (const [workflowPath, workflow] of Object.entries(workflowTexts)) {
@@ -156,14 +159,27 @@ function checkNpmPublishWorkflow(workflow) {
   compareEquals('workflow.npmPublish.idTokenWrite', true, workflow.includes('id-token: write'));
   compareEquals('workflow.npmPublish.nodeVersionFile', true, workflow.includes('node-version-file: .node-version'));
   compareEquals('workflow.npmPublish.releaseGate', true, workflow.includes('run: pnpm release:gate'));
+  compareEquals('workflow.npmPublish.packTarballs', true, workflow.includes('Pack publish tarballs') && workflow.includes('pack_dir="$GITHUB_WORKSPACE/.tmp/npm-publish"') && workflow.includes('mkdir -p "$pack_dir"'));
+  compareEquals('workflow.npmPublish.noRawDirectoryPublish', false, workflow.includes('npm publish --access public'));
   compareEquals('workflow.npmPublish.refGuard', true, workflow.includes('Validate publish ref') && workflow.includes('refs/heads/main') && workflow.includes('refs/tags/v'));
-  compareEquals('workflow.npmPublish.tagVersionGuard', true, workflow.includes('Validate tag package versions') && workflow.includes('tag_version="${BASH_REMATCH[1]}"') && workflow.includes('projects/claude-protocol/package.json') && workflow.includes('projects/claude-ui/package.json') && workflow.includes('must match protocol'));
-  compareEquals('workflow.npmPublish.versionPreflight', true, workflow.includes('Check published versions') && workflow.includes('npm view "@maya/assistant-protocol@${protocol_version}"') && workflow.includes('npm view "@maya/assistant-ui@${ui_version}"'));
-  compareEquals('workflow.npmPublish.skipAlreadyPublished', true, workflow.includes("steps.published.outputs.protocol_exists != 'true'") && workflow.includes("steps.published.outputs.ui_exists != 'true'"));
-  compareEquals('workflow.npmPublish.protocolDryRun', true, workflow.includes('working-directory: projects/claude-protocol') && workflow.includes('npm publish --access public --provenance --dry-run'));
-  compareEquals('workflow.npmPublish.uiDryRun', true, workflow.includes('working-directory: projects/claude-ui') && workflow.includes('npm publish --access public --provenance --dry-run'));
-  compareEquals('workflow.npmPublish.protocolProvenance', true, workflow.includes('Publish @maya/assistant-protocol') && workflow.includes('npm publish --access public --provenance'));
-  compareEquals('workflow.npmPublish.uiProvenance', true, workflow.includes('Publish @maya/assistant-ui') && workflow.includes('npm publish --access public --provenance'));
+  compareEquals('workflow.npmPublish.tagVersionGuard', true, workflow.includes('Validate tag package versions') && workflow.includes('tag_version="${BASH_REMATCH[1]}"'));
+  compareEquals('workflow.npmPublish.publishableRegistryCoverage', [
+    '@maya/assistant-composition',
+    '@maya/assistant-protocol',
+    '@maya/assistant-ui',
+  ], publishablePackages.map((pkg) => pkg.name));
+  for (const pkg of publishablePackages) {
+    const slug = publishSlug(pkg.name);
+    const tarball = publishTarballBaseName(pkg.name);
+    compareEquals(`workflow.npmPublish.${slug}.tagVersionGuard`, true, workflow.includes(`${pkg.root}/package.json`) && workflow.includes(`${slug}_version`));
+    compareEquals(`workflow.npmPublish.${slug}.versionPreflight`, true, workflow.includes(`npm view "${pkg.name}@\${${slug}_version}"`));
+    compareEquals(`workflow.npmPublish.${slug}.publishedOutput`, true, workflow.includes(`${slug}_exists=true`) && workflow.includes(`${slug}_exists=false`));
+    compareEquals(`workflow.npmPublish.${slug}.skipAlreadyPublished`, true, workflow.includes(`steps.published.outputs.${slug}_exists != 'true'`));
+    compareEquals(`workflow.npmPublish.${slug}.pnpmPack`, true, workflow.includes(`pnpm --dir ${pkg.root} pack --pack-destination "$pack_dir" --json`));
+    compareEquals(`workflow.npmPublish.${slug}.tarballPath`, true, workflow.includes(`$GITHUB_WORKSPACE/.tmp/npm-publish/${tarball}-$(node -p "require('./package.json').version").tgz`));
+    compareEquals(`workflow.npmPublish.${slug}.dryRun`, true, workflow.includes(`Dry-run publish ${pkg.name}`) && workflow.includes(`working-directory: ${pkg.root}`) && workflow.includes('npm publish "$tarball" --access public --provenance --dry-run'));
+    compareEquals(`workflow.npmPublish.${slug}.provenance`, true, workflow.includes(`Publish ${pkg.name}`) && workflow.includes(`working-directory: ${pkg.root}`) && workflow.includes('npm publish "$tarball" --access public --provenance'));
+  }
 }
 
 async function writeReport(summary) {
@@ -172,18 +188,21 @@ async function writeReport(summary) {
 }
 
 async function listProjectPackages() {
-  const projectEntries = await readdir(projectsRoot, { withFileTypes: true });
   const packages = [];
-  for (const entry of projectEntries) {
-    if (!entry.isDirectory()) continue;
-    const packagePath = path.join(projectsRoot, entry.name, 'package.json');
-    if (!(await fileExists(packagePath))) continue;
-    packages.push({
-      path: packagePath,
-      root: path.dirname(packagePath),
-      relativePath: relativePath(packagePath),
-      json: await readJson(packagePath),
-    });
+  for (const rootName of workspacePackageRootNames) {
+    const root = path.join(workspace, rootName);
+    const projectEntries = await readdir(root, { withFileTypes: true });
+    for (const entry of projectEntries) {
+      if (!entry.isDirectory()) continue;
+      const packagePath = path.join(root, entry.name, 'package.json');
+      if (!(await fileExists(packagePath))) continue;
+      packages.push({
+        path: packagePath,
+        root: path.dirname(packagePath),
+        relativePath: relativePath(packagePath),
+        json: await readJson(packagePath),
+      });
+    }
   }
   return packages.sort((a, b) => a.relativePath.localeCompare(b.relativePath));
 }
@@ -278,7 +297,15 @@ function isAllowedRegistrySpec(spec) {
 }
 
 function isLocalDependencySpec(spec) {
-  return spec.startsWith('.') || spec.startsWith('/') || spec.startsWith('~') || /^[a-z]:[\\/]/i.test(spec) || spec.includes('\\');
+  return spec.startsWith('.') || spec.startsWith('/') || spec === '~' || spec.startsWith('~/') || /^[a-z]:[\\/]/i.test(spec) || spec.includes('\\');
+}
+
+function publishSlug(packageName) {
+  return packageName.replace(/^@maya\/assistant-/, '').replace(/^@maya\//, '').replace(/-/g, '_');
+}
+
+function publishTarballBaseName(packageName) {
+  return packageName.replace(/^@/, '').replace(/\//g, '-');
 }
 
 function isValidPackageName(name) {

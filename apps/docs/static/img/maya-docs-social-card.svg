@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Maya Docs">
+  <rect width="1200" height="630" fill="#fbfaf7"/>
+  <rect x="72" y="72" width="1056" height="486" rx="28" fill="#ffffff" stroke="#d7ddd7" stroke-width="2"/>
+  <rect x="118" y="128" width="116" height="116" rx="24" fill="#37635a"/>
+  <path d="M145 214v-58h16l22 34 22-34h16v58h-16v-32l-17 26h-10l-17-26v32h-16z" fill="#fbfaf7"/>
+  <path d="M140 230h72" stroke="#dda17e" stroke-width="8" stroke-linecap="round"/>
+  <text x="270" y="175" fill="#222825" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="64" font-weight="700">Maya Docs</text>
+  <text x="270" y="238" fill="#5d6862" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="32">Docusaurus documentation for the assistant workspace platform</text>
+  <text x="120" y="415" fill="#37635a" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="34" font-weight="650">Host resolves runtime. Composer composes structure. Render runtime executes UI.</text>
+</svg>

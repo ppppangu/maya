@@ -38,6 +38,7 @@ const projectSurfaceSourcePaths = [
 const projectDirectoryDialogSourcePath = path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'directory', 'ProjectDirectoryDialog.tsx');
 const newChatSurfaceSourcePath = path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'NewChatSurface.tsx');
 const newChatComposerPanelSourcePath = path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'NewChatComposerPanel.tsx');
+const localizationSourcePath = path.join(workspace, 'projects', 'claude-ui', 'src', 'localization.ts');
 const workspaceMainSurfaceSourcePath = path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'WorkspaceMainSurface.tsx');
 const productSurfaceSourcePath = path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'ProductSurface.tsx');
 const codeWorkspaceSurfaceSourcePath = path.join(workspace, 'projects', 'claude-ui', 'src', 'components', 'workspace', 'CodeWorkspaceSurface.tsx');
@@ -93,6 +94,7 @@ const [
   projectDirectoryDialogSource,
   newChatSurfaceSource,
   newChatComposerPanelSource,
+  localizationSource,
   workspaceMainSurfaceSource,
   productSurfaceSource,
   codeWorkspaceSurfaceSource,
@@ -147,6 +149,7 @@ const [
   readFile(projectDirectoryDialogSourcePath, 'utf8'),
   readFile(newChatSurfaceSourcePath, 'utf8'),
   readFile(newChatComposerPanelSourcePath, 'utf8'),
+  readFile(localizationSourcePath, 'utf8'),
   readFile(workspaceMainSurfaceSourcePath, 'utf8'),
   readFile(productSurfaceSourcePath, 'utf8'),
   readFile(codeWorkspaceSurfaceSourcePath, 'utf8'),
@@ -840,7 +843,8 @@ check(
     workspaceMainSurfaceSource.includes('<lazyWorkspaceSurfaces.ProductSurface') &&
     workspaceMainSurfaceSource.includes('codeRepositories={codeRepositories}') &&
     workspaceMainSurfaceSource.includes('codeBranches={codeBranches}') &&
-    productSurfaceSource.includes("if (props.route === 'code') return <CodeWorkspaceSurface {...props} />;") &&
+    productSurfaceSource.includes("const Surface = props.route === 'code' ? codeWorkspaceSurface : designWorkspaceSurface;") &&
+    productSurfaceSource.includes('<Surface {...props} />') &&
     codeWorkspaceSurfaceSource.includes('const activeRepository = codeRepositories[0];') &&
     codeWorkspaceSurfaceSource.includes('const activeBranch = codeBranches.find((branch) => branch.default) ?? codeBranches[0];') &&
     codeWorkspaceSurfaceSource.includes('{repositoryName}') &&
@@ -1978,9 +1982,12 @@ check(
     workspacePageSource.includes('isTemporary: incognitoAtSend') &&
     workspacePageSource.includes("const routeAtSend = incognitoAtSend ? 'new' : route") &&
     workspacePageSource.includes("incognitoAtSend || (routeAtSend !== 'code' && routeAtSend !== 'design' && settings.artifactsEnabled)") &&
-    assistantWorkspaceSurfaceSource.includes("isIncognito ? 'Greetings, whoever you are'") &&
-    assistantWorkspaceSurfaceSource.includes("placeholder={isIncognito ? 'How can I help you today?' : 'Write your prompt to Claude'}") &&
-    assistantWorkspaceSurfaceSource.includes('Incognito chats aren’t saved to history or used to train models.'),
+    newChatSurfaceSource.includes('isIncognito ? text.workspace.incognitoGreeting') &&
+    newChatComposerPanelSource.includes('placeholder={isIncognito ? text.workspace.incognitoComposerPlaceholder : text.composer.placeholder}') &&
+    newChatComposerPanelSource.includes('{text.workspace.incognitoNotice}') &&
+    localizationSource.includes("incognitoGreeting: 'Greetings, whoever you are'") &&
+    localizationSource.includes("incognitoComposerPlaceholder: 'How can I help you today?'") &&
+    localizationSource.includes('incognitoNotice: "Incognito chats aren\'t saved to history or used to train models."'),
 );
 check(
   'anonymousQna.completionRequestTemporaryKeys',

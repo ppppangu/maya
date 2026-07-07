@@ -160,7 +160,6 @@ Goal: make `AssistantWorkspace` render a `WorkspaceComposition` through a scoped
 Deliverables:
 
 - `AssistantWorkspace` composition input
-- `ClaudeWorkspaceRenderer` low-level facade
 - `createClaudeWorkspaceRuntime()` deterministic builder
 - removal of hard-coded route switching from the primary path
 - diagnostics surface for development and fallback states
@@ -168,7 +167,7 @@ Deliverables:
 
 Acceptance standards:
 
-- high-level and low-level facades produce the same composition and render runtime
+- `createClaudeWorkspaceRuntime(...)` plus explicit `AssistantWorkspace` composition/render-runtime wiring produces one deterministic composition and scoped render runtime
 - no hidden global state is introduced
 - host controllers remain host-owned
 - existing app smoke tests still pass
@@ -207,7 +206,7 @@ Acceptance standards:
 - module CSS is scoped under `.aui-root`
 - module render pack is explicitly passed by host
 - missing render pack produces actionable diagnostics
-- docs show both `ClaudeWorkspace` and low-level renderer paths
+- docs show the current `createClaudeWorkspaceRuntime(...)` plus `AssistantWorkspace` path, and may include clearly labeled non-runnable target sketches for future `ClaudeWorkspace`/`ClaudeWorkspaceRenderer` facades
 
 Risks:
 
@@ -229,7 +228,7 @@ Goal: make v0 releasable without relying on tribal knowledge.
 
 Deliverables:
 
-- publishable package registry
+- workspace package classification registry
 - package boundary verifier updates
 - docs structure verifier updates
 - composition contract test command

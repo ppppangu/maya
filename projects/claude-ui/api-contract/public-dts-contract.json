@@ -6,9 +6,9 @@
     "Update this snapshot only for an intentional public type contract change.",
     "The public API verifier classifies declaration changes by required release impact."
   ],
-  "fileCount": 12,
-  "sha256": "dbe3049ad25a76796067e46c24655c3ddc9cd40d44fbb99f7ae438de8a085ec6",
-  "modelSha256": "e1fdd686b31147376d688863434e3b49654483b5a0bc87ff955105d244cd83a3",
+  "fileCount": 13,
+  "sha256": "3bc15e8d71b8b17a5c6b71538a181756fdbc8ec7a90a90b643030bad1b965549",
+  "modelSha256": "1de1e9ea08fc9176ff2a1b8b9eb330fbcc4988399100bca6ae7c903e951dfc5d",
   "files": [
     {
       "file": "dist/auth.d.ts",
@@ -27,13 +27,18 @@
     },
     {
       "file": "dist/index.d.ts",
-      "bytes": 30523,
-      "sha256": "1add41623e78fbcd167c6ea946e74b60222b5d980a22da486f2fee7947c5678c"
+      "bytes": 38463,
+      "sha256": "3f7fcf0fb03ac903136330ad15250169d8d0c0f0a447fb93b33782a9f924c110"
     },
     {
       "file": "dist/menu.d.ts",
       "bytes": 499,
       "sha256": "f60e4deedb9ed282401d2c1d62049aead7b1a2a803967e7ba8637f44ed5e8c8e"
+    },
+    {
+      "file": "dist/render-runtime.d.ts",
+      "bytes": 12007,
+      "sha256": "9b94ccdd71b45bc8bcde20858d626b922ac42aecd591cb78a470a2767bc086fc"
     },
     {
       "file": "dist/route-list.d.ts",
@@ -67,8 +72,8 @@
     },
     {
       "file": "dist/workspace.d.ts",
-      "bytes": 31689,
-      "sha256": "bbe9fa1ed608a3bee7a4962aa8649439ae1987455f5f37d5e70770af3099573a"
+      "bytes": 39777,
+      "sha256": "869308fb3c7138eddfd94597af58a78657319cfb1249e43e8be72b5dc9d1c7d5"
     }
   ],
   "entries": [
@@ -94,8 +99,11 @@
         "AssistantWorkspace",
         "AssistantWorkspaceArtifactsController",
         "AssistantWorkspaceChatController",
+        "AssistantWorkspaceCompositionInput",
         "AssistantWorkspaceDirectoryController",
+        "AssistantWorkspaceGroupedInput",
         "AssistantWorkspaceGroupedProps",
+        "AssistantWorkspaceInput",
         "AssistantWorkspaceProjectsController",
         "AssistantWorkspaceSettingsController",
         "AssistantWorkspaceShellController",
@@ -121,8 +129,11 @@
         "AssistantUiWorkspaceLabels",
         "AssistantWorkspaceArtifactsController",
         "AssistantWorkspaceChatController",
+        "AssistantWorkspaceCompositionInput",
         "AssistantWorkspaceDirectoryController",
+        "AssistantWorkspaceGroupedInput",
         "AssistantWorkspaceGroupedProps",
+        "AssistantWorkspaceInput",
         "AssistantWorkspaceProjectsController",
         "AssistantWorkspaceSettingsController",
         "AssistantWorkspaceShellController",
@@ -214,6 +225,96 @@
       ],
       "valueExportedNames": [
         "Menu"
+      ]
+    },
+    {
+      "specifier": "./render-runtime",
+      "file": "dist/render-runtime.d.ts",
+      "exportedNames": [
+        "CreateReactRenderRuntimeOptions",
+        "ReactPreloadMode",
+        "ReactRenderAdmissionDecision",
+        "ReactRenderAdmissionInput",
+        "ReactRenderAdmissionPolicy",
+        "ReactRenderBlockedHandle",
+        "ReactRenderComponent",
+        "ReactRenderComponentStackSummary",
+        "ReactRenderContext",
+        "ReactRenderCoverageEventSummary",
+        "ReactRenderCoverageResult",
+        "ReactRenderDuplicateProvider",
+        "ReactRenderErrorEvent",
+        "ReactRenderErrorSummary",
+        "ReactRenderEventHandleSummary",
+        "ReactRenderEventTargetSummary",
+        "ReactRenderFallbackProps",
+        "ReactRenderFallbackReason",
+        "ReactRenderModule",
+        "ReactRenderPack",
+        "ReactRenderPreloadOverride",
+        "ReactRenderPreloadPolicy",
+        "ReactRenderPreloadProps",
+        "ReactRenderPreloadRequest",
+        "ReactRenderPreloadResult",
+        "ReactRenderProps",
+        "ReactRenderProvider",
+        "ReactRenderProviderSummary",
+        "ReactRenderResolution",
+        "ReactRenderRuntime",
+        "ReactRenderRuntimeEvent",
+        "ReactRenderRuntimeListener",
+        "ReactRenderRuntimeMode",
+        "ReactRenderRuntimeSchemaVersion",
+        "ReactRenderTarget",
+        "ReactRenderTestOptions",
+        "ReactRenderTrustTier",
+        "ReactRenderUnsupportedProvider",
+        "ReactRenderableContribution",
+        "createReactRenderRuntime"
+      ],
+      "typeExportedNames": [
+        "CreateReactRenderRuntimeOptions",
+        "ReactPreloadMode",
+        "ReactRenderAdmissionDecision",
+        "ReactRenderAdmissionInput",
+        "ReactRenderAdmissionPolicy",
+        "ReactRenderBlockedHandle",
+        "ReactRenderComponent",
+        "ReactRenderComponentStackSummary",
+        "ReactRenderContext",
+        "ReactRenderCoverageEventSummary",
+        "ReactRenderCoverageResult",
+        "ReactRenderDuplicateProvider",
+        "ReactRenderErrorEvent",
+        "ReactRenderErrorSummary",
+        "ReactRenderEventHandleSummary",
+        "ReactRenderEventTargetSummary",
+        "ReactRenderFallbackProps",
+        "ReactRenderFallbackReason",
+        "ReactRenderModule",
+        "ReactRenderPack",
+        "ReactRenderPreloadOverride",
+        "ReactRenderPreloadPolicy",
+        "ReactRenderPreloadProps",
+        "ReactRenderPreloadRequest",
+        "ReactRenderPreloadResult",
+        "ReactRenderProps",
+        "ReactRenderProvider",
+        "ReactRenderProviderSummary",
+        "ReactRenderResolution",
+        "ReactRenderRuntime",
+        "ReactRenderRuntimeEvent",
+        "ReactRenderRuntimeListener",
+        "ReactRenderRuntimeMode",
+        "ReactRenderRuntimeSchemaVersion",
+        "ReactRenderTarget",
+        "ReactRenderTestOptions",
+        "ReactRenderTrustTier",
+        "ReactRenderUnsupportedProvider",
+        "ReactRenderableContribution"
+      ],
+      "valueExportedNames": [
+        "createReactRenderRuntime"
       ]
     },
     {
@@ -490,9 +591,13 @@
         "AssistantWorkspace",
         "AssistantWorkspaceArtifactsController",
         "AssistantWorkspaceChatController",
+        "AssistantWorkspaceCompositionInput",
         "AssistantWorkspaceDirectoryController",
+        "AssistantWorkspaceGroupedInput",
         "AssistantWorkspaceGroupedProps",
+        "AssistantWorkspaceInput",
         "AssistantWorkspaceProjectsController",
+        "AssistantWorkspaceRouteRenderSurface",
         "AssistantWorkspaceSettingsController",
         "AssistantWorkspaceShellController",
         "MaybePromise",
@@ -570,8 +675,11 @@
         "AssistantUiWorkspaceLabels",
         "AssistantWorkspaceArtifactsController",
         "AssistantWorkspaceChatController",
+        "AssistantWorkspaceCompositionInput",
         "AssistantWorkspaceDirectoryController",
+        "AssistantWorkspaceGroupedInput",
         "AssistantWorkspaceGroupedProps",
+        "AssistantWorkspaceInput",
         "AssistantWorkspaceProjectsController",
         "AssistantWorkspaceSettingsController",
         "AssistantWorkspaceShellController",
@@ -635,7 +743,8 @@
         "WorkspaceUsageNotice"
       ],
       "valueExportedNames": [
-        "AssistantWorkspace"
+        "AssistantWorkspace",
+        "AssistantWorkspaceRouteRenderSurface"
       ]
     }
   ],
@@ -2422,15 +2531,15 @@
       "exportKinds": [
         "value"
       ],
-      "declarationHeaderHash": "ee33f847b3d82b08a1d7ced32b9d63bc0a46a787a3e9cea35877c5d4e923a49d",
+      "declarationHeaderHash": "61b65fea0687d879fc3536aaacdb4db73c2836d3f727ee910991577f1fcd7ec6",
       "referencedDeclarations": [
         {
-          "name": "AssistantWorkspaceGroupedProps",
-          "hash": "60b72d044b465800fbca6e004d787b7fe549bacbd2da59bb3c6103744ebf8ff5"
+          "name": "AssistantWorkspaceInput",
+          "hash": "6567aaba3e93b7baef4826d845a96fb44b96692484de8d57030caaba8330b85a"
         }
       ],
       "kind": "function",
-      "signatureHash": "20e1e60a9ee2587add1f834bb68f4b97e8c32a203abc1e677e630201602205b8",
+      "signatureHash": "b551f2e45649fba3e3616681517476a35e48153d6675f0b4dcb9ef9fef16489d",
       "members": [],
       "unionLiterals": []
     },
@@ -3096,6 +3205,67 @@
       "unionLiterals": []
     },
     {
+      "key": ".:AssistantWorkspaceCompositionInput",
+      "specifier": ".",
+      "name": "AssistantWorkspaceCompositionInput",
+      "exportKinds": [
+        "type"
+      ],
+      "declarationHeaderHash": "df09d3139e56914dceb981769f168418ab2953ba2ef7bbeefa2b4505954d2135",
+      "referencedDeclarations": [
+        {
+          "name": "AssistantWorkspaceGroupedProps",
+          "hash": "60b72d044b465800fbca6e004d787b7fe549bacbd2da59bb3c6103744ebf8ff5"
+        },
+        {
+          "name": "ReactRenderRuntime",
+          "hash": "ba0007b11d7eb6e57ebe18d27b34c5db9a5d188fe2144ad2a946da14a038bb99"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "18f21d9217098d794d4c77d637707824c04d1ae107b0f4b4785310856c13a4aa",
+      "members": [
+        {
+          "name": "activeRouteKey",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "1e14164e836b3a60c1654e9f9aca79dc641a29df9ec34b50282f65e7ea23bf4a"
+        },
+        {
+          "name": "activeRoutePath",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "40f8051679eb89a9290bb4e540ad0ed70d32e9513fe70b2ee89d43770953967a"
+        },
+        {
+          "name": "composition",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "d6a3a97c68aaa7232b07100d8f33d455a07b8b316678e17c29226d5cca82d00d"
+        },
+        {
+          "name": "renderRuntime",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ReactRenderRuntime",
+              "hash": "ba0007b11d7eb6e57ebe18d27b34c5db9a5d188fe2144ad2a946da14a038bb99"
+            }
+          ],
+          "typeHash": "641dcb10084e9fb8d52f1a68a1697f736e714370ae907be70dd7ec168db5ab89"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
       "key": ".:AssistantWorkspaceDirectoryController",
       "specifier": ".",
       "name": "AssistantWorkspaceDirectoryController",
@@ -3347,6 +3517,26 @@
       "unionLiterals": []
     },
     {
+      "key": ".:AssistantWorkspaceGroupedInput",
+      "specifier": ".",
+      "name": "AssistantWorkspaceGroupedInput",
+      "exportKinds": [
+        "type"
+      ],
+      "declarationHeaderHash": "8635a71be4c4bbd21fd0fbe9f5a059e2060ff64871511820abd54838bed1bb51",
+      "referencedDeclarations": [
+        {
+          "name": "AssistantWorkspaceGroupedProps",
+          "hash": "60b72d044b465800fbca6e004d787b7fe549bacbd2da59bb3c6103744ebf8ff5"
+        }
+      ],
+      "kind": "type-alias",
+      "signatureHash": "dde233bd146a78700a9d4d04da45287baefc1ccaf57933c9f870ae2ccfa12e22",
+      "members": [],
+      "typeHash": "efada79e878b5aa7e03046aa717dc9703a10c762a4ff58dee1b5734633fb35a3",
+      "unionLiterals": []
+    },
+    {
       "key": ".:AssistantWorkspaceGroupedProps",
       "specifier": ".",
       "name": "AssistantWorkspaceGroupedProps",
@@ -3462,6 +3652,30 @@
           "typeHash": "0ec85df4ae458384bc579908dd771753819f88b37f317a5aab9e6f914610c050"
         }
       ],
+      "unionLiterals": []
+    },
+    {
+      "key": ".:AssistantWorkspaceInput",
+      "specifier": ".",
+      "name": "AssistantWorkspaceInput",
+      "exportKinds": [
+        "type"
+      ],
+      "declarationHeaderHash": "4b547585c607d644b1b72260f90a7e29bf5f3cb1b03a9b14bdd4a1263e7e7cfb",
+      "referencedDeclarations": [
+        {
+          "name": "AssistantWorkspaceCompositionInput",
+          "hash": "8639e8dd7312bdc6f1b616dcb210740b6f67166c5d07a34ff286ad67569fb614"
+        },
+        {
+          "name": "AssistantWorkspaceGroupedInput",
+          "hash": "2097fd60c4828a3c7e0a4ea2678e5d77d7f85111df12d72cf4414390b50381f1"
+        }
+      ],
+      "kind": "type-alias",
+      "signatureHash": "0c544c4b03abf4d99824a36996dbc25a9baeba1010f5d7f67522ae56fdfab6c7",
+      "members": [],
+      "typeHash": "abe1c32a9b0d4f1e800c119ae8465a935833d125ea6ac32add2661b33c08ac8a",
       "unionLiterals": []
     },
     {
@@ -5781,6 +5995,2106 @@
           "readonly": false,
           "referencedDeclarations": [],
           "typeHash": "80c81ebfd12c2186189e5ab063f9f481b8ee3c93db5ddd8e66082951f4abc8e0"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": "./render-runtime:createReactRenderRuntime",
+      "specifier": "./render-runtime",
+      "name": "createReactRenderRuntime",
+      "exportKinds": [
+        "value"
+      ],
+      "declarationHeaderHash": "e37643be8c71ffada83e786126f834557ef895cb1a143b3f428c3c1627b96066",
+      "referencedDeclarations": [
+        {
+          "name": "CreateReactRenderRuntimeOptions",
+          "hash": "c5d29434f29ede28d3ad2e1ff49ad12183ff78d8cf0fa15186be417da77a8ff0"
+        },
+        {
+          "name": "ReactRenderRuntime",
+          "hash": "ba0007b11d7eb6e57ebe18d27b34c5db9a5d188fe2144ad2a946da14a038bb99"
+        }
+      ],
+      "kind": "function",
+      "signatureHash": "5004810aaabc68b026e2b254a5033f690b9193abe8c20371b4cbd3c55779caa5",
+      "members": [],
+      "unionLiterals": []
+    },
+    {
+      "key": "./render-runtime:CreateReactRenderRuntimeOptions",
+      "specifier": "./render-runtime",
+      "name": "CreateReactRenderRuntimeOptions",
+      "exportKinds": [
+        "type"
+      ],
+      "declarationHeaderHash": "3b966b5cf4d938ebe1aefce31872684774fce96613d14ef4de2259b4e88050fc",
+      "referencedDeclarations": [
+        {
+          "name": "ReactRenderAdmissionPolicy",
+          "hash": "76fcc2bcc477d43cf42a56c6d94531d2d95e1144938f7eca1e9d868506914e47"
+        },
+        {
+          "name": "ReactRenderErrorEvent",
+          "hash": "1ca96d7e4a3309ff2b3c0bb7d9efdebad70ace171639297ad01aa07a855473cc"
+        },
+        {
+          "name": "ReactRenderFallbackProps",
+          "hash": "0518b79745f07b79e801810081a413d71d5a452b09ebcebedc3f3e65c1f9706d"
+        },
+        {
+          "name": "ReactRenderPack",
+          "hash": "c221efccf6ed06407fccfb02dc4e59f553d7dc22e86dd0ad9fa62ce8a4ffcbb9"
+        },
+        {
+          "name": "ReactRenderPreloadPolicy",
+          "hash": "0856897bec9aac85553225bedc23a7f488ccc6977187b492a05e69ff884e0986"
+        },
+        {
+          "name": "ReactRenderRuntimeMode",
+          "hash": "8be630c54da2e7cdc376676890ec42577e3967ec10c837082a540deee068ab4b"
+        },
+        {
+          "name": "ReactRenderTestOptions",
+          "hash": "419a575fd2dc286e9e3b8c02611f507fdc6322b2e7e987ce4d7caf990560a658"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "c9e2615496f44c3f2153fad2a058118c378108fccf73d7276f2333e8871636be",
+      "members": [
+        {
+          "name": "admissionPolicy",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ReactRenderAdmissionPolicy",
+              "hash": "76fcc2bcc477d43cf42a56c6d94531d2d95e1144938f7eca1e9d868506914e47"
+            }
+          ],
+          "typeHash": "aaa06f8b00990525f16546661e8fecc180e9c79f80dd8801b652df60d8435781"
+        },
+        {
+          "name": "fallback",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ReactRenderFallbackProps",
+              "hash": "0518b79745f07b79e801810081a413d71d5a452b09ebcebedc3f3e65c1f9706d"
+            }
+          ],
+          "typeHash": "30801ad9aad96d57fd4fbc5a020311bc274c12e4c1bbbb420e3cbe15a0326425"
+        },
+        {
+          "name": "mode",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ReactRenderRuntimeMode",
+              "hash": "8be630c54da2e7cdc376676890ec42577e3967ec10c837082a540deee068ab4b"
+            }
+          ],
+          "typeHash": "474b6b65c5ded174219114ff95733b444a1f1dea2858ecf4687648cbe5066016"
+        },
+        {
+          "name": "onDiagnostic",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "2c92c58eea283bb71bddba7584df0ca3cd03acad8068171c57f3a8deb27b9d7f"
+        },
+        {
+          "name": "onRenderError",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ReactRenderErrorEvent",
+              "hash": "1ca96d7e4a3309ff2b3c0bb7d9efdebad70ace171639297ad01aa07a855473cc"
+            }
+          ],
+          "typeHash": "2ca6874bfce510029a15c64ac65f97bd9bb0fe24534e009aae705b63e34f8106"
+        },
+        {
+          "name": "packs",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ReactRenderPack",
+              "hash": "c221efccf6ed06407fccfb02dc4e59f553d7dc22e86dd0ad9fa62ce8a4ffcbb9"
+            }
+          ],
+          "typeHash": "7b154f5d8ec7542094df90cff2c1522de0a6b0427d8a8417a630e29caa507369"
+        },
+        {
+          "name": "preloadPolicy",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ReactRenderPreloadPolicy",
+              "hash": "0856897bec9aac85553225bedc23a7f488ccc6977187b492a05e69ff884e0986"
+            }
+          ],
+          "typeHash": "9e4bb1d42850ece911b774b36edc31c9daaa0c41e75a5d477f1e64b821b218d0"
+        },
+        {
+          "name": "test",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ReactRenderTestOptions",
+              "hash": "419a575fd2dc286e9e3b8c02611f507fdc6322b2e7e987ce4d7caf990560a658"
+            }
+          ],
+          "typeHash": "2aa609fb96739f7be19dc6f088dff6027ecad889853c72dcebd55174f1bc5297"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": "./render-runtime:ReactPreloadMode",
+      "specifier": "./render-runtime",
+      "name": "ReactPreloadMode",
+      "exportKinds": [
+        "type"
+      ],
+      "declarationHeaderHash": "730d28da5d1195f41b0c7fd1c2ae140d800986350ad234baa457e6ae5b0a8248",
+      "referencedDeclarations": [],
+      "kind": "type-alias",
+      "signatureHash": "e14ae4b758bcb6dc8a12bba54cec9950ce084e22560e3ed017e9cb2b27b1e817",
+      "members": [],
+      "typeHash": "8922800cf40a10a762b39aec5f7573ea154117728af110b57d29f77195e87743",
+      "unionLiterals": [
+        "'eager'",
+        "'intent'",
+        "'manual'",
+        "'never'",
+        "'route'",
+        "'visible'"
+      ]
+    },
+    {
+      "key": "./render-runtime:ReactRenderableContribution",
+      "specifier": "./render-runtime",
+      "name": "ReactRenderableContribution",
+      "exportKinds": [
+        "type"
+      ],
+      "declarationHeaderHash": "09c8994acd13b85c2b235d6df31d115a3726fd497a0ea040ad06ffcded73b769",
+      "referencedDeclarations": [],
+      "kind": "type-alias",
+      "signatureHash": "6c092dc6fe405801cae699ffbc57954d35098b231d6183e22dba6fc8ccf98e58",
+      "members": [],
+      "typeHash": "99143e14bd9a0e224de3c1468f8f387b179a687903ce109dbe5c40a1a18a9af1",
+      "unionLiterals": []
+    },
+    {
+      "key": "./render-runtime:ReactRenderAdmissionDecision",
+      "specifier": "./render-runtime",
+      "name": "ReactRenderAdmissionDecision",
+      "exportKinds": [
+        "type"
+      ],
+      "declarationHeaderHash": "3416b455797b0254246d726e499bdd5b94149157552fe69e4fe6a1991f4c5c67",
+      "referencedDeclarations": [],
+      "kind": "type-alias",
+      "signatureHash": "f54435afcbc07569ca5322200e2270def220782d98bcf01141ac17578064af5b",
+      "members": [],
+      "typeHash": "0bade0dd4e6a1a54255b973ac0138202b674ecafde2a874ff810c59c8b4007ec",
+      "unionLiterals": []
+    },
+    {
+      "key": "./render-runtime:ReactRenderAdmissionInput",
+      "specifier": "./render-runtime",
+      "name": "ReactRenderAdmissionInput",
+      "exportKinds": [
+        "type"
+      ],
+      "declarationHeaderHash": "8783332242f57d8f38edf59942c14e99c73816e3b46b013f723989889802df0a",
+      "referencedDeclarations": [
+        {
+          "name": "ReactRenderProviderSummary",
+          "hash": "66ed9b826137eda51e791f790c1016792fdecf97d1e5be520bf59e8083987d8d"
+        },
+        {
+          "name": "ReactRenderTrustTier",
+          "hash": "1f62366ef296310ff1e3467955af5fea0e721964488622f6fc67d83cc43ded5a"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "672b336d54b29696c89d37ceae75cead51c4838e83138d653fbc9c6b53b9d933",
+      "members": [
+        {
+          "name": "owner",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "c0f3540148c944dd91b9cb3ce11311c98f605590cdf4ce1ee18f8fa4d3c59416"
+        },
+        {
+          "name": "phase",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "d6c0990a81c45060f7897788ec753dde0266cd52587d60830b84407eafa8d6c5"
+        },
+        {
+          "name": "provider",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ReactRenderProviderSummary",
+              "hash": "66ed9b826137eda51e791f790c1016792fdecf97d1e5be520bf59e8083987d8d"
+            }
+          ],
+          "typeHash": "d387f92d406726551f74a558e1643a32cdc3a328a8664ce8ad21d27b0e4d1610"
+        },
+        {
+          "name": "renderHandle",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ae55e3c41cc57cf782dafb2cf58622d77d5d2044ee22264b44e58a50e8c54c85"
+        },
+        {
+          "name": "trustTier",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ReactRenderTrustTier",
+              "hash": "1f62366ef296310ff1e3467955af5fea0e721964488622f6fc67d83cc43ded5a"
+            }
+          ],
+          "typeHash": "af3d5e4a870a18510b7871536b4c6c0669e41ad8ef3ae362178922227ad40865"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": "./render-runtime:ReactRenderAdmissionPolicy",
+      "specifier": "./render-runtime",
+      "name": "ReactRenderAdmissionPolicy",
+      "exportKinds": [
+        "type"
+      ],
+      "declarationHeaderHash": "c54fc42cd20d7dbe5d4e867b553489aeec535d69af50c824a1ca19e3ab354def",
+      "referencedDeclarations": [
+        {
+          "name": "ReactRenderAdmissionDecision",
+          "hash": "b73f64e104f29eecc18d32856422df06370c7076486cfdadeca4f71cb43b3f3d"
+        },
+        {
+          "name": "ReactRenderAdmissionInput",
+          "hash": "0716dcdd10a8a130db507fb555177eb50103cb853fc5a1e6540154cfa3a9ceb6"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "54a65f1e82046980aaba2fb210ff8fc5814ef16a5bdf7798e6dd7c0f27c95039",
+      "members": [
+        {
+          "name": "admit",
+          "kind": "property",
+          "optional": true,
+          "readonly": false,
+          "referencedDeclarations": [
+            {
+              "name": "ReactRenderAdmissionDecision",
+              "hash": "b73f64e104f29eecc18d32856422df06370c7076486cfdadeca4f71cb43b3f3d"
+            },
+            {
+              "name": "ReactRenderAdmissionInput",
+              "hash": "0716dcdd10a8a130db507fb555177eb50103cb853fc5a1e6540154cfa3a9ceb6"
+            }
+          ],
+          "typeHash": "aec5fe1e35d306ab9e98d40de2440b8bceb0ef1a36cc7099ef8840949c8c9e96"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": "./render-runtime:ReactRenderBlockedHandle",
+      "specifier": "./render-runtime",
+      "name": "ReactRenderBlockedHandle",
+      "exportKinds": [
+        "type"
+      ],
+      "declarationHeaderHash": "35504355f04950a10366e0b45945d8d6d466a1cec7843444ee92354eaa816fa4",
+      "referencedDeclarations": [
+        {
+          "name": "ReactRenderProviderSummary",
+          "hash": "66ed9b826137eda51e791f790c1016792fdecf97d1e5be520bf59e8083987d8d"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "50f7eb65dc69e9b7eaf5813ee13bc6bc77c533bc264346940ea3c76d7e386616",
+      "members": [
+        {
+          "name": "handle",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ae55e3c41cc57cf782dafb2cf58622d77d5d2044ee22264b44e58a50e8c54c85"
+        },
+        {
+          "name": "owner",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "c0f3540148c944dd91b9cb3ce11311c98f605590cdf4ce1ee18f8fa4d3c59416"
+        },
+        {
+          "name": "provider",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ReactRenderProviderSummary",
+              "hash": "66ed9b826137eda51e791f790c1016792fdecf97d1e5be520bf59e8083987d8d"
+            }
+          ],
+          "typeHash": "d387f92d406726551f74a558e1643a32cdc3a328a8664ce8ad21d27b0e4d1610"
+        },
+        {
+          "name": "reason",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": "./render-runtime:ReactRenderComponent",
+      "specifier": "./render-runtime",
+      "name": "ReactRenderComponent",
+      "exportKinds": [
+        "type"
+      ],
+      "declarationHeaderHash": "5aaa798749da62ec4c9ff1adc3c7372b60d07c2d513694abac40899949b22803",
+      "referencedDeclarations": [
+        {
+          "name": "ReactRenderProps",
+          "hash": "1b805c56fe33014d9b739bdc074bc1c3e3ad5c4d123da4fbb26c9679415d1bba"
+        }
+      ],
+      "kind": "type-alias",
+      "signatureHash": "a9f7b60b3ec172dc8327729f05c2fd4c6dcebaa2ca3e1c14276099e7a73034a8",
+      "members": [],
+      "typeHash": "ac61663b2edbe9b1e3111230bb9eaf430aa0ae1679fbb3a3b6cb115ad9aa0056",
+      "unionLiterals": []
+    },
+    {
+      "key": "./render-runtime:ReactRenderComponentStackSummary",
+      "specifier": "./render-runtime",
+      "name": "ReactRenderComponentStackSummary",
+      "exportKinds": [
+        "type"
+      ],
+      "declarationHeaderHash": "65a2272317368bd5dcf056418aed343efd1539841daa95138076e24f1742e4e6",
+      "referencedDeclarations": [],
+      "kind": "interface",
+      "signatureHash": "a6fe921e4dc5cc92345646e16031dd221eecc29281f905b63cf328995239cba3",
+      "members": [
+        {
+          "name": "present",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "e93849b28a1e7a0fef58a148a2f6f8a940bce8c002fc0b03bcf940c8031dfab5"
+        },
+        {
+          "name": "redacted",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "e93849b28a1e7a0fef58a148a2f6f8a940bce8c002fc0b03bcf940c8031dfab5"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": "./render-runtime:ReactRenderContext",
+      "specifier": "./render-runtime",
+      "name": "ReactRenderContext",
+      "exportKinds": [
+        "type"
+      ],
+      "declarationHeaderHash": "1c66d20bd545cd95fe0782f081846c52ad00c28fc53b8871ecfab6b4d67b1f07",
+      "referencedDeclarations": [],
+      "kind": "interface",
+      "signatureHash": "7c6da4fe57c8f646f19c6572565dc0ddd16ef80300b95f6a8aabda8b3126a4c5",
+      "members": [
+        {
+          "name": "reason",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "c40b4847ba44e4908f480eb3a0b3a32a79bfb5b8783b1fb902f8556ddfff5ba6"
+        },
+        {
+          "name": "routePath",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "40f8051679eb89a9290bb4e540ad0ed70d32e9513fe70b2ee89d43770953967a"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": "./render-runtime:ReactRenderCoverageEventSummary",
+      "specifier": "./render-runtime",
+      "name": "ReactRenderCoverageEventSummary",
+      "exportKinds": [
+        "type"
+      ],
+      "declarationHeaderHash": "c02cafa0b32ee6669ed661311b119f4dd327b6d95d486a87b10e127fe76d9c03",
+      "referencedDeclarations": [],
+      "kind": "interface",
+      "signatureHash": "62cf8771c2c74aa7aeacdccb9231f0049dcb0127891aeef4dab94ff2d12977d4",
+      "members": [
+        {
+          "name": "blockedCount",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "554d74c565470d095548c58bb79a918feee7f72c970bf69e388e5ec9b4c0ca98"
+        },
+        {
+          "name": "checkedCount",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "554d74c565470d095548c58bb79a918feee7f72c970bf69e388e5ec9b4c0ca98"
+        },
+        {
+          "name": "diagnostics",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "cde245e952e51c8e4638673246b92117ecbb27a01de4bd1555042ccccd4193f5"
+        },
+        {
+          "name": "duplicateCount",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "554d74c565470d095548c58bb79a918feee7f72c970bf69e388e5ec9b4c0ca98"
+        },
+        {
+          "name": "missingCount",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "554d74c565470d095548c58bb79a918feee7f72c970bf69e388e5ec9b4c0ca98"
+        },
+        {
+          "name": "ok",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "77d5e5bf78d72221e9fa13f4e493099d90914c99e88d2d3183cc98696a85c8ba"
+        },
+        {
+          "name": "providedCount",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "554d74c565470d095548c58bb79a918feee7f72c970bf69e388e5ec9b4c0ca98"
+        },
+        {
+          "name": "unsupportedCount",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "554d74c565470d095548c58bb79a918feee7f72c970bf69e388e5ec9b4c0ca98"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": "./render-runtime:ReactRenderCoverageResult",
+      "specifier": "./render-runtime",
+      "name": "ReactRenderCoverageResult",
+      "exportKinds": [
+        "type"
+      ],
+      "declarationHeaderHash": "be3f0407ce0d61fbba6e15e95562ad3cba42f450033c11afda94321b53eeffdb",
+      "referencedDeclarations": [
+        {
+          "name": "ReactRenderBlockedHandle",
+          "hash": "5046dbf175aa54e7ecfe635b13c4882bd4957c8ae062b4479ad2e13713154db8"
+        },
+        {
+          "name": "ReactRenderDuplicateProvider",
+          "hash": "745ae923ca388f2a76880fb8cd105c26a3d5a2905e4e38aff83ae9bba1446dd9"
+        },
+        {
+          "name": "ReactRenderProviderSummary",
+          "hash": "66ed9b826137eda51e791f790c1016792fdecf97d1e5be520bf59e8083987d8d"
+        },
+        {
+          "name": "ReactRenderUnsupportedProvider",
+          "hash": "4ba49102df17df7fb7f4a1e343d2f4dee4cddf5e3861e4c590f0ac923602092c"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "cbbe4dcad09ffb97e7ffcbb859aee2c06823d4ba89d6b2fe1d727087654b396c",
+      "members": [
+        {
+          "name": "blocked",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ReactRenderBlockedHandle",
+              "hash": "5046dbf175aa54e7ecfe635b13c4882bd4957c8ae062b4479ad2e13713154db8"
+            }
+          ],
+          "typeHash": "eca01e4baaa24bdad4da2a8ed62486d856554a63cd4e2bfe79a66a871e88f89f"
+        },
+        {
+          "name": "checked",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "575df8d622c9c1619fc75cc2b66346ad81ab6b7a7223451a05e7aacfa8e850f3"
+        },
+        {
+          "name": "diagnostics",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "cde245e952e51c8e4638673246b92117ecbb27a01de4bd1555042ccccd4193f5"
+        },
+        {
+          "name": "duplicates",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ReactRenderDuplicateProvider",
+              "hash": "745ae923ca388f2a76880fb8cd105c26a3d5a2905e4e38aff83ae9bba1446dd9"
+            }
+          ],
+          "typeHash": "72ccda89c56c058dd23ab115c7b9b555ef66794c424038e4c214484b092de25c"
+        },
+        {
+          "name": "missing",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "575df8d622c9c1619fc75cc2b66346ad81ab6b7a7223451a05e7aacfa8e850f3"
+        },
+        {
+          "name": "ok",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "77d5e5bf78d72221e9fa13f4e493099d90914c99e88d2d3183cc98696a85c8ba"
+        },
+        {
+          "name": "provided",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ReactRenderProviderSummary",
+              "hash": "66ed9b826137eda51e791f790c1016792fdecf97d1e5be520bf59e8083987d8d"
+            }
+          ],
+          "typeHash": "87ec95d5591f00e666dfb529b4ee28ba6fc83896bf02bb2e3a973a7e34d1d491"
+        },
+        {
+          "name": "unsupported",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ReactRenderUnsupportedProvider",
+              "hash": "4ba49102df17df7fb7f4a1e343d2f4dee4cddf5e3861e4c590f0ac923602092c"
+            }
+          ],
+          "typeHash": "bd82cf11bc991da25c14062dac2987786dbebeb1902ef1c20d67dd8fbaa9ca49"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": "./render-runtime:ReactRenderDuplicateProvider",
+      "specifier": "./render-runtime",
+      "name": "ReactRenderDuplicateProvider",
+      "exportKinds": [
+        "type"
+      ],
+      "declarationHeaderHash": "7bcea2eda9b763f971cd635360e7946027c3d68daf3d765bbd93a0adde3aa36b",
+      "referencedDeclarations": [
+        {
+          "name": "ReactRenderProviderSummary",
+          "hash": "66ed9b826137eda51e791f790c1016792fdecf97d1e5be520bf59e8083987d8d"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "0e741900ca587a84df036d5841cb99af0d5e74519ba26a2bd45eef33d83f4dbf",
+      "members": [
+        {
+          "name": "handle",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ae55e3c41cc57cf782dafb2cf58622d77d5d2044ee22264b44e58a50e8c54c85"
+        },
+        {
+          "name": "owner",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "c0f3540148c944dd91b9cb3ce11311c98f605590cdf4ce1ee18f8fa4d3c59416"
+        },
+        {
+          "name": "providers",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ReactRenderProviderSummary",
+              "hash": "66ed9b826137eda51e791f790c1016792fdecf97d1e5be520bf59e8083987d8d"
+            }
+          ],
+          "typeHash": "87ec95d5591f00e666dfb529b4ee28ba6fc83896bf02bb2e3a973a7e34d1d491"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": "./render-runtime:ReactRenderErrorEvent",
+      "specifier": "./render-runtime",
+      "name": "ReactRenderErrorEvent",
+      "exportKinds": [
+        "type"
+      ],
+      "declarationHeaderHash": "a2e7f453edad4f430004e27917f179cf9cf8491150f6d08a1f51ecd410862a10",
+      "referencedDeclarations": [
+        {
+          "name": "ReactRenderComponentStackSummary",
+          "hash": "213b7e680d574212f44b21cbe83ab041a0d36c801e898c8f0401f2807edf1aae"
+        },
+        {
+          "name": "ReactRenderErrorSummary",
+          "hash": "0b9d00ebee1b0ca0ae36265622581866dd5a1ace9d4c353e514d27545edd53ef"
+        },
+        {
+          "name": "ReactRenderEventHandleSummary",
+          "hash": "5184888f6488b315775a25fcad9bc5445063a0dd0ff14e39862e9b58415c38b6"
+        },
+        {
+          "name": "ReactRenderEventTargetSummary",
+          "hash": "64d21b23cc500ddefef63cfca5054d44e1ce80355c5b6eb68df4b85e3df6043d"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "ef2dfe88aa5967ce9eba8e7a6287c4ce411f8876dd55275634db7cb73b6523f1",
+      "members": [
+        {
+          "name": "componentStack",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ReactRenderComponentStackSummary",
+              "hash": "213b7e680d574212f44b21cbe83ab041a0d36c801e898c8f0401f2807edf1aae"
+            }
+          ],
+          "typeHash": "c4835da1203c36244bf47c00b23ef4e6a5fae9a7499cbf5c9a73094937cb9578"
+        },
+        {
+          "name": "error",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ReactRenderErrorSummary",
+              "hash": "0b9d00ebee1b0ca0ae36265622581866dd5a1ace9d4c353e514d27545edd53ef"
+            }
+          ],
+          "typeHash": "09f5b2ba62785b1ecd7546830f2ca950ca93656d73dd0517e8bebe23a891e8c0"
+        },
+        {
+          "name": "owner",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "c0f3540148c944dd91b9cb3ce11311c98f605590cdf4ce1ee18f8fa4d3c59416"
+        },
+        {
+          "name": "renderHandle",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ReactRenderEventHandleSummary",
+              "hash": "5184888f6488b315775a25fcad9bc5445063a0dd0ff14e39862e9b58415c38b6"
+            }
+          ],
+          "typeHash": "6e734bbe2a0655de5d15c1b9bc93be70164e21ae130918b5f050751b4379b24a"
+        },
+        {
+          "name": "target",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ReactRenderEventTargetSummary",
+              "hash": "64d21b23cc500ddefef63cfca5054d44e1ce80355c5b6eb68df4b85e3df6043d"
+            }
+          ],
+          "typeHash": "4361a29dc3ab37ae5b08795d019c1a340b59d407bf7a5230497b47ee50048c95"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": "./render-runtime:ReactRenderErrorSummary",
+      "specifier": "./render-runtime",
+      "name": "ReactRenderErrorSummary",
+      "exportKinds": [
+        "type"
+      ],
+      "declarationHeaderHash": "1b37af2840bc20febd89bf3d21e24c46f9935a8624263f534e8ffe842d58291f",
+      "referencedDeclarations": [],
+      "kind": "interface",
+      "signatureHash": "6f5fbcf1bbfa109986043a614a6d9e99e3e4571a77b2b3d78f44bcdc03a370d1",
+      "members": [
+        {
+          "name": "redacted",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "e93849b28a1e7a0fef58a148a2f6f8a940bce8c002fc0b03bcf940c8031dfab5"
+        },
+        {
+          "name": "thrown",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "e93849b28a1e7a0fef58a148a2f6f8a940bce8c002fc0b03bcf940c8031dfab5"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": "./render-runtime:ReactRenderEventHandleSummary",
+      "specifier": "./render-runtime",
+      "name": "ReactRenderEventHandleSummary",
+      "exportKinds": [
+        "type"
+      ],
+      "declarationHeaderHash": "cce3f2538f81add0eabc10e11bab83de9f1b360bd80659cfc935a792a487bb86",
+      "referencedDeclarations": [],
+      "kind": "interface",
+      "signatureHash": "2318931d46e4eaf2bf9bc97b5710aa44f4738eeb88a8eb5773de76b07f4d5d63",
+      "members": [
+        {
+          "name": "data",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "4ba0d36ed49b40649889a7c794701d559464cafcacf68f0571d3025058783f78"
+        },
+        {
+          "name": "id",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        },
+        {
+          "name": "kind",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        },
+        {
+          "name": "renderHandleVersion",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": "./render-runtime:ReactRenderEventTargetSummary",
+      "specifier": "./render-runtime",
+      "name": "ReactRenderEventTargetSummary",
+      "exportKinds": [
+        "type"
+      ],
+      "declarationHeaderHash": "f89d52c944b4cfae61e392d0a15e8f4a7420adcff0077de65d5cc0a226ae8118",
+      "referencedDeclarations": [
+        {
+          "name": "ReactRenderContext",
+          "hash": "fc71d87c3a5d2f83affaa138ef1b1ab73b83839b75df30b6b0417c59307b9f07"
+        },
+        {
+          "name": "ReactRenderEventHandleSummary",
+          "hash": "5184888f6488b315775a25fcad9bc5445063a0dd0ff14e39862e9b58415c38b6"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "61370ede84d12ec5088a696491cceebe4c0f261a0c03770bb261f7b2b14be3b9",
+      "members": [
+        {
+          "name": "context",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ReactRenderContext",
+              "hash": "fc71d87c3a5d2f83affaa138ef1b1ab73b83839b75df30b6b0417c59307b9f07"
+            }
+          ],
+          "typeHash": "4c8decb258de884b98f5dd962749183f411eaac056ba2160f10ed53dc0295b26"
+        },
+        {
+          "name": "contributionKey",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "1e14164e836b3a60c1654e9f9aca79dc641a29df9ec34b50282f65e7ea23bf4a"
+        },
+        {
+          "name": "contributionKind",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "a7ef5627d8ffef8bb68f4840d3bd55019cf93eda98ffc4f70d84628f8ebae03c"
+        },
+        {
+          "name": "localId",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        },
+        {
+          "name": "owner",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "c0f3540148c944dd91b9cb3ce11311c98f605590cdf4ce1ee18f8fa4d3c59416"
+        },
+        {
+          "name": "renderHandle",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ReactRenderEventHandleSummary",
+              "hash": "5184888f6488b315775a25fcad9bc5445063a0dd0ff14e39862e9b58415c38b6"
+            }
+          ],
+          "typeHash": "6e734bbe2a0655de5d15c1b9bc93be70164e21ae130918b5f050751b4379b24a"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": "./render-runtime:ReactRenderFallbackProps",
+      "specifier": "./render-runtime",
+      "name": "ReactRenderFallbackProps",
+      "exportKinds": [
+        "type"
+      ],
+      "declarationHeaderHash": "17bd66674df3f88117d2a017f4bb7b3ec704b371767b392d836006d8419e9733",
+      "referencedDeclarations": [
+        {
+          "name": "ReactRenderFallbackReason",
+          "hash": "b8743522022f750cf99031a48686c984f54081f1735190c723c29acb16d65532"
+        },
+        {
+          "name": "ReactRenderTarget",
+          "hash": "5279a1e53decc7b398084933c79ed75c9d62d43ca731e5aee9db7be5b31472cc"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "de470880de18ab47ffc9a2a76d0ba768f2e9b5d002996a3e7320de50e52dbc3d",
+      "members": [
+        {
+          "name": "diagnostic",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "bb08bcb902261bb2d0e5d137d04d1b15a74ca824370e36aeb7dae9eb0083e7d8"
+        },
+        {
+          "name": "reason",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ReactRenderFallbackReason",
+              "hash": "b8743522022f750cf99031a48686c984f54081f1735190c723c29acb16d65532"
+            }
+          ],
+          "typeHash": "d3cb086ac47e5d5da0f786e3d95040ba06e6c6f707637d2f44b70b306696335e"
+        },
+        {
+          "name": "retry",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "bcaa9fc70ab475b3bf6b1b5eb8905fc8839a7f8259897ed746dc3d415ba7a372"
+        },
+        {
+          "name": "target",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ReactRenderTarget",
+              "hash": "5279a1e53decc7b398084933c79ed75c9d62d43ca731e5aee9db7be5b31472cc"
+            }
+          ],
+          "typeHash": "4726df8ac8ccabeecc0b22bb18f8d1bbd01e2f3c0910c504561a658e70f65c8c"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": "./render-runtime:ReactRenderFallbackReason",
+      "specifier": "./render-runtime",
+      "name": "ReactRenderFallbackReason",
+      "exportKinds": [
+        "type"
+      ],
+      "declarationHeaderHash": "0445e3957fc12c33fb3a20886d6562577eb039423dfb4870492eef0d811d8eb1",
+      "referencedDeclarations": [],
+      "kind": "type-alias",
+      "signatureHash": "792a704ed6b78d1203b9917b0fd30cb39f6952a32b86696abeb0951c98d36339",
+      "members": [],
+      "typeHash": "c5b805e5d8f138090d21092e36e48d77c08f5fa907dccb52c1a91a1085203f52",
+      "unionLiterals": [
+        "'blocked-by-admission-policy'",
+        "'duplicate-provider'",
+        "'load-failed'",
+        "'missing-handle'",
+        "'render-failed'",
+        "'unknown-target'",
+        "'unsupported-version'"
+      ]
+    },
+    {
+      "key": "./render-runtime:ReactRenderModule",
+      "specifier": "./render-runtime",
+      "name": "ReactRenderModule",
+      "exportKinds": [
+        "type"
+      ],
+      "declarationHeaderHash": "2a20f0c07c5e45a50b43769ddbf92bba6194eddd300a2c68081401f32266ddfe",
+      "referencedDeclarations": [
+        {
+          "name": "ReactRenderComponent",
+          "hash": "ae7e87ad2aa63a31956038477ff74bf900280279f7b0f2cbabfe5465be74736e"
+        }
+      ],
+      "kind": "type-alias",
+      "signatureHash": "8009beda4f1a84444f1434fcd9b87db12711fb99cb5d1491ebb7b3dc76fc2304",
+      "members": [],
+      "typeHash": "687f6dbf2b6caf34f1b7880a61692e7ca76e4e82a5d0623bd708b9b135a0bf2c",
+      "unionLiterals": []
+    },
+    {
+      "key": "./render-runtime:ReactRenderPack",
+      "specifier": "./render-runtime",
+      "name": "ReactRenderPack",
+      "exportKinds": [
+        "type"
+      ],
+      "declarationHeaderHash": "2bb2f7e599172c288b04eacace8706a346821565c47776d693c44320acae25b9",
+      "referencedDeclarations": [
+        {
+          "name": "ReactRenderProvider",
+          "hash": "140dff5bef0c3c3851162cca7697aede00c6475481865d7e0f0865cc52f6460f"
+        },
+        {
+          "name": "ReactRenderRuntimeSchemaVersion",
+          "hash": "a48995db3caf703ea1cafac5320a5c0bff5bd983599dc9ff6879f07fbb63b9fd"
+        },
+        {
+          "name": "ReactRenderTrustTier",
+          "hash": "1f62366ef296310ff1e3467955af5fea0e721964488622f6fc67d83cc43ded5a"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "46e6c0d26378078822ba02937eb572c51fe5f60208e4b0c518528f0a43d0469e",
+      "members": [
+        {
+          "name": "controller",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "2f0762e4ccb9963a14f030cc4322ef027d235850b78f9b55667a669b417ce80c"
+        },
+        {
+          "name": "owner",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "c0f3540148c944dd91b9cb3ce11311c98f605590cdf4ce1ee18f8fa4d3c59416"
+        },
+        {
+          "name": "packageId",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        },
+        {
+          "name": "packageVersion",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        },
+        {
+          "name": "providers",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ReactRenderProvider",
+              "hash": "140dff5bef0c3c3851162cca7697aede00c6475481865d7e0f0865cc52f6460f"
+            }
+          ],
+          "typeHash": "6fa8f7eed5dcb95efe41a1a4115af3e5d9944e001dd91cde496c2b1c804ee9c9"
+        },
+        {
+          "name": "renderRuntimeSchemaVersion",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ReactRenderRuntimeSchemaVersion",
+              "hash": "a48995db3caf703ea1cafac5320a5c0bff5bd983599dc9ff6879f07fbb63b9fd"
+            }
+          ],
+          "typeHash": "1a980f9a9d2174338469a34986a610878fef2147b0f9ddbab6dc1d9e012f89b6"
+        },
+        {
+          "name": "trustTier",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ReactRenderTrustTier",
+              "hash": "1f62366ef296310ff1e3467955af5fea0e721964488622f6fc67d83cc43ded5a"
+            }
+          ],
+          "typeHash": "af3d5e4a870a18510b7871536b4c6c0669e41ad8ef3ae362178922227ad40865"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": "./render-runtime:ReactRenderPreloadOverride",
+      "specifier": "./render-runtime",
+      "name": "ReactRenderPreloadOverride",
+      "exportKinds": [
+        "type"
+      ],
+      "declarationHeaderHash": "14ae17a7897aa5cd419ba6f545deadd4cf4baedb5e0a44b03d40132d524dbefe",
+      "referencedDeclarations": [
+        {
+          "name": "ReactPreloadMode",
+          "hash": "c6994069be2b6b2aa86ce73d3891996880c65ccc8c1b8807f820ae9f2d9c7bc8"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "aae7ce29902bccfd5bb3c7f1dc0ef60f010683d69f1d7897a020987dfc4f5fb5",
+      "members": [
+        {
+          "name": "mode",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ReactPreloadMode",
+              "hash": "c6994069be2b6b2aa86ce73d3891996880c65ccc8c1b8807f820ae9f2d9c7bc8"
+            }
+          ],
+          "typeHash": "84fbfb48b50f694be1f1067b4fa2d99d2d7f056cb086ad4428df35bc4cf988eb"
+        },
+        {
+          "name": "target",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "d20f6eb92785a4311909eaa3dde4e9d0663a8c4f399b3e52a68fc3471eabd608"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": "./render-runtime:ReactRenderPreloadPolicy",
+      "specifier": "./render-runtime",
+      "name": "ReactRenderPreloadPolicy",
+      "exportKinds": [
+        "type"
+      ],
+      "declarationHeaderHash": "5cff2ee38bb712d28ae52db4326c683a08e7731774d7b9c57faf6bf4daa2e4ad",
+      "referencedDeclarations": [
+        {
+          "name": "ReactPreloadMode",
+          "hash": "c6994069be2b6b2aa86ce73d3891996880c65ccc8c1b8807f820ae9f2d9c7bc8"
+        },
+        {
+          "name": "ReactRenderPreloadOverride",
+          "hash": "141bf40dca4853adf3f0bdb8dce1bc053d95f056ed3f644e1f1084fcb6e57ba2"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "14bdccb9ad6a92df8d7cf35eacb9ac4749e7d93565da2a4bd7fd111988c91a77",
+      "members": [
+        {
+          "name": "defaultByKind",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ReactPreloadMode",
+              "hash": "c6994069be2b6b2aa86ce73d3891996880c65ccc8c1b8807f820ae9f2d9c7bc8"
+            }
+          ],
+          "typeHash": "cde5030b83999e4d5e6225d73447b9431c45c2aede9faccc4648970145c0a496"
+        },
+        {
+          "name": "overrides",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ReactRenderPreloadOverride",
+              "hash": "141bf40dca4853adf3f0bdb8dce1bc053d95f056ed3f644e1f1084fcb6e57ba2"
+            }
+          ],
+          "typeHash": "30102f075023ecd85cac9accebde46a0e916922559b5c6acd98070fe2a54cf1f"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": "./render-runtime:ReactRenderPreloadProps",
+      "specifier": "./render-runtime",
+      "name": "ReactRenderPreloadProps",
+      "exportKinds": [
+        "type"
+      ],
+      "declarationHeaderHash": "7c387b722ed138acbbd0ceef4792b11fd81c19d25f8349b4da38c358f5eb0d87",
+      "referencedDeclarations": [
+        {
+          "name": "ReactPreloadMode",
+          "hash": "c6994069be2b6b2aa86ce73d3891996880c65ccc8c1b8807f820ae9f2d9c7bc8"
+        },
+        {
+          "name": "ReactRenderTarget",
+          "hash": "5279a1e53decc7b398084933c79ed75c9d62d43ca731e5aee9db7be5b31472cc"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "8861efa650033afae24b4858ff4c4ee6f92b145af9f126e907970ace631e1d3b",
+      "members": [
+        {
+          "name": "controller",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "2f0762e4ccb9963a14f030cc4322ef027d235850b78f9b55667a669b417ce80c"
+        },
+        {
+          "name": "target",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ReactRenderTarget",
+              "hash": "5279a1e53decc7b398084933c79ed75c9d62d43ca731e5aee9db7be5b31472cc"
+            }
+          ],
+          "typeHash": "4726df8ac8ccabeecc0b22bb18f8d1bbd01e2f3c0910c504561a658e70f65c8c"
+        },
+        {
+          "name": "trigger",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ReactPreloadMode",
+              "hash": "c6994069be2b6b2aa86ce73d3891996880c65ccc8c1b8807f820ae9f2d9c7bc8"
+            }
+          ],
+          "typeHash": "bab02e793f07da946243378667ea59921908ba8a24658bf0156e910cceb3824f"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": "./render-runtime:ReactRenderPreloadRequest",
+      "specifier": "./render-runtime",
+      "name": "ReactRenderPreloadRequest",
+      "exportKinds": [
+        "type"
+      ],
+      "declarationHeaderHash": "dbeff21140b86d2337d88082b6d9c71d5e27b185741c4bd6dbe32b7998218715",
+      "referencedDeclarations": [
+        {
+          "name": "ReactPreloadMode",
+          "hash": "c6994069be2b6b2aa86ce73d3891996880c65ccc8c1b8807f820ae9f2d9c7bc8"
+        },
+        {
+          "name": "ReactRenderTarget",
+          "hash": "5279a1e53decc7b398084933c79ed75c9d62d43ca731e5aee9db7be5b31472cc"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "c4aa7a3c687ff01f821d7a5dd0d18ea062f7fff9a27ad5800c4d6f88a4c89c31",
+      "members": [
+        {
+          "name": "target",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ReactRenderTarget",
+              "hash": "5279a1e53decc7b398084933c79ed75c9d62d43ca731e5aee9db7be5b31472cc"
+            }
+          ],
+          "typeHash": "4726df8ac8ccabeecc0b22bb18f8d1bbd01e2f3c0910c504561a658e70f65c8c"
+        },
+        {
+          "name": "trigger",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ReactPreloadMode",
+              "hash": "c6994069be2b6b2aa86ce73d3891996880c65ccc8c1b8807f820ae9f2d9c7bc8"
+            }
+          ],
+          "typeHash": "bab02e793f07da946243378667ea59921908ba8a24658bf0156e910cceb3824f"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": "./render-runtime:ReactRenderPreloadResult",
+      "specifier": "./render-runtime",
+      "name": "ReactRenderPreloadResult",
+      "exportKinds": [
+        "type"
+      ],
+      "declarationHeaderHash": "18ad1ff1c4838d2833fe436c14aeaff74f2e764fa1e18d521aa230be19d16d09",
+      "referencedDeclarations": [],
+      "kind": "interface",
+      "signatureHash": "77a5389197870fd5563e2f44d3025fa39e1c6b6e50a93b90f7ffc51fdf111469",
+      "members": [
+        {
+          "name": "diagnostics",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "cde245e952e51c8e4638673246b92117ecbb27a01de4bd1555042ccccd4193f5"
+        },
+        {
+          "name": "status",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ad5ff333b1f81d4f25d37b3136bb2508c17ab348addbf800824cc6fc853ca3aa"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": "./render-runtime:ReactRenderProps",
+      "specifier": "./render-runtime",
+      "name": "ReactRenderProps",
+      "exportKinds": [
+        "type"
+      ],
+      "declarationHeaderHash": "ebdad5a617b12cef4dbe7822e22de3fc5e65746bb3ef6f5dc65ca776ac62186f",
+      "referencedDeclarations": [
+        {
+          "name": "ReactRenderableContribution",
+          "hash": "cce77010f37db9860389e1d8b4d9636230b4c6f0dd22745a79c72c7df3a4f433"
+        },
+        {
+          "name": "ReactRenderContext",
+          "hash": "fc71d87c3a5d2f83affaa138ef1b1ab73b83839b75df30b6b0417c59307b9f07"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "8a88baef9014b9f8fc4089de2279d69d4ce48fd927892cf97baeec56f21ed203",
+      "members": [
+        {
+          "name": "context",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ReactRenderContext",
+              "hash": "fc71d87c3a5d2f83affaa138ef1b1ab73b83839b75df30b6b0417c59307b9f07"
+            }
+          ],
+          "typeHash": "4c8decb258de884b98f5dd962749183f411eaac056ba2160f10ed53dc0295b26"
+        },
+        {
+          "name": "contribution",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ReactRenderableContribution",
+              "hash": "cce77010f37db9860389e1d8b4d9636230b4c6f0dd22745a79c72c7df3a4f433"
+            }
+          ],
+          "typeHash": "aa6892bc05ec0dcd6d5c1f99aa4614cfea0a3b0793a01eb7c237771cddfa7139"
+        },
+        {
+          "name": "contributionKey",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "1e14164e836b3a60c1654e9f9aca79dc641a29df9ec34b50282f65e7ea23bf4a"
+        },
+        {
+          "name": "contributionKind",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "a7ef5627d8ffef8bb68f4840d3bd55019cf93eda98ffc4f70d84628f8ebae03c"
+        },
+        {
+          "name": "controller",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "2f0762e4ccb9963a14f030cc4322ef027d235850b78f9b55667a669b417ce80c"
+        },
+        {
+          "name": "metadata",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "23f0d5001c67675c1ef550afb33225fc1d59574509cf66483a76b827623cc506"
+        },
+        {
+          "name": "owner",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "c0f3540148c944dd91b9cb3ce11311c98f605590cdf4ce1ee18f8fa4d3c59416"
+        },
+        {
+          "name": "renderHandle",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ae55e3c41cc57cf782dafb2cf58622d77d5d2044ee22264b44e58a50e8c54c85"
+        },
+        {
+          "name": "runtime",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "5e0f8a49bde2770b50db6c31a913f6665f5fb628c4afffa438258ff17410899e"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": "./render-runtime:ReactRenderProvider",
+      "specifier": "./render-runtime",
+      "name": "ReactRenderProvider",
+      "exportKinds": [
+        "type"
+      ],
+      "declarationHeaderHash": "6c2ca7c530b693cb92e80230a5e806fe9697d4769d16dfb190cfbbf872b6bf6d",
+      "referencedDeclarations": [
+        {
+          "name": "ReactPreloadMode",
+          "hash": "c6994069be2b6b2aa86ce73d3891996880c65ccc8c1b8807f820ae9f2d9c7bc8"
+        },
+        {
+          "name": "ReactRenderComponent",
+          "hash": "ae7e87ad2aa63a31956038477ff74bf900280279f7b0f2cbabfe5465be74736e"
+        },
+        {
+          "name": "ReactRenderModule",
+          "hash": "c5214877b6d4f9a8c2666a9554f5e55180916288c8905e263a7d3850ab66872b"
+        },
+        {
+          "name": "ReactRenderPreloadProps",
+          "hash": "e8727351666f8d0d929019038d00fe718660cffb60a57ab5c095b37685826f86"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "911ba3dc0c27e1b48e1cdaa9e4383e07d149f073885ec3aae2233f7393cf9d73",
+      "members": [
+        {
+          "name": "handle",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ae55e3c41cc57cf782dafb2cf58622d77d5d2044ee22264b44e58a50e8c54c85"
+        },
+        {
+          "name": "load",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ReactRenderComponent",
+              "hash": "ae7e87ad2aa63a31956038477ff74bf900280279f7b0f2cbabfe5465be74736e"
+            },
+            {
+              "name": "ReactRenderModule",
+              "hash": "c5214877b6d4f9a8c2666a9554f5e55180916288c8905e263a7d3850ab66872b"
+            }
+          ],
+          "typeHash": "934ea4b482653d982c311500c9f11001037dc17acb38d76bd8b48464a0ada019"
+        },
+        {
+          "name": "preload",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ReactRenderPreloadProps",
+              "hash": "e8727351666f8d0d929019038d00fe718660cffb60a57ab5c095b37685826f86"
+            }
+          ],
+          "typeHash": "a32dc47a265d7a789f7109e651a2fc2931c50cbb49392590c90dd42a142cb1fc"
+        },
+        {
+          "name": "preloadHint",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ReactPreloadMode",
+              "hash": "c6994069be2b6b2aa86ce73d3891996880c65ccc8c1b8807f820ae9f2d9c7bc8"
+            }
+          ],
+          "typeHash": "84fbfb48b50f694be1f1067b4fa2d99d2d7f056cb086ad4428df35bc4cf988eb"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": "./render-runtime:ReactRenderProviderSummary",
+      "specifier": "./render-runtime",
+      "name": "ReactRenderProviderSummary",
+      "exportKinds": [
+        "type"
+      ],
+      "declarationHeaderHash": "d7ed13f70bd78af85292092b09e019f9f8bc84089b1cedae62a7180621e1a166",
+      "referencedDeclarations": [
+        {
+          "name": "ReactRenderTrustTier",
+          "hash": "1f62366ef296310ff1e3467955af5fea0e721964488622f6fc67d83cc43ded5a"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "376b108c366f30f9ae32b652418e79830b9f12191c5a55a3b2638bb5c7880e1a",
+      "members": [
+        {
+          "name": "handle",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ae55e3c41cc57cf782dafb2cf58622d77d5d2044ee22264b44e58a50e8c54c85"
+        },
+        {
+          "name": "loadKind",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "0eb7ad60f0cbf38e925e2f50e113e23507935f6fe0b5e8b05379d416415833ce"
+        },
+        {
+          "name": "moduleId",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        },
+        {
+          "name": "owner",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "c0f3540148c944dd91b9cb3ce11311c98f605590cdf4ce1ee18f8fa4d3c59416"
+        },
+        {
+          "name": "packageId",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        },
+        {
+          "name": "packageVersion",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ac24ec72ca30f83d69c20aa2e4c781fe2fb3da6356ddbeed3af853ecdebb6234"
+        },
+        {
+          "name": "trustTier",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ReactRenderTrustTier",
+              "hash": "1f62366ef296310ff1e3467955af5fea0e721964488622f6fc67d83cc43ded5a"
+            }
+          ],
+          "typeHash": "af3d5e4a870a18510b7871536b4c6c0669e41ad8ef3ae362178922227ad40865"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": "./render-runtime:ReactRenderResolution",
+      "specifier": "./render-runtime",
+      "name": "ReactRenderResolution",
+      "exportKinds": [
+        "type"
+      ],
+      "declarationHeaderHash": "661e142174aedfab33deb879201589ae14b85c72b870ee9dd109667cbbd53047",
+      "referencedDeclarations": [
+        {
+          "name": "ReactRenderComponent",
+          "hash": "ae7e87ad2aa63a31956038477ff74bf900280279f7b0f2cbabfe5465be74736e"
+        },
+        {
+          "name": "ReactRenderFallbackReason",
+          "hash": "b8743522022f750cf99031a48686c984f54081f1735190c723c29acb16d65532"
+        },
+        {
+          "name": "ReactRenderProviderSummary",
+          "hash": "66ed9b826137eda51e791f790c1016792fdecf97d1e5be520bf59e8083987d8d"
+        },
+        {
+          "name": "ReactRenderTarget",
+          "hash": "5279a1e53decc7b398084933c79ed75c9d62d43ca731e5aee9db7be5b31472cc"
+        }
+      ],
+      "kind": "type-alias",
+      "signatureHash": "1183e9218705a0cfc28157b9c809f6952932b0d42a15cd682918157b91025e50",
+      "members": [],
+      "typeHash": "d4d43e410cef18cc141edea5ca78a673c68161d4ea346f78f3bd88b994829d78",
+      "unionLiterals": []
+    },
+    {
+      "key": "./render-runtime:ReactRenderRuntime",
+      "specifier": "./render-runtime",
+      "name": "ReactRenderRuntime",
+      "exportKinds": [
+        "type"
+      ],
+      "declarationHeaderHash": "486b15ce225dba053696648d1ed806b52d62ec0a59979e2687eba926d75be73f",
+      "referencedDeclarations": [
+        {
+          "name": "ReactRenderCoverageResult",
+          "hash": "8583034451db5298e95c8c51a869b8e2551ba7565804b82e3688ec4762233fe7"
+        },
+        {
+          "name": "ReactRenderPreloadRequest",
+          "hash": "a25a673610cf46d0392ec435939c69775ef65e8d5f6586fb2d869eb3febb1e62"
+        },
+        {
+          "name": "ReactRenderPreloadResult",
+          "hash": "d0d2132497c5acf31f630e9a02e9c61b95d6cbc713ce3fde84b167afaaf752cd"
+        },
+        {
+          "name": "ReactRenderResolution",
+          "hash": "8058aa4d1d434ec7ca120f19150cc5683252eca0086e4768127108fab4e0c36a"
+        },
+        {
+          "name": "ReactRenderRuntimeEvent",
+          "hash": "e5113a9e1980634f5f8497d03358d5852653d03a425e083c5c34522ee8b8371f"
+        },
+        {
+          "name": "ReactRenderRuntimeListener",
+          "hash": "b82ad5cbd9d9ea46a417d3fb6cc710aedd195e2f78988445ca9fb91bc42fce5f"
+        },
+        {
+          "name": "ReactRenderRuntimeMode",
+          "hash": "8be630c54da2e7cdc376676890ec42577e3967ec10c837082a540deee068ab4b"
+        },
+        {
+          "name": "ReactRenderRuntimeSchemaVersion",
+          "hash": "a48995db3caf703ea1cafac5320a5c0bff5bd983599dc9ff6879f07fbb63b9fd"
+        },
+        {
+          "name": "ReactRenderTarget",
+          "hash": "5279a1e53decc7b398084933c79ed75c9d62d43ca731e5aee9db7be5b31472cc"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "b5028a1b2842ee71616d8f07999ced8b07848be388a37363e53e3b8f9185d5ae",
+      "members": [
+        {
+          "name": "diagnostics",
+          "kind": "method",
+          "optional": false,
+          "readonly": false,
+          "referencedDeclarations": [],
+          "typeHash": "cde245e952e51c8e4638673246b92117ecbb27a01de4bd1555042ccccd4193f5"
+        },
+        {
+          "name": "events",
+          "kind": "method",
+          "optional": false,
+          "readonly": false,
+          "referencedDeclarations": [
+            {
+              "name": "ReactRenderRuntimeEvent",
+              "hash": "e5113a9e1980634f5f8497d03358d5852653d03a425e083c5c34522ee8b8371f"
+            }
+          ],
+          "typeHash": "6431b9760379f6e56393022beeefabc85871fe64501679466f63fe7afea35e11"
+        },
+        {
+          "name": "mode",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ReactRenderRuntimeMode",
+              "hash": "8be630c54da2e7cdc376676890ec42577e3967ec10c837082a540deee068ab4b"
+            }
+          ],
+          "typeHash": "474b6b65c5ded174219114ff95733b444a1f1dea2858ecf4687648cbe5066016"
+        },
+        {
+          "name": "preload",
+          "kind": "method",
+          "optional": false,
+          "readonly": false,
+          "referencedDeclarations": [
+            {
+              "name": "ReactRenderPreloadResult",
+              "hash": "d0d2132497c5acf31f630e9a02e9c61b95d6cbc713ce3fde84b167afaaf752cd"
+            }
+          ],
+          "typeHash": "634a667261df42cbd6fc23c96067d03d711089ef194ee4ccfe42dcab7c0c6720"
+        },
+        {
+          "name": "render",
+          "kind": "method",
+          "optional": false,
+          "readonly": false,
+          "referencedDeclarations": [],
+          "typeHash": "ef4fbf04607dcff900ae14f66b14c6322837906e9ae5d6d0957be46ff169c20c"
+        },
+        {
+          "name": "resolve",
+          "kind": "method",
+          "optional": false,
+          "readonly": false,
+          "referencedDeclarations": [
+            {
+              "name": "ReactRenderResolution",
+              "hash": "8058aa4d1d434ec7ca120f19150cc5683252eca0086e4768127108fab4e0c36a"
+            }
+          ],
+          "typeHash": "2d848ea4d8844892629ecfb13758251656032dac08922b7960a20f68bf7c6772"
+        },
+        {
+          "name": "schemaVersion",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ReactRenderRuntimeSchemaVersion",
+              "hash": "a48995db3caf703ea1cafac5320a5c0bff5bd983599dc9ff6879f07fbb63b9fd"
+            }
+          ],
+          "typeHash": "1a980f9a9d2174338469a34986a610878fef2147b0f9ddbab6dc1d9e012f89b6"
+        },
+        {
+          "name": "subscribe",
+          "kind": "method",
+          "optional": false,
+          "readonly": false,
+          "referencedDeclarations": [],
+          "typeHash": "bcaa9fc70ab475b3bf6b1b5eb8905fc8839a7f8259897ed746dc3d415ba7a372"
+        },
+        {
+          "name": "validateCoverage",
+          "kind": "method",
+          "optional": false,
+          "readonly": false,
+          "referencedDeclarations": [
+            {
+              "name": "ReactRenderCoverageResult",
+              "hash": "8583034451db5298e95c8c51a869b8e2551ba7565804b82e3688ec4762233fe7"
+            }
+          ],
+          "typeHash": "1dc6c427656ff697f12756cc89716a748d7ea568273aa474317cf4ca6645922b"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": "./render-runtime:ReactRenderRuntimeEvent",
+      "specifier": "./render-runtime",
+      "name": "ReactRenderRuntimeEvent",
+      "exportKinds": [
+        "type"
+      ],
+      "declarationHeaderHash": "1ba62f9957712b8c6a9cd17938085472e958c63cb5203a8bc98347c08c607080",
+      "referencedDeclarations": [
+        {
+          "name": "ReactPreloadMode",
+          "hash": "c6994069be2b6b2aa86ce73d3891996880c65ccc8c1b8807f820ae9f2d9c7bc8"
+        },
+        {
+          "name": "ReactRenderCoverageEventSummary",
+          "hash": "3741321e41963f516423a744d3edc7424ff0ce4628a31127536584a859777845"
+        },
+        {
+          "name": "ReactRenderEventTargetSummary",
+          "hash": "64d21b23cc500ddefef63cfca5054d44e1ce80355c5b6eb68df4b85e3df6043d"
+        }
+      ],
+      "kind": "type-alias",
+      "signatureHash": "3877015ccb13e1878a8a94eaa42b39be5f40f2e685d19e3a604f2d53112a62e9",
+      "members": [],
+      "typeHash": "a388bf5fc456dadb52dca2ff2cd294ab7a08b5b1ca23ff1acd36a7e56152cada",
+      "unionLiterals": []
+    },
+    {
+      "key": "./render-runtime:ReactRenderRuntimeListener",
+      "specifier": "./render-runtime",
+      "name": "ReactRenderRuntimeListener",
+      "exportKinds": [
+        "type"
+      ],
+      "declarationHeaderHash": "d37caba6c6f055270c812427f8eecce62b184805994032f54b99ab63630ec441",
+      "referencedDeclarations": [
+        {
+          "name": "ReactRenderRuntimeEvent",
+          "hash": "e5113a9e1980634f5f8497d03358d5852653d03a425e083c5c34522ee8b8371f"
+        }
+      ],
+      "kind": "type-alias",
+      "signatureHash": "59acfe67e68dcb1ec8e67dc84606ef7f24439588eac50dc470262238ebe91df4",
+      "members": [],
+      "typeHash": "c2118cafcbdf42355ca21d0dd4e74264628ad9fdea8c1d34355322d3b2305f12",
+      "unionLiterals": []
+    },
+    {
+      "key": "./render-runtime:ReactRenderRuntimeMode",
+      "specifier": "./render-runtime",
+      "name": "ReactRenderRuntimeMode",
+      "exportKinds": [
+        "type"
+      ],
+      "declarationHeaderHash": "694bf4d4b806e62ba860208502559e1dafe3b1d1ef8cdd5b5ef4c8cd3da8da75",
+      "referencedDeclarations": [],
+      "kind": "type-alias",
+      "signatureHash": "60e11297db9cd80addf6eecbc1f13d7b133df037cb073bc8b81e13ae46ccac8a",
+      "members": [],
+      "typeHash": "9def4f6134858fc7fbd97dcedd48ca600ec19ac0e83fa02d594471b3171985ad",
+      "unionLiterals": [
+        "'client'",
+        "'test'"
+      ]
+    },
+    {
+      "key": "./render-runtime:ReactRenderRuntimeSchemaVersion",
+      "specifier": "./render-runtime",
+      "name": "ReactRenderRuntimeSchemaVersion",
+      "exportKinds": [
+        "type"
+      ],
+      "declarationHeaderHash": "c40d42a898b0107da74d2877135322fc572690976d9d51241e0b3e2818eaac18",
+      "referencedDeclarations": [],
+      "kind": "type-alias",
+      "signatureHash": "da7df8b847f3c629a0e1e545b503c7985d2ea17a0c91a5da7686375fb5e68310",
+      "members": [],
+      "typeHash": "771e3e4006c5a6346611121e32b1eb240c3db55770a3512d4f55e8daa3b85cff",
+      "unionLiterals": []
+    },
+    {
+      "key": "./render-runtime:ReactRenderTarget",
+      "specifier": "./render-runtime",
+      "name": "ReactRenderTarget",
+      "exportKinds": [
+        "type"
+      ],
+      "declarationHeaderHash": "b589264a9efc8acf2955622b032d5c72d078c1f188e3363bddd05a4335389469",
+      "referencedDeclarations": [
+        {
+          "name": "ReactRenderableContribution",
+          "hash": "cce77010f37db9860389e1d8b4d9636230b4c6f0dd22745a79c72c7df3a4f433"
+        },
+        {
+          "name": "ReactRenderContext",
+          "hash": "fc71d87c3a5d2f83affaa138ef1b1ab73b83839b75df30b6b0417c59307b9f07"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "b47959c35a308c72186673f4b75b4a18fe4734a44c26fde7760bfdbd6df389b7",
+      "members": [
+        {
+          "name": "context",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ReactRenderContext",
+              "hash": "fc71d87c3a5d2f83affaa138ef1b1ab73b83839b75df30b6b0417c59307b9f07"
+            }
+          ],
+          "typeHash": "4c8decb258de884b98f5dd962749183f411eaac056ba2160f10ed53dc0295b26"
+        },
+        {
+          "name": "contribution",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ReactRenderableContribution",
+              "hash": "cce77010f37db9860389e1d8b4d9636230b4c6f0dd22745a79c72c7df3a4f433"
+            }
+          ],
+          "typeHash": "aa6892bc05ec0dcd6d5c1f99aa4614cfea0a3b0793a01eb7c237771cddfa7139"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": "./render-runtime:ReactRenderTestOptions",
+      "specifier": "./render-runtime",
+      "name": "ReactRenderTestOptions",
+      "exportKinds": [
+        "type"
+      ],
+      "declarationHeaderHash": "78cc85710e521c406328f5e9b3c2f02abc9408c6b3042e4362020bb6d7c71ead",
+      "referencedDeclarations": [],
+      "kind": "interface",
+      "signatureHash": "da7d36082a6d815dccb269ead449cf3d2d0ebc2171fcbccbdd1536ea6fef15ae",
+      "members": [
+        {
+          "name": "throwOnDiagnostic",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "77d5e5bf78d72221e9fa13f4e493099d90914c99e88d2d3183cc98696a85c8ba"
+        },
+        {
+          "name": "throwOnRenderFailure",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "77d5e5bf78d72221e9fa13f4e493099d90914c99e88d2d3183cc98696a85c8ba"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
+      "key": "./render-runtime:ReactRenderTrustTier",
+      "specifier": "./render-runtime",
+      "name": "ReactRenderTrustTier",
+      "exportKinds": [
+        "type"
+      ],
+      "declarationHeaderHash": "5d2040ec881ed028d76888e5055f56ef3e208a134d38380518148b84f69011aa",
+      "referencedDeclarations": [],
+      "kind": "type-alias",
+      "signatureHash": "9456cf88bc2647b40c35c7cef0b6bcd8b96c82cbd5479d5d1a196a1239053468",
+      "members": [],
+      "typeHash": "01beb02a136199fd7dd9d620a32af03e83c292c093a6cbb7efbc84700a84c73c",
+      "unionLiterals": [
+        "'core'",
+        "'external'",
+        "'trusted'"
+      ]
+    },
+    {
+      "key": "./render-runtime:ReactRenderUnsupportedProvider",
+      "specifier": "./render-runtime",
+      "name": "ReactRenderUnsupportedProvider",
+      "exportKinds": [
+        "type"
+      ],
+      "declarationHeaderHash": "1f1d4e4364dbf2239f7bca036234f75fda4060f48c4fa41587ec5ade69a785e5",
+      "referencedDeclarations": [
+        {
+          "name": "ReactRenderProviderSummary",
+          "hash": "66ed9b826137eda51e791f790c1016792fdecf97d1e5be520bf59e8083987d8d"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "7659a7305f72d18ce2bed1fd53dac6f02da8e159611a85a9826c840dbae2f33b",
+      "members": [
+        {
+          "name": "handle",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "ae55e3c41cc57cf782dafb2cf58622d77d5d2044ee22264b44e58a50e8c54c85"
+        },
+        {
+          "name": "owner",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "c0f3540148c944dd91b9cb3ce11311c98f605590cdf4ce1ee18f8fa4d3c59416"
+        },
+        {
+          "name": "provider",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ReactRenderProviderSummary",
+              "hash": "66ed9b826137eda51e791f790c1016792fdecf97d1e5be520bf59e8083987d8d"
+            }
+          ],
+          "typeHash": "d387f92d406726551f74a558e1643a32cdc3a328a8664ce8ad21d27b0e4d1610"
+        },
+        {
+          "name": "reason",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "3d0108f8368f6510e95ff89727c1f2a5e05ca9c8a1e8234bde830b17e7f380c8"
         }
       ],
       "unionLiterals": []
@@ -13473,15 +15787,15 @@
       "exportKinds": [
         "value"
       ],
-      "declarationHeaderHash": "ee33f847b3d82b08a1d7ced32b9d63bc0a46a787a3e9cea35877c5d4e923a49d",
+      "declarationHeaderHash": "61b65fea0687d879fc3536aaacdb4db73c2836d3f727ee910991577f1fcd7ec6",
       "referencedDeclarations": [
         {
-          "name": "AssistantWorkspaceGroupedProps",
-          "hash": "60b72d044b465800fbca6e004d787b7fe549bacbd2da59bb3c6103744ebf8ff5"
+          "name": "AssistantWorkspaceInput",
+          "hash": "6567aaba3e93b7baef4826d845a96fb44b96692484de8d57030caaba8330b85a"
         }
       ],
       "kind": "function",
-      "signatureHash": "20e1e60a9ee2587add1f834bb68f4b97e8c32a203abc1e677e630201602205b8",
+      "signatureHash": "b551f2e45649fba3e3616681517476a35e48153d6675f0b4dcb9ef9fef16489d",
       "members": [],
       "unionLiterals": []
     },
@@ -14147,6 +16461,67 @@
       "unionLiterals": []
     },
     {
+      "key": "./workspace:AssistantWorkspaceCompositionInput",
+      "specifier": "./workspace",
+      "name": "AssistantWorkspaceCompositionInput",
+      "exportKinds": [
+        "type"
+      ],
+      "declarationHeaderHash": "df09d3139e56914dceb981769f168418ab2953ba2ef7bbeefa2b4505954d2135",
+      "referencedDeclarations": [
+        {
+          "name": "AssistantWorkspaceGroupedProps",
+          "hash": "60b72d044b465800fbca6e004d787b7fe549bacbd2da59bb3c6103744ebf8ff5"
+        },
+        {
+          "name": "ReactRenderRuntime",
+          "hash": "ba0007b11d7eb6e57ebe18d27b34c5db9a5d188fe2144ad2a946da14a038bb99"
+        }
+      ],
+      "kind": "interface",
+      "signatureHash": "18f21d9217098d794d4c77d637707824c04d1ae107b0f4b4785310856c13a4aa",
+      "members": [
+        {
+          "name": "activeRouteKey",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "1e14164e836b3a60c1654e9f9aca79dc641a29df9ec34b50282f65e7ea23bf4a"
+        },
+        {
+          "name": "activeRoutePath",
+          "kind": "property",
+          "optional": true,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "40f8051679eb89a9290bb4e540ad0ed70d32e9513fe70b2ee89d43770953967a"
+        },
+        {
+          "name": "composition",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [],
+          "typeHash": "d6a3a97c68aaa7232b07100d8f33d455a07b8b316678e17c29226d5cca82d00d"
+        },
+        {
+          "name": "renderRuntime",
+          "kind": "property",
+          "optional": false,
+          "readonly": true,
+          "referencedDeclarations": [
+            {
+              "name": "ReactRenderRuntime",
+              "hash": "ba0007b11d7eb6e57ebe18d27b34c5db9a5d188fe2144ad2a946da14a038bb99"
+            }
+          ],
+          "typeHash": "641dcb10084e9fb8d52f1a68a1697f736e714370ae907be70dd7ec168db5ab89"
+        }
+      ],
+      "unionLiterals": []
+    },
+    {
       "key": "./workspace:AssistantWorkspaceDirectoryController",
       "specifier": "./workspace",
       "name": "AssistantWorkspaceDirectoryController",
@@ -14398,6 +16773,26 @@
       "unionLiterals": []
     },
     {
+      "key": "./workspace:AssistantWorkspaceGroupedInput",
+      "specifier": "./workspace",
+      "name": "AssistantWorkspaceGroupedInput",
+      "exportKinds": [
+        "type"
+      ],
+      "declarationHeaderHash": "8635a71be4c4bbd21fd0fbe9f5a059e2060ff64871511820abd54838bed1bb51",
+      "referencedDeclarations": [
+        {
+          "name": "AssistantWorkspaceGroupedProps",
+          "hash": "60b72d044b465800fbca6e004d787b7fe549bacbd2da59bb3c6103744ebf8ff5"
+        }
+      ],
+      "kind": "type-alias",
+      "signatureHash": "dde233bd146a78700a9d4d04da45287baefc1ccaf57933c9f870ae2ccfa12e22",
+      "members": [],
+      "typeHash": "efada79e878b5aa7e03046aa717dc9703a10c762a4ff58dee1b5734633fb35a3",
+      "unionLiterals": []
+    },
+    {
       "key": "./workspace:AssistantWorkspaceGroupedProps",
       "specifier": "./workspace",
       "name": "AssistantWorkspaceGroupedProps",
@@ -14513,6 +16908,30 @@
           "typeHash": "0ec85df4ae458384bc579908dd771753819f88b37f317a5aab9e6f914610c050"
         }
       ],
+      "unionLiterals": []
+    },
+    {
+      "key": "./workspace:AssistantWorkspaceInput",
+      "specifier": "./workspace",
+      "name": "AssistantWorkspaceInput",
+      "exportKinds": [
+        "type"
+      ],
+      "declarationHeaderHash": "4b547585c607d644b1b72260f90a7e29bf5f3cb1b03a9b14bdd4a1263e7e7cfb",
+      "referencedDeclarations": [
+        {
+          "name": "AssistantWorkspaceCompositionInput",
+          "hash": "8639e8dd7312bdc6f1b616dcb210740b6f67166c5d07a34ff286ad67569fb614"
+        },
+        {
+          "name": "AssistantWorkspaceGroupedInput",
+          "hash": "2097fd60c4828a3c7e0a4ea2678e5d77d7f85111df12d72cf4414390b50381f1"
+        }
+      ],
+      "kind": "type-alias",
+      "signatureHash": "0c544c4b03abf4d99824a36996dbc25a9baeba1010f5d7f67522ae56fdfab6c7",
+      "members": [],
+      "typeHash": "abe1c32a9b0d4f1e800c119ae8465a935833d125ea6ac32add2661b33c08ac8a",
       "unionLiterals": []
     },
     {
@@ -14943,6 +17362,25 @@
           "typeHash": "1f9deacc872747e36436e2945b44d4f2e1289865e1ed066ff1d45a200a888667"
         }
       ],
+      "unionLiterals": []
+    },
+    {
+      "key": "./workspace:AssistantWorkspaceRouteRenderSurface",
+      "specifier": "./workspace",
+      "name": "AssistantWorkspaceRouteRenderSurface",
+      "exportKinds": [
+        "value"
+      ],
+      "declarationHeaderHash": "18a83d08823f42c092f7b9414e3219640282a2da61156000131eb5c6a619b32d",
+      "referencedDeclarations": [
+        {
+          "name": "ReactRenderProps",
+          "hash": "1b805c56fe33014d9b739bdc074bc1c3e3ad5c4d123da4fbb26c9679415d1bba"
+        }
+      ],
+      "kind": "function",
+      "signatureHash": "6a291bfe7e5be42d20db2b56e03063743100792bd02154dd0022416542a2eb1a",
+      "members": [],
       "unionLiterals": []
     },
     {

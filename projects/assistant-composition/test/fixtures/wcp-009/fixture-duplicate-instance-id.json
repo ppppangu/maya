@@ -1,0 +1,74 @@
+{
+  "id": "fixture-duplicate-instance-id",
+  "input": {
+    "modules": [
+      {
+        "packageId": "@maya/data-lab-module",
+        "moduleApiVersion": "0.1",
+        "instanceId": "data-lab-prod",
+        "runtime": {
+          "instanceId": "data-lab-prod",
+          "status": "ready",
+          "grants": [],
+          "missing": [],
+          "actions": []
+        },
+        "contributions": {}
+      },
+      {
+        "packageId": "@maya/data-lab-module",
+        "moduleApiVersion": "0.1",
+        "instanceId": "data-lab-prod",
+        "runtime": {
+          "instanceId": "data-lab-prod",
+          "status": "ready",
+          "grants": [],
+          "missing": [],
+          "actions": []
+        },
+        "contributions": {}
+      }
+    ]
+  },
+  "expect": {
+    "ok": false,
+    "diagnostics": [
+      {
+        "diagnosticSchemaVersion": "0.1",
+        "code": "WCP-NS-001",
+        "severity": "error",
+        "origin": "composer",
+        "category": "namespace",
+        "subjects": [
+          {
+            "ownerKind": "module",
+            "ownerId": "data-lab-prod",
+            "packageId": "@maya/data-lab-module"
+          },
+          {
+            "ownerKind": "module",
+            "ownerId": "data-lab-prod",
+            "packageId": "@maya/data-lab-module"
+          }
+        ],
+        "details": {
+          "instanceId": "data-lab-prod",
+          "owners": [
+            {
+              "ownerId": "data-lab-prod",
+              "ownerKind": "module",
+              "packageId": "@maya/data-lab-module"
+            },
+            {
+              "ownerId": "data-lab-prod",
+              "ownerKind": "module",
+              "packageId": "@maya/data-lab-module"
+            }
+          ]
+        },
+        "decisionIds": ["WCP-ADR-006", "WCP-ADR-015"],
+        "docsAnchor": "diagnostic-code-registry"
+      }
+    ]
+  }
+}

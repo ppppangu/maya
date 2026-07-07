@@ -16,6 +16,7 @@ const publicDeclarationFiles = [
   'index.d.ts',
   'menu.d.ts',
   'route-list.d.ts',
+  'render-runtime.d.ts',
   'routes.d.ts',
   'settings-dialog.d.ts',
   'share.d.ts',
@@ -30,7 +31,7 @@ await mkdir(tempRoot, { recursive: true });
 for (const fileName of publicDeclarationFiles) {
   const bundle = await rollup({
     input: path.join(distRoot, fileName),
-    external: [/^react(\/.*)?$/, /^react-dom(\/.*)?$/, /^lucide-react$/, /^mermaid$/],
+    external: [/^@maya\/assistant-composition(?:\/.*)?$/, /^react(\/.*)?$/, /^react-dom(\/.*)?$/, /^lucide-react$/, /^mermaid$/],
     plugins: [dts({ respectExternal: true })],
   });
 

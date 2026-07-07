@@ -1,0 +1,242 @@
+{
+  "id": "fixture-malformed-structure-no-throw",
+  "input": {
+    "builtins": [],
+    "modules": [
+      {
+        "packageId": "@maya/malformed-module",
+        "moduleApiVersion": "0.1",
+        "instanceId": "malformed-lab",
+        "runtime": {
+          "instanceId": "malformed-lab",
+          "status": "ready"
+        },
+        "contributions": {
+          "routes": [
+            {
+              "id": "home",
+              "path": "/malformed",
+              "metadata": ["not-object"],
+              "activeWhen": ["ready", "bad"],
+              "renderHandle": {
+                "renderHandleVersion": "0.1",
+                "data": ["not-object"]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "expect": {
+    "ok": false,
+    "composition": null,
+    "diagnostics": [
+      {
+        "diagnosticSchemaVersion": "0.1",
+        "code": "WCP-STRUCT-001",
+        "severity": "error",
+        "origin": "composer",
+        "category": "structure",
+        "subjects": [
+          {
+            "ownerKind": "module",
+            "ownerId": "malformed-lab",
+            "packageId": "@maya/malformed-module",
+            "contributionKind": "routes",
+            "localId": "home",
+            "canonicalKey": "malformed-lab:routes/home",
+            "routePath": "/malformed"
+          }
+        ],
+        "details": {
+          "expected": "CompositionJsonObject",
+          "field": "metadata",
+          "reason": "invalid-json-value",
+          "received": "array"
+        },
+        "decisionIds": ["WCP-ADR-001", "WCP-ADR-015"],
+        "docsAnchor": "diagnostic-code-registry",
+        "message": "Composition input field 'metadata' is invalid: invalid-json-value."
+      },
+      {
+        "diagnosticSchemaVersion": "0.1",
+        "code": "WCP-STRUCT-001",
+        "severity": "error",
+        "origin": "composer",
+        "category": "structure",
+        "subjects": [
+          {
+            "ownerKind": "module",
+            "ownerId": "malformed-lab",
+            "packageId": "@maya/malformed-module",
+            "contributionKind": "routes",
+            "localId": "home",
+            "canonicalKey": "malformed-lab:routes/home",
+            "routePath": "/malformed"
+          }
+        ],
+        "details": {
+          "expected": "CompositionJsonObject",
+          "field": "renderHandle.data",
+          "reason": "invalid-json-value",
+          "received": "array"
+        },
+        "decisionIds": ["WCP-ADR-001", "WCP-ADR-015"],
+        "docsAnchor": "diagnostic-code-registry",
+        "message": "Composition input field 'renderHandle.data' is invalid: invalid-json-value."
+      },
+      {
+        "diagnosticSchemaVersion": "0.1",
+        "code": "WCP-STRUCT-001",
+        "severity": "error",
+        "origin": "composer",
+        "category": "structure",
+        "subjects": [
+          {
+            "ownerKind": "module",
+            "ownerId": "malformed-lab",
+            "packageId": "@maya/malformed-module",
+            "contributionKind": "routes",
+            "localId": "home",
+            "canonicalKey": "malformed-lab:routes/home",
+            "routePath": "/malformed"
+          }
+        ],
+        "details": {
+          "expected": "ModuleRuntimeStatus[]",
+          "field": "activeWhen",
+          "reason": "invalid-collection",
+          "received": "array"
+        },
+        "decisionIds": ["WCP-ADR-001", "WCP-ADR-015"],
+        "docsAnchor": "diagnostic-code-registry",
+        "message": "Composition input field 'activeWhen' is invalid: invalid-collection."
+      },
+      {
+        "diagnosticSchemaVersion": "0.1",
+        "code": "WCP-STRUCT-001",
+        "severity": "error",
+        "origin": "composer",
+        "category": "structure",
+        "subjects": [
+          {
+            "ownerKind": "module",
+            "ownerId": "malformed-lab",
+            "packageId": "@maya/malformed-module"
+          }
+        ],
+        "details": {
+          "expected": "RuntimeAction[]",
+          "field": "runtime.actions",
+          "reason": "invalid-collection",
+          "received": "undefined"
+        },
+        "decisionIds": ["WCP-ADR-001", "WCP-ADR-015"],
+        "docsAnchor": "diagnostic-code-registry",
+        "message": "Composition input field 'runtime.actions' is invalid: invalid-collection."
+      },
+      {
+        "diagnosticSchemaVersion": "0.1",
+        "code": "WCP-STRUCT-001",
+        "severity": "error",
+        "origin": "composer",
+        "category": "structure",
+        "subjects": [
+          {
+            "ownerKind": "module",
+            "ownerId": "malformed-lab",
+            "packageId": "@maya/malformed-module",
+            "contributionKind": "routes",
+            "localId": "home",
+            "canonicalKey": "malformed-lab:routes/home",
+            "routePath": "/malformed"
+          }
+        ],
+        "details": {
+          "expected": "string",
+          "field": "renderHandle.id",
+          "reason": "missing-required-field",
+          "received": "undefined"
+        },
+        "decisionIds": ["WCP-ADR-001", "WCP-ADR-015"],
+        "docsAnchor": "diagnostic-code-registry",
+        "message": "Composition input field 'renderHandle.id' is invalid: missing-required-field."
+      },
+      {
+        "diagnosticSchemaVersion": "0.1",
+        "code": "WCP-STRUCT-001",
+        "severity": "error",
+        "origin": "composer",
+        "category": "structure",
+        "subjects": [
+          {
+            "ownerKind": "module",
+            "ownerId": "malformed-lab",
+            "packageId": "@maya/malformed-module",
+            "contributionKind": "routes",
+            "localId": "home",
+            "canonicalKey": "malformed-lab:routes/home",
+            "routePath": "/malformed"
+          }
+        ],
+        "details": {
+          "expected": "string",
+          "field": "renderHandle.kind",
+          "reason": "missing-required-field",
+          "received": "undefined"
+        },
+        "decisionIds": ["WCP-ADR-001", "WCP-ADR-015"],
+        "docsAnchor": "diagnostic-code-registry",
+        "message": "Composition input field 'renderHandle.kind' is invalid: missing-required-field."
+      },
+      {
+        "diagnosticSchemaVersion": "0.1",
+        "code": "WCP-STRUCT-001",
+        "severity": "error",
+        "origin": "composer",
+        "category": "structure",
+        "subjects": [
+          {
+            "ownerKind": "module",
+            "ownerId": "malformed-lab",
+            "packageId": "@maya/malformed-module"
+          }
+        ],
+        "details": {
+          "expected": "string[]",
+          "field": "runtime.grants",
+          "reason": "invalid-collection",
+          "received": "undefined"
+        },
+        "decisionIds": ["WCP-ADR-001", "WCP-ADR-015"],
+        "docsAnchor": "diagnostic-code-registry",
+        "message": "Composition input field 'runtime.grants' is invalid: invalid-collection."
+      },
+      {
+        "diagnosticSchemaVersion": "0.1",
+        "code": "WCP-STRUCT-001",
+        "severity": "error",
+        "origin": "composer",
+        "category": "structure",
+        "subjects": [
+          {
+            "ownerKind": "module",
+            "ownerId": "malformed-lab",
+            "packageId": "@maya/malformed-module"
+          }
+        ],
+        "details": {
+          "expected": "string[]",
+          "field": "runtime.missing",
+          "reason": "invalid-collection",
+          "received": "undefined"
+        },
+        "decisionIds": ["WCP-ADR-001", "WCP-ADR-015"],
+        "docsAnchor": "diagnostic-code-registry",
+        "message": "Composition input field 'runtime.missing' is invalid: invalid-collection."
+      }
+    ],
+    "policyEffects": []
+  }
+}

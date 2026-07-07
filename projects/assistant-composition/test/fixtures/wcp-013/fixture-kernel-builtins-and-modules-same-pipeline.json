@@ -1,0 +1,184 @@
+{
+  "id": "fixture-kernel-builtins-and-modules-same-pipeline",
+  "input": {
+    "builtins": [
+      {
+        "owner": { "ownerKind": "builtin", "ownerId": "builtin-claude-workspace", "packageId": "@maya/claude-workspace" },
+        "contributions": {
+          "routes": [
+            { "id": "new", "path": "/new", "renderHandle": { "renderHandleVersion": "0.1", "kind": "route", "id": "claude.route.new-chat" } }
+          ],
+          "sidebarItems": [
+            { "id": "new", "label": "New chat", "section": "primary", "routeKey": "builtin-claude-workspace:routes/new" }
+          ],
+          "messageRenderers": [
+            { "id": "assistant-error", "claim": "message:assistant-error", "renderHandle": { "renderHandleVersion": "0.1", "kind": "message-renderer", "id": "claude.message.assistant-error" } }
+          ]
+        }
+      }
+    ],
+    "modules": [
+      {
+        "packageId": "@maya/data-lab-module",
+        "moduleApiVersion": "0.1",
+        "instanceId": "data-lab-prod",
+        "runtime": { "instanceId": "data-lab-prod", "status": "ready", "grants": ["dataLab.query"], "missing": [], "actions": [] },
+        "contributions": {
+          "routes": [
+            { "id": "home", "path": "/data-lab", "renderHandle": { "renderHandleVersion": "0.1", "kind": "route", "id": "data-lab.route.home" } }
+          ],
+          "sidebarItems": [
+            { "id": "home", "label": "Data Lab", "section": "primary", "routeKey": "data-lab-prod:routes/home" }
+          ],
+          "messageRenderers": [
+            { "id": "assistant-error", "claim": "message:assistant-error", "renderHandle": { "renderHandleVersion": "0.1", "kind": "message-renderer", "id": "data-lab.message.assistant-error" } }
+          ]
+        }
+      }
+    ],
+    "policy": {
+      "policySchemaVersion": "0.1",
+      "operations": [
+        { "id": "alias-data-lab", "kind": "pathAlias", "target": "data-lab-prod:routes/home", "path": "/labs/data" },
+        { "id": "prefer-data-lab-error", "kind": "rendererOverride", "claim": "message:assistant-error", "use": "data-lab-prod:message-renderers/assistant-error" },
+        { "id": "data-lab-nav-first", "kind": "reorder", "target": "data-lab-prod:sidebar-items/home", "position": "first" }
+      ]
+    }
+  },
+  "expect": {
+    "ok": true,
+    "snapshot": {
+      "ownerIds": ["builtin:builtin-claude-workspace:@maya/claude-workspace", "module:data-lab-prod:@maya/data-lab-module"],
+      "moduleIds": ["data-lab-prod"],
+      "routePaths": [
+        "data-lab-prod:routes/home=/labs/data",
+        "builtin-claude-workspace:routes/new=/new"
+      ],
+      "sidebarItems": [
+        "data-lab-prod:sidebar-items/home|primary|data-lab-prod:routes/home",
+        "builtin-claude-workspace:sidebar-items/new|primary|builtin-claude-workspace:routes/new"
+      ],
+      "configurationSurfaceKeys": [],
+      "integrationSurfaceKeys": [],
+      "rendererClaims": ["message:assistant-error->data-lab-prod:message-renderers/assistant-error"],
+      "messageAppenderKeys": [],
+      "fallbackSurfaces": [],
+      "requiredHandleIds": [
+        "builtin-claude-workspace|route|claude.route.new-chat",
+        "data-lab-prod|message-renderer|data-lab.message.assistant-error",
+        "data-lab-prod|route|data-lab.route.home"
+      ],
+      "appliedPolicy": [
+        {
+          "policyId": "alias-data-lab",
+          "kind": "pathAlias",
+          "target": "data-lab-prod:routes/home",
+          "originalPath": "/data-lab",
+          "effectivePath": "/labs/data"
+        },
+        {
+          "policyId": "prefer-data-lab-error",
+          "kind": "rendererOverride",
+          "claim": "message:assistant-error",
+          "selected": "data-lab-prod:message-renderers/assistant-error",
+          "overridden": ["builtin-claude-workspace:message-renderers/assistant-error"]
+        },
+        {
+          "policyId": "data-lab-nav-first",
+          "kind": "reorder",
+          "target": "data-lab-prod:sidebar-items/home",
+          "collection": "sidebar-items"
+        }
+      ]
+    },
+    "diagnostics": [
+      {
+        "diagnosticSchemaVersion": "0.1",
+        "code": "WCP-RENDERER-004",
+        "severity": "info",
+        "origin": "composer",
+        "category": "renderer",
+        "subjects": [
+          {
+            "ownerKind": "builtin",
+            "ownerId": "builtin-claude-workspace",
+            "packageId": "@maya/claude-workspace",
+            "contributionKind": "message-renderers",
+            "localId": "assistant-error",
+            "canonicalKey": "builtin-claude-workspace:message-renderers/assistant-error",
+            "rendererClaim": "message:assistant-error"
+          },
+          {
+            "ownerKind": "module",
+            "ownerId": "data-lab-prod",
+            "packageId": "@maya/data-lab-module",
+            "contributionKind": "message-renderers",
+            "localId": "assistant-error",
+            "canonicalKey": "data-lab-prod:message-renderers/assistant-error",
+            "rendererClaim": "message:assistant-error"
+          }
+        ],
+        "details": {
+          "rendererClaim": "message:assistant-error",
+          "selectedOwner": {
+            "ownerKind": "module",
+            "ownerId": "data-lab-prod",
+            "packageId": "@maya/data-lab-module",
+            "contributionKind": "message-renderers",
+            "localId": "assistant-error",
+            "canonicalKey": "data-lab-prod:message-renderers/assistant-error",
+            "rendererClaim": "message:assistant-error"
+          },
+          "overriddenOwners": [
+            {
+              "ownerKind": "builtin",
+              "ownerId": "builtin-claude-workspace",
+              "packageId": "@maya/claude-workspace",
+              "contributionKind": "message-renderers",
+              "localId": "assistant-error",
+              "canonicalKey": "builtin-claude-workspace:message-renderers/assistant-error",
+              "rendererClaim": "message:assistant-error"
+            }
+          ],
+          "policyId": "prefer-data-lab-error"
+        },
+        "decisionIds": ["WCP-ADR-010", "WCP-ADR-015"],
+        "docsAnchor": "diagnostic-code-registry"
+      },
+      {
+        "diagnosticSchemaVersion": "0.1",
+        "code": "WCP-ROUTE-003",
+        "severity": "info",
+        "origin": "composer",
+        "category": "route",
+        "subjects": [
+          {
+            "ownerKind": "module",
+            "ownerId": "data-lab-prod",
+            "packageId": "@maya/data-lab-module",
+            "contributionKind": "routes",
+            "localId": "home",
+            "canonicalKey": "data-lab-prod:routes/home",
+            "routePath": "/data-lab"
+          }
+        ],
+        "details": {
+          "originalPath": "/data-lab",
+          "aliasedPath": "/labs/data",
+          "policyId": "alias-data-lab",
+          "owner": {
+            "ownerKind": "module",
+            "ownerId": "data-lab-prod",
+            "packageId": "@maya/data-lab-module",
+            "contributionKind": "routes",
+            "localId": "home",
+            "canonicalKey": "data-lab-prod:routes/home",
+            "routePath": "/data-lab"
+          }
+        },
+        "decisionIds": ["WCP-ADR-010", "WCP-ADR-015"],
+        "docsAnchor": "diagnostic-code-registry"
+      }
+    ]
+  }
+}

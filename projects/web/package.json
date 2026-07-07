@@ -23,8 +23,10 @@
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {
+    "@maya/assistant-composition": "workspace:*",
     "@maya/assistant-protocol": "workspace:*",
     "@maya/assistant-ui": "workspace:*",
+    "@maya/claude-workspace": "workspace:*",
     "mermaid": "^11.15.0",
     "react": "^19.2.7",
     "react-dom": "^19.2.7"

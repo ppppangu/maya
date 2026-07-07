@@ -25,7 +25,7 @@ export type SidebarIconSpec = {
   kind?: 'default' | 'new-chat';
 };
 
-export const sidebarIcons = {
+export const sidebarIcons: Record<WorkspaceRoute, SidebarIconSpec> = {
   new: { fallback: Plus, glyph: workspaceRouteMeta.new.sidebarIconGlyph, fallbackSize: 15, glyphSize: 18, kind: 'new-chat' },
   chats: { fallback: MessageCircle, glyph: workspaceRouteMeta.chats.sidebarIconGlyph },
   projects: { fallback: Archive, glyph: workspaceRouteMeta.projects.sidebarIconGlyph },
@@ -33,14 +33,14 @@ export const sidebarIcons = {
   customize: { fallback: Briefcase, glyph: workspaceRouteMeta.customize.sidebarIconGlyph },
   code: { fallback: Code2, glyph: workspaceRouteMeta.code.sidebarIconGlyph },
   design: { fallback: Palette, glyph: workspaceRouteMeta.design.sidebarIconGlyph },
-} satisfies Record<WorkspaceRoute, SidebarIconSpec>;
+};
 
-export const sidebarActionIcons = {
+export const sidebarActionIcons: Record<'search' | 'sidebarToggle' | 'sidebarOpenToggle' | 'groupBy', SidebarIconSpec> = {
   search: { fallback: Search, glyph: '\uE0D3', fallbackSize: 17, glyphSize: 16 },
   sidebarToggle: { fallback: MenuIcon, glyph: '\uE0DD', fallbackSize: 17, glyphSize: 16 },
   sidebarOpenToggle: { fallback: MenuIcon, glyph: '\uE0DD\uE0DF', fallbackSize: 17, glyphSize: 16 },
   groupBy: { fallback: SlidersHorizontal, glyph: '\uE070', fallbackSize: 14, glyphSize: 14 },
-} satisfies Record<'search' | 'sidebarToggle' | 'sidebarOpenToggle' | 'groupBy', SidebarIconSpec>;
+};
 
 export function SidebarGlyphIcon({ fontReady, spec }: { fontReady: boolean; spec: SidebarIconSpec }) {
   const Fallback = spec.fallback;

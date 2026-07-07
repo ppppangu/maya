@@ -19,7 +19,10 @@ export type {
   AssistantUiWorkspaceLabels,
 } from './types/localization';
 export type {
+  AssistantWorkspaceGroupedInput,
   AssistantWorkspaceGroupedProps,
+  AssistantWorkspaceCompositionInput,
+  AssistantWorkspaceInput,
   AssistantWorkspaceShellController,
   AssistantWorkspaceChatController,
   AssistantWorkspaceProjectsController,

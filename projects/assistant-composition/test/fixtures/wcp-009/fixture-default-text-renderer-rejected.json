@@ -1,0 +1,67 @@
+{
+  "id": "fixture-default-text-renderer-rejected",
+  "input": {
+    "modules": [
+      {
+        "packageId": "@maya/data-lab-module",
+        "moduleApiVersion": "0.1",
+        "instanceId": "data-lab-prod",
+        "runtime": {
+          "instanceId": "data-lab-prod",
+          "status": "ready",
+          "grants": [],
+          "missing": [],
+          "actions": []
+        },
+        "contributions": {
+          "messageRenderers": [
+            {
+              "id": "assistant-text",
+              "claim": "message:assistant-text",
+              "renderHandle": {
+                "renderHandleVersion": "0.1",
+                "kind": "message-renderer",
+                "id": "data-lab.assistant-text"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "expect": {
+    "ok": false,
+    "diagnostics": [
+      {
+        "diagnosticSchemaVersion": "0.1",
+        "code": "WCP-RENDERER-003",
+        "severity": "error",
+        "origin": "composer",
+        "category": "renderer",
+        "subjects": [
+          {
+            "ownerKind": "module",
+            "ownerId": "data-lab-prod",
+            "packageId": "@maya/data-lab-module",
+            "contributionKind": "message-renderers",
+            "localId": "assistant-text",
+            "canonicalKey": "data-lab-prod:message-renderers/assistant-text",
+            "rendererClaim": "message:assistant-text"
+          }
+        ],
+        "details": {
+          "defaultRenderer": "assistant-text",
+          "owner": {
+            "canonicalKey": "data-lab-prod:message-renderers/assistant-text",
+            "ownerId": "data-lab-prod",
+            "ownerKind": "module",
+            "packageId": "@maya/data-lab-module"
+          },
+          "rendererClaim": "message:assistant-text"
+        },
+        "decisionIds": ["WCP-ADR-012", "WCP-ADR-015"],
+        "docsAnchor": "diagnostic-code-registry"
+      }
+    ]
+  }
+}

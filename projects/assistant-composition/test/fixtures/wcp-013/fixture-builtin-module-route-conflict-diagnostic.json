@@ -1,0 +1,79 @@
+{
+  "id": "fixture-builtin-module-route-conflict-diagnostic",
+  "input": {
+    "builtins": [
+      {
+        "owner": { "ownerKind": "builtin", "ownerId": "builtin-claude-workspace", "packageId": "@maya/claude-workspace" },
+        "contributions": {
+          "routes": [
+            { "id": "customize", "path": "/customize", "renderHandle": { "renderHandleVersion": "0.1", "kind": "route", "id": "claude.route.customize" } }
+          ]
+        }
+      }
+    ],
+    "modules": [
+      {
+        "packageId": "@maya/customize-module",
+        "moduleApiVersion": "0.1",
+        "instanceId": "customize-module",
+        "runtime": { "instanceId": "customize-module", "status": "ready", "grants": [], "missing": [], "actions": [] },
+        "contributions": {
+          "routes": [
+            { "id": "home", "path": "/customize", "renderHandle": { "renderHandleVersion": "0.1", "kind": "route", "id": "customize-module.home" } }
+          ]
+        }
+      }
+    ]
+  },
+  "expect": {
+    "ok": false,
+    "diagnostics": [
+      {
+        "diagnosticSchemaVersion": "0.1",
+        "code": "WCP-ROUTE-001",
+        "severity": "error",
+        "origin": "composer",
+        "category": "route",
+        "subjects": [
+          {
+            "ownerKind": "builtin",
+            "ownerId": "builtin-claude-workspace",
+            "packageId": "@maya/claude-workspace",
+            "contributionKind": "routes",
+            "localId": "customize",
+            "canonicalKey": "builtin-claude-workspace:routes/customize",
+            "routePath": "/customize"
+          },
+          {
+            "ownerKind": "module",
+            "ownerId": "customize-module",
+            "packageId": "@maya/customize-module",
+            "contributionKind": "routes",
+            "localId": "home",
+            "canonicalKey": "customize-module:routes/home",
+            "routePath": "/customize"
+          }
+        ],
+        "details": {
+          "effectivePath": "/customize",
+          "owners": [
+            {
+              "canonicalKey": "builtin-claude-workspace:routes/customize",
+              "ownerId": "builtin-claude-workspace",
+              "ownerKind": "builtin",
+              "packageId": "@maya/claude-workspace"
+            },
+            {
+              "canonicalKey": "customize-module:routes/home",
+              "ownerId": "customize-module",
+              "ownerKind": "module",
+              "packageId": "@maya/customize-module"
+            }
+          ]
+        },
+        "decisionIds": ["WCP-ADR-006", "WCP-ADR-015"],
+        "docsAnchor": "diagnostic-code-registry"
+      }
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "fixture-message-appenders-do-not-conflict",
+  "input": {
+    "modules": [
+      {
+        "packageId": "@maya/data-lab-module",
+        "moduleApiVersion": "0.1",
+        "instanceId": "data-lab-prod",
+        "runtime": {
+          "instanceId": "data-lab-prod",
+          "status": "ready",
+          "grants": [],
+          "missing": [],
+          "actions": []
+        },
+        "contributions": {
+          "messageAppenders": [
+            {
+              "id": "append-a",
+              "targetMessageType": "assistant-text",
+              "position": "after",
+              "renderHandle": {
+                "renderHandleVersion": "0.1",
+                "kind": "message-appender",
+                "id": "data-lab.append-a"
+              }
+            },
+            {
+              "id": "append-b",
+              "targetMessageType": "assistant-text",
+              "position": "after",
+              "renderHandle": {
+                "renderHandleVersion": "0.1",
+                "kind": "message-appender",
+                "id": "data-lab.append-b"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "expect": {
+    "ok": true,
+    "diagnostics": []
+  }
+}

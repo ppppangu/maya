@@ -1,0 +1,83 @@
+{
+  "name": "@maya/data-lab-module",
+  "private": true,
+  "version": "0.1.0",
+  "description": "First-party trusted sample workspace module for Maya.",
+  "license": "UNLICENSED",
+  "homepage": "https://github.com/ppppangu/maya/tree/main/.docs/packages/data-lab-module.md",
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/ppppangu/maya.git",
+    "directory": "projects/data-lab-module"
+  },
+  "keywords": [
+    "maya",
+    "assistant",
+    "workspace",
+    "composition",
+    "module"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./render-pack": {
+      "types": "./dist/render-pack.d.ts",
+      "import": "./dist/render-pack.js"
+    },
+    "./fixtures": {
+      "types": "./dist/fixtures.d.ts",
+      "import": "./dist/fixtures.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "mayaModule": {
+    "packageId": "@maya/data-lab-module",
+    "moduleApiVersions": [
+      "0.1"
+    ],
+    "renderHandleVersions": [
+      "0.1"
+    ],
+    "compositionSchemaVersions": [
+      "0.1"
+    ],
+    "diagnosticSchemaVersions": [
+      "0.1"
+    ]
+  },
+  "scripts": {
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "typecheck": "tsc --noEmit -p tsconfig.build.json && tsc --noEmit -p tsconfig.type-tests.json",
+    "build": "pnpm clean && tsc -p tsconfig.build.json && node ../../tools/fix-declaration-extensions.mjs dist && node -e \"require('node:fs').copyFileSync('src/styles.css','dist/styles.css')\"",
+    "test": "pnpm build && node --test test/*.test.mjs"
+  },
+  "peerDependencies": {
+    "@maya/assistant-composition": ">=0.1.0 <0.2.0",
+    "@maya/assistant-ui": ">=0.1.0 <0.2.0",
+    "react": ">=18.2.0 <20",
+    "react-dom": ">=18.2.0 <20"
+  },
+  "peerDependenciesMeta": {
+    "react-dom": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@maya/assistant-composition": "workspace:*",
+    "@maya/assistant-ui": "workspace:*",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7"
+  }
+}

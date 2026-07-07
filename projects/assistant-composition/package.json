@@ -1,0 +1,49 @@
+{
+  "name": "@maya/assistant-composition",
+  "version": "0.1.0",
+  "description": "Headless workspace composition package boundary for Maya.",
+  "license": "MIT",
+  "homepage": "https://github.com/ppppangu/maya/tree/main/.docs/packages/assistant-composition.md",
+  "bugs": {
+    "url": "https://github.com/ppppangu/maya/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/ppppangu/maya.git",
+    "directory": "projects/assistant-composition"
+  },
+  "keywords": [
+    "maya",
+    "assistant",
+    "composition",
+    "workspace",
+    "headless"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "test": "node --test test/*.test.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.build.json && tsc --noEmit -p tsconfig.type-tests.json",
+    "build": "pnpm clean && tsc -p tsconfig.build.json && node ../../tools/fix-declaration-extensions.mjs dist",
+    "prepack": "pnpm build",
+    "pack:check": "node ../../tools/smoke-consumer.mjs --pack-only --package @maya/assistant-composition"
+  }
+}

@@ -10,7 +10,7 @@ Project description:
 Core invariant:
 Host resolves runtime. Composer composes structure. Render runtime executes UI. ClaudeWorkspace packages product defaults. Modules are trusted React UI adapters, not state/runtime owners.
 
-Phase one explicitly excludes plugin marketplace, iframe sandboxing, remote ESM, runtime untrusted installs, and built-in page local patching.
+v0 explicitly excludes plugin marketplace, iframe sandboxing, remote ESM, runtime untrusted installs, and built-in page local patching.
 ```
 
 Recommended milestones:
@@ -236,9 +236,9 @@ Linked decision IDs: WCP-ADR-006, WCP-ADR-010, WCP-ADR-015.
 
 Problem: hosts need controlled customization without a general patching language.
 
-Scope: support `hide`, `reorder`, `replace`, `pathAlias`, and `rendererOverride` as explicit policy operations.
+Scope: support `hide`, `reorder`, `replace`, `pathAlias`, and `rendererOverride` as explicit descriptor-level policy operations.
 
-Non-goals: predicates, scripts, local DOM patching, or catch-all override hooks.
+Non-goals: predicates, scripts, local DOM patching, catch-all override hooks, or public built-in page replacement/local slot APIs.
 
 Acceptance Criteria:
 
@@ -444,7 +444,7 @@ Acceptance Criteria:
 
 Dependencies: WCP-013, WCP-015.
 
-Verification: unit tests comparing high-level and low-level outputs.
+Verification: unit tests comparing `createClaudeWorkspaceRuntime(...)` output with the equivalent explicit `composeWorkspace(...)` plus scoped render-runtime setup.
 
 Linked decision IDs: WCP-ADR-001, WCP-ADR-014, WCP-ADR-015.
 
@@ -517,7 +517,7 @@ Linked decision IDs: WCP-ADR-006, WCP-ADR-007, WCP-ADR-015, WCP-ADR-016.
 
 Problem: the architecture can be correct but still too hard to adopt.
 
-Scope: document install, import, host runtime resolution, composition, render packs, CSS, and `ClaudeWorkspace` usage in the shortest supported path.
+Scope: document workspace dependency wiring, imports, host runtime resolution, composition, render packs, CSS, and `createClaudeWorkspaceRuntime(...)` plus `AssistantWorkspace` usage in the shortest currently supported path.
 
 Non-goals: every advanced policy option, marketplace docs, or untrusted plugin docs.
 
@@ -536,7 +536,7 @@ Linked decision IDs: WCP-ADR-004, WCP-ADR-005, WCP-ADR-014.
 
 ## Phase 6: Release Gates And Documentation
 
-### WCP-024: Add publishable package registry and verifier updates
+### WCP-024: Add workspace package classification registry and verifier updates
 
 Problem: new packages can be missed by build, docs, API, and release gates unless the package list is machine-readable.
 
@@ -561,15 +561,15 @@ Linked decision IDs: WCP-ADR-002, WCP-ADR-015.
 
 Problem: v0 must prove the public DX works outside internal source paths.
 
-Scope: create smoke consumer for `@maya/claude-workspace` using explicit modules, render packs, composition, render runtime, and CSS imports.
+Scope: create smoke consumer for `@maya/claude-workspace` using explicit modules, render packs, composition, render runtime, and CSS imports through package entrypoints.
 
-Non-goals: broad browser matrix or third-party module marketplace tests.
+Non-goals: broad browser matrix, third-party module marketplace tests, or implementing the future `ClaudeWorkspace` React facade.
 
 Acceptance Criteria:
 
 - consumer app imports package entrypoints only
-- smoke covers high-level `ClaudeWorkspace`
-- smoke covers lower-level renderer path
+- smoke covers `createClaudeWorkspaceRuntime`
+- smoke covers lower-level `AssistantWorkspace` composition/render-runtime path
 - missing render pack scenario is asserted
 
 Dependencies: WCP-023, WCP-024.
@@ -584,7 +584,7 @@ Problem: release readiness needs one coherent checklist across architecture, spe
 
 Scope: finalize docs index, release checklist, known limitations, remaining open decisions, and v0 non-goals.
 
-Non-goals: solving future untrusted plugin architecture or route replacement public API.
+Non-goals: solving future untrusted plugin architecture, route replacement public API, runtime plugin isolation, marketplace review/certification, arbitrary third-party plugin safety, or full `ClaudeWorkspace`/`ClaudeWorkspaceRenderer` React facade API parity. v0 documents and verifies only the currently implemented builder path: `createClaudeWorkspaceRuntime(...)` plus explicit `AssistantWorkspace` composition/render-runtime wiring.
 
 Acceptance Criteria:
 
@@ -595,7 +595,7 @@ Acceptance Criteria:
 
 Dependencies: WCP-024, WCP-025.
 
-Verification: docs verification and release gate dry run.
+Verification: docs verification, `pnpm pack:dry-run`, and `pnpm release:gate` for the exact commit.
 
 Linked decision IDs: WCP-ADR-001, WCP-ADR-009, WCP-ADR-010, WCP-ADR-015.
 
@@ -607,12 +607,18 @@ Linked decision IDs: WCP-ADR-001, WCP-ADR-009, WCP-ADR-010, WCP-ADR-015.
 4. WCP-006: Write React render runtime spec v0
 5. WCP-007: Scaffold `@maya/assistant-composition`
 
+## Closed By Canonical Specs
+
+- WCP-003 owns the diagnostic code registry.
+- WCP-005 owns the v0 `CompositionPolicy` JSON shape.
+- WCP-006 owns the current render runtime contract and marks SSR as a future decision.
+- WCP-019 and WCP-018 own `createClaudeWorkspaceRuntime(...)` and `AssistantWorkspaceCompositionInput`.
+- Release governance owns package versioning and npm publish readiness checks.
+- WCP-ADR-008 and the security trust model define grants as UI activation contracts, not frontend authorization.
+
 ## Remaining Open Decisions
 
-- exact `RenderHandle.kind` taxonomy
-- exact structured grant schema
-- exact diagnostic code registry
-- exact `CompositionPolicy` JSON shape
-- exact package versioning strategy for first publication
-- exact SSR contract for `ReactRenderRuntime`
-- exact public route replacement timing after v0
+- future closed/extended registry for `RenderHandle.kind` values beyond the current contribution-to-handle mapping
+- SSR contract for `ReactRenderRuntime`
+- public built-in route replacement timing and route context shape after v0
+- future untrusted external module architecture, including marketplace, sandbox, remote loading, and permission enforcement

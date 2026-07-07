@@ -1,0 +1,160 @@
+{
+  "id": "fixture-policy-conflict",
+  "input": {
+    "graph": {
+      "contributions": [
+        {
+          "key": "data-lab-prod:routes/home",
+          "kind": "routes",
+          "owner": { "ownerKind": "module", "ownerId": "data-lab-prod", "packageId": "@maya/data-lab-module" },
+          "localId": "home",
+          "active": true,
+          "declaredPath": "/home",
+          "renderHandle": { "renderHandleVersion": "0.1", "kind": "route", "id": "home" }
+        },
+        {
+          "key": "data-lab-prod:routes/alt",
+          "kind": "routes",
+          "owner": { "ownerKind": "module", "ownerId": "data-lab-prod", "packageId": "@maya/data-lab-module" },
+          "localId": "alt",
+          "active": true,
+          "declaredPath": "/alt",
+          "renderHandle": { "renderHandleVersion": "0.1", "kind": "route", "id": "alt" }
+        },
+        {
+          "key": "data-lab-prod:routes/lab",
+          "kind": "routes",
+          "owner": { "ownerKind": "module", "ownerId": "data-lab-prod", "packageId": "@maya/data-lab-module" },
+          "localId": "lab",
+          "active": true,
+          "declaredPath": "/lab",
+          "renderHandle": { "renderHandleVersion": "0.1", "kind": "route", "id": "lab" }
+        },
+        {
+          "key": "data-lab-prod:routes/cycle-a",
+          "kind": "routes",
+          "owner": { "ownerKind": "module", "ownerId": "data-lab-prod", "packageId": "@maya/data-lab-module" },
+          "localId": "cycle-a",
+          "active": true,
+          "declaredPath": "/cycle-a",
+          "renderHandle": { "renderHandleVersion": "0.1", "kind": "route", "id": "cycle-a" }
+        },
+        {
+          "key": "data-lab-prod:routes/cycle-b",
+          "kind": "routes",
+          "owner": { "ownerKind": "module", "ownerId": "data-lab-prod", "packageId": "@maya/data-lab-module" },
+          "localId": "cycle-b",
+          "active": true,
+          "declaredPath": "/cycle-b",
+          "renderHandle": { "renderHandleVersion": "0.1", "kind": "route", "id": "cycle-b" }
+        },
+        {
+          "key": "data-lab-prod:sidebar-items/nav",
+          "kind": "sidebar-items",
+          "owner": { "ownerKind": "module", "ownerId": "data-lab-prod", "packageId": "@maya/data-lab-module" },
+          "localId": "nav",
+          "active": true
+        },
+        {
+          "key": "data-lab-prod:sidebar-items/secondary",
+          "kind": "sidebar-items",
+          "owner": { "ownerKind": "module", "ownerId": "data-lab-prod", "packageId": "@maya/data-lab-module" },
+          "localId": "secondary",
+          "active": true
+        },
+        {
+          "key": "data-lab-prod:tool-renderers/query-a",
+          "kind": "tool-renderers",
+          "owner": { "ownerKind": "module", "ownerId": "data-lab-prod", "packageId": "@maya/data-lab-module" },
+          "localId": "query-a",
+          "active": true,
+          "rendererClaim": "tool:data.query",
+          "renderHandle": { "renderHandleVersion": "0.1", "kind": "tool-renderer", "id": "query-a" }
+        },
+        {
+          "key": "data-lab-prod:tool-renderers/query-b",
+          "kind": "tool-renderers",
+          "owner": { "ownerKind": "module", "ownerId": "data-lab-prod", "packageId": "@maya/data-lab-module" },
+          "localId": "query-b",
+          "active": true,
+          "rendererClaim": "tool:data.query",
+          "renderHandle": { "renderHandleVersion": "0.1", "kind": "tool-renderer", "id": "query-b" }
+        }
+      ],
+      "references": []
+    },
+    "policy": {
+      "policySchemaVersion": "0.1",
+      "operations": [
+        { "id": "same-id", "kind": "hide", "target": "data-lab-prod:routes/home" },
+        { "id": "same-id", "kind": "hide", "target": "data-lab-prod:routes/alt" },
+        { "id": "hide-a", "kind": "hide", "target": "data-lab-prod:routes/lab" },
+        { "id": "hide-b", "kind": "hide", "target": "data-lab-prod:routes/lab" },
+        { "id": "reorder-a", "kind": "reorder", "target": "data-lab-prod:sidebar-items/nav", "position": "first" },
+        { "id": "reorder-b", "kind": "reorder", "target": "data-lab-prod:sidebar-items/nav", "position": "last" },
+        { "id": "replace-a", "kind": "replace", "target": "data-lab-prod:routes/home", "replacement": "data-lab-prod:routes/alt" },
+        { "id": "replace-b", "kind": "replace", "target": "data-lab-prod:routes/home", "replacement": "data-lab-prod:routes/lab" },
+        { "id": "replace-hidden", "kind": "replace", "target": "data-lab-prod:routes/lab", "replacement": "data-lab-prod:routes/alt" },
+        { "id": "alias-a", "kind": "pathAlias", "target": "data-lab-prod:routes/alt", "path": "/alt-a" },
+        { "id": "alias-b", "kind": "pathAlias", "target": "data-lab-prod:routes/alt", "path": "/alt-b" },
+        {
+          "id": "override-a",
+          "kind": "rendererOverride",
+          "claim": "tool:data.query",
+          "use": "data-lab-prod:tool-renderers/query-a"
+        },
+        {
+          "id": "override-b",
+          "kind": "rendererOverride",
+          "claim": "tool:data.query",
+          "use": "data-lab-prod:tool-renderers/query-b"
+        },
+        { "id": "cycle-a", "kind": "replace", "target": "data-lab-prod:routes/cycle-a", "replacement": "data-lab-prod:routes/cycle-b" },
+        { "id": "cycle-b", "kind": "replace", "target": "data-lab-prod:routes/cycle-b", "replacement": "data-lab-prod:routes/cycle-a" }
+      ]
+    }
+  },
+  "expect": {
+    "validate": {
+      "ok": false,
+      "diagnosticReasons": [
+        "duplicate-hide-target",
+        "duplicate-operation-id",
+        "duplicate-path-alias-target",
+        "duplicate-renderer-override-claim",
+        "duplicate-reorder-target",
+        "duplicate-replace-target",
+        "hide-replace-same-target",
+        "hide-replace-same-target",
+        "policy-created-dangling-reference",
+        "policy-created-dangling-reference",
+        "policy-created-dangling-reference",
+        "policy-created-dangling-reference",
+        "policy-created-dangling-reference",
+        "reorder-cycle",
+        "replace-cycle"
+      ]
+    },
+    "apply": {
+      "ok": false,
+      "diagnosticReasons": [
+        "duplicate-hide-target",
+        "duplicate-operation-id",
+        "duplicate-path-alias-target",
+        "duplicate-renderer-override-claim",
+        "duplicate-reorder-target",
+        "duplicate-replace-target",
+        "hide-replace-same-target",
+        "hide-replace-same-target",
+        "policy-created-dangling-reference",
+        "policy-created-dangling-reference",
+        "policy-created-dangling-reference",
+        "policy-created-dangling-reference",
+        "policy-created-dangling-reference",
+        "reorder-cycle",
+        "replace-cycle"
+      ],
+      "policyEffects": []
+    }
+  }
+}

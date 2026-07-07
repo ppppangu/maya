@@ -1443,13 +1443,13 @@ function checkSettingsSourceRouting() {
   );
   const settingsNavMarkupSource = sourceSliceBetween(
     settingsSearchNavText,
-    '<nav className="aui-settings-nav" aria-label="Settings sections">',
+    '<nav className="aui-settings-nav" aria-label={text.settings.sectionsLabel}>',
     '</nav>',
   );
   const settingsSearchMarkupSource = sourceSliceBetween(
     settingsSearchNavText,
     '<label className="aui-settings-search">',
-    '<nav className="aui-settings-nav" aria-label="Settings sections">',
+    '<nav className="aui-settings-nav" aria-label={text.settings.sectionsLabel}>',
   );
   const expectedSectionOrder = expectedSettingsNavSections.map((section) => section.internal);
   const expectedOfficialKeyOrder = expectedSettingsNavSections.map((section) => section.officialKey);
@@ -1624,12 +1624,12 @@ function checkSettingsSourceRouting() {
   compareIncludes(
     'settingsSource.ui.nav.settingsGroupLabel.nonClickableDiv',
     settingsNavMarkupSource,
-    '<div className="aui-settings-nav-label">Settings</div>',
+    '<div className="aui-settings-nav-label">{text.settings.settingsNavLabel}</div>',
   );
   compareIncludes(
     'settingsSource.ui.nav.customizeGroupLabel.nonClickableDiv',
     settingsNavMarkupSource,
-    '<div className="aui-settings-nav-label">Customize</div>',
+    '<div className="aui-settings-nav-label">{text.settings.customizeNavLabel}</div>',
   );
   compareEquals(
     'settingsSource.ui.nav.customizeTextButton.count',
@@ -1716,11 +1716,11 @@ function checkSettingsSourceRouting() {
   compareEquals('settingsSource.ui.search.title.order', expectedSearchTitleOrder.join(','), actualSearchTitleOrder.join(','));
   compareEquals('settingsSource.ui.search.customize.titleMatches', '', customizeSearchTitleMatches.map((item) => item.title).join(','));
   compareEquals('settingsSource.ui.search.customize.tokenMatches', '', customizeSearchTokenMatches.map((item) => `${item.section}:${item.title}`).join(','));
-  compareIncludes('settingsSource.ui.search.resultLimit', settingsDialogText, 'settingsSearchItems.filter((item) => settingsSearchMatches(item, settingsSearchQuery)).slice(0, 8)');
-  compareIncludes('settingsSource.ui.search.inputAria', settingsSearchNavText, 'aria-label="Search settings"');
-  compareIncludes('settingsSource.ui.search.inputPlaceholder', settingsSearchNavText, 'placeholder="Search"');
+  compareIncludes('settingsSource.ui.search.resultLimit', settingsDialogText, 'settingsSearchItems.filter((item) => settingsSearchMatches(item, settingsSearchQuery, text)).slice(0, 8)');
+  compareIncludes('settingsSource.ui.search.inputAria', settingsSearchNavText, 'aria-label={text.settings.searchLabel}');
+  compareIncludes('settingsSource.ui.search.inputPlaceholder', settingsSearchNavText, 'placeholder={text.settings.searchPlaceholder}');
   compareIncludes('settingsSource.ui.search.results.listboxRole', settingsSearchMarkupSource, 'className="aui-settings-search-results" role="listbox"');
-  compareIncludes('settingsSource.ui.search.results.listboxName', settingsSearchMarkupSource, 'aria-label="Settings search results"');
+  compareIncludes('settingsSource.ui.search.results.listboxName', settingsSearchMarkupSource, 'aria-label={text.settings.searchResultsLabel}');
   compareIncludes('settingsSource.ui.search.results.optionRole', settingsSearchMarkupSource, 'role="option"');
   compareExcludes('settingsSource.ui.search.results.noGenericGroupRole', settingsSearchMarkupSource, 'role="group" aria-label="Settings search results"');
   compareIncludes(

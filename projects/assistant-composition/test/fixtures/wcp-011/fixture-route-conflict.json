@@ -1,0 +1,92 @@
+{
+  "id": "fixture-route-conflict",
+  "input": {
+    "builtins": [],
+    "modules": [
+      {
+        "packageId": "@maya/alpha-lab",
+        "moduleApiVersion": "0.1",
+        "instanceId": "alpha-lab",
+        "runtime": { "instanceId": "alpha-lab", "status": "ready", "grants": [], "missing": [], "actions": [] },
+        "contributions": {
+          "routes": [
+            {
+              "id": "home",
+              "path": "/lab",
+              "renderHandle": { "renderHandleVersion": "0.1", "kind": "route", "id": "alpha.home" }
+            }
+          ]
+        }
+      },
+      {
+        "packageId": "@maya/beta-lab",
+        "moduleApiVersion": "0.1",
+        "instanceId": "beta-lab",
+        "runtime": { "instanceId": "beta-lab", "status": "ready", "grants": [], "missing": [], "actions": [] },
+        "contributions": {
+          "routes": [
+            {
+              "id": "home",
+              "path": "/lab",
+              "renderHandle": { "renderHandleVersion": "0.1", "kind": "route", "id": "beta.home" }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "expect": {
+    "ok": false,
+    "composition": null,
+    "diagnostics": [
+      {
+        "diagnosticSchemaVersion": "0.1",
+        "code": "WCP-ROUTE-001",
+        "severity": "error",
+        "origin": "composer",
+        "category": "route",
+        "subjects": [
+          {
+            "ownerKind": "module",
+            "ownerId": "alpha-lab",
+            "packageId": "@maya/alpha-lab",
+            "contributionKind": "routes",
+            "localId": "home",
+            "canonicalKey": "alpha-lab:routes/home",
+            "routePath": "/lab"
+          },
+          {
+            "ownerKind": "module",
+            "ownerId": "beta-lab",
+            "packageId": "@maya/beta-lab",
+            "contributionKind": "routes",
+            "localId": "home",
+            "canonicalKey": "beta-lab:routes/home",
+            "routePath": "/lab"
+          }
+        ],
+        "details": {
+          "effectivePath": "/lab",
+          "owners": [
+            {
+              "canonicalKey": "alpha-lab:routes/home",
+              "ownerId": "alpha-lab",
+              "ownerKind": "module",
+              "packageId": "@maya/alpha-lab"
+            },
+            {
+              "canonicalKey": "beta-lab:routes/home",
+              "ownerId": "beta-lab",
+              "ownerKind": "module",
+              "packageId": "@maya/beta-lab"
+            }
+          ]
+        },
+        "decisionIds": ["WCP-ADR-006", "WCP-ADR-015"],
+        "docsAnchor": "diagnostic-code-registry",
+        "message": "Route path '/lab' is claimed by multiple active contributions."
+      }
+    ],
+    "policyEffects": []
+  }
+}

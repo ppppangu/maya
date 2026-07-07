@@ -1,0 +1,49 @@
+{
+  "id": "fixture-policy-dangling-reference",
+  "input": {
+    "graph": {
+      "contributions": [
+        {
+          "key": "data-lab-prod:routes/home",
+          "kind": "routes",
+          "owner": { "ownerKind": "module", "ownerId": "data-lab-prod", "packageId": "@maya/data-lab-module" },
+          "localId": "home",
+          "active": true,
+          "declaredPath": "/data-lab",
+          "renderHandle": { "renderHandleVersion": "0.1", "kind": "route", "id": "home" }
+        },
+        {
+          "key": "data-lab-prod:sidebar-items/nav",
+          "kind": "sidebar-items",
+          "owner": { "ownerKind": "module", "ownerId": "data-lab-prod", "packageId": "@maya/data-lab-module" },
+          "localId": "nav",
+          "active": true
+        }
+      ],
+      "references": [
+        {
+          "from": "data-lab-prod:sidebar-items/nav",
+          "to": "data-lab-prod:routes/home",
+          "field": "routeKey"
+        }
+      ]
+    },
+    "policy": {
+      "policySchemaVersion": "0.1",
+      "operations": [
+        { "id": "hide-home-route", "kind": "hide", "target": "data-lab-prod:routes/home" }
+      ]
+    }
+  },
+  "expect": {
+    "validate": {
+      "ok": false,
+      "diagnosticReasons": ["policy-created-dangling-reference"]
+    },
+    "apply": {
+      "ok": false,
+      "diagnosticReasons": ["policy-created-dangling-reference"],
+      "policyEffects": []
+    }
+  }
+}

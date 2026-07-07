@@ -4,9 +4,24 @@ import path from 'node:path';
 import ts from 'typescript';
 
 const releaseRank = { none: 0, patch: 1, minor: 2, major: 3 };
+const referencedDeclarationHashMemo = new Map();
+const expandedTypeHashMemo = new Map();
+const sourceFileHashMemo = new WeakMap();
 
-export async function buildPublicDeclarationContract({ packageRoot, files }) {
+export async function buildPublicDeclarationContract({
+  packageRoot,
+  files,
+  entryFiles = files,
+  generatedFrom = 'projects/claude-ui/dist public entry declaration files',
+  policy = [
+    'Package exports and public .d.ts files are the UI ABI.',
+    'Update this snapshot only for an intentional public type contract change.',
+    'The public API verifier classifies declaration changes by required release impact.',
+  ],
+}) {
   const uniqueFiles = [...new Set(files.map((file) => path.normalize(file)))].sort((a, b) => a.localeCompare(b));
+  const uniqueEntryFiles = [...new Set(entryFiles.map((file) => path.normalize(file)))].sort((a, b) => a.localeCompare(b));
+  const sourceContexts = new Map();
   const contractFiles = [];
   const entries = [];
   const symbols = [];
@@ -14,12 +29,23 @@ export async function buildPublicDeclarationContract({ packageRoot, files }) {
   for (const filePath of uniqueFiles) {
     const text = (await readFile(filePath, 'utf8')).replace(/\r\n/g, '\n');
     const relativeFile = path.relative(packageRoot, filePath).replaceAll(path.sep, '/');
-    const fileModel = buildDeclarationFileModel({ filePath, packageRoot, text });
+    const sourceFile = ts.createSourceFile(filePath, text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
+    sourceContexts.set(path.normalize(filePath), {
+      filePath,
+      relativeFile,
+      text,
+      sourceFile,
+      declarations: collectTopLevelDeclarations(sourceFile),
+    });
     contractFiles.push({
       file: relativeFile,
       bytes: Buffer.byteLength(text, 'utf8'),
       sha256: hashString(text),
     });
+  }
+
+  for (const filePath of uniqueEntryFiles) {
+    const fileModel = buildDeclarationEntryModel({ filePath, packageRoot, sourceContexts });
     entries.push(fileModel.entry);
     symbols.push(...fileModel.symbols);
   }
@@ -29,12 +55,8 @@ export async function buildPublicDeclarationContract({ packageRoot, files }) {
 
   return {
     schemaVersion: 2,
-    generatedFrom: 'projects/claude-ui/dist public entry declaration files',
-    policy: [
-      'Package exports and public .d.ts files are the UI ABI.',
-      'Update this snapshot only for an intentional public type contract change.',
-      'The public API verifier classifies declaration changes by required release impact.',
-    ],
+    generatedFrom,
+    policy,
     fileCount: contractFiles.length,
     sha256: hashString(JSON.stringify(contractFiles)),
     modelSha256: publicDeclarationModelHash({ entries, symbols }),
@@ -154,11 +176,11 @@ export function changedContractFiles(left, right) {
   return changedFiles.sort();
 }
 
-function buildDeclarationFileModel({ filePath, packageRoot, text }) {
-  const relativeFile = path.relative(packageRoot, filePath).replaceAll(path.sep, '/');
+function buildDeclarationEntryModel({ filePath, packageRoot, sourceContexts }) {
+  const context = sourceContexts.get(path.normalize(filePath));
+  if (!context) throw new Error(`Public declaration entry file was not included in contract files: ${filePath}`);
+  const { relativeFile, sourceFile, declarations } = context;
   const specifier = specifierForDeclarationFile(relativeFile);
-  const sourceFile = ts.createSourceFile(filePath, text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
-  const declarations = collectTopLevelDeclarations(sourceFile);
   const exported = collectExportRecords(sourceFile);
   const byExportedName = new Map();
 
@@ -166,21 +188,27 @@ function buildDeclarationFileModel({ filePath, packageRoot, text }) {
     const current = byExportedName.get(record.exportedName) ?? {
       exportedName: record.exportedName,
       localName: record.localName,
+      sourceSpecifier: record.sourceSpecifier,
       exportKinds: new Set(),
     };
     current.exportKinds.add(record.exportKind);
+    if (!current.sourceSpecifier && record.sourceSpecifier) current.sourceSpecifier = record.sourceSpecifier;
     byExportedName.set(record.exportedName, current);
   }
 
   const symbols = [...byExportedName.values()].map((record) => {
-    const declaration = declarations.get(record.localName);
+    const declarationContext = record.sourceSpecifier
+      ? resolveReexportContext(filePath, record.sourceSpecifier, sourceContexts) ?? context
+      : context;
+    const declaration = declarationContext.declarations.get(record.localName);
     return symbolModel({
       declaration,
-      declarations,
+      declarations: declarationContext.declarations,
       exportKinds: [...record.exportKinds].sort(),
       exportedName: record.exportedName,
-      sourceFile,
+      sourceFile: declarationContext.sourceFile,
       specifier,
+      declaredIn: declarationContext.relativeFile === relativeFile ? undefined : declarationContext.relativeFile,
     });
   });
   const exportedNames = symbols.map((symbol) => symbol.name).sort();
@@ -195,6 +223,22 @@ function buildDeclarationFileModel({ filePath, packageRoot, text }) {
     },
     symbols,
   };
+}
+
+function resolveReexportContext(fromFilePath, sourceSpecifier, sourceContexts) {
+  if (!sourceSpecifier.startsWith('.')) return undefined;
+  const candidates = [
+    sourceSpecifier,
+    sourceSpecifier.replace(/\.js$/, '.d.ts'),
+    sourceSpecifier.replace(/\.mjs$/, '.d.ts'),
+    `${sourceSpecifier}.d.ts`,
+  ];
+  for (const candidate of candidates) {
+    const absolute = path.normalize(path.resolve(path.dirname(fromFilePath), candidate));
+    const context = sourceContexts.get(absolute);
+    if (context) return context;
+  }
+  return undefined;
 }
 
 function specifierForDeclarationFile(relativeFile) {
@@ -240,6 +284,9 @@ function collectExportRecords(sourceFile) {
             exportedName,
             localName,
             exportKind: statement.isTypeOnly || element.isTypeOnly ? 'type' : 'value',
+            sourceSpecifier: statement.moduleSpecifier && ts.isStringLiteral(statement.moduleSpecifier)
+              ? statement.moduleSpecifier.text
+              : undefined,
           });
         }
       }
@@ -270,7 +317,7 @@ function collectExportRecords(sourceFile) {
   return records;
 }
 
-function symbolModel({ declaration, declarations, exportKinds, exportedName, sourceFile, specifier }) {
+function symbolModel({ declaration, declarations, exportKinds, exportedName, sourceFile, specifier, declaredIn }) {
   const entries = declarationEntries(declaration);
   const nodes = entries.map((entry) => entry.node).filter(Boolean);
   const normalized = normalizedDeclarationText(entries, sourceFile);
@@ -282,6 +329,7 @@ function symbolModel({ declaration, declarations, exportKinds, exportedName, sou
     specifier,
     name: exportedName,
     exportKinds,
+    declaredIn,
     declarationHeaderHash: declarationHeaderHash(declaration, sourceFile),
     referencedDeclarations,
     kind: declarationKind(declaration),
@@ -420,9 +468,14 @@ function semanticMemberModels(members = []) {
 }
 
 function expandedTypeHash(typeNode, declarations, sourceFile, seen = new Set()) {
+  const cacheKey = declarationNodeCacheKey('type', typeNode, sourceFile, seen);
+  if (expandedTypeHashMemo.has(cacheKey)) return expandedTypeHashMemo.get(cacheKey);
+
   const direct = normalizeText(typeNode.getText(sourceFile));
   const references = referencedDeclarationHashes(typeNode, declarations, sourceFile, seen);
-  return hashString(JSON.stringify({ direct, references }));
+  const hash = hashString(JSON.stringify({ direct, references }));
+  expandedTypeHashMemo.set(cacheKey, hash);
+  return hash;
 }
 
 function referencedDeclarationHashes(typeNode, declarations, sourceFile, seen) {
@@ -454,27 +507,36 @@ function referencedDeclarationHashesForNodes(nodes, declarations, sourceFile, se
 }
 
 function referencedDeclarationHash(name, declarations, sourceFile, seen) {
+  const cacheKey = declarationNameCacheKey(name, sourceFile, seen);
+  if (referencedDeclarationHashMemo.has(cacheKey)) return referencedDeclarationHashMemo.get(cacheKey);
+
   const declaration = declarations.get(name);
   const entries = declarationEntries(declaration);
   const nodes = entries.map((entry) => entry.node).filter(Boolean);
-  if (!nodes.length) return hashString('');
+  if (!nodes.length) {
+    const emptyHash = hashString('');
+    referencedDeclarationHashMemo.set(cacheKey, emptyHash);
+    return emptyHash;
+  }
 
   const normalized = normalizedDeclarationText(entries, sourceFile);
   const referencedDeclarations = referencedDeclarationHashesForNodes(nodes, declarations, sourceFile, seen);
   const interfaceEntries = entries.filter((entry) => ts.isInterfaceDeclaration(entry.node));
   if (interfaceEntries.length === entries.length) {
-    return hashString(JSON.stringify({
+    const hash = hashString(JSON.stringify({
       direct: normalized,
       kind: 'interface',
       members: semanticMemberModels(interfaceEntries.flatMap((entry) => memberModels(entry.node.members, sourceFile, declarations, seen))),
       referencedDeclarations,
     }));
+    referencedDeclarationHashMemo.set(cacheKey, hash);
+    return hash;
   }
   const typeAliasEntry = entries.find((entry) => ts.isTypeAliasDeclaration(entry.node));
   if (typeAliasEntry) {
     const node = typeAliasEntry.node;
     const members = ts.isTypeLiteralNode(node.type) ? memberModels(node.type.members, sourceFile, declarations, seen) : [];
-    return hashString(JSON.stringify({
+    const hash = hashString(JSON.stringify({
       direct: normalized,
       kind: 'type-alias',
       members: semanticMemberModels(members),
@@ -482,17 +544,43 @@ function referencedDeclarationHash(name, declarations, sourceFile, seen) {
       typeHash: expandedTypeHash(node.type, declarations, sourceFile, seen),
       unionLiterals: unionLiteralTexts(node.type, sourceFile),
     }));
+    referencedDeclarationHashMemo.set(cacheKey, hash);
+    return hash;
   }
   const typedEntry = entries.find((entry) => entry.declaration?.type);
   if (typedEntry?.declaration?.type) {
-    return hashString(JSON.stringify({
+    const hash = hashString(JSON.stringify({
       direct: normalized,
       kind: declarationKind(declaration),
       referencedDeclarations,
       typeHash: expandedTypeHash(typedEntry.declaration.type, declarations, sourceFile, seen),
     }));
+    referencedDeclarationHashMemo.set(cacheKey, hash);
+    return hash;
   }
-  return hashString(JSON.stringify({ direct: normalized, kind: declarationKind(declaration), referencedDeclarations }));
+  const hash = hashString(JSON.stringify({ direct: normalized, kind: declarationKind(declaration), referencedDeclarations }));
+  referencedDeclarationHashMemo.set(cacheKey, hash);
+  return hash;
+}
+
+function declarationNameCacheKey(name, sourceFile, seen) {
+  return `${sourceFile.fileName}:${sourceFileContentHash(sourceFile)}:${name}:${seenSetCacheKey(seen)}`;
+}
+
+function declarationNodeCacheKey(kind, node, sourceFile, seen) {
+  return `${sourceFile.fileName}:${sourceFileContentHash(sourceFile)}:${kind}:${node.pos}:${node.end}:${seenSetCacheKey(seen)}`;
+}
+
+function seenSetCacheKey(seen) {
+  return [...(seen ?? [])].sort().join(',');
+}
+
+function sourceFileContentHash(sourceFile) {
+  const cached = sourceFileHashMemo.get(sourceFile);
+  if (cached) return cached;
+  const hash = hashString(sourceFile.text);
+  sourceFileHashMemo.set(sourceFile, hash);
+  return hash;
 }
 
 function memberKind(member) {

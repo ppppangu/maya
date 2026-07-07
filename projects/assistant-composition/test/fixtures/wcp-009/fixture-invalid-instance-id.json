@@ -1,0 +1,46 @@
+{
+  "id": "fixture-invalid-instance-id",
+  "input": {
+    "modules": [
+      {
+        "packageId": "@maya/data-lab-module",
+        "moduleApiVersion": "0.1",
+        "instanceId": "DataLab",
+        "runtime": {
+          "instanceId": "DataLab",
+          "status": "ready",
+          "grants": [],
+          "missing": [],
+          "actions": []
+        },
+        "contributions": {}
+      }
+    ]
+  },
+  "expect": {
+    "ok": false,
+    "diagnostics": [
+      {
+        "diagnosticSchemaVersion": "0.1",
+        "code": "WCP-NS-002",
+        "severity": "error",
+        "origin": "composer",
+        "category": "namespace",
+        "subjects": [
+          {
+            "ownerKind": "module",
+            "ownerId": "DataLab",
+            "packageId": "@maya/data-lab-module"
+          }
+        ],
+        "details": {
+          "field": "instanceId",
+          "reason": "invalid-start",
+          "value": "DataLab"
+        },
+        "decisionIds": ["WCP-ADR-006", "WCP-ADR-015"],
+        "docsAnchor": "diagnostic-code-registry"
+      }
+    ]
+  }
+}

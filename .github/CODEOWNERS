@@ -3,13 +3,20 @@
 # Default ownership for repository-wide changes.
 * @ppppangu
 
-# Publishable package surfaces.
+# Package surfaces.
+/apps/docs/ @ppppangu
+/projects/assistant-composition/ @ppppangu
+/projects/claude-workspace/ @ppppangu
 /projects/claude-ui/ @ppppangu
+/projects/claude-ui/storybook-static-headers @ppppangu
 /projects/claude-protocol/ @ppppangu
+/projects/data-lab-module/ @ppppangu
 
 # Release, security, and package verification policy.
 /.github/ @ppppangu
 /.docs/release-governance.md @ppppangu
+/.docs/guides/ @ppppangu
+/.docs/ops/ @ppppangu
 /.docs/security/ @ppppangu
 /SECURITY.md @ppppangu
 /CHANGELOG.md @ppppangu
@@ -17,9 +24,18 @@
 /pnpm-lock.yaml @ppppangu
 /tools/gate-commands.mjs @ppppangu
 /tools/smoke-consumer.mjs @ppppangu
+/tools/workspace-package-registry.mjs @ppppangu
 /tools/verify-docs-structure.mjs @ppppangu
+/tools/verify-docs-site-source.mjs @ppppangu
 /tools/verify-docs-api-parity.mjs @ppppangu
+/tools/verify-claude-workspace-runtime.mjs @ppppangu
+/tools/verify-package-registry.mjs @ppppangu
+/tools/verify-source-boundaries.mjs @ppppangu
 /tools/verify-agent-capability-map.mjs @ppppangu
 /tools/verify-public-api-surface.mjs @ppppangu
+/tools/module-conformance-checklist.mjs @ppppangu
+/tools/verify-module-conformance.mjs @ppppangu
+/tools/verify-sample-module.mjs @ppppangu
+/tools/verify-sample-module-conformance.test.mjs @ppppangu
 /tools/verify-verification-docs.mjs @ppppangu
 /tools/verify-supply-chain.mjs @ppppangu

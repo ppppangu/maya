@@ -1,4 +1,5 @@
 export { AssistantWorkspace } from './components/AssistantWorkspace';
+export { AssistantWorkspaceRouteRenderSurface } from './components/workspace/AssistantWorkspaceRouteRenderSurface';
 export type {
   AssistantUiAuthLabels,
   AssistantUiComposerLabels,
@@ -17,8 +18,11 @@ export type {
 export type {
   AssistantWorkspaceArtifactsController,
   AssistantWorkspaceChatController,
+  AssistantWorkspaceCompositionInput,
   AssistantWorkspaceDirectoryController,
+  AssistantWorkspaceGroupedInput,
   AssistantWorkspaceGroupedProps,
+  AssistantWorkspaceInput,
   AssistantWorkspaceProjectsController,
   AssistantWorkspaceSettingsController,
   AssistantWorkspaceShellController,

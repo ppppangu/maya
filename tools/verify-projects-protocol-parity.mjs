@@ -771,8 +771,8 @@ function checkCustomizeSkillsLifecycle() {
     assistantWorkspaceText.includes('function SkillsSurface({') &&
       assistantWorkspaceText.includes('onSkillCreate') &&
       assistantWorkspaceText.includes('onSkillStatusChange') &&
-      (assistantWorkspaceText.includes('aria-label="Add skill"') || assistantWorkspaceText.includes("aria-label='Add skill'")) &&
-      assistantWorkspaceText.includes("'Search skills'") &&
+      assistantWorkspaceText.includes('aria-label={text.workspace.addSkill}') &&
+      assistantWorkspaceText.includes("t('searchSkills', 'Search skills')") &&
       workspacePageText.includes('const createSkill = async (input: WorkspaceSkillCreateInput) => {') &&
       workspacePageText.includes('const updateSkillStatus = async (skillId: string, status: string) => {') &&
       workspacePageText.includes('isSkillStatus(status)') &&
@@ -1281,8 +1281,9 @@ function checkProjectsV2AndCountSchema() {
   check(
     '077.sidebar-projects.ui-source',
     assistantWorkspaceText.includes("| 'sidebarProjects'") &&
-      assistantWorkspaceText.includes('aria-label="Projects shortcuts"') &&
-      assistantWorkspaceText.includes('All projects') &&
+      assistantWorkspaceText.includes('aria-label={text.workspace.projectsShortcuts}') &&
+      assistantWorkspaceText.includes('aria-label={text.workspace.allProjects}') &&
+      assistantWorkspaceText.includes('<span>{text.workspace.allProjects}</span>') &&
       assistantWorkspaceText.includes('sidebarProjects.slice(0, 5)') &&
       assistantWorkspaceText.includes("handleRouteClick(event, 'projects', onRouteChange, `/project/${project.id}`)"),
   );
@@ -1578,19 +1579,19 @@ function checkProjectDetailSubresources() {
   check(
     '081.project-detail.access-management-ui-source',
       assistantWorkspaceText.includes('ProjectAccessDialog') &&
-      assistantWorkspaceText.includes('aria-label="Manage access"') &&
-      assistantWorkspaceText.includes('aria-label="Invite people"') &&
+      assistantWorkspaceText.includes("aria-label={t('manage', 'Manage access')}") &&
+      assistantWorkspaceText.includes("aria-label={t('invitePeople', 'Invite people')}") &&
       assistantWorkspaceText.includes('useModalDialog(dialogRef, { initialFocusRef: closeButtonRef, onEscape: onClose });') &&
       assistantWorkspaceText.includes('projectAccessAccountName(entry)') &&
-      assistantWorkspaceText.includes('projectAccessRoleLabel(entry.role)') &&
-      assistantWorkspaceText.includes('No groups available') &&
+      assistantWorkspaceText.includes('localizedProjectAccessRoleLabel(entry.role, text)') &&
+      assistantWorkspaceText.includes("t('noGroups', 'No groups available')") &&
       assistantWorkspaceText.includes('projectPermission.membersManage'),
   );
   check(
     '081.project-detail.kb-stats-ui-source',
     assistantWorkspaceText.includes('projectKnowledgeStats?: WorkspaceProjectKnowledgeStats;') &&
-      assistantWorkspaceText.includes('projectKnowledgeCapacityLabel(projectKnowledgeStats)') &&
-      assistantWorkspaceText.includes('projectKnowledgeCapacityDetail(projectKnowledgeStats)') &&
+      assistantWorkspaceText.includes('localizedProjectKnowledgeCapacityLabel(projectKnowledgeStats, text)') &&
+      assistantWorkspaceText.includes('localizedProjectKnowledgeCapacityDetail(projectKnowledgeStats, text)') &&
       assistantWorkspaceText.includes('data-knowledge-size={projectKnowledgeStats?.knowledgeSize}') &&
       assistantWorkspaceText.includes('data-project-knowledge-search-threshold={projectKnowledgeStats?.projectKnowledgeSearchThreshold}') &&
       assistantWorkspaceText.includes('projectKnowledgeOverCapacity(projectKnowledgeStats)') &&
@@ -2141,8 +2142,8 @@ function checkProjectSyncsLifecycle() {
   check(
     '082.project-syncs.project-context-ui-source',
     assistantWorkspaceText.includes('projectSyncSources: WorkspaceProjectSyncSource[]') &&
-      assistantWorkspaceText.includes('aria-label="Sources"') &&
-      assistantWorkspaceText.includes('projectSyncSourceMeta(source)') &&
+      assistantWorkspaceText.includes("aria-label={t('sources.label', 'Sources')}") &&
+      assistantWorkspaceText.includes('localizedProjectSyncSourceMeta(source, text)') &&
       assistantWorkspaceText.includes('source.statusExtra?.trim()') &&
       assistantWorkspaceText.includes('function projectSyncSourceIconFor(type: ProjectSyncSourceType): LucideIcon') &&
       assistantWorkspaceText.includes('projectSyncSourceIconFor(source.type)') &&
@@ -2666,12 +2667,12 @@ function checkProjectListRowMenuInteractions() {
     '099.project-list.sort-menu-source',
     assistantWorkspaceText.includes("(['Last updated', 'Date created'] as const).map((option)") &&
       assistantWorkspaceText.includes('onProjectSortChange(option);') &&
-      assistantWorkspaceText.includes('aria-label="Sort projects"'),
+      assistantWorkspaceText.includes("aria-label={t('sort.label', 'Sort projects')}"),
   );
   check(
     '099.project-list.row-menu-actions-source',
-    assistantWorkspaceText.includes("{starred ? 'Unstar' : 'Star'}") &&
-      assistantWorkspaceText.includes('onConfirmProject={(action) => setProjectConfirmation({ action, project })}') &&
+    assistantWorkspaceText.includes("starred ? t('unstar', 'Unstar') : t('star', 'Star')") &&
+      assistantWorkspaceText.includes("onConfirmProject={(action) => setProjectConfirmation({ action, project })}") &&
       assistantWorkspaceText.includes("projectConfirmation.action === 'archive'") &&
       assistantWorkspaceText.includes('runAsyncAction(() => onProjectDelete(projectConfirmation.project.id))') &&
       assistantWorkspaceText.includes('ProjectActionConfirmDialog'),
@@ -2955,7 +2956,7 @@ function checkProjectDetailStarInteraction() {
 
   check(
     '070.project-detail.star-button-source',
-    assistantWorkspaceText.includes("aria-label={project.starred ? 'Unstar project' : 'Star project'}") &&
+    assistantWorkspaceText.includes("aria-label={project.starred ? t('unstarProject', 'Unstar project') : t('starProject', 'Star project')}") &&
       assistantWorkspaceText.includes('onProjectStar(project.id, !project.starred)') &&
       assistantWorkspaceText.includes("fill={project.starred ? 'currentColor' : 'none'}"),
   );
@@ -3386,7 +3387,7 @@ function checkProjectDetailEditDetailsSaveInteraction() {
 }
 
 function checkProjectScreenshotEntryPoint() {
-  const screenshotItemMatch = assistantWorkspaceText.match(/\{ label: 'Take a screenshot'[\s\S]*?onClick: onTakeScreenshot[\s\S]*?\}/);
+  const screenshotItemMatch = assistantWorkspaceText.match(/\{ id: 'screenshot'[\s\S]*?label: text\.workspace\.takeScreenshot[\s\S]*?onClick: onTakeScreenshot[\s\S]*?\}/);
   const screenshotCapture = localProjectsBrowserSummary.interactions?.projectDetailScreenshotCapture;
   const screenshotPost = findSummaryRequest(screenshotCapture?.fetchEvents ?? [], {
     method: 'POST',
@@ -3429,7 +3430,7 @@ function checkProjectScreenshotEntryPoint() {
     '071.add-context.screenshot-writes-project-knowledge',
     assistantWorkspaceText.includes('const file = await captureDisplayScreenshot();') &&
       assistantWorkspaceText.includes('await createFileKnowledge(file);') &&
-      assistantWorkspaceText.includes("message: `${file.name} added to project files`"),
+      assistantWorkspaceText.includes("text.translate('workspace.projects.knowledge.screenshotSaved', `${file.name} added to project files`"),
   );
   check(
     '071.add-context.screenshot-browser-smoke-covered',
@@ -3577,20 +3578,15 @@ function checkProjectFileKnowledgeEntryPoints() {
 
   check(
     '071.add-context.file-upload-menu-entrypoint-source',
-    assistantWorkspaceText.includes('onAddFiles={chooseProjectFiles}') &&
-      assistantWorkspaceText.includes('aria-label="Project knowledge file"') &&
+    assistantWorkspaceText.includes('onAddFiles={onAddFiles}') &&
+      assistantWorkspaceText.includes("aria-label={text.translate('workspace.projects.knowledge.fileInput', 'Project knowledge file')}") &&
       assistantWorkspaceText.includes('hidden') &&
       assistantWorkspaceText.includes('if (file) runAsyncAction(() => createFileKnowledge(file));'),
   );
   check(
     '071.project-detail.file-upload-side-panel-entrypoint-source',
-    (
-      /<button[^>]+type="button"[^>]+aria-label="Add files"[^>]+disabled={!canEditProjectKnowledge}[^>]+onClick={chooseProjectFiles}[^>]*>/.test(
-        assistantWorkspaceText,
-      ) ||
-      /<button[^>]+type="button"[^>]+aria-label="Add files"[^>]+disabled={!canEditProjectKnowledge}[^>]+onClick={onChooseProjectFiles}[^>]*>/.test(
-        assistantWorkspaceText,
-      )
+    /<button[^>]+type="button"[^>]+aria-label={text\.workspace\.addFiles}[^>]+disabled={!canEditProjectKnowledge}[^>]+onClick={onChooseProjectFiles}[^>]*>/.test(
+      assistantWorkspaceText,
     ) &&
       assistantWorkspaceText.includes('fileInputRef.current?.click();'),
   );
@@ -3612,7 +3608,7 @@ function checkProjectFileKnowledgeEntryPoints() {
   check(
     '071.project-detail.file-knowledge-delete-source',
     assistantWorkspaceText.includes('runAsyncAction(() => onProjectKnowledgeDelete(item.id))') &&
-      assistantWorkspaceText.includes('aria-label={`Remove ${item.title}`}'),
+      assistantWorkspaceText.includes('aria-label={text.workspace.removeAttachment(item.title)}'),
   );
   check(
     '071.project-detail.file-knowledge-browser-smoke-covered',
@@ -4212,7 +4208,7 @@ function checkProjectAddContextInteractiveControls() {
   check(
     '071.add-context.github-url-input-source',
     assistantWorkspaceText.includes("className=\"aui-project-github-url-input\"") &&
-      assistantWorkspaceText.includes('aria-label="GitHub URL"') &&
+      assistantWorkspaceText.includes("aria-label={t('urlLabel', 'GitHub URL')}") &&
       assistantWorkspaceText.includes('setGithubUrl(event.target.value)'),
   );
   check(
@@ -4229,7 +4225,7 @@ function checkProjectAddContextInteractiveControls() {
     hasModalDialogSource(githubDialogSource, { initialFocusRef: 'repositoryButtonRef' }) &&
       githubDialogSource.includes('onEscape: repositoryOpen ? closeRepositoryMenu : onClose') &&
       githubDialogSource.includes('onEscape={closeRepositoryMenu}') &&
-      githubDialogSource.includes('aria-label="Add content from GitHub"') &&
+      githubDialogSource.includes("aria-label={t('title', 'Add content from GitHub')}") &&
       smokeProjectsText.includes('githubPreEscapeSyncMutationCount') &&
       smokeProjectsText.includes('githubAfterEscapeSyncMutationCount') &&
       smokeProjectsText.includes('githubEscapeClosed'),
@@ -4256,7 +4252,7 @@ function checkProjectAddContextInteractiveControls() {
       workspaceUiMapperText.includes('function githubSyncConfigFromUrl(rawUrl: string): OfficialProjectGitHubSyncConfig') &&
       !workspacePageText.includes('sync_source_type: \'github\'') &&
       assistantWorkspaceText.includes('onProjectGitHubImport') &&
-      assistantWorkspaceText.includes('aria-label="Add GitHub source"'),
+      assistantWorkspaceText.includes("aria-label={t('addSource', 'Add GitHub source')}"),
   );
   check('071.add-context.github-picker-auth-shape', shapeHasObjectKeys(githubAuth?.responseBodyShape, ['connected', 'provider', 'scopes']), {
     actual: githubAuth?.responseBodyShape,
@@ -4374,7 +4370,7 @@ function checkProjectAddContextInteractiveControls() {
   );
   check(
     '071.add-context.directory-card-source-accessible-actions',
-    projectDirectorySource.includes('aria-label={`${installed ? \'Remove\' : \'Install\'} ${card.title}`}') &&
+    projectDirectorySource.includes("aria-label={installed ? t('removeCard', `Remove ${card.title}`, { title: card.title }) : t('installCard', `Install ${card.title}`, { title: card.title })}") &&
       projectDirectorySource.includes('aria-pressed={installed}') &&
       projectDirectorySource.includes('disabled={pending}') &&
       projectDirectorySource.includes('aria-busy={pending || undefined}') &&
@@ -4383,13 +4379,13 @@ function checkProjectAddContextInteractiveControls() {
   check(
     '071.add-context.directory-card-source-empty-state',
     projectDirectorySource.includes('matchesTextQuery(query, card.title, card.provider, card.detail)') &&
-      projectDirectorySource.includes('<p className="aui-project-directory-empty">No results</p>'),
+      projectDirectorySource.includes("<p className=\"aui-project-directory-empty\">{t('noResults', 'No results')}</p>"),
   );
   check(
     '071.add-context.add-plugins-entrypoint-source',
-    assistantWorkspaceText.includes("{ label: 'Add plugins...', icon: Sparkles, role: 'menuitem', onClick: onAddPlugins, submenu: null }") &&
+    assistantWorkspaceText.includes("{ id: 'plugins', label: text.workspace.addPlugins, icon: Sparkles, role: 'menuitem', onClick: onAddPlugins, submenu: null }") &&
       assistantWorkspaceText.includes('onAddPlugins={() => {') &&
-      assistantWorkspaceText.includes('setDirectoryDialogOpen(true);') &&
+      assistantWorkspaceText.includes("onDirectoryDialogOpen('Plugins');") &&
       assistantWorkspaceText.includes('onProjectDirectoryBrowse(project.id);'),
   );
   check(
@@ -4402,7 +4398,7 @@ function checkProjectAddContextInteractiveControls() {
   check(
     '071.add-context.directory-dialog-escape-source',
     hasModalDialogSource(projectDirectorySource, { initialFocusRef: 'closeButtonRef', onEscape: 'onClose' }) &&
-      projectDirectorySource.includes('aria-label="Directory"') &&
+      projectDirectorySource.includes("aria-label={t('title', 'Directory')}") &&
       smokeProjectsText.includes('addPluginsPreEscapeMutationCount') &&
       smokeProjectsText.includes('addPluginsDirect.afterEscapeMutationCount') &&
       smokeProjectsText.includes('addPluginsDirect.escapeClosed'),
@@ -4423,7 +4419,7 @@ function checkProjectAddContextInteractiveControls() {
   check(
     '071.add-context.custom-connector-dialog-escape-source',
     hasModalDialogSource(projectCustomConnectorSource, { initialFocusRef: 'nameInputRef', onEscape: 'onClose' }) &&
-      projectCustomConnectorSource.includes('aria-label="Add custom connector"') &&
+      projectCustomConnectorSource.includes("aria-label={t('title', 'Add custom connector')}") &&
       smokeProjectsText.includes('customConnectorPreCancelMutationCount') &&
       smokeProjectsText.includes('customConnectorAfterCancelMutationCount') &&
       smokeProjectsText.includes('customConnectorPreEscapeMutationCount') &&
@@ -4514,9 +4510,9 @@ function checkProjectAddContextInteractiveControls() {
     assistantWorkspaceText.includes("className=\"aui-project-add-context-submenu is-skills\"") &&
       assistantWorkspaceText.includes('onAddSkills={() => {') &&
       assistantWorkspaceText.includes("onRouteChange('customize', workspaceHrefForCustomizeView('skills'));") &&
-      assistantWorkspaceText.includes('skill-creator') &&
-      assistantWorkspaceText.includes('Manage skills') &&
-      assistantWorkspaceText.includes('Add skill'),
+      assistantWorkspaceText.includes('text.workspace.skillCreator') &&
+      assistantWorkspaceText.includes('text.workspace.manageSkills') &&
+      assistantWorkspaceText.includes('text.workspace.addSkill'),
   );
   check(
     '071.add-context.skills-submenu-browser-smoke-source',
@@ -4543,13 +4539,13 @@ function checkProjectAddContextInteractiveControls() {
   check(
     '071.add-context.directory-filter-sort-state',
     assistantWorkspaceText.includes('const [filterOpen, setFilterOpen] = useState(false);') &&
-      assistantWorkspaceText.includes("const [filterMode, setFilterMode] = useState<'Anthropic & Partners' | 'Installed'>('Anthropic & Partners');") &&
-      assistantWorkspaceText.includes(".filter((card) => (filterMode === 'Installed' ? isDirectoryCardInstalled(card) : true))") &&
-      assistantWorkspaceText.includes("aria-checked={filterMode === 'Anthropic & Partners'}") &&
-      assistantWorkspaceText.includes("aria-checked={filterMode === 'Installed'}") &&
-      assistantWorkspaceText.includes("setFilterMode('Installed');") &&
-      assistantWorkspaceText.includes("setFilterMode('Anthropic & Partners');") &&
-      assistantWorkspaceText.includes("const [sortMode, setSortMode] = useState<'Recommended' | 'A-Z'>('Recommended');") &&
+      assistantWorkspaceText.includes("const [filterMode, setFilterMode] = useState<DirectoryFilterMode>('partners');") &&
+      assistantWorkspaceText.includes(".filter((card) => (filterMode === 'installed' ? isDirectoryCardInstalled(card) : true))") &&
+      assistantWorkspaceText.includes("aria-checked={filterMode === 'partners'}") &&
+      assistantWorkspaceText.includes("aria-checked={filterMode === 'installed'}") &&
+      assistantWorkspaceText.includes("setFilterMode('installed');") &&
+      assistantWorkspaceText.includes("setFilterMode('partners');") &&
+      assistantWorkspaceText.includes("const [sortMode, setSortMode] = useState<DirectorySortMode>('recommended');") &&
       assistantWorkspaceText.includes("className=\"aui-project-directory-popover is-filter\"") &&
       assistantWorkspaceText.includes("className=\"aui-project-directory-popover is-sort\""),
   );

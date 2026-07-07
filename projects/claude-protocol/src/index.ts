@@ -17,9 +17,7 @@ export type {
   ProjectKnowledgeSummary,
   ProjectSummary,
   SessionCapabilities,
-  SettingsActionId,
   SettingsActionReceipt,
-  SettingsActionReceiptStatus,
   SettingsState,
   SharedChatSummary,
   SkillCreateInput,
@@ -27,6 +25,8 @@ export type {
   UsageLimitMeter,
   UsageViewState,
 } from './official.ts';
+
+export type { SettingsActionId, SettingsActionReceiptStatus } from './rootRuntime.ts';
 
 export {
   defaultClaudeModels,

@@ -1,17 +1,45 @@
 # Assistant UI Package
 
-`@maya/assistant-ui` is the production-grade assistant workspace product kit for Maya React applications. It packages the workspace shell, route model, composer, transcript, settings, auth, sharing, theming, and operational contracts needed to ship an assistant surface with host-owned product data. It is not a grab bag of generic UI primitives; standalone entries let hosts adopt focused parts of the same assistant workspace experience.
+`@maya/assistant-ui` is the production-grade React workspace UI package for Maya applications. It packages the workspace shell, route model, composer, transcript, settings, auth, sharing, theming, and operational contracts needed to ship an assistant surface with host-owned product data. It is not a grab bag of generic UI primitives; standalone entries let hosts adopt focused parts of the same assistant workspace experience.
 
 This file is the single documentation source for consuming the package: install shape, peer dependencies, CSS assets, public subentries, tokens, controller wiring, accessibility expectations, and performance guidance all live here.
 
 The package is UI-only. Host applications own protocol mapping, backend calls, persistence, command runtimes, and environment-specific adapters before passing data into the public controller types.
+
+## Workspace Composition Boundary
+
+WCP-012 names `@maya/claude-workspace` as the owner for Claude product defaults: built-in route descriptors, sidebar descriptors, settings and customize surfaces, transcript/tool/activity renderer descriptors, fallback surfaces, and default policy. WCP-019 adds its private package root for descriptors and the deterministic runtime builder.
+
+React page components still live in this package until migration is complete. Non-route Claude built-in render pack exports remain deferred to post-v0 `@maya/claude-workspace` work. New composition work should move product ownership toward `@maya/claude-workspace` while keeping generic rendering, scoped tokens, primitives, and `AssistantWorkspace` execution inside `@maya/assistant-ui`.
+
+`@maya/assistant-ui` must not import `@maya/claude-workspace`, discover render packs automatically, resolve grants, or create hidden global render state.
+
+## Scoped Render Runtime
+
+`@maya/assistant-ui/render-runtime` exposes the WCP-015 foundation for executing opaque composition render handles through explicit host-provided React render packs. It is a scoped runtime factory, not a package-level registry.
+
+Use this subentry only when the host already has a `WorkspaceComposition` from `@maya/assistant-composition` and wants to execute handles without placing React components inside the headless composition output:
+
+```tsx
+import { createReactRenderRuntime } from '@maya/assistant-ui/render-runtime';
+import type { ReactRenderPack } from '@maya/assistant-ui/render-runtime';
+
+const renderRuntime = createReactRenderRuntime({
+  packs: [claudeRenderPack, dataLabProdRenderPack] satisfies ReactRenderPack[],
+  mode: 'client',
+});
+```
+
+Render runtimes accept explicit `ReactRenderPack` arrays only. They do not scan packages, auto-discover modules, install code, use remote ESM, mutate global state, or register providers at import time. A host can create multiple runtime instances for multiple workspaces, tenants, or test cases, and each runtime keeps its own diagnostics, events, providers, and subscribers.
+
+The runtime diagnostics are structured `WorkspaceDiagnostic` objects with `origin: 'render-runtime'`. Grants remain UI activation contracts; backend authorization, secrets, persistence, and network execution stay outside this package.
 
 ## Install
 
 Published consumers install from the registry:
 
 ```sh
-pnpm add @maya/assistant-ui react react-dom
+pnpm add @maya/assistant-composition @maya/assistant-ui react react-dom
 ```
 
 For unpublished release candidates, validate with the tarballs produced by `pnpm pack:dry-run` or with workspace links inside this monorepo. Switch external consumers to the registry install only after the requested package version has been published.
@@ -27,11 +55,12 @@ Import `@maya/assistant-ui/global.css` only when the host wants the optional doc
 
 | Peer | Range | Required | Notes |
 | --- | --- | --- | --- |
+| `@maya/assistant-composition` | `>=0.1.0 <0.2.0` | Yes | Shared headless composition contract. Hosts install it explicitly so UI and modules use one ABI. |
 | `react` | `>=18.2.0 <20` | Yes | React 18 and React 19 are supported. |
 | `react-dom` | `>=18.2.0 <20` | Yes | Match the host application's React major. |
 | `mermaid` | `^11.15.0` | No | Optional peer used only when transcript code blocks render Mermaid diagrams. |
 
-`lucide-react` is a package dependency. Host apps do not need to install it separately.
+`lucide-react` is a package dependency. Host apps do not need to install it separately. `@maya/assistant-ui` must not bundle or redeclare `@maya/assistant-composition` types; public declarations import the headless contract package as the ABI owner.
 
 ## CSS And Global Opt-In
 
@@ -64,9 +93,9 @@ Prefer the lightest subentry that fits the use case. Public imports are exact; p
 
 | Package path | Use when | Exported symbols |
 | --- | --- | --- |
-| `@maya/assistant-ui` | Application shell wants the main public surface. | `AssistantSharedChatPage`, `AssistantSharedChatPageProps`, `AssistantUiAuthLabels`, `AssistantUiComposerLabels`, `AssistantUiLocalization`, `AssistantUiLocalizationLabels`, `AssistantUiMessageLabels`, `AssistantUiRouteListLabels`, `AssistantUiSettingsLabels`, `AssistantUiSharedChatLabels`, `AssistantUiTextDirection`, `AssistantUiTranscriptLabels`, `AssistantUiTranslateValue`, `AssistantUiTranslateValues`, `AssistantUiWorkspaceLabels`, `AssistantWorkspace`, `AssistantWorkspaceArtifactsController`, `AssistantWorkspaceChatController`, `AssistantWorkspaceDirectoryController`, `AssistantWorkspaceGroupedProps`, `AssistantWorkspaceProjectsController`, `AssistantWorkspaceSettingsController`, `AssistantWorkspaceShellController`, `AuthEntry`, `AuthEntryProps`, `WorkspaceShellStatus`, `WorkspaceShellStatusLevel` |
+| `@maya/assistant-ui` | Application shell wants the main public surface. | `AssistantSharedChatPage`, `AssistantSharedChatPageProps`, `AssistantUiAuthLabels`, `AssistantUiComposerLabels`, `AssistantUiLocalization`, `AssistantUiLocalizationLabels`, `AssistantUiMessageLabels`, `AssistantUiRouteListLabels`, `AssistantUiSettingsLabels`, `AssistantUiSharedChatLabels`, `AssistantUiTextDirection`, `AssistantUiTranscriptLabels`, `AssistantUiTranslateValue`, `AssistantUiTranslateValues`, `AssistantUiWorkspaceLabels`, `AssistantWorkspace`, `AssistantWorkspaceArtifactsController`, `AssistantWorkspaceChatController`, `AssistantWorkspaceCompositionInput`, `AssistantWorkspaceDirectoryController`, `AssistantWorkspaceGroupedInput`, `AssistantWorkspaceGroupedProps`, `AssistantWorkspaceInput`, `AssistantWorkspaceProjectsController`, `AssistantWorkspaceSettingsController`, `AssistantWorkspaceShellController`, `AuthEntry`, `AuthEntryProps`, `WorkspaceShellStatus`, `WorkspaceShellStatusLevel` |
 | `@maya/assistant-ui/auth` | Render the auth entry screen. | `AssistantUiAuthLabels`, `AssistantUiLocalization`, `AssistantUiLocalizationLabels`, `AssistantUiTextDirection`, `AssistantUiTranslateValue`, `AssistantUiTranslateValues`, `AuthEntry`, `AuthEntryProps` |
-| `@maya/assistant-ui/workspace` | Render the workspace shell or type grouped workspace controllers. | `AssistantUiAuthLabels`, `AssistantUiComposerLabels`, `AssistantUiLocalization`, `AssistantUiLocalizationLabels`, `AssistantUiMessageLabels`, `AssistantUiRouteListLabels`, `AssistantUiSettingsLabels`, `AssistantUiSharedChatLabels`, `AssistantUiTextDirection`, `AssistantUiTranscriptLabels`, `AssistantUiTranslateValue`, `AssistantUiTranslateValues`, `AssistantUiWorkspaceLabels`, `AssistantWorkspace`, `AssistantWorkspaceArtifactsController`, `AssistantWorkspaceChatController`, `AssistantWorkspaceDirectoryController`, `AssistantWorkspaceGroupedProps`, `AssistantWorkspaceProjectsController`, `AssistantWorkspaceSettingsController`, `AssistantWorkspaceShellController`, `MaybePromise`, `Nullable`, `WorkspaceAccountSession`, `WorkspaceActivity`, `WorkspaceActivityAction`, `WorkspaceArtifactPreview`, `WorkspaceArtifactUpdateInput`, `WorkspaceArtifactVersion`, `WorkspaceAttachment`, `WorkspaceAttachmentEncoding`, `WorkspaceAttachmentUpload`, `WorkspaceCapabilities`, `WorkspaceChatPrivacySnapshot`, `WorkspaceCitation`, `WorkspaceCitationSource`, `WorkspaceCodeBranch`, `WorkspaceCodeRepository`, `WorkspaceCompletionReason`, `WorkspaceConnector`, `WorkspaceConnectorCreateInput`, `WorkspaceDataExportReceipt`, `WorkspaceInteraction`, `WorkspaceListItem`, `WorkspaceMessage`, `WorkspaceMessageErrorCode`, `WorkspaceMessageVersion`, `WorkspaceModel`, `WorkspacePlugin`, `WorkspacePluginCreateInput`, `WorkspaceProjectAccess`, `WorkspaceProjectAccessEntity`, `WorkspaceProjectAccessEntityKind`, `WorkspaceProjectCreateInput`, `WorkspaceProjectCustomConnectorCreateInput`, `WorkspaceProjectDirectoryCard`, `WorkspaceProjectDirectoryCardsBySection`, `WorkspaceProjectDirectoryConnectorCreateInput`, `WorkspaceProjectDirectorySection`, `WorkspaceProjectKnowledge`, `WorkspaceProjectKnowledgeCreateInput`, `WorkspaceProjectKnowledgeStats`, `WorkspaceProjectSortMode`, `WorkspaceProjectSyncSource`, `WorkspaceProjectSyncSourceType`, `WorkspaceProjectUpdateInput`, `WorkspaceSettingsActionId`, `WorkspaceSettingsActionReceipt`, `WorkspaceSettingsSection`, `WorkspaceSettingsSummary`, `WorkspaceSettingsUpdateInput`, `WorkspaceSharedChat`, `WorkspaceShellStatus`, `WorkspaceShellStatusLevel`, `WorkspaceSkill`, `WorkspaceSkillCreateInput`, `WorkspaceToolCall`, `WorkspaceToolResult`, `WorkspaceUsageNotice` |
+| `@maya/assistant-ui/workspace` | Render the workspace shell or type grouped workspace controllers and composition input. | `AssistantUiAuthLabels`, `AssistantUiComposerLabels`, `AssistantUiLocalization`, `AssistantUiLocalizationLabels`, `AssistantUiMessageLabels`, `AssistantUiRouteListLabels`, `AssistantUiSettingsLabels`, `AssistantUiSharedChatLabels`, `AssistantUiTextDirection`, `AssistantUiTranscriptLabels`, `AssistantUiTranslateValue`, `AssistantUiTranslateValues`, `AssistantUiWorkspaceLabels`, `AssistantWorkspace`, `AssistantWorkspaceArtifactsController`, `AssistantWorkspaceChatController`, `AssistantWorkspaceCompositionInput`, `AssistantWorkspaceDirectoryController`, `AssistantWorkspaceGroupedInput`, `AssistantWorkspaceGroupedProps`, `AssistantWorkspaceInput`, `AssistantWorkspaceProjectsController`, `AssistantWorkspaceRouteRenderSurface`, `AssistantWorkspaceSettingsController`, `AssistantWorkspaceShellController`, `MaybePromise`, `Nullable`, `WorkspaceAccountSession`, `WorkspaceActivity`, `WorkspaceActivityAction`, `WorkspaceArtifactPreview`, `WorkspaceArtifactUpdateInput`, `WorkspaceArtifactVersion`, `WorkspaceAttachment`, `WorkspaceAttachmentEncoding`, `WorkspaceAttachmentUpload`, `WorkspaceCapabilities`, `WorkspaceChatPrivacySnapshot`, `WorkspaceCitation`, `WorkspaceCitationSource`, `WorkspaceCodeBranch`, `WorkspaceCodeRepository`, `WorkspaceCompletionReason`, `WorkspaceConnector`, `WorkspaceConnectorCreateInput`, `WorkspaceDataExportReceipt`, `WorkspaceInteraction`, `WorkspaceListItem`, `WorkspaceMessage`, `WorkspaceMessageErrorCode`, `WorkspaceMessageVersion`, `WorkspaceModel`, `WorkspacePlugin`, `WorkspacePluginCreateInput`, `WorkspaceProjectAccess`, `WorkspaceProjectAccessEntity`, `WorkspaceProjectAccessEntityKind`, `WorkspaceProjectCreateInput`, `WorkspaceProjectCustomConnectorCreateInput`, `WorkspaceProjectDirectoryCard`, `WorkspaceProjectDirectoryCardsBySection`, `WorkspaceProjectDirectoryConnectorCreateInput`, `WorkspaceProjectDirectorySection`, `WorkspaceProjectKnowledge`, `WorkspaceProjectKnowledgeCreateInput`, `WorkspaceProjectKnowledgeStats`, `WorkspaceProjectSortMode`, `WorkspaceProjectSyncSource`, `WorkspaceProjectSyncSourceType`, `WorkspaceProjectUpdateInput`, `WorkspaceSettingsActionId`, `WorkspaceSettingsActionReceipt`, `WorkspaceSettingsSection`, `WorkspaceSettingsSummary`, `WorkspaceSettingsUpdateInput`, `WorkspaceSharedChat`, `WorkspaceShellStatus`, `WorkspaceShellStatusLevel`, `WorkspaceSkill`, `WorkspaceSkillCreateInput`, `WorkspaceToolCall`, `WorkspaceToolResult`, `WorkspaceUsageNotice` |
 | `@maya/assistant-ui/routes` | Build workspace links, labels, route guards, and sidebar behavior outside the full workspace. | `WorkspaceCustomizeView`, `WorkspaceRoute`, `WorkspaceRouteCapabilities`, `WorkspaceRouteCapabilityKey`, `WorkspaceRouteMeta`, `WorkspaceSettingsRouteSection`, `WorkspaceSidebarPolicyContext`, `WorkspaceSidebarPreference`, `WorkspaceSidebarResolutionInput`, `WorkspaceSidebarSection`, `workspaceCustomizeViewFromPath`, `workspaceCustomizeViews`, `workspaceDesktopSidebarMinWidth`, `workspaceHasSettingsSectionLocation`, `workspaceHrefForCustomizeView`, `workspaceHrefForRoute`, `workspaceLabelForCustomizeView`, `workspaceLabelForRoute`, `workspaceMobileSidebarMaxWidth`, `workspaceMobileSidebarMediaQuery`, `workspacePrimaryRoutes`, `workspaceProductRoutes`, `workspaceResolveSidebarOpen`, `workspaceRouteEnabledByCapabilities`, `workspaceRouteFromPath`, `workspaceRouteMeta`, `workspaceRoutesForSidebarSection`, `workspaceSettingsPathForSection`, `workspaceSettingsRouteFromLocation`, `workspaceSettingsSectionFromLocation`, `workspaceSettingsSectionHashes`, `workspaceSettingsSectionRoutes`, `workspaceShouldCollapseSidebar`, `workspaceShouldForceClosedSidebar`, `workspaceSidebarCanPersistPreference`, `workspaceSidebarDefaultOpen`, `workspaceSidebarPreferenceFromBoolean`, `workspaceSidebarPreferenceStorageKey`, `workspaceSidebarPreferenceToBoolean` |
 | `@maya/assistant-ui/share` | Render a shared-chat page or type shared-chat data. | `AssistantSharedChatPage`, `AssistantSharedChatPageProps`, `AssistantUiLocalization`, `AssistantUiLocalizationLabels`, `AssistantUiMessageLabels`, `AssistantUiSharedChatLabels`, `AssistantUiTextDirection`, `AssistantUiTranslateValue`, `AssistantUiTranslateValues`, `WorkspaceMessage`, `WorkspaceSharedChat` |
 | `@maya/assistant-ui/tokens` | Read JavaScript token data or a generated token manifest. | `AssistantUiColorTheme`, `AssistantUiTokenCategory`, `AssistantUiTokenManifestEntry`, `AssistantUiTokenMetadata`, `AssistantUiTokenVisibility`, `AssistantUiTokens`, `assistantUiColorThemes`, `tokenManifest`, `tokenMetadata`, `tokens` |
@@ -75,6 +104,7 @@ Prefer the lightest subentry that fits the use case. Public imports are exact; p
 | `@maya/assistant-ui/dialog` | Use the standalone dialog primitive. | `Dialog`, `DialogProps` |
 | `@maya/assistant-ui/menu` | Use the standalone menu primitive. | `Menu`, `MenuProps` |
 | `@maya/assistant-ui/route-list` | Use route list rendering without the full workspace. | `AssistantUiLocalization`, `AssistantUiLocalizationLabels`, `AssistantUiRouteListLabels`, `AssistantUiTextDirection`, `AssistantUiTranslateValue`, `AssistantUiTranslateValues`, `RouteList`, `RouteListItem`, `RouteListProps` |
+| `@maya/assistant-ui/render-runtime` | Create scoped React render runtimes from explicit host-provided render packs. | `CreateReactRenderRuntimeOptions`, `ReactPreloadMode`, `ReactRenderAdmissionDecision`, `ReactRenderAdmissionInput`, `ReactRenderAdmissionPolicy`, `ReactRenderBlockedHandle`, `ReactRenderComponent`, `ReactRenderComponentStackSummary`, `ReactRenderContext`, `ReactRenderCoverageEventSummary`, `ReactRenderCoverageResult`, `ReactRenderDuplicateProvider`, `ReactRenderErrorEvent`, `ReactRenderErrorSummary`, `ReactRenderEventHandleSummary`, `ReactRenderEventTargetSummary`, `ReactRenderFallbackProps`, `ReactRenderFallbackReason`, `ReactRenderModule`, `ReactRenderPack`, `ReactRenderPreloadOverride`, `ReactRenderPreloadPolicy`, `ReactRenderPreloadProps`, `ReactRenderPreloadRequest`, `ReactRenderPreloadResult`, `ReactRenderProps`, `ReactRenderProvider`, `ReactRenderProviderSummary`, `ReactRenderResolution`, `ReactRenderRuntime`, `ReactRenderRuntimeEvent`, `ReactRenderRuntimeListener`, `ReactRenderRuntimeMode`, `ReactRenderRuntimeSchemaVersion`, `ReactRenderTarget`, `ReactRenderTestOptions`, `ReactRenderTrustTier`, `ReactRenderUnsupportedProvider`, `ReactRenderableContribution`, `createReactRenderRuntime` |
 | `@maya/assistant-ui/settings-dialog` | Render settings as a packaged dialog. | `AssistantUiLocalization`, `AssistantUiLocalizationLabels`, `AssistantUiSettingsLabels`, `AssistantUiTextDirection`, `AssistantUiTranslateValue`, `AssistantUiTranslateValues`, `SettingsAccountSession`, `SettingsActionId`, `SettingsActionReceipt`, `SettingsConnector`, `SettingsCustomizeView`, `SettingsDataExportReceipt`, `SettingsDialog`, `SettingsDialogProps`, `SettingsModel`, `SettingsPlugin`, `SettingsSection`, `SettingsSkill`, `SettingsSummary` |
 | `@maya/assistant-ui/auth.css` | Import AuthEntry CSS without the full workspace stylesheet. | CSS asset |
 | `@maya/assistant-ui/composer.css` | Import Composer CSS without the full workspace stylesheet. | CSS asset |
@@ -97,7 +127,7 @@ The public API surface gate snapshots bundled `.d.ts` files and classifies decla
 
 ## Production Readiness / Adoption Playbook
 
-Use the package as a product kit: start from the complete workspace when the host is shipping a Maya-style assistant surface, then reach for standalone subentries only when embedding a deliberate slice of that product experience.
+Use the package as a React workspace component kit: start from the complete workspace when the host is shipping a Maya-style assistant surface, then reach for standalone subentries only when embedding a deliberate slice of that product experience.
 
 | Adoption mode | Use | Production checks |
 | --- | --- | --- |
@@ -146,7 +176,7 @@ Public component changes follow the release levels in `.docs/release-governance.
 
 ## Grouped Controllers
 
-`AssistantWorkspace` receives `AssistantWorkspaceGroupedProps`. The controller groups are the only public workspace API:
+`AssistantWorkspace` receives `AssistantWorkspaceGroupedProps` for grouped-controller rendering. The controller groups remain the host-owned data and callback contract:
 
 ```tsx
 import type { AssistantWorkspaceGroupedProps } from '@maya/assistant-ui/workspace';
@@ -171,6 +201,37 @@ Controller ownership is split by domain:
 Shell status semantics are explicit: `workspaceStatus` accepts `WorkspaceShellStatus` with `WorkspaceShellStatusLevel` values `loading`, `refreshing`, `degraded`, and `unavailable`; `workspaceError` maps to `degraded` when no status is supplied, and `isWorkspaceLoading` maps to `loading` only when neither status nor error is supplied. The rendered status uses `role="alert"` and assertive live-region behavior only for `unavailable`; the other levels use polite status announcements. `onWorkspaceRetry` receives the current `WorkspaceShellStatus` when the retry button is pressed.
 
 The UI package receives view models and emits callbacks. It does not fetch, persist, read local storage for product data, or import host runtime adapters.
+
+## Composition Rendering Happy Path
+
+`AssistantWorkspace` can also render a `WorkspaceComposition` through a scoped render runtime when the host opts into composition rendering. The host still owns controllers, module runtime resolution, permissions, persistence, and render pack construction.
+
+1. Host resolves modules and owns persistent controllers outside the UI package.
+2. Host calls `composeWorkspace(...)` from `@maya/assistant-composition`.
+3. Host builds explicit render packs with controller objects.
+4. Host creates `createReactRenderRuntime({ packs, fallback, admissionPolicy })`.
+5. Host may call `renderRuntime.validateCoverage(composition)` before rendering.
+6. Host renders the workspace:
+
+```tsx
+import { AssistantWorkspace } from '@maya/assistant-ui/workspace';
+import { createReactRenderRuntime } from '@maya/assistant-ui/render-runtime';
+
+const renderRuntime = createReactRenderRuntime({ packs });
+
+<AssistantWorkspace
+  {...groupedControllers}
+  activeRoutePath="/data-lab"
+  composition={composition}
+  renderRuntime={renderRuntime}
+/>;
+```
+
+Composition rendering is explicit. The UI package does not call `composeWorkspace()`, create render runtimes, discover packages, install modules, resolve grants, read module runtime state, or accept a generic `controllers` or `moduleState` escape hatch. `composition` and `renderRuntime` must be provided together; invalid half-mode fallback means that if a JavaScript caller supplies only a composition object, the workspace keeps the grouped-controller route path and does not execute handles.
+
+Assistant UI does not accept raw modules, does not use a global registry, does not create iframe plugin surfaces, does not provide a plugin marketplace, does not load remote ESM, and does not support local patching built-in pages. Hosts wire `WorkspaceComposition` and scoped render runtimes explicitly.
+
+`activeRouteKey` and `activeRoutePath` are explicit selectors for composed routes. Once both `composition` and `renderRuntime` are present, the main route outlet is all-or-nothing: it renders the selected composed route through `renderRuntime.render(...)` or renders an explicit composition route-miss fallback. It must not silently fall back to the grouped-controller route switch. Built-in product parent routes may use their descriptor `pathMatchers` to keep host-owned detail state such as chat, project, or Customize subviews under the parent composed route; module routes are still selected by explicit key or static path only.
 
 ## Localization And Direction
 

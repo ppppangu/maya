@@ -1,18 +1,26 @@
 import { spawn } from 'node:child_process';
-import { mkdtemp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdtemp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
+import {
+  packageByName,
+  registryPackageNames,
+  tarballSmokePackages,
+  workspacePrivateConsumerPackages,
+} from './workspace-package-registry.mjs';
 
 const workspace = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const webSrcDir = path.join(workspace, 'projects', 'web', 'src');
 const webTsconfigPath = path.join(workspace, 'projects', 'web', 'tsconfig.json');
 const webMainPath = path.join(workspace, 'projects', 'web', 'src', 'main.tsx');
+const compositionPackageDir = path.join(workspace, 'projects', 'assistant-composition');
 const uiPackageDir = path.join(workspace, 'projects', 'claude-ui');
 const protocolPackageDir = path.join(workspace, 'projects', 'claude-protocol');
 const webPackagePath = path.join(workspace, 'projects', 'web', 'package.json');
 const rootPackagePath = path.join(workspace, 'package.json');
+const happyPathGuidePath = path.join(workspace, '.docs', 'guides', 'workspace-composition-10-minute-developer-happy-path.md');
 const pnpmCliPath = path.join(path.dirname(process.execPath), 'node_modules', 'pnpm', 'bin', 'pnpm.cjs');
 const tarCommand = process.platform === 'win32' ? 'tar.exe' : 'tar';
 const keepTemp = process.argv.includes('--keep-temp') || process.env.MAYA_CONSUMER_SMOKE_KEEP_TEMP === '1';
@@ -23,6 +31,30 @@ const packageFilter = valueAfterArg('--package');
 const mode = packOnly ? 'pack-only' : 'full';
 const reportPath = path.resolve(workspace, valueAfterArg('--report') ?? '.tmp/reports/consumer-smoke.json');
 const tempRoot = await mkdtemp(path.join(os.tmpdir(), 'maya-consumer-smoke-'));
+const tarballSmokeDefinitions = {
+  '@maya/assistant-composition': {
+    key: 'composition',
+    packageDir: compositionPackageDir,
+    check: checkPackedComposition,
+  },
+  '@maya/assistant-protocol': {
+    key: 'protocol',
+    packageDir: protocolPackageDir,
+    check: checkPackedProtocol,
+  },
+  '@maya/assistant-ui': {
+    key: 'ui',
+    packageDir: uiPackageDir,
+    check: checkPackedUi,
+  },
+};
+const tarballSmokePackageNames = registryPackageNames(tarballSmokePackages);
+const workspacePrivateConsumerPackageNames = registryPackageNames(workspacePrivateConsumerPackages).sort();
+const fullConsumerPackageNames = [
+  '@maya/assistant-composition',
+  '@maya/assistant-protocol',
+  '@maya/assistant-ui',
+];
 const packs = {};
 const packedManifests = {};
 let checks = {};
@@ -30,40 +62,57 @@ let checks = {};
 try {
   const packDir = path.join(tempRoot, 'packs');
 
-  if (!packageFilter || packageFilter === '@maya/assistant-protocol') {
-    packs.protocol = await packWorkspacePackage(protocolPackageDir, packDir);
-    packedManifests.protocol = await readPackedManifest(packs.protocol.filename);
-    await checkPackedProtocol(packs.protocol, packedManifests.protocol);
-  }
-
-  if (!packageFilter || packageFilter === '@maya/assistant-ui') {
-    packs.ui = await packWorkspacePackage(uiPackageDir, packDir);
-    packedManifests.ui = await readPackedManifest(packs.ui.filename);
-    await checkPackedUi(packs.ui, packedManifests.ui, packedManifests.protocol);
-  }
-
-  if (packageFilter && !packs.protocol && !packs.ui) {
+  assertTarballSmokeDefinitionsCoverRegistry();
+  if (packageFilter && !tarballSmokePackageNames.includes(packageFilter)) {
     throw new Error(`Unsupported --package value: ${packageFilter}`);
+  }
+
+  for (const pkg of tarballSmokePackages) {
+    if (packageFilter && packageFilter !== pkg.name) continue;
+    const definition = tarballSmokeDefinitions[pkg.name];
+    const pack = await packWorkspacePackage(definition.packageDir, packDir);
+    packs[definition.key] = pack;
+    packedManifests[definition.key] = await readPackedManifest(pack.filename);
+    await definition.check(pack, packedManifests[definition.key], packedManifests);
   }
 
   let consumer = null;
   let protocolConsumer = null;
+  let compositionConsumer = null;
+  let guideConsumer = null;
+  let productKitConsumer = null;
   if (!packOnly) {
-    assert(packs.protocol && packs.ui, 'Full consumer smoke requires both protocol and UI tarballs.');
+    assert(
+      fullConsumerPackageNames.every((name) => tarballSmokePackageNames.includes(name)) && packs.composition && packs.protocol && packs.ui,
+      'Full consumer smoke requires composition, protocol, and UI tarballs.',
+    );
     assert(!skipInstall || allowSkipInstall, 'Full consumer smoke must install tarballs; use --pack-only for packaging-only checks.');
     const [rootPackage, webPackage] = await Promise.all([readJsonFile(rootPackagePath), readJsonFile(webPackagePath)]);
     await checkWebConsumerSource();
 
     if (!skipInstall) {
       consumer = await smokeUiConsumer({
+        compositionTarball: packs.composition.filename,
         uiTarball: packs.ui.filename,
         protocolTarball: packs.protocol.filename,
         rootPackage,
         webPackage,
       });
+      compositionConsumer = await smokeCompositionConsumer({
+        compositionTarball: packs.composition.filename,
+        rootPackage,
+      });
       protocolConsumer = await smokeProtocolConsumer({
         protocolTarball: packs.protocol.filename,
         rootPackage,
+      });
+      guideConsumer = await smokeGuideConsumer({
+        rootPackage,
+        webPackage,
+      });
+      productKitConsumer = await smokeProductKitConsumer({
+        rootPackage,
+        webPackage,
       });
     }
   }
@@ -76,6 +125,15 @@ try {
       webSourceUsesOnlyExportedUiEntries: true,
       webImportsPackageGlobalCss: true,
       webImportsPackageStylesCss: true,
+    });
+  }
+  if (packs.composition) {
+    Object.assign(checks, {
+      packedCompositionExports: ['.', './package.json'],
+      packedCompositionNoSourceFiles: true,
+      packedCompositionNoWorkspaceSpecs: true,
+      packedCompositionNoDuplicateDocs: true,
+      packedCompositionHeadless: true,
     });
   }
   if (packs.protocol) {
@@ -100,6 +158,7 @@ try {
         './dialog',
         './menu',
         './route-list',
+        './render-runtime',
         './settings-dialog',
         './auth.css',
         './composer.css',
@@ -129,7 +188,10 @@ try {
   if (!packOnly) {
     Object.assign(checks, {
       tempUiConsumerInstallBuild: skipInstall ? 'skipped' : consumer,
+      tempCompositionConsumerInstallTypecheck: skipInstall ? 'skipped' : compositionConsumer,
       tempProtocolConsumerInstallTypecheck: skipInstall ? 'skipped' : protocolConsumer,
+      tempGuideConsumerTypecheckRuntime: skipInstall ? 'skipped' : guideConsumer,
+      tempProductKitConsumerTypecheckRuntime: skipInstall ? 'skipped' : productKitConsumer,
     });
   }
 
@@ -164,11 +226,66 @@ function createReport({ ok, error }) {
     reportPath: relativeToWorkspace(reportPath),
     tempRoot: keepTemp ? tempRoot : undefined,
     checks,
+    packedPackages: Object.keys(packs).map((key) => packedManifests[key]?.name).filter(Boolean).sort(),
+    workspacePrivateGuidePackages: workspacePrivateConsumerPackageNames,
+    workspacePrivateProductKitPackages: workspacePrivateConsumerPackageNames,
     tarballs: Object.fromEntries(
       Object.entries(packs).map(([name, pack]) => [name, path.basename(pack.filename)]),
     ),
     ...(error ? { error } : {}),
   };
+}
+
+function assertTarballSmokeDefinitionsCoverRegistry() {
+  const definedNames = Object.keys(tarballSmokeDefinitions).sort();
+  const registryNames = [...tarballSmokePackageNames].sort();
+  assert(
+    JSON.stringify(definedNames) === JSON.stringify(registryNames),
+    `Tarball smoke package definitions must match registry tarballSmoke packages. registry=${registryNames.join(', ')} definitions=${definedNames.join(', ')}`,
+  );
+}
+
+async function checkPackedComposition(packSummary, manifest) {
+  checkNoWorkspaceSpecs(manifest, '@maya/assistant-composition');
+  assert(!manifest.private, '@maya/assistant-composition tarball must be publishable, not private');
+  assert(manifest.license === 'MIT', '@maya/assistant-composition tarball must use MIT license');
+  assert(manifest.publishConfig?.access === 'public', '@maya/assistant-composition tarball must publish publicly');
+  assert(!manifest.dependencies, '@maya/assistant-composition tarball must not ship runtime dependencies');
+  assert(!manifest.peerDependencies, '@maya/assistant-composition tarball must not ship peer dependencies');
+  checkPackedExports(packSummary, manifest, '@maya/assistant-composition', ['.', './package.json']);
+  checkPackedFiles(packSummary, '@maya/assistant-composition', [
+    'dist/compose-workspace.d.ts',
+    'dist/compose-workspace.js',
+    'dist/composition.d.ts',
+    'dist/composition.js',
+    'dist/contributions.d.ts',
+    'dist/contributions.js',
+    'dist/diagnostics.d.ts',
+    'dist/diagnostics.js',
+    'dist/index.d.ts',
+    'dist/index.js',
+    'dist/json.d.ts',
+    'dist/json.js',
+    'dist/module-contract.d.ts',
+    'dist/module-contract.js',
+    'dist/namespace.d.ts',
+    'dist/namespace.js',
+    'dist/policy.d.ts',
+    'dist/policy.js',
+    'dist/render-handle.d.ts',
+    'dist/render-handle.js',
+    'dist/runtime.d.ts',
+    'dist/runtime.js',
+    'dist/versions.d.ts',
+    'dist/versions.js',
+    'LICENSE',
+    'package.json',
+  ]);
+  checkNoSourcePayload(packSummary, '@maya/assistant-composition');
+  checkNoPackagedDocs(packSummary, '@maya/assistant-composition');
+  const packedFiles = packSummary.files.map((file) => normalizePackedPath(file.path));
+  assert(!packedFiles.some((file) => file.endsWith('.css')), '@maya/assistant-composition tarball must not include CSS');
+  assert(!packedFiles.some((file) => file.endsWith('.tsx')), '@maya/assistant-composition tarball must not include TSX');
 }
 
 async function writeReport(report) {
@@ -271,10 +388,12 @@ async function checkPackedProtocol(packSummary, manifest) {
   checkNoPackagedDocs(packSummary, '@maya/assistant-protocol');
 }
 
-async function checkPackedUi(packSummary, manifest, protocolManifest) {
+async function checkPackedUi(packSummary, manifest, packedManifestSet) {
   checkNoWorkspaceSpecs(manifest, '@maya/assistant-ui');
-  void protocolManifest;
+  void packedManifestSet;
   assert(!manifest.dependencies?.['@maya/assistant-protocol'], '@maya/assistant-ui tarball must not install @maya/assistant-protocol when public types are protocol-free');
+  assert(!manifest.dependencies?.['@maya/assistant-composition'], '@maya/assistant-ui tarball must not hide the composition contract as a runtime dependency');
+  assert(manifest.peerDependencies?.['@maya/assistant-composition'] === '>=0.1.0 <0.2.0', '@maya/assistant-ui tarball must declare @maya/assistant-composition as a required peer');
   assert(!manifest.dependencies?.mermaid, '@maya/assistant-ui tarball must not force Mermaid into every install');
   assert(manifest.peerDependencies?.mermaid, '@maya/assistant-ui tarball must declare Mermaid as an optional peer for Transcript diagrams');
   assert(manifest.peerDependenciesMeta?.mermaid?.optional === true, '@maya/assistant-ui tarball Mermaid peer must be optional');
@@ -290,6 +409,7 @@ async function checkPackedUi(packSummary, manifest, protocolManifest) {
     './dialog',
     './menu',
     './route-list',
+    './render-runtime',
     './settings-dialog',
     './auth.css',
     './composer.css',
@@ -330,6 +450,8 @@ async function checkPackedUi(packSummary, manifest, protocolManifest) {
     'dist/menu.js',
     'dist/route-list.d.ts',
     'dist/route-list.js',
+    'dist/render-runtime.d.ts',
+    'dist/render-runtime.js',
     'dist/routes.d.ts',
     'dist/routes.js',
     'dist/share.d.ts',
@@ -576,6 +698,7 @@ async function checkPackedUiSubentries(packSummary) {
   const dialogGraph = await collectPackedJsGraph(packSummary, 'dist/dialog.js');
   const menuGraph = await collectPackedJsGraph(packSummary, 'dist/menu.js');
   const routeListGraph = await collectPackedJsGraph(packSummary, 'dist/route-list.js');
+  const renderRuntimeGraph = await collectPackedJsGraph(packSummary, 'dist/render-runtime.js');
   const routesGraph = await collectPackedJsGraph(packSummary, 'dist/routes.js');
   const shareGraph = await collectPackedJsGraph(packSummary, 'dist/share.js');
   const settingsDialogGraph = await collectPackedJsGraph(packSummary, 'dist/settings-dialog.js');
@@ -597,6 +720,15 @@ async function checkPackedUiSubentries(packSummary) {
   assertGraphClean(dialogGraph, '@maya/assistant-ui/dialog', lightRuntimeBans);
   assertGraphClean(menuGraph, '@maya/assistant-ui/menu', lightRuntimeBans);
   assertGraphClean(routeListGraph, '@maya/assistant-ui/route-list', lightRuntimeBans);
+  assertGraphClean(renderRuntimeGraph, '@maya/assistant-ui/render-runtime', [
+    /AssistantWorkspace/,
+    /SettingsDialog/,
+    /workspaceRoutes/,
+    /@maya\/assistant-protocol/,
+    /@maya\/assistant-web/,
+    /@maya\/assistant-backend/,
+    /mermaid/,
+  ]);
   assertGraphClean(routesGraph, '@maya/assistant-ui/routes', [
     /AssistantWorkspace/,
     /AuthEntry/,
@@ -635,6 +767,7 @@ async function checkPackedUiSubentries(packSummary) {
     '@maya/assistant-ui/dialog': [dialogGraph, 8 * 1024],
     '@maya/assistant-ui/menu': [menuGraph, 10 * 1024],
     '@maya/assistant-ui/route-list': [routeListGraph, 14 * 1024],
+    '@maya/assistant-ui/render-runtime': [renderRuntimeGraph, 8 * 1024],
     '@maya/assistant-ui/routes': [routesGraph, 10 * 1024],
     '@maya/assistant-ui/settings-dialog': [settingsDialogGraph, 80 * 1024],
     '@maya/assistant-ui/share': [shareGraph, 80 * 1024],
@@ -767,7 +900,7 @@ async function smokeUiConsumer(args) {
   };
 }
 
-async function smokeUiConsumerVariant({ uiTarball, protocolTarball, rootPackage, webPackage, variant }) {
+async function smokeUiConsumerVariant({ compositionTarball, uiTarball, protocolTarball, rootPackage, webPackage, variant }) {
   void protocolTarball;
   const consumerDir = path.join(tempRoot, `ui-consumer-${variant.name}`);
   const srcDir = path.join(consumerDir, 'src');
@@ -775,6 +908,7 @@ async function smokeUiConsumerVariant({ uiTarball, protocolTarball, rootPackage,
 
   const devDependencies = rootPackage.devDependencies ?? {};
   const webDevDependencies = webPackage.devDependencies ?? {};
+  const compositionDependency = `file:${pathToPackageSpecifier(compositionTarball, consumerDir)}`;
   const uiDependency = `file:${pathToPackageSpecifier(uiTarball, consumerDir)}`;
   await writeJsonFile(path.join(consumerDir, 'package.json'), {
     name: `maya-ui-consumer-smoke-${variant.name}`,
@@ -785,6 +919,7 @@ async function smokeUiConsumerVariant({ uiTarball, protocolTarball, rootPackage,
       build: 'tsc --noEmit -p tsconfig.json && vite build',
     },
     dependencies: {
+      '@maya/assistant-composition': compositionDependency,
       '@maya/assistant-ui': uiDependency,
       react: variant.react,
       'react-dom': variant.reactDom,
@@ -809,12 +944,14 @@ async function smokeUiConsumerVariant({ uiTarball, protocolTarball, rootPackage,
     "import '@maya/assistant-ui/settings-dialog.css';",
     "import '@maya/assistant-ui/share.css';",
     "import '@maya/assistant-ui/transcript.css';",
-    "import { AssistantSharedChatPage, AssistantWorkspace, AuthEntry, type AssistantUiLocalization, type AssistantUiLocalizationLabels, type AssistantUiTranslateValues as RootTranslateValues, type AssistantWorkspaceGroupedProps as RootAssistantWorkspaceGroupedProps, type WorkspaceShellStatus as RootWorkspaceShellStatus, type WorkspaceShellStatusLevel as RootWorkspaceShellStatusLevel } from '@maya/assistant-ui';",
+    "import type { WorkspaceComposition } from '@maya/assistant-composition';",
+    "import { AssistantSharedChatPage, AssistantWorkspace, AuthEntry, type AssistantUiLocalization, type AssistantUiLocalizationLabels, type AssistantUiTranslateValues as RootTranslateValues, type AssistantWorkspaceCompositionInput as RootAssistantWorkspaceCompositionInput, type AssistantWorkspaceGroupedProps as RootAssistantWorkspaceGroupedProps, type AssistantWorkspaceInput as RootAssistantWorkspaceInput, type AssistantWorkspaceGroupedInput as RootAssistantWorkspaceGroupedInput, type WorkspaceShellStatus as RootWorkspaceShellStatus, type WorkspaceShellStatusLevel as RootWorkspaceShellStatusLevel } from '@maya/assistant-ui';",
     "import { AuthEntry as AuthEntrySubentry, type AssistantUiAuthLabels, type AssistantUiLocalization as AuthLocalization, type AssistantUiLocalizationLabels as AuthLocalizationLabels, type AssistantUiTextDirection as AuthTextDirection, type AssistantUiTranslateValues as AuthTranslateValues, type AuthEntryProps } from '@maya/assistant-ui/auth';",
     "import { Composer, type AssistantUiComposerLabels, type AssistantUiLocalization as ComposerLocalization, type AssistantUiLocalizationLabels as ComposerLocalizationLabels, type AssistantUiTextDirection as ComposerTextDirection, type AssistantUiTranslateValues as ComposerTranslateValues, type ComposerProps } from '@maya/assistant-ui/composer';",
     "import { Dialog, type DialogProps } from '@maya/assistant-ui/dialog';",
     "import { Menu, type MenuProps } from '@maya/assistant-ui/menu';",
     "import { RouteList, type AssistantUiLocalization as RouteListLocalization, type AssistantUiLocalizationLabels as RouteListLocalizationLabels, type AssistantUiRouteListLabels, type AssistantUiTextDirection as RouteListTextDirection, type AssistantUiTranslateValues as RouteListTranslateValues, type RouteListItem, type RouteListProps } from '@maya/assistant-ui/route-list';",
+    "import { createReactRenderRuntime, type ReactRenderPack, type ReactRenderRuntime } from '@maya/assistant-ui/render-runtime';",
     "import { workspaceHrefForRoute, type WorkspaceRoute as WorkspaceRouteSubentry } from '@maya/assistant-ui/routes';",
     "import { AssistantSharedChatPage as AssistantSharedChatPageSubentry, type AssistantSharedChatPageProps as AssistantSharedChatPagePropsSubentry, type AssistantUiLocalization as ShareLocalization, type AssistantUiLocalizationLabels as ShareLocalizationLabels, type AssistantUiMessageLabels as ShareMessageLabels, type AssistantUiSharedChatLabels, type AssistantUiTextDirection as ShareTextDirection, type AssistantUiTranslateValues as ShareTranslateValues } from '@maya/assistant-ui/share';",
     "import { SettingsDialog, type AssistantUiLocalization as SettingsLocalization, type AssistantUiLocalizationLabels as SettingsLocalizationLabels, type AssistantUiSettingsLabels, type AssistantUiTextDirection as SettingsTextDirection, type AssistantUiTranslateValues as SettingsTranslateValues, type SettingsDialogProps } from '@maya/assistant-ui/settings-dialog';",
@@ -824,8 +961,11 @@ async function smokeUiConsumerVariant({ uiTarball, protocolTarball, rootPackage,
     'import type {',
     '  AssistantWorkspaceArtifactsController,',
     '  AssistantWorkspaceChatController,',
+    '  AssistantWorkspaceCompositionInput,',
     '  AssistantWorkspaceDirectoryController,',
     '  AssistantWorkspaceGroupedProps,',
+    '  AssistantWorkspaceInput,',
+    '  AssistantWorkspaceGroupedInput,',
     '  AssistantWorkspaceProjectsController,',
     '  AssistantWorkspaceSettingsController,',
     '  AssistantWorkspaceShellController,',
@@ -905,6 +1045,19 @@ async function smokeUiConsumerVariant({ uiTarball, protocolTarball, rootPackage,
     'const rootEntryProps = null as unknown as RootAssistantWorkspaceGroupedProps;',
     "const subentryRoute: WorkspaceRouteSubentry = 'new';",
     'const sharedChatProps: AssistantSharedChatPagePropsSubentry = { localization, loading: false, messages: [], onNewChat: () => undefined };',
+    '',
+    "const renderRuntimeOwner = { ownerKind: 'module' as const, ownerId: 'smoke-module', packageId: '@maya/smoke-module' };",
+    'const renderRuntimePack: ReactRenderPack<{ label: string }> = {',
+    "  renderRuntimeSchemaVersion: '0.1',",
+    '  owner: renderRuntimeOwner,',
+    "  packageId: '@maya/smoke-module',",
+    "  controller: { label: 'Smoke' },",
+    '  providers: [{',
+    "    handle: { renderHandleVersion: '0.1', kind: 'route', id: 'smoke.route' },",
+    "    load: { kind: 'eager', component: ({ controller }) => <span>{controller.label}</span> },",
+    '  }],',
+    '};',
+    'const renderRuntime: ReactRenderRuntime = createReactRenderRuntime({ packs: [renderRuntimePack] });',
     '',
     'const settingsSummary: WorkspaceSettingsSummary = {',
     "  displayName: 'Maya',",
@@ -1161,6 +1314,16 @@ async function smokeUiConsumerVariant({ uiTarball, protocolTarball, rootPackage,
     '} satisfies AssistantWorkspaceDirectoryController;',
     '',
     'const groupedProps = { shell, chat, projects, settings, artifacts, directory } satisfies AssistantWorkspaceGroupedProps;',
+    'const composition = null as unknown as WorkspaceComposition;',
+    'const compositionInput = { ...groupedProps, composition, renderRuntime } satisfies AssistantWorkspaceCompositionInput;',
+    'const workspaceInput: AssistantWorkspaceInput = compositionInput;',
+    'const groupedWorkspaceInput = groupedProps satisfies AssistantWorkspaceGroupedInput;',
+    'const rootCompositionInput = compositionInput satisfies RootAssistantWorkspaceCompositionInput;',
+    'const rootWorkspaceInput: RootAssistantWorkspaceInput = rootCompositionInput;',
+    'const rootGroupedWorkspaceInput = groupedProps satisfies RootAssistantWorkspaceGroupedInput;',
+    "const compositionWithoutRuntime = { ...groupedProps, composition: null as unknown as AssistantWorkspaceCompositionInput['composition'] };",
+    '// @ts-expect-error composition input requires an explicit scoped renderRuntime.',
+    'const rejectedCompositionWithoutRuntime: AssistantWorkspaceInput = compositionWithoutRuntime;',
     'const flatPropsCandidate = { ...shell, ...chat, ...projects, ...settings, ...artifacts, ...directory };',
     '',
     "const composerProps: ComposerProps = { value: '', localization, onChange: () => {}, onSubmit: () => {} };",
@@ -1192,6 +1355,14 @@ async function smokeUiConsumerVariant({ uiTarball, protocolTarball, rootPackage,
     'const rejectedFlatWorkspaceElement = <AssistantWorkspace {...flatPropsCandidate} />;',
     '',
     'void groupedProps;',
+    'void composition;',
+    'void compositionInput;',
+    'void workspaceInput;',
+    'void groupedWorkspaceInput;',
+    'void rootCompositionInput;',
+    'void rootWorkspaceInput;',
+    'void rootGroupedWorkspaceInput;',
+    'void rejectedCompositionWithoutRuntime;',
     'void composerProps;',
     'void transcriptProps;',
     'void dialogProps;',
@@ -1203,6 +1374,8 @@ async function smokeUiConsumerVariant({ uiTarball, protocolTarball, rootPackage,
     'void subentryWorkspaceElement;',
     'void rejectedFlatWorkspaceElement;',
     'void sharedChatProps;',
+    'void renderRuntime;',
+    'void renderRuntimePack;',
     'void authProps;',
     'void authLabels;',
     'void authLocalization;',
@@ -1279,27 +1452,40 @@ async function smokeUiConsumerVariant({ uiTarball, protocolTarball, rootPackage,
   ], { externalMermaid: variant.includeMermaid === false });
   await writeFile(path.join(srcDir, 'nodenext.ts'), [
     "import { tokenManifest, tokens, type AssistantUiTokenManifestEntry } from '@maya/assistant-ui/tokens';",
-    "import type { AssistantWorkspaceGroupedProps } from '@maya/assistant-ui';",
+    "import type { WorkspaceComposition } from '@maya/assistant-composition';",
+    "import type { AssistantWorkspaceCompositionInput, AssistantWorkspaceGroupedProps, AssistantWorkspaceInput, AssistantWorkspaceGroupedInput } from '@maya/assistant-ui';",
     "import type { AuthEntryProps } from '@maya/assistant-ui/auth';",
     "import type { WorkspaceSettingsSummary } from '@maya/assistant-ui/workspace';",
     "import { workspaceHrefForRoute, type WorkspaceRoute } from '@maya/assistant-ui/routes';",
+    "import { createReactRenderRuntime, type ReactRenderPack } from '@maya/assistant-ui/render-runtime';",
     '',
     "const theme: WorkspaceSettingsSummary['theme'] = 'system';",
     'const props = null as unknown as AssistantWorkspaceGroupedProps;',
+    'const groupedInput = props satisfies AssistantWorkspaceGroupedInput;',
+    'const composition = null as unknown as WorkspaceComposition;',
+    'const compositionOnlyProps = { ...groupedInput, composition };',
+    '// @ts-expect-error composition input requires renderRuntime in NodeNext consumers too.',
+    'const rejectedCompositionOnlyInput: AssistantWorkspaceInput = compositionOnlyProps;',
     "const authProps: AuthEntryProps = { email: '', onEmailChange: () => {}, onContinueEmail: () => {} };",
     "const route: WorkspaceRoute = 'new';",
     'const canvas: string = tokens.color.canvas;',
     'const manifestEntry: AssistantUiTokenManifestEntry | undefined = tokenManifest[0];',
     'const href: string = workspaceHrefForRoute(route);',
+    'const renderPack: ReactRenderPack<{ label: string }> = { renderRuntimeSchemaVersion: \'0.1\', owner: { ownerKind: \'module\', ownerId: \'smoke-nodenext\', packageId: \'@maya/smoke-module\' }, packageId: \'@maya/smoke-module\', controller: { label: \'Smoke\' }, providers: [] };',
+    'const renderRuntime = createReactRenderRuntime({ packs: [renderPack] });',
     "// @ts-expect-error flat workspace props are not assignable to grouped controller props.",
     "const rejectedFlatProps: AssistantWorkspaceGroupedProps = { route: 'new' };",
     'void theme;',
     'void props;',
+    'void groupedInput;',
+    'void composition;',
+    'void rejectedCompositionOnlyInput;',
     'void rejectedFlatProps;',
     'void authProps;',
     'void href;',
     'void canvas;',
     'void manifestEntry;',
+    'void renderRuntime;',
     '',
   ].join('\n'));
   await writeJsonFile(path.join(consumerDir, 'tsconfig.nodenext.json'), {
@@ -1371,7 +1557,115 @@ async function assertUiPrivateSubpathsBlocked(consumerDir, srcDir) {
       );
     } catch (error) {
       const message = String(error?.message ?? error);
-      assert(message.includes('@maya/assistant-ui'), `UI private subpath smoke failed unexpectedly:\n${message}`);
+      assert(message.includes(specifier), `UI private subpath smoke failed unexpectedly for ${specifier}:\n${message}`);
+      continue;
+    }
+
+    throw new Error(`${specifier} must not be externally importable`);
+  }
+}
+
+async function smokeCompositionConsumer({ compositionTarball, rootPackage }) {
+  const consumerDir = path.join(tempRoot, 'composition-consumer');
+  const srcDir = path.join(consumerDir, 'src');
+  await mkdir(srcDir, { recursive: true });
+
+  const devDependencies = rootPackage.devDependencies ?? {};
+  const compositionDependency = `file:${pathToPackageSpecifier(compositionTarball, consumerDir)}`;
+  await writeJsonFile(path.join(consumerDir, 'package.json'), {
+    name: 'maya-composition-consumer-smoke',
+    private: true,
+    version: '0.0.0',
+    type: 'module',
+    scripts: {
+      smoke: 'tsc -p tsconfig.runtime.json && node dist/main.js',
+      typecheck: 'tsc --noEmit -p tsconfig.json',
+    },
+    dependencies: {
+      '@maya/assistant-composition': compositionDependency,
+    },
+    devDependencies: {
+      typescript: devDependencies.typescript,
+    },
+  });
+  await writeTsConfig(consumerDir, { dom: false });
+  await writeJsonFile(path.join(consumerDir, 'tsconfig.runtime.json'), {
+    extends: './tsconfig.json',
+    compilerOptions: {
+      noEmit: false,
+      outDir: 'dist',
+      rootDir: 'src',
+    },
+  });
+  await writeFile(path.join(srcDir, 'main.ts'), [
+    'import {',
+    '  composeWorkspace,',
+    '  validateWorkspaceNamespace,',
+    '  type ComposeWorkspaceInput,',
+    '  type RenderHandle,',
+    '  type ResolvedModuleInstance,',
+    '  type WorkspaceComposition,',
+    '  type WorkspaceDiagnostic,',
+    "} from '@maya/assistant-composition';",
+    '',
+    "const handle: RenderHandle = { renderHandleVersion: '0.1', kind: 'route', id: 'smoke.route' };",
+    'const modules: ResolvedModuleInstance[] = [];',
+    'const input: ComposeWorkspaceInput = { builtins: [], modules };',
+    'const result = composeWorkspace(input);',
+    "if (!result.composition) throw new Error('composition smoke expected a composition result');",
+    'const composition: WorkspaceComposition = result.composition;',
+    'const diagnostics: readonly WorkspaceDiagnostic[] = result.diagnostics;',
+    'const namespace = validateWorkspaceNamespace({ modules, builtins: [] });',
+    '',
+    'void handle;',
+    'void composition;',
+    'void diagnostics;',
+    'void namespace;',
+    '',
+  ].join('\n'));
+
+  await runPnpm(['install', '--ignore-scripts', '--no-frozen-lockfile'], { cwd: consumerDir });
+  await runConsumerTsc(consumerDir, ['--noEmit', '-p', 'tsconfig.json']);
+  await runConsumerTsc(consumerDir, ['-p', 'tsconfig.runtime.json']);
+  await run(process.execPath, ['dist/main.js'], { cwd: consumerDir });
+  await assertPackagePrivateSubpathsBlocked(consumerDir, srcDir, [
+    '@maya/assistant-composition/src/index',
+    '@maya/assistant-composition/dist/index.js',
+    '@maya/assistant-composition/dist/composition.js',
+  ]);
+
+  return {
+    packageInstalled: true,
+    publicTypesResolveFromPackage: true,
+    runtimeImport: true,
+    privateSubpathsBlocked: true,
+    typecheck: true,
+  };
+}
+
+async function assertPackagePrivateSubpathsBlocked(consumerDir, srcDir, forbiddenSubpaths) {
+  for (const [index, specifier] of forbiddenSubpaths.entries()) {
+    const fileName = `forbidden-package-private-subpath-${index}.ts`;
+    await writeFile(path.join(srcDir, fileName), `import '${specifier}';\n`);
+
+    try {
+      await runConsumerTsc(
+        consumerDir,
+        [
+          '--ignoreConfig',
+          '--noEmit',
+          '--module',
+          'NodeNext',
+          '--moduleResolution',
+          'NodeNext',
+          '--target',
+          'ES2022',
+          `src/${fileName}`,
+        ],
+      );
+    } catch (error) {
+      const message = String(error?.message ?? error);
+      assert(message.includes(specifier), `package private subpath smoke failed unexpectedly for ${specifier}:\n${message}`);
       continue;
     }
 
@@ -1487,6 +1781,617 @@ async function assertProtocolPrivateSubpathsBlocked(consumerDir, srcDir) {
   throw new Error('@maya/assistant-protocol/requestBody must not be externally importable');
 }
 
+async function smokeGuideConsumer({ rootPackage, webPackage }) {
+  const consumerRoot = path.join(workspace, '.tmp');
+  await mkdir(consumerRoot, { recursive: true });
+  const consumerDir = await mkdtemp(path.join(consumerRoot, 'guide-consumer-smoke-'));
+  const srcDir = path.join(consumerDir, 'src');
+
+  try {
+    await mkdir(srcDir, { recursive: true });
+
+    const devDependencies = rootPackage.devDependencies ?? {};
+    const webDependencies = webPackage.dependencies ?? {};
+    const webDevDependencies = webPackage.devDependencies ?? {};
+    await writeJsonFile(path.join(consumerDir, 'package.json'), {
+      name: 'maya-guide-consumer-smoke',
+      private: true,
+      version: '0.0.0',
+      type: 'module',
+      scripts: {
+        typecheck: 'tsc --noEmit -p tsconfig.json',
+        smoke: 'tsc -p tsconfig.runtime.json && node dist/runtime.js',
+      },
+      dependencies: {
+        '@maya/assistant-composition': 'workspace:*',
+        '@maya/assistant-ui': 'workspace:*',
+        '@maya/claude-workspace': 'workspace:*',
+        '@maya/data-lab-module': 'workspace:*',
+        react: webDependencies.react ?? '^19.0.0',
+        'react-dom': webDependencies['react-dom'] ?? '^19.0.0',
+      },
+      devDependencies: {
+        '@types/react': webDevDependencies['@types/react'] ?? devDependencies['@types/react'],
+        '@types/react-dom': webDevDependencies['@types/react-dom'] ?? devDependencies['@types/react-dom'],
+        typescript: webDevDependencies.typescript ?? devDependencies.typescript,
+      },
+    });
+    await writeTsConfig(consumerDir, { dom: true });
+    await writeJsonFile(path.join(consumerDir, 'tsconfig.runtime.json'), {
+      extends: './tsconfig.json',
+      compilerOptions: {
+        noEmit: false,
+        outDir: 'dist',
+        rootDir: 'src',
+      },
+      include: ['src/runtime.tsx'],
+    });
+    await writeFile(path.join(srcDir, 'vite-env.d.ts'), '/// <reference types="vite/client" />\n');
+    const guide = await readFile(happyPathGuidePath, 'utf8');
+    await writeFile(path.join(srcDir, 'main.tsx'), extractMarkedGuideCode(guide, 'wcp-023-smoke:main.tsx'));
+    await writeFile(path.join(srcDir, 'runtime.tsx'), extractMarkedGuideCode(guide, 'wcp-023-smoke:runtime.tsx'));
+
+    await assertGuideConsumerUsesPublicImports(consumerDir);
+    await installWorkspacePrivateConsumer(consumerDir);
+    await runConsumerTsc(consumerDir, ['--noEmit', '-p', 'tsconfig.json']);
+    await runConsumerTsc(consumerDir, ['-p', 'tsconfig.runtime.json']);
+    await run(process.execPath, [path.join(consumerDir, 'dist', 'runtime.js')], { cwd: consumerDir });
+    await assertPrivateSubpathsBlocked(consumerDir, srcDir, [
+      '@maya/assistant-composition/src/index',
+      '@maya/assistant-ui/src/render-runtime',
+      '@maya/assistant-ui/dist/render-runtime.js',
+      '@maya/data-lab-module/src/index',
+      '@maya/data-lab-module/dist/render-pack.js',
+      '@maya/claude-workspace/src/runtime',
+      '@maya/claude-workspace/dist/runtime.js',
+      '@maya/claude-workspace/styles.css',
+    ]);
+
+    return {
+      compiledMarkedGuideBlocks: true,
+      workspacePrivatePackageConsumer: true,
+      noSourcePathImports: true,
+      noTsconfigPathAliases: true,
+      lowLevelCompositionCoverage: true,
+      claudeProductKitCoverage: true,
+      privateSubpathsBlocked: true,
+      typecheck: true,
+      runtime: true,
+    };
+  } finally {
+    if (!keepTemp) {
+      await rm(consumerDir, { recursive: true, force: true });
+    }
+  }
+}
+
+async function smokeProductKitConsumer({ rootPackage, webPackage }) {
+  const consumerRoot = path.join(workspace, '.tmp');
+  await mkdir(consumerRoot, { recursive: true });
+  const consumerDir = await mkdtemp(path.join(consumerRoot, 'product-kit-consumer-smoke-'));
+  const srcDir = path.join(consumerDir, 'src');
+
+  try {
+    await mkdir(srcDir, { recursive: true });
+
+    const devDependencies = rootPackage.devDependencies ?? {};
+    const webDependencies = webPackage.dependencies ?? {};
+    const webDevDependencies = webPackage.devDependencies ?? {};
+    await writeJsonFile(path.join(consumerDir, 'package.json'), {
+      name: 'maya-product-kit-consumer-smoke',
+      private: true,
+      version: '0.0.0',
+      type: 'module',
+      scripts: {
+        typecheck: 'tsc --noEmit -p tsconfig.json',
+        smoke: 'tsc -p tsconfig.runtime.json && node dist/runtime.js',
+      },
+      dependencies: {
+        '@maya/assistant-composition': 'workspace:*',
+        '@maya/assistant-ui': 'workspace:*',
+        '@maya/claude-workspace': 'workspace:*',
+        '@maya/data-lab-module': 'workspace:*',
+        react: webDependencies.react ?? '^19.0.0',
+        'react-dom': webDependencies['react-dom'] ?? '^19.0.0',
+      },
+      devDependencies: {
+        '@types/react': webDevDependencies['@types/react'] ?? devDependencies['@types/react'],
+        '@types/react-dom': webDevDependencies['@types/react-dom'] ?? devDependencies['@types/react-dom'],
+        typescript: webDevDependencies.typescript ?? devDependencies.typescript,
+      },
+    });
+    await writeTsConfig(consumerDir, { dom: true });
+    await writeJsonFile(path.join(consumerDir, 'tsconfig.runtime.json'), {
+      extends: './tsconfig.json',
+      compilerOptions: {
+        noEmit: false,
+        outDir: 'dist',
+        rootDir: 'src',
+      },
+      include: ['src/runtime.tsx'],
+    });
+    await writeFile(path.join(srcDir, 'vite-env.d.ts'), '/// <reference types="vite/client" />\n');
+    await writeFile(path.join(srcDir, 'main.tsx'), productKitConsumerMainSource());
+    await writeFile(path.join(srcDir, 'runtime.tsx'), productKitConsumerRuntimeSource());
+    await writeFile(path.join(srcDir, 'nodenext.tsx'), productKitConsumerNodeNextSource());
+
+    await assertProductKitConsumerUsesPublicImports(consumerDir);
+    await installWorkspacePrivateConsumer(consumerDir);
+    await runConsumerTsc(consumerDir, ['--noEmit', '-p', 'tsconfig.json']);
+    await runConsumerTsc(consumerDir, [
+      '--ignoreConfig',
+      '--noEmit',
+      '--module',
+      'NodeNext',
+      '--moduleResolution',
+      'NodeNext',
+      '--target',
+      'ES2022',
+      '--jsx',
+      'react-jsx',
+      'src/nodenext.tsx',
+    ]);
+    await runConsumerTsc(consumerDir, ['-p', 'tsconfig.runtime.json']);
+    await run(process.execPath, [path.join(consumerDir, 'dist', 'runtime.js')], { cwd: consumerDir });
+    await assertPrivateSubpathsBlocked(consumerDir, srcDir, [
+      '@maya/claude-workspace/src/runtime',
+      '@maya/claude-workspace/dist/runtime.js',
+      '@maya/claude-workspace/render-pack',
+      '@maya/claude-workspace/styles.css',
+      '@maya/data-lab-module/src/index',
+      '@maya/data-lab-module/src/controller',
+      '@maya/data-lab-module/src/surfaces',
+      '@maya/data-lab-module/dist/render-pack.js',
+    ]);
+
+    return {
+      workspacePrivateProductKitConsumer: true,
+      packageEntrypointsOnly: true,
+      lowLevelRendererCoverage: true,
+      productKitBuilderCoverage: true,
+      missingRenderPackScenario: true,
+      privateSubpathsBlocked: true,
+      nodeNextTypecheck: true,
+      typecheck: true,
+      runtime: true,
+    };
+  } finally {
+    if (!keepTemp) {
+      await rm(consumerDir, { recursive: true, force: true });
+    }
+  }
+}
+
+function productKitConsumerMainSource() {
+  return [
+    "import { AssistantWorkspace, AssistantWorkspaceRouteRenderSurface, type AssistantWorkspaceGroupedProps } from '@maya/assistant-ui/workspace';",
+    "import { createReactRenderRuntime } from '@maya/assistant-ui/render-runtime';",
+    "import { createClaudeBuiltinRouteRenderPack, createClaudeWorkspaceRouteOnlyPolicy, createClaudeWorkspaceRuntime } from '@maya/claude-workspace';",
+    "import { bindDataLabModuleRuntime, createDataLabModule, defineDataLabRuntime } from '@maya/data-lab-module';",
+    "import { createDataLabRenderPack, type DataLabController } from '@maya/data-lab-module/render-pack';",
+    "import '@maya/assistant-ui/styles.css';",
+    "import '@maya/data-lab-module/styles.css';",
+    '',
+    'export interface ProductKitAppProps {',
+    '  readonly workspaceControllers: AssistantWorkspaceGroupedProps;',
+    '}',
+    '',
+    "const instanceId = 'data-lab-prod';",
+    "const moduleDeclaration = createDataLabModule({ instanceId, routeBasePath: '/data-lab' });",
+    'const moduleRuntime = defineDataLabRuntime({',
+    '  instanceId,',
+    "  status: 'ready',",
+    "  grants: ['data-lab.query'],",
+    '  missing: [],',
+    '  actions: [],',
+    '});',
+    'const resolvedModule = bindDataLabModuleRuntime(moduleDeclaration, moduleRuntime);',
+    'const dataLabController: DataLabController = {',
+    '  instanceId,',
+    "  label: 'Data Lab',",
+    "  connection: { baseUrlLabel: 'prod', apiKeyConfigured: true, health: 'ready' },",
+    "  metrics: { datasetCount: 2, lastRefreshLabel: 'just now' },",
+    '  actions: {',
+    "    runQuery: ({ query }) => ({ title: 'Smoke query', summary: query, rows: [{ query }] }),",
+    '  },',
+    '};',
+    'const dataLabRenderPack = createDataLabRenderPack({ instanceId, controller: dataLabController });',
+    '',
+    'export function ProductKitApp({ workspaceControllers }: ProductKitAppProps) {',
+    '  const runtime = createClaudeWorkspaceRuntime({',
+    '    createRenderRuntime: createReactRenderRuntime,',
+    '    modules: [resolvedModule],',
+    '    policy: createClaudeWorkspaceRouteOnlyPolicy(),',
+    '    renderPacks: [',
+    '      createClaudeBuiltinRouteRenderPack({ routeSurface: AssistantWorkspaceRouteRenderSurface }),',
+    '      dataLabRenderPack,',
+    '    ],',
+    "    renderRuntimeOptions: { mode: 'test' },",
+    '  });',
+    "  if (!runtime.ok || !runtime.composition) throw new Error('Product kit smoke runtime did not compose.');",
+    '  return (',
+    '    <AssistantWorkspace',
+    '      {...workspaceControllers}',
+    "      activeRoutePath=\"/data-lab\"",
+    '      composition={runtime.composition}',
+    '      renderRuntime={runtime.renderRuntime}',
+    '    />',
+    '  );',
+    '}',
+    '',
+    'void ProductKitApp;',
+    '',
+  ].join('\n');
+}
+
+function productKitConsumerRuntimeSource() {
+  return [
+    "import { composeWorkspace } from '@maya/assistant-composition';",
+    "import { createReactRenderRuntime } from '@maya/assistant-ui/render-runtime';",
+    "import { AssistantWorkspaceRouteRenderSurface } from '@maya/assistant-ui/workspace';",
+    'import {',
+    '  createClaudeBuiltinRouteRenderPack,',
+    '  createClaudeWorkspaceRuntime,',
+    '  createClaudeWorkspaceRouteOnlyPolicy,',
+    "} from '@maya/claude-workspace';",
+    "import { bindDataLabModuleRuntime, createDataLabModule, defineDataLabRuntime } from '@maya/data-lab-module';",
+    "import { createDataLabRenderPack, type DataLabController } from '@maya/data-lab-module/render-pack';",
+    '',
+    "const instanceId = 'data-lab-prod';",
+    '',
+    'const dataLabController: DataLabController = {',
+    '  instanceId,',
+    "  label: 'Data Lab',",
+    "  connection: { baseUrlLabel: 'prod', apiKeyConfigured: true, health: 'ready' },",
+    "  metrics: { datasetCount: 2, lastRefreshLabel: 'just now' },",
+    '  actions: {',
+    "    runQuery: ({ query }) => ({ title: 'Smoke query', summary: query, rows: [{ query }] }),",
+    '    openConfiguration: () => undefined,',
+    '    retryHealthCheck: () => undefined,',
+    '    openIntegration: () => undefined,',
+    '  },',
+    '};',
+    '',
+    'const resolvedModule = bindDataLabModuleRuntime(',
+    "  createDataLabModule({ instanceId, routeBasePath: '/data-lab' }),",
+    '  defineDataLabRuntime({',
+    '    instanceId,',
+    "    status: 'ready',",
+    "    grants: ['data-lab.query'],",
+    '    missing: [],',
+    '    actions: [],',
+    '  }),',
+    ');',
+    'const dataLabRenderPack = createDataLabRenderPack({ instanceId, controller: dataLabController });',
+    'const claudeRouteRenderPack = createClaudeBuiltinRouteRenderPack({ routeSurface: AssistantWorkspaceRouteRenderSurface });',
+    'const routeOnlyPolicy = createClaudeWorkspaceRouteOnlyPolicy();',
+    '',
+    'const lowLevel = composeWorkspace({',
+    '  builtins: [],',
+    '  modules: [resolvedModule],',
+    '});',
+    "if (!lowLevel.ok) throw new Error('Low-level composeWorkspace path failed.');",
+    'const lowLevelRenderRuntime = createReactRenderRuntime({',
+    "  mode: 'test',",
+    '  packs: [dataLabRenderPack],',
+    '});',
+    'const lowLevelCoverage = lowLevelRenderRuntime.validateCoverage(lowLevel.composition);',
+    "if (!lowLevelCoverage.ok) throw new Error('Low-level render runtime coverage failed.');",
+    '',
+    'const workspaceRuntime = createClaudeWorkspaceRuntime({',
+    '  createRenderRuntime: createReactRenderRuntime,',
+    '  modules: [resolvedModule],',
+    '  policy: routeOnlyPolicy,',
+    '  renderPacks: [claudeRouteRenderPack, dataLabRenderPack],',
+    "  renderRuntimeOptions: { mode: 'test' },",
+    '});',
+    "if (!workspaceRuntime.ok) throw new Error('Product kit builder did not report ok.');",
+    "if (!workspaceRuntime.composition) throw new Error('Product kit builder returned no composition.');",
+    "if (!workspaceRuntime.composition.routes.some((route) => route.key === 'data-lab-prod:routes/home' && route.effectivePath === '/data-lab')) {",
+    "  throw new Error('Product kit builder composition is missing Data Lab route.');",
+    '}',
+    "if (!workspaceRuntime.requiredRenderHandles.some((entry) => entry.owner.ownerKind === 'builtin' && entry.owner.ownerId === 'builtin-claude-workspace')) {",
+    "  throw new Error('Product kit builder did not require Claude built-in route render handles.');",
+    '}',
+    "if (!workspaceRuntime.requiredRenderHandles.some((entry) => entry.owner.ownerId === 'data-lab-prod')) {",
+    "  throw new Error('Product kit builder did not require Data Lab render handles.');",
+    '}',
+    '',
+    'const missingDataLabPack = createClaudeWorkspaceRuntime({',
+    '  createRenderRuntime: createReactRenderRuntime,',
+    '  modules: [resolvedModule],',
+    '  policy: routeOnlyPolicy,',
+    '  renderPacks: [claudeRouteRenderPack],',
+    "  renderRuntimeOptions: { mode: 'test' },",
+    '});',
+    "if (missingDataLabPack.ok) throw new Error('Product kit builder must fail coverage when a module render pack is missing.');",
+    "if (!missingDataLabPack.compositionOk || !missingDataLabPack.requiredHandleCoverage) throw new Error('Missing pack scenario must keep composition ok.');",
+    "if (missingDataLabPack.requiredHandleCoverage.ok) throw new Error('Missing pack coverage must not be ok.');",
+    "if (!missingDataLabPack.requiredHandleCoverage.missing.some((entry) => entry.owner.ownerId === 'data-lab-prod')) {",
+    "  throw new Error('Missing pack coverage did not report Data Lab handles.');",
+    '}',
+    "if (!missingDataLabPack.diagnostics.some((diagnostic) => diagnostic.code === 'WCP-HANDLE-001')) {",
+    "  throw new Error('Missing pack scenario did not emit WCP-HANDLE-001.');",
+    '}',
+    '',
+    'console.log(JSON.stringify({',
+    '  ok: true,',
+    '  lowLevelHandles: lowLevelCoverage.checked.length,',
+    '  productKitHandles: workspaceRuntime.requiredRenderHandles.length,',
+    '  missingHandles: missingDataLabPack.requiredHandleCoverage.missing.length,',
+    '}));',
+    '',
+  ].join('\n');
+}
+
+function productKitConsumerNodeNextSource() {
+  return [
+    "import { composeWorkspace } from '@maya/assistant-composition';",
+    "import { createReactRenderRuntime } from '@maya/assistant-ui/render-runtime';",
+    "import { AssistantWorkspace } from '@maya/assistant-ui/workspace';",
+    "import { claudeWorkspaceBuiltins, createClaudeWorkspaceRuntime } from '@maya/claude-workspace';",
+    "import { createDataLabModule } from '@maya/data-lab-module';",
+    "import { createDataLabRenderPack } from '@maya/data-lab-module/render-pack';",
+    '',
+    'void composeWorkspace;',
+    'void createReactRenderRuntime;',
+    'void AssistantWorkspace;',
+    'void claudeWorkspaceBuiltins;',
+    'void createClaudeWorkspaceRuntime;',
+    'void createDataLabModule;',
+    'void createDataLabRenderPack;',
+    '',
+  ].join('\n');
+}
+
+async function assertProductKitConsumerUsesPublicImports(consumerDir) {
+  const tsconfig = await readJsonFile(path.join(consumerDir, 'tsconfig.json'));
+  const runtimeTsconfig = await readJsonFile(path.join(consumerDir, 'tsconfig.runtime.json'));
+  for (const [name, config] of [['tsconfig.json', tsconfig], ['tsconfig.runtime.json', runtimeTsconfig]]) {
+    const compilerOptions = config.compilerOptions ?? {};
+    assert(!('paths' in compilerOptions), `${name} must not define paths for the product-kit consumer`);
+    assert(!('rootDirs' in compilerOptions), `${name} must not define rootDirs for the product-kit consumer`);
+    assert(JSON.stringify(config.include ?? []) === JSON.stringify(name === 'tsconfig.json' ? ['src'] : ['src/runtime.tsx']), `${name} must include only product-kit consumer source files`);
+  }
+
+  await assertConsumerUsesOnlyExportedPackageEntries(consumerDir, [
+    '@maya/assistant-composition',
+    '@maya/assistant-ui',
+    '@maya/claude-workspace',
+    '@maya/data-lab-module',
+  ]);
+}
+
+async function installWorkspacePrivateConsumer(consumerDir) {
+  await prepareWorkspacePrivateConsumerPackages(consumerDir);
+  await writeFile(path.join(consumerDir, 'pnpm-workspace.yaml'), [
+    'packages:',
+    '  - "."',
+    '  - "workspace-packages/*"',
+    '',
+  ].join('\n'));
+  await runPnpm(['install', '--ignore-scripts', '--no-frozen-lockfile', '--lockfile-dir', consumerDir], { cwd: consumerDir });
+}
+
+async function prepareWorkspacePrivateConsumerPackages(consumerDir) {
+  const packageRoot = path.join(consumerDir, 'workspace-packages');
+  await mkdir(packageRoot, { recursive: true });
+  for (const packageName of [
+    '@maya/assistant-composition',
+    '@maya/assistant-ui',
+    '@maya/claude-workspace',
+    '@maya/data-lab-module',
+  ]) {
+    const registryPackage = packageByName(packageName);
+    assert(registryPackage, `${packageName} must be listed in the workspace package registry`);
+    const sourceDir = path.join(workspace, registryPackage.root);
+    const targetDir = path.join(packageRoot, packageName.replace(/^@/, '').replaceAll('/', '-'));
+    await mkdir(targetDir, { recursive: true });
+    await cp(path.join(sourceDir, 'package.json'), path.join(targetDir, 'package.json'));
+    await cp(path.join(sourceDir, 'dist'), path.join(targetDir, 'dist'), { recursive: true });
+    await cp(path.join(sourceDir, 'LICENSE'), path.join(targetDir, 'LICENSE')).catch(() => undefined);
+  }
+}
+
+async function assertGuideConsumerUsesPublicImports(consumerDir) {
+  const tsconfig = await readJsonFile(path.join(consumerDir, 'tsconfig.json'));
+  const runtimeTsconfig = await readJsonFile(path.join(consumerDir, 'tsconfig.runtime.json'));
+  for (const [name, config] of [['tsconfig.json', tsconfig], ['tsconfig.runtime.json', runtimeTsconfig]]) {
+    const compilerOptions = config.compilerOptions ?? {};
+    assert(!('paths' in compilerOptions), `${name} must not define paths for the guide consumer`);
+    assert(!('rootDirs' in compilerOptions), `${name} must not define rootDirs for the guide consumer`);
+    assert(JSON.stringify(config.include ?? []) === JSON.stringify(name === 'tsconfig.json' ? ['src'] : ['src/runtime.tsx']), `${name} must include only guide consumer source files`);
+  }
+
+  const sourceFiles = await listSourceFiles(path.join(consumerDir, 'src'));
+  const forbiddenImportPatterns = [
+    /\.\.\/projects\//,
+    /\/projects\//,
+    /\\projects\\/,
+    /@maya\/assistant-composition\/(?:src|dist)\//,
+    /@maya\/assistant-ui\/(?:src|dist)\//,
+    /@maya\/claude-workspace\/(?:src|dist)\//,
+    /@maya\/data-lab-module\/(?:src|dist)\//,
+    /claude-ui\/src/,
+    /assistant-composition\/src/,
+    /claude-workspace\/src/,
+    /data-lab-module\/src/,
+  ];
+
+  for (const filePath of sourceFiles) {
+    const source = await readFile(filePath, 'utf8');
+    const relativePath = relativeToWorkspace(filePath);
+    for (const pattern of forbiddenImportPatterns) {
+      assert(!pattern.test(source), `${relativePath} must not import workspace source or dist paths (${pattern})`);
+    }
+    for (const packageName of ['@maya/assistant-composition', '@maya/assistant-ui', '@maya/claude-workspace', '@maya/data-lab-module']) {
+      assert(
+        packageSpecifiersInSource(source, packageName).every((specifier) => !specifier.includes('/src') && !specifier.includes('/dist')),
+        `${relativePath} must import only public package entries for ${packageName}`,
+      );
+    }
+  }
+
+  await assertConsumerUsesOnlyExportedPackageEntries(consumerDir, [
+    '@maya/assistant-composition',
+    '@maya/assistant-ui',
+    '@maya/claude-workspace',
+    '@maya/data-lab-module',
+  ]);
+}
+
+async function assertConsumerUsesOnlyExportedPackageEntries(consumerDir, packageNames) {
+  const sourceFiles = await listSourceFiles(path.join(consumerDir, 'src'));
+  const manifest = await readJsonFile(path.join(consumerDir, 'package.json'));
+  const declaredDependencies = new Set(Object.keys(manifest.dependencies ?? {}));
+  for (const packageName of packageNames) {
+    assert(declaredDependencies.has(packageName), `${manifest.name} must declare ${packageName} in dependencies`);
+  }
+  const allowedByPackage = new Map();
+  for (const packageName of packageNames) {
+    allowedByPackage.set(packageName, await exportedPackageSpecifiers(packageName));
+  }
+  const forbiddenImportPatterns = [
+    /\.\.\/projects\//,
+    /\/projects\//,
+    /\\projects\\/,
+    /@maya\/(?:assistant-composition|assistant-ui|claude-workspace|data-lab-module)\/(?:src|dist)\//,
+    /claude-ui\/src/,
+    /assistant-composition\/src/,
+    /claude-workspace\/src/,
+    /data-lab-module\/src/,
+  ];
+
+  for (const filePath of sourceFiles) {
+    const source = await readFile(filePath, 'utf8');
+    const relativePath = relativeToWorkspace(filePath);
+    assert(!/\bimport\s*\(/.test(source), `${relativePath} must not use dynamic import in consumer smoke`);
+    assert(!/\bfrom\s+['"]https?:\/\//.test(source), `${relativePath} must not import remote code`);
+    assert(!/\bimport\s+['"]https?:\/\//.test(source), `${relativePath} must not import remote code`);
+    assert(!/globalThis\.__MAYA_RENDER_PACKS__/.test(source), `${relativePath} must not use a global render-pack registry`);
+    assert(!/\bregister(?:Module|RenderPack)\s*\(/.test(source), `${relativePath} must not rely on import-time registration`);
+    for (const pattern of forbiddenImportPatterns) {
+      assert(!pattern.test(source), `${relativePath} must not import workspace source or dist paths (${pattern})`);
+    }
+    for (const specifier of importSpecifiersInSource(source).filter((value) => value.startsWith('@maya/'))) {
+      const packageName = packageNameFromSpecifier(specifier);
+      assert(
+        packageNames.includes(packageName),
+        `${relativePath} imports ${specifier}, but this consumer only allows ${packageNames.join(', ')}`,
+      );
+      assert(
+        declaredDependencies.has(packageName),
+        `${relativePath} imports ${specifier}, but ${manifest.name} does not declare ${packageName} in dependencies`,
+      );
+    }
+    for (const packageName of packageNames) {
+      const allowed = allowedByPackage.get(packageName);
+      for (const specifier of packageSpecifiersInSource(source, packageName)) {
+        assert(
+          allowed.has(specifier),
+          `${relativePath} imports ${specifier}, but ${packageName} exports only ${[...allowed].sort().join(', ')}`,
+        );
+      }
+    }
+  }
+}
+
+async function exportedPackageSpecifiers(packageName) {
+  const registryPackage = packageByName(packageName);
+  assert(registryPackage, `${packageName} must be listed in the workspace package registry`);
+  const manifest = await readJsonFile(path.join(workspace, registryPackage.root, 'package.json'));
+  assert(manifest.name === packageName, `${registryPackage.root}/package.json must declare ${packageName}`);
+  return new Set(Object.keys(manifest.exports ?? {}).map((exportKey) => (
+    exportKey === '.' ? packageName : `${packageName}/${exportKey.replace(/^\.\//, '')}`
+  )));
+}
+
+function importSpecifiersInSource(source) {
+  const specifiers = [];
+  const pattern = /\b(?:import|export)\s+(?:[^'"()]*?\s+from\s*)?['"]([^'"]+)['"]|\bimport\s*\(\s*['"]([^'"]+)['"]\s*\)/g;
+  let match;
+  while ((match = pattern.exec(source))) specifiers.push(match[1] ?? match[2]);
+  return specifiers;
+}
+
+function packageNameFromSpecifier(specifier) {
+  const parts = specifier.split('/');
+  if (specifier.startsWith('@')) return `${parts[0]}/${parts[1]}`;
+  return parts[0];
+}
+
+function extractMarkedGuideCode(markdown, marker) {
+  const markerText = `<!-- ${marker} -->`;
+  const markerIndex = markdown.indexOf(markerText);
+  assert(markerIndex >= 0, `Guide is missing marker ${markerText}`);
+  assert(
+    markdown.indexOf(markerText, markerIndex + markerText.length) === -1,
+    `Guide marker ${markerText} must be unique`,
+  );
+
+  const afterMarker = markdown.slice(markerIndex + markerText.length);
+  const match = afterMarker.match(/```(?:ts|tsx)\r?\n([\s\S]*?)\r?\n```/);
+  assert(match, `Guide marker ${markerText} must be followed by a ts/tsx fenced code block`);
+  return `${match[1].trimEnd()}\n`;
+}
+
+async function assertPrivateSubpathsBlocked(consumerDir, srcDir, forbiddenSubpaths) {
+  await assertPackageSubpathsAreNotExported(forbiddenSubpaths);
+  for (const [index, specifier] of forbiddenSubpaths.entries()) {
+    const fileName = `forbidden-private-subpath-${index}.ts`;
+    await writeFile(path.join(srcDir, fileName), `import '${specifier}';\n`);
+
+    try {
+      await runConsumerTsc(
+        consumerDir,
+        [
+          '--ignoreConfig',
+          '--noEmit',
+          '--module',
+          'NodeNext',
+          '--moduleResolution',
+          'NodeNext',
+          '--target',
+          'ES2022',
+          '--jsx',
+          'react-jsx',
+          `src/${fileName}`,
+        ],
+      );
+    } catch (error) {
+      const message = String(error?.message ?? error);
+      assert(
+        message.includes(specifier),
+        `private subpath smoke failed unexpectedly for ${specifier}:\n${message}`,
+      );
+      continue;
+    }
+
+    throw new Error(`${specifier} must not be externally importable`);
+  }
+}
+
+async function assertPackageSubpathsAreNotExported(specifiers) {
+  for (const specifier of specifiers) {
+    const { packageName, exportKey } = packageSubpathFromSpecifier(specifier);
+    const registryPackage = packageByName(packageName);
+    assert(registryPackage, `${specifier} refers to a package outside the workspace package registry`);
+    const manifest = await readJsonFile(path.join(workspace, registryPackage.root, 'package.json'));
+    const exportedKeys = new Set(Object.keys(manifest.exports ?? {}));
+    assert(!exportedKeys.has(exportKey), `${specifier} must not be exported by ${packageName}`);
+  }
+}
+
+function packageSubpathFromSpecifier(specifier) {
+  const parts = specifier.split('/');
+  const packageName = specifier.startsWith('@') ? `${parts[0]}/${parts[1]}` : parts[0];
+  const rest = parts.slice(specifier.startsWith('@') ? 2 : 1);
+  return {
+    packageName,
+    exportKey: rest.length === 0 ? '.' : `./${rest.join('/')}`,
+  };
+}
+
 async function writeTsConsumerFiles(consumerDir, srcDir, mainSourceLines, options = {}) {
   await writeTsConfig(consumerDir, { dom: true });
   await writeFile(path.join(consumerDir, 'index.html'), '<div id="root"></div><script type="module" src="/src/main.tsx"></script>\n');
@@ -1600,6 +2505,10 @@ function runConsumerTsc(consumerDir, args) {
 
 function runConsumerVite(consumerDir, args) {
   return runNodePackageBin(consumerDir, 'vite', ['bin', 'vite.js'], args);
+}
+
+function runWorkspaceTsc(args) {
+  return run(process.execPath, [path.join(workspace, 'node_modules', 'typescript', 'bin', 'tsc'), ...args], { cwd: workspace });
 }
 
 function runNodePackageBin(consumerDir, packageName, binPathParts, args) {
